@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/*.md
+!/requirements.txt
+!/src/
+!/src/*.py
+!/results/
+!/results/checkpoints/
+!/results/checkpoints/*.pt
+!/results/metrics/
+!/results/metrics/*.csv
+!/results/metrics/*.json

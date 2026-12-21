@@ -1,0 +1,155 @@
+{
+  "elapsed_sec": 83.5,
+  "denoisers": [
+    "specsub_soft",
+    "specsub_hard",
+    "noisereduce_stat",
+    "noisereduce_nonstat",
+    "wiener_dd",
+    "mmse_lsa",
+    "rnnoise",
+    "dns64"
+  ],
+  "main_summary": {
+    "speech_sisdr_delta": {
+      "dns64": 7.904,
+      "mmse_lsa": 1.869,
+      "noisereduce_nonstat": 0.503,
+      "noisereduce_stat": -0.965,
+      "rnnoise": 3.044,
+      "specsub_hard": 2.842,
+      "specsub_soft": 2.883,
+      "wiener_dd": 1.429
+    },
+    "proj_gain_db_sp": {
+      "dns64": -19.5,
+      "mmse_lsa": -8.278,
+      "noisereduce_nonstat": -8.696,
+      "noisereduce_stat": -13.972,
+      "rnnoise": -15.866,
+      "specsub_hard": -8.236,
+      "specsub_soft": -7.886,
+      "wiener_dd": -10.58
+    },
+    "proj_gain_db_sil": {
+      "dns64": -36.979,
+      "mmse_lsa": -11.538,
+      "noisereduce_nonstat": -12.548,
+      "noisereduce_stat": -17.752,
+      "rnnoise": -36.79,
+      "specsub_hard": -14.78,
+      "specsub_soft": -11.954,
+      "wiener_dd": -15.761
+    },
+    "dead_frac_sil": {
+      "dns64": 0.89,
+      "mmse_lsa": 0.719,
+      "noisereduce_nonstat": 0.712,
+      "noisereduce_stat": 0.787,
+      "rnnoise": 0.889,
+      "specsub_hard": 0.846,
+      "specsub_soft": 0.796,
+      "wiener_dd": 0.845
+    },
+    "oracle_sp_sisdr": {
+      "dns64": -10.524,
+      "mmse_lsa": -1.785,
+      "noisereduce_nonstat": 1.534,
+      "noisereduce_stat": -3.352,
+      "rnnoise": -10.113,
+      "specsub_hard": 2.7,
+      "specsub_soft": 3.015,
+      "wiener_dd": -5.044
+    },
+    "oracle_sil_sisdr": {
+      "dns64": -17.228,
+      "mmse_lsa": 1.851,
+      "noisereduce_nonstat": 5.749,
+      "noisereduce_stat": 6.529,
+      "rnnoise": -16.904,
+      "specsub_hard": -0.154,
+      "specsub_soft": 2.784,
+      "wiener_dd": -1.731
+    },
+    "oracle_all_corr": {
+      "dns64": 0.316,
+      "mmse_lsa": 0.621,
+      "noisereduce_nonstat": 0.746,
+      "noisereduce_stat": 0.576,
+      "rnnoise": 0.327,
+      "specsub_hard": 0.698,
+      "specsub_soft": 0.717,
+      "wiener_dd": 0.519
+    },
+    "oracle_all_psd_corr": {
+      "dns64": 0.799,
+      "mmse_lsa": 0.843,
+      "noisereduce_nonstat": 0.787,
+      "noisereduce_stat": 0.667,
+      "rnnoise": 0.732,
+      "specsub_hard": 0.863,
+      "specsub_soft": 0.862,
+      "wiener_dd": 0.822
+    },
+    "oracle_all_env_corr": {
+      "dns64": 0.301,
+      "mmse_lsa": 0.445,
+      "noisereduce_nonstat": 0.462,
+      "noisereduce_stat": 0.337,
+      "rnnoise": 0.179,
+      "specsub_hard": 0.553,
+      "specsub_soft": 0.546,
+      "wiener_dd": 0.392
+    },
+    "ph_pres_sp": {
+      "dns64": 0.87,
+      "mmse_lsa": 0.967,
+      "noisereduce_nonstat": 0.997,
+      "noisereduce_stat": 0.997,
+      "rnnoise": 0.879,
+      "specsub_hard": 0.937,
+      "specsub_soft": 0.965,
+      "wiener_dd": 0.934
+    },
+    "phase_quad_corr": {
+      "dns64": 0.481,
+      "mmse_lsa": 0.689,
+      "noisereduce_nonstat": 0.897,
+      "noisereduce_stat": 0.879,
+      "rnnoise": 0.366,
+      "specsub_hard": 0.813,
+      "specsub_soft": 0.835,
+      "wiener_dd": 0.585
+    },
+    "mag_inph_corr": {
+      "dns64": 0.352,
+      "mmse_lsa": 0.243,
+      "noisereduce_nonstat": 0.111,
+      "noisereduce_stat": 0.047,
+      "rnnoise": 0.264,
+      "specsub_hard": 0.482,
+      "specsub_soft": 0.456,
+      "wiener_dd": 0.204
+    },
+    "gain_scar_corr": {
+      "dns64": -0.088,
+      "mmse_lsa": -0.173,
+      "noisereduce_nonstat": -0.162,
+      "noisereduce_stat": -0.213,
+      "rnnoise": -0.098,
+      "specsub_hard": -0.117,
+      "specsub_soft": -0.104,
+      "wiener_dd": -0.189
+    },
+    "gain_vs_nsr_corr": {
+      "dns64": -0.446,
+      "mmse_lsa": -0.384,
+      "noisereduce_nonstat": -0.299,
+      "noisereduce_stat": -0.327,
+      "rnnoise": -0.332,
+      "specsub_hard": -0.394,
+      "specsub_soft": -0.396,
+      "wiener_dd": -0.389
+    }
+  }
+}

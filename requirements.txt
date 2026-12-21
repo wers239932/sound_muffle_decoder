@@ -1,0 +1,15 @@
+torch==2.6.0
+numpy>=1.26,<2
+scipy>=1.11,<1.16
+pandas>=2.1,<3
+scikit-learn
+soundfile
+tqdm
+requests
+noisereduce
+matplotlib
+pyarrow
+av
+huggingface-hub<1
+pystoi
+transformers>=4.45,<5

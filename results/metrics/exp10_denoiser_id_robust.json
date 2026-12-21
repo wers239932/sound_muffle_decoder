@@ -1,0 +1,48 @@
+{
+  "denoisers": [
+    "specsub_soft",
+    "specsub_hard",
+    "noisereduce_stat",
+    "wiener_dd",
+    "rnnoise",
+    "deepfilternet",
+    "dns64"
+  ],
+  "results": [
+    {
+      "codec": "float32",
+      "old_acc": 0.95,
+      "rob_acc": 0.933,
+      "old_f1": 0.95,
+      "rob_f1": 0.932
+    },
+    {
+      "codec": "mp3_128k",
+      "old_acc": 0.677,
+      "rob_acc": 0.921,
+      "old_f1": 0.644,
+      "rob_f1": 0.921
+    },
+    {
+      "codec": "mp3_64k",
+      "old_acc": 0.587,
+      "rob_acc": 0.921,
+      "old_f1": 0.541,
+      "rob_f1": 0.921
+    },
+    {
+      "codec": "opus_32k",
+      "old_acc": 0.464,
+      "rob_acc": 0.877,
+      "old_f1": 0.387,
+      "rob_f1": 0.877
+    },
+    {
+      "codec": "opus_16k",
+      "old_acc": 0.416,
+      "rob_acc": 0.793,
+      "old_f1": 0.297,
+      "rob_f1": 0.789
+    }
+  ]
+}
