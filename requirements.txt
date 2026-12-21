@@ -8,7 +8,7 @@ tqdm
 requests
 noisereduce
 matplotlib
-pyarrow
+pyarrow==16.1.0
 av
 huggingface-hub<1
 pystoi
