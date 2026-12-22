@@ -128,6 +128,12 @@ def main():
         default=None,
         help="Reuse demo indices from another run's val_0.csv (e.g. p14_c)",
     )
+    p.add_argument(
+        "--deadline",
+        type=float,
+        default=None,
+        help="unix seconds; stop before an epoch that would breach it (exit 42)",
+    )
     a = p.parse_args()
     random.seed(a.seed)
     np.random.seed(a.seed)
@@ -258,8 +264,16 @@ def main():
 
         w_env = None
         violations = 0
+        last_epoch_sec = 60.0
         for epoch in range(1, a.epochs + 1):
             t0 = time.time()
+            if a.deadline is not None:
+                if time.time() + 1.3 * last_epoch_sec > a.deadline:
+                    (folder / "TRUNCATED_DEADLINE.txt").write_text(
+                        f"stopped before epoch {epoch}: deadline breach\n"
+                    )
+                    print(f"TRUNCATED_DEADLINE before epoch {epoch}", flush=True)
+                    raise SystemExit(42)
             if a.refresh_mixes:
                 tr = build("train", d, seed=1301 + 100 * (epoch - 1))
                 check_overlap(tr)
@@ -312,7 +326,8 @@ def main():
                     flush=True,
                 )
                 break
-            print(f"epoch {epoch} done in {time.time() - t0:.1f}s", flush=True)
+            last_epoch_sec = time.time() - t0
+            print(f"epoch {epoch} done in {last_epoch_sec:.1f}s", flush=True)
 
 
 if __name__ == "__main__":

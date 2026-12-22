@@ -1,0 +1,4 @@
+run,epoch,feasible,reason,transient_success,varying_success,transient_dN,transient_dSDR,transient_S,varying_dN,varying_dSDR,varying_S,ambient_dN,ambient_dSDR,ambient_S,transient_N,transient_SDR,varying_N,varying_SDR,ambient_N,ambient_SDR,clean_gap,clean_rms
+p15_env44,20,True,,False,False,1.7435,-0.0191,1.718,1.736,0.1343,2.0435,1.9903,0.2886,3.7591,12.7978,0.3622,40.444,2.2012,47.2279,2.5852,20.6794,-60.6618
+p15_env44,25,True,,False,True,4.7399,0.0469,1.7782,3.1313,0.2537,2.2057,2.3434,0.335,4.0854,15.7943,0.4282,41.8393,2.3206,47.581,2.6316,20.8493,-60.0206
+p15_env44,30,True,,False,True,8.2393,0.1155,1.5942,3.5937,0.2651,2.3154,2.4845,0.3097,4.2088,19.2936,0.4968,42.3017,2.332,47.722,2.6062,20.3643,-59.2074
