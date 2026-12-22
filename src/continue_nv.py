@@ -1,29 +1,90 @@
 """CPU warm start for the phase 11C environmental model. Never reads test."""
+
 import argparse
 import json
 import random
+import time
 import numpy as np
+import pandas as pd
 import soundfile as sf
 import torch
 from torch.utils.data import DataLoader, TensorDataset
 from .exp11b_real_pit_and_asr import CKPT_DIR, ROOT, NV_SET, _subset
-from .exp9_two_stage_bgvoice import load_phase9_ckpt, forward_model, predict_array
+from .exp9_two_stage_bgvoice import (
+    build_model,
+    load_phase9_ckpt,
+    forward_model,
+    predict_array,
+)
 from .prepare_bench_v4_real import load_v4
-from .metrics_extra import evaluate_predictions_df, summarize_metrics_df, clean_gap_from_df
+from .metrics_extra import (
+    evaluate_predictions_df,
+    summarize_metrics_df,
+    clean_gap_from_df,
+)
 from .losses import compute_noise_loss
 from .noise_only import build
 
+# Phase 14 envelope-loss parameters: 20 ms frames, 10 ms hop, -30 dB activity.
+ENV_FRAME = 320
+ENV_HOP = 160
+ENV_ACT_DB = -30.0
 
-def step(model, arch, opt, x, s, n, leak):
+
+def env_mae(out_wav, n_ref, frame_len=ENV_FRAME, hop=ENV_HOP, eps=1e-8, abs_floor=1e-5):
+    """Mean absolute error of the frame-RMS envelope on reference-active frames.
+
+    Per-clip normalized by the peak reference frame RMS (scale-free), division and
+    sqrt protected from zero. Activity needs both the relative threshold and an
+    absolute RMS floor (silent/clean references yield no active frames).
+    Returns 0 for batches without any active frame.
+    """
+    o = out_wav.unfold(-1, frame_len, hop)
+    r = n_ref.unfold(-1, frame_len, hop)
+    rms_o = o.pow(2).mean(-1).clamp_min(eps).sqrt()
+    rms_raw = r.pow(2).mean(-1).sqrt()  # unclamped: exact zeros stay zero
+    peak = rms_raw.max(-1).values.unsqueeze(-1)
+    act = (rms_raw > 0.0) & (rms_raw > peak * (10.0 ** (ENV_ACT_DB / 20.0)))
+    if not act.any():
+        return out_wav.new_zeros(())
+    rms_r = r.pow(2).mean(-1).clamp_min(eps).sqrt()
+    return ((rms_o - rms_r).abs() / peak.clamp_min(eps))[act].mean()
+
+
+def step(model, arch, opt, x, s, n, leak, env_mode=False, w_env=None):
+    """One optimization step. With env_mode, calibrates w_env on the first batch
+    with active reference frames so the envelope term adds 10% of the base loss."""
     model.train()
     opt.zero_grad(set_to_none=True)
     out = forward_model(model, arch, x)
-    loss, _ = compute_noise_loss(out["wav_n"], n, s, out["cplx_n"], out.get("log_mag_n"),
-                                 w_garb_abs=0.55, w_sp_abs=leak, w_sp_corr=3.0)
+    loss, _ = compute_noise_loss(
+        out["wav_n"],
+        n,
+        s,
+        out["cplx_n"],
+        out.get("log_mag_n"),
+        w_garb_abs=0.55,
+        w_sp_abs=leak,
+        w_sp_corr=3.0,
+    )
+    if env_mode:
+        e = env_mae(out["wav_n"], n)
+        if float(e.detach()) > 0.0:
+            if w_env is None:
+                w_env = float(0.10 * loss.detach() / (e.detach() + 1e-8))
+                print(
+                    f"env-loss weight calibrated: w_env={w_env:.6f} "
+                    f"(base loss {float(loss.detach()):.4f}, env term {float(e.detach()):.6f})",
+                    flush=True,
+                )
+            loss = loss + w_env * e
     loss.backward()
-    torch.nn.utils.clip_grad_norm_(model.parameters(), 2., error_if_nonfinite=True)
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0, error_if_nonfinite=True)
     opt.step()
-    return loss.item()
+    v = loss.item()
+    if not np.isfinite(v):
+        raise ValueError(f"Non-finite loss: {v}")
+    return v, w_env
 
 
 def main():
@@ -36,7 +97,37 @@ def main():
     p.add_argument("--leak", type=float, default=2.5)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--smoke", action="store_true")
-    p.add_argument("--legacy-v4", action="store_true", help="Reproduce phase 12 including loudspeaker speech")
+    p.add_argument(
+        "--legacy-v4",
+        action="store_true",
+        help="Reproduce phase 12 including loudspeaker speech",
+    )
+    p.add_argument(
+        "--from-scratch",
+        action="store_true",
+        help="Fresh random init of the same architecture instead of exp11c weights",
+    )
+    p.add_argument(
+        "--batch-seed",
+        type=int,
+        default=None,
+        help="Dedicated DataLoader shuffle generator seed (default: global torch RNG)",
+    )
+    p.add_argument(
+        "--refresh-mixes",
+        action="store_true",
+        help="Rebuild train mixtures each epoch with seed 1301+100*(epoch-1)",
+    )
+    p.add_argument(
+        "--env-loss",
+        action="store_true",
+        help="Add active-frame RMS envelope MAE (weight fixed at 10%% of base loss)",
+    )
+    p.add_argument(
+        "--demo-ref",
+        default=None,
+        help="Reuse demo indices from another run's val_0.csv (e.g. p14_c)",
+    )
     a = p.parse_args()
     random.seed(a.seed)
     np.random.seed(a.seed)
@@ -45,25 +136,60 @@ def main():
     d = a.denoiser
     model, arch, ck = load_phase9_ckpt(CKPT_DIR / f"exp11c_real_nonvoice_{d}.pt")
     assert ck["denoiser"] == d
+    if a.from_scratch:
+        # New instance of the same architecture, no weight/buffer transfer.
+        # Init runs inside fork_rng with its own seed so the global RNG stream
+        # (batch order + dropout masks) stays identical to the exp11c warm-start
+        # path — R differs from F only in the initial weights.
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(a.seed)
+            fresh = build_model(arch, base_ch=ck["base_ch"])
+        sd_ck, sd_f = ck["state_dict"], fresh.state_dict()
+        assert list(sd_f) == list(sd_ck), "state_dict keys differ"
+        for k in sd_f:
+            assert sd_f[k].shape == sd_ck[k].shape, f"shape mismatch: {k}"
+        diff = sum(
+            float((sd_f[k].float() - sd_ck[k].float()).abs().sum()) for k in sd_ck
+        )
+        assert diff > 0.0, "from-scratch init is identical to the checkpoint"
+        print(
+            f"from-scratch init (fork_rng, seed {a.seed}): arch={arch} base_ch={ck['base_ch']} "
+            f"params={sum(q.numel() for q in fresh.parameters())} l1_diff_vs_ckpt={diff:.4f}",
+            flush=True,
+        )
+        model = fresh
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     if a.smoke:
         s, n = torch.randn(2, 2, 32000) * 0.03
-        loss = step(model, arch, opt, s+n, s, n, a.leak)
+        loss, _ = step(model, arch, opt, s + n, s, n, a.leak)
         assert np.isfinite(loss)
         print("CPU smoke OK", d, loss)
         return
     folder = ROOT / "runs" / d / a.run
     folder.mkdir(parents=True, exist_ok=False)
     (folder / "config.json").write_text(json.dumps(vars(a), indent=2))
+
     def data(split):
         return _subset(load_v4(split, d), NV_SET) if a.legacy_v4 else build(split, d)
 
     va = data("val")
     demos = {}
+    if a.demo_ref and not a.legacy_v4:
+        ref = pd.read_csv(ROOT / "runs" / d / a.demo_ref / "val_0.csv")
+        for kind, group in ref[ref["kind"] != "clean"].groupby("kind"):
+            ordered = group.sort_values("SDR").index
+            for label, idx in [
+                ("low", len(ordered) // 4),
+                ("median", len(ordered) // 2),
+            ]:
+                i = int(ordered[idx])
+                demos[i] = folder / "audio" / f"{kind}_{label}_{i}"
+        print("demo indices fixed from", a.demo_ref, sorted(demos), flush=True)
 
     def table(pred, tag):
-        df = evaluate_predictions_df(pred, va["speech"], va["noise"], va["meta"],
-                                     d, str(tag), compute_stoi=False)
+        df = evaluate_predictions_df(
+            pred, va["speech"], va["noise"], va["meta"], d, str(tag), compute_stoi=False
+        )
         df["kind"] = [m.get("group", m["class"]) for m in va["meta"]]
         for key in ("category", "source_file", "fg_index", "speaker"):
             df[key] = [m.get(key) for m in va["meta"]]
@@ -72,10 +198,13 @@ def main():
         summary = summarize_metrics_df(df, ["kind"])
         print(tag, "clean gap", clean_gap_from_df(df), summary.to_string(), flush=True)
         if not a.legacy_v4 and isinstance(tag, int):
-            if tag == 0:
+            if tag == 0 and not demos:
                 for kind, group in df[df["kind"] != "clean"].groupby("kind"):
                     ordered = group.sort_values("SDR").index
-                    for label, idx in [("low", len(ordered)//4), ("median", len(ordered)//2)]:
+                    for label, idx in [
+                        ("low", len(ordered) // 4),
+                        ("median", len(ordered) // 2),
+                    ]:
                         i = int(ordered[idx])
                         demos[i] = folder / "audio" / f"{kind}_{label}_{i}"
             for i, path in demos.items():
@@ -85,30 +214,105 @@ def main():
                     signals.update({k: va[k][i] for k in ("speech", "noise", "input")})
                 for name, signal in signals.items():
                     sf.write(path / f"{name}.wav", signal, 16000, subtype="FLOAT")
+        return summary, clean_gap_from_df(df)
 
     def report(epoch):
         model.eval()
         pred = predict_array(model, arch, va["input"], batch_size=a.batch)
         assert np.isfinite(pred).all()
-        table(pred, epoch)
+        return table(pred, epoch)
 
     table(va["input"], "input")
     report(0)
     if a.epochs:
-        tr = data("train")
-        if not a.legacy_v4:
+        tr = None
+        if not a.refresh_mixes:
+            tr = data("train")
+
+        def check_overlap(tr_data):
             for key in ("speaker", "source_file"):
-                overlap = {m[key] for m in tr["meta"]} & {m[key] for m in va["meta"]}
+                overlap = {m[key] for m in tr_data["meta"]} & {
+                    m[key] for m in va["meta"]
+                }
                 if overlap - {""}:
                     raise ValueError(f"Split overlap: {key}")
-        ds = TensorDataset(*(torch.from_numpy(tr[k]) for k in ("input", "speech", "noise")))
-        dl = DataLoader(ds, batch_size=a.batch, shuffle=True)
-        for epoch in range(1, a.epochs+1):
-            for batch in dl:
-                step(model, arch, opt, *batch, a.leak)
-            torch.save(dict(ck, state_dict=model.state_dict(), optimizer=opt.state_dict(),
-                            epoch=epoch, rng=torch.get_rng_state()), folder / f"epoch_{epoch}.pt")
-            report(epoch)
+
+        if not a.legacy_v4 and tr is not None:
+            check_overlap(tr)
+
+        def make_dl(tr_data, gen):
+            ds = TensorDataset(
+                *(torch.from_numpy(tr_data[k]) for k in ("input", "speech", "noise"))
+            )
+            if gen is None:
+                return DataLoader(ds, batch_size=a.batch, shuffle=True)
+            return DataLoader(ds, batch_size=a.batch, shuffle=True, generator=gen)
+
+        # Dedicated shuffle generator (only with an explicit --batch-seed).
+        # Default (including --refresh-mixes) is the global torch RNG so the
+        # permutation stream stays identical to the standard control path.
+        dl_gen = None
+        if a.batch_seed is not None:
+            dl_gen = torch.Generator()
+            dl_gen.manual_seed(a.batch_seed)
+
+        w_env = None
+        violations = 0
+        for epoch in range(1, a.epochs + 1):
+            t0 = time.time()
+            if a.refresh_mixes:
+                tr = build("train", d, seed=1301 + 100 * (epoch - 1))
+                check_overlap(tr)
+            dl = make_dl(tr, dl_gen)
+            for bi, batch in enumerate(dl):
+                loss, w_env = step(
+                    model, arch, opt, *batch, a.leak, env_mode=a.env_loss, w_env=w_env
+                )
+                if bi == 0:
+                    print(
+                        f"epoch {epoch} first batch signature: x_sum={float(batch[0].sum()):.6f} "
+                        f"n_sum={float(batch[2].sum()):.6f}",
+                        flush=True,
+                    )
+            torch.save(
+                dict(
+                    ck,
+                    state_dict=model.state_dict(),
+                    optimizer=opt.state_dict(),
+                    epoch=epoch,
+                    rng=torch.get_rng_state(),
+                ),
+                folder / f"epoch_{epoch}.pt",
+            )
+            summary, gap = report(epoch)
+            # Safety stops: non-finite metrics on noise groups, 3 consecutive S/clean_gap violations.
+            for kind in ("ambient", "transient", "varying"):
+                if kind in summary.index:
+                    row = summary.loc[kind]
+                    if not np.isfinite([row["N%"], row["S%"], row["SDR"]]).all():
+                        raise ValueError(
+                            f"Non-finite metrics on {kind} at epoch {epoch}"
+                        )
+            viol = bool(gap < 20.0) or bool(
+                (
+                    summary.loc[
+                        summary.index.isin(("ambient", "transient", "varying")), "S%"
+                    ]
+                    > 5.0
+                ).any()
+            )
+            violations = violations + 1 if viol else 0
+            if violations >= 3:
+                (folder / "TRUNCATED.txt").write_text(
+                    f"stopped at epoch {epoch}: 3 consecutive S/clean_gap violations "
+                    f"(last: clean_gap={gap:.2f} dB)\n"
+                )
+                print(
+                    f"TRUNCATED at epoch {epoch}: 3 consecutive S/clean_gap violations",
+                    flush=True,
+                )
+                break
+            print(f"epoch {epoch} done in {time.time() - t0:.1f}s", flush=True)
 
 
 if __name__ == "__main__":
