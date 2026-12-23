@@ -1,0 +1,4 @@
+run,epoch,feasible,reason,transient_success,varying_success,transient_dN,transient_dSDR,transient_S,varying_dN,varying_dSDR,varying_S,ambient_dN,ambient_dSDR,ambient_S,transient_N,transient_SDR,varying_N,varying_SDR,ambient_N,ambient_SDR,clean_gap,clean_rms
+p16_c3w512,5,True,,False,False,2.7378,0.0344,2.0677,0.1384,0.0068,2.4034,0.3061,0.013,4.8294,13.7921,0.4158,38.8464,2.0737,45.5437,2.3096,20.116,-59.1132
+p16_c3w512,10,True,,True,False,13.9268,0.2609,1.8297,0.3722,0.0131,2.3848,0.5766,0.0222,4.8058,24.9811,0.6422,39.0802,2.08,45.8142,2.3188,21.4015,-59.1808
+p16_c3w512,15,False,clean_gap 18.927,True,False,24.4932,0.7143,2.0742,1.2005,0.0515,2.63,0.6487,0.0425,4.9364,35.5475,1.0956,39.9085,2.1184,45.8863,2.3391,18.9273,-55.1936
