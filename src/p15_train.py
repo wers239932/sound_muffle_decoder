@@ -13,6 +13,10 @@ Batch order: the permutation generator is separated from the initialisation
 permutation is logged. C1/C2 auxiliary additions are calibrated once on the
 first non-empty train batch to --aux-frac of the base loss (default 20%).
 
+C4 (phase 16): the C3 gated STFT corrector plus a shift-invariant shape
+auxiliary on transient clips (min over reference shifts, --shift-max); the
+shift lives only in the training auxiliary, never at inference.
+
 Supports --deadline (unix seconds): before each epoch the remaining time is
 checked against 1.3x the last epoch duration; on breach the run is marked
 TRUNCATED_DEADLINE and exit code 42 is returned (the queue stops launching).
@@ -87,22 +91,87 @@ def frame_labels_from_samples(
     return (pooled.squeeze(1)[:, :n_frames] > 0.5).float()
 
 
-def shape_error_active(out_wav: torch.Tensor, n_ref: torch.Tensor, is_tr: torch.Tensor):
-    """C1: mean over transient clips of (sum |out-n| on active samples) /
-    (sum |n| on active samples, denominator floored). Zero for empty batches."""
+def shift_samples(x: torch.Tensor, k: int) -> torch.Tensor:
+    """x_shifted(t) = x(t + k); zeros pad the edge the content exits through."""
+    if k == 0:
+        return x
+    if k > 0:
+        return torch.nn.functional.pad(x, (0, k))[:, k:]
+    return torch.nn.functional.pad(x, (-k, 0))[:, : x.shape[1]]
+
+
+def shape_error_active_per_clip(
+    out_wav: torch.Tensor, n_ref: torch.Tensor, is_tr: torch.Tensor
+):
+    """Per-clip C1 error for transient clips with non-empty active masks.
+    Returns (errors [n_used], used [n_tr] bool)."""
     if not is_tr.any():
-        return out_wav.new_zeros(()), 0
-    act = active_frame_mask(n_ref[is_tr])
-    if not act.any():
-        return out_wav.new_zeros(()), 0
+        return out_wav.new_zeros(0), torch.zeros(0, dtype=torch.bool)
+    n_tr = n_ref[is_tr]
+    act = active_frame_mask(n_tr)
+    used = act.any(dim=1)
+    if not used.any():
+        return out_wav.new_zeros(0), used
     samp = active_samples(act, out_wav.shape[1])
-    err = (out_wav[is_tr] - n_ref[is_tr]).abs()
-    tgt = n_ref[is_tr].abs()
+    err = (out_wav[is_tr] - n_tr).abs()
+    tgt = n_tr.abs()
     num = (err * samp).sum(dim=-1)
     den = (tgt * samp).sum(dim=-1).clamp_min(SHAPE_DENOM_FLOOR)
     per_clip = num / den
+    return per_clip[used], used
+
+
+def shape_error_active(out_wav: torch.Tensor, n_ref: torch.Tensor, is_tr: torch.Tensor):
+    """C1: mean over transient clips of (sum |out-n| on active samples) /
+    (sum |n| on active samples, denominator floored). Zero for empty batches."""
+    per, used = shape_error_active_per_clip(out_wav, n_ref, is_tr)
+    if per.numel() == 0:
+        return out_wav.new_zeros(()), int(used.sum())
+    return per.mean(), int(used.sum())
+
+
+def c4_shift_set(shift_max: int) -> tuple[int, ...]:
+    """C4: candidate reference shifts in samples (0, +/- powers of two up to
+    shift_max, plus +/- shift_max itself)."""
+    shifts = {0}
+    for m in (1, 2, 4, 8, 16, 32, 64):
+        if m > shift_max:
+            break
+        shifts.update((m, -m))
+    shifts.update((shift_max, -shift_max))
+    return tuple(sorted(shifts))
+
+
+def c4_aux(
+    out_wav: torch.Tensor,
+    n_ref: torch.Tensor,
+    is_tr: torch.Tensor,
+    shifts: tuple[int, ...],
+):
+    """C4: per-clip min over reference shifts of the active-sample shape
+    error between the output and shift(n, k); the activity mask and the
+    denominator come from the unshifted reference. Returns
+    (mean_min_error, best_shift [n_used], n_used)."""
+    if not is_tr.any():
+        return out_wav.new_zeros(()), None, 0
+    n_tr = n_ref[is_tr]
+    act = active_frame_mask(n_tr)
     used = act.any(dim=1)
-    return per_clip[used].mean(), int(used.sum())
+    if not used.any():
+        return out_wav.new_zeros(()), None, 0
+    samp = active_samples(act, out_wav.shape[1])
+    den = (n_tr.abs() * samp).sum(dim=-1).clamp_min(SHAPE_DENOM_FLOOR)
+    outs = out_wav[is_tr]
+    errs = []
+    for k in shifts:
+        tgt = shift_samples(n_tr, k)
+        num = ((outs - tgt).abs() * samp).sum(dim=-1)
+        errs.append(num / den)
+    e = torch.stack(errs, dim=0)  # [K, n_tr]
+    kmin = e.argmin(dim=0)
+    emin = e[kmin, torch.arange(e.shape[1])]
+    best = torch.tensor(shifts, dtype=torch.long)[kmin]
+    return emin[used].mean(), best[used], int(used.sum())
 
 
 def bce_activity(logits: torch.Tensor, labels: torch.Tensor):
@@ -195,7 +264,9 @@ def main() -> None:
     p.add_argument("--denoiser", default="specsub_soft")
     p.add_argument("--run", required=True)
     p.add_argument(
-        "--branch", required=True, choices=["c0", "c1", "c2", "c3", "d1", "d2", "d3"]
+        "--branch",
+        required=True,
+        choices=["c0", "c1", "c2", "c3", "c4", "d1", "d2", "d3"],
     )
     p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--batch", type=int, default=8)
@@ -204,6 +275,12 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--stft-win", type=int, default=128)
     p.add_argument("--stft-hop", type=int, default=32)
+    p.add_argument(
+        "--shift-max",
+        type=int,
+        default=32,
+        help="c4: max |reference shift| in samples of the shift-invariant aux",
+    )
     p.add_argument(
         "--aux-frac",
         type=float,
@@ -238,6 +315,10 @@ def main() -> None:
         old = json.loads((folder / "config.json").read_text())
         for k in ("branch", "seed", "lr", "leak", "stft_win", "stft_hop", "aux_frac"):
             assert old[k] == vars(a)[k], f"config mismatch on resume: {k}"
+        if a.branch == "c4":
+            assert old.get("shift_max") == a.shift_max, (
+                "config mismatch on resume: shift_max"
+            )
     else:
         folder.mkdir(parents=True, exist_ok=False)
         (folder / "config.json").write_text(json.dumps(vars(a), indent=2))
@@ -303,7 +384,7 @@ def main() -> None:
 
     def detector_stats() -> dict:
         """C2/C3: precision/recall at 0.5 on val transient + clean false alarms."""
-        if a.branch not in ("c2", "c3"):
+        if a.branch not in ("c2", "c3", "c4"):
             return {}
         model.eval()
         stats = {}
@@ -389,9 +470,11 @@ def main() -> None:
     if not a.refresh_mixes:
         check_overlap(tr_meta)
 
+    c4_shifts = c4_shift_set(a.shift_max) if a.branch == "c4" else ()
     violations = 0
     last_epoch_sec = 60.0
     for epoch in range(start_epoch, a.epochs + 1):
+        c4_k: list[int] = []
         t0 = time.time()
         if a.deadline is not None:
             if time.time() + 1.3 * last_epoch_sec > a.deadline:
@@ -478,6 +561,23 @@ def main() -> None:
                     )
                 loss = loss + w_aux * bce
                 aux_val = float(bce.detach())
+            elif a.branch == "c4":
+                is_tr = torch.tensor(
+                    [tr_meta_e[i].get("group") == "transient" for i in idx]
+                )
+                e, kbest, _ = c4_aux(out, nb, is_tr, c4_shifts)
+                if float(e.detach()) > 0.0:
+                    if w_aux is None:
+                        w_aux = float(a.aux_frac * loss.detach() / (e.detach() + 1e-8))
+                        print(
+                            f"c4 aux weight calibrated: w={w_aux:.6f} "
+                            f"(base {float(loss.detach()):.4f}, "
+                            f"shape {float(e.detach()):.6f})",
+                            flush=True,
+                        )
+                    loss = loss + w_aux * e
+                    aux_val = float(e.detach())
+                    c4_k.extend(int(k) for k in kbest.tolist())
             loss.backward()
             torch.nn.utils.clip_grad_norm_(
                 model.parameters(), 2.0, error_if_nonfinite=True
@@ -491,6 +591,13 @@ def main() -> None:
             f"n_sum={first_sig[1]:.6f} loss={v:.4f} aux={aux_val:.5f}",
             flush=True,
         )
+        if a.branch == "c4" and c4_k:
+            ks = sorted(c4_k)
+            print(
+                f"epoch {epoch} c4 best-shift median {ks[len(ks) // 2]} "
+                f"range [{ks[0]}, {ks[-1]}] of {len(ks)} clips",
+                flush=True,
+            )
         torch.save(
             dict(
                 corrector=model.state_dict(),

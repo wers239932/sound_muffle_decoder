@@ -147,7 +147,7 @@ class TemporalCorrector(nn.Module):
 def build_corrector(branch: str, stft_win: int, stft_hop: int) -> nn.Module:
     if branch in ("c0", "c1"):
         return STFTCorrector(win=stft_win, hop=stft_hop, with_head=False)
-    if branch in ("c2", "c3"):
+    if branch in ("c2", "c3", "c4"):
         return STFTCorrector(win=stft_win, hop=stft_hop, with_head=True)
     if branch in ("d1", "d2", "d3"):
         return TemporalCorrector()
@@ -165,6 +165,6 @@ def compose_output(
     used at inference)."""
     res = model(x)
     corr = res["corr"]
-    if branch == "c3":
+    if branch in ("c3", "c4"):
         corr = corr * model.gate_to_samples(res["gate"])
     return base_out + corr, res
