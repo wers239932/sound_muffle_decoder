@@ -120,13 +120,30 @@ def main() -> None:
                 pred = predict_array(recipe, ck_arch, y[None], batch_size=1)[0]
             else:
                 with torch.no_grad():
-                    out, _ = compose_output(
-                        recipe,
-                        branch,
-                        torch.from_numpy(y[None]),
-                        torch.from_numpy(base_pred),
-                    )
-                pred = out.numpy()[0]
+                    if y.shape[-1] <= WIN:
+                        out, _ = compose_output(
+                            recipe,
+                            branch,
+                            torch.from_numpy(y[None]),
+                            torch.from_numpy(base_pred),
+                        )
+                        pred = out.numpy()[0]
+                    else:
+                        # Fixed 2 s corrector: process a longer scene as
+                        # consecutive non-overlapping deployment windows
+                        # (exp11c base is computed per window as well).
+                        outs = []
+                        for s0 in range(0, y.shape[-1], WIN):
+                            yc = y[s0 : s0 + WIN]
+                            pc = predict_array(base, arch, yc[None], batch_size=1)[0]
+                            oc, _ = compose_output(
+                                recipe,
+                                branch,
+                                torch.from_numpy(yc[None]),
+                                torch.from_numpy(pc[None]),
+                            )
+                            outs.append(oc.numpy()[0])
+                        pred = np.concatenate(outs)
             en, es, eg, sdr = decomp_np(pred, s, n)
             rows.append(
                 dict(
@@ -167,13 +184,59 @@ def main() -> None:
                     torch.from_numpy(y1[None]),
                     torch.from_numpy(p1[None]),
                 )
-                oj, _ = compose_output(
+                pr1 = o1.numpy()[0]
+                # windowed system over the joint scene (consecutive windows)
+                outs = []
+                for s0 in range(0, yj.shape[-1], WIN):
+                    yc = yj[s0 : s0 + WIN]
+                    pc = predict_array(base, arch, yc[None], batch_size=1)[0]
+                    oc, _ = compose_output(
+                        recipe,
+                        branch,
+                        torch.from_numpy(yc[None]),
+                        torch.from_numpy(pc[None]),
+                    )
+                    outs.append(oc.numpy()[0])
+                prj = np.concatenate(outs)
+                # Cross-window inconsistency: the shared 1 s region
+                # yj[HOP:WIN] processed as the second half of the window
+                # starting at 0 vs the first half of the 50%-overlap window
+                # starting at HOP (same content, different window position).
+                wa_, wb_ = yj[:WIN], yj[HOP : HOP + WIN]
+                pa_ = predict_array(base, arch, wa_[None], batch_size=1)[0]
+                pb_ = predict_array(base, arch, wb_[None], batch_size=1)[0]
+                oA, _ = compose_output(
                     recipe,
                     branch,
-                    torch.from_numpy(yj[None]),
-                    torch.from_numpy(pj[None]),
+                    torch.from_numpy(wa_[None]),
+                    torch.from_numpy(pa_[None]),
                 )
-            pr1, prj = o1.numpy()[0], oj.numpy()[0]
+                oB, _ = compose_output(
+                    recipe,
+                    branch,
+                    torch.from_numpy(wb_[None]),
+                    torch.from_numpy(pb_[None]),
+                )
+            for mtag, pwa, pwb in (
+                ("exp11c_win", pa_, pb_),
+                (a.recipe_tag, oA.numpy()[0], oB.numpy()[0]),
+            ):
+                dif = pwa[SR:] - pwb[:SR]
+                rows.append(
+                    dict(
+                        clip=i,
+                        group=grp,
+                        category=m["category"],
+                        snr_db=m["snr_db"],
+                        window="overlap_diff",
+                        model=mtag,
+                        N=float(np.sqrt(np.mean(dif**2))),
+                        S=float(rms(pwa[SR:])),
+                        Garb=float(rms(pwb[:SR])),
+                        SDR=float("nan"),
+                        rms_db=float(20 * np.log10(rms(dif) + 1e-12)),
+                    )
+                )
         for mtag, pw, pjj in (
             ("exp11c", p1, pj),
             (a.recipe_tag, pr1, prj),
@@ -215,6 +278,13 @@ def main() -> None:
         f"{jd['N'].median():.6f}, median level {jd['rms_db'].median():+.2f} dB "
         f"(window level {jd['S'].median():.6f})"
     )
+    od = df[df["window"] == "overlap_diff"]
+    for mtag, g in od.groupby("model"):
+        print(
+            f"\noverlap-window inconsistency ({mtag}): median RMS of difference "
+            f"{g['N'].median():.6f}, median level {g['rms_db'].median():+.2f} dB "
+            f"(region level {g['S'].median():.6f})"
+        )
     (folder / "meta.json").write_text(
         json.dumps(
             dict(recipe_ckpt=a.recipe_ckpt, recipe_tag=a.recipe_tag, seed=1515),
