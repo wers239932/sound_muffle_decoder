@@ -51,13 +51,15 @@ def env_mae(out_wav, n_ref, frame_len=ENV_FRAME, hop=ENV_HOP, eps=1e-8, abs_floo
     return ((rms_o - rms_r).abs() / peak.clamp_min(eps))[act].mean()
 
 
-def step(model, arch, opt, x, s, n, leak, env_mode=False, w_env=None):
+def step(model, arch, opt, x, s, n, leak, env_mode=False, w_env=None, w_clean=2.0):
     """One optimization step. With env_mode, calibrates w_env on the first batch
-    with active reference frames so the envelope term adds 10% of the base loss."""
+    with active reference frames so the envelope term adds 10% of the base loss.
+    w_clean (phase 17 D1) scales the clean-clip silence term (default 2.0 =
+    the historical behaviour)."""
     model.train()
     opt.zero_grad(set_to_none=True)
     out = forward_model(model, arch, x)
-    loss, _ = compute_noise_loss(
+    loss, stats = compute_noise_loss(
         out["wav_n"],
         n,
         s,
@@ -66,6 +68,7 @@ def step(model, arch, opt, x, s, n, leak, env_mode=False, w_env=None):
         w_garb_abs=0.55,
         w_sp_abs=leak,
         w_sp_corr=3.0,
+        w_clean=w_clean,
     )
     if env_mode:
         e = env_mae(out["wav_n"], n)
@@ -84,7 +87,38 @@ def step(model, arch, opt, x, s, n, leak, env_mode=False, w_env=None):
     v = loss.item()
     if not np.isfinite(v):
         raise ValueError(f"Non-finite loss: {v}")
-    return v, w_env
+    return v, w_env, stats
+
+
+def phase17_dual_success(summary, summary0, gap, gap0):
+    """Phase 17 A early-stop rule (PLAN E): admissible on all three groups
+    (dN >= -1 pp, dSDR >= -0.1 dB, S <= 5%, clean_gap >= 20 dB and drop <= 2 dB)
+    plus dual success (dN >= +2 pp and dSDR >= +0.2 dB on EACH of transient
+    and varying). Returns (bool, dict of the decision numbers)."""
+    num = {}
+    adm = True
+    for k in ("ambient", "transient", "varying"):
+        if k not in summary.index or k not in summary0.index:
+            return False, num
+        dN = float(summary.loc[k, "N%"] - summary0.loc[k, "N%"])
+        dS = float(summary.loc[k, "SDR"] - summary0.loc[k, "SDR"])
+        S = float(summary.loc[k, "S%"])
+        num[f"{k}_dN"] = dN
+        num[f"{k}_dSDR"] = dS
+        num[f"{k}_S"] = S
+        if dN < -1.0 or dS < -0.1 or S > 5.0:
+            adm = False
+    num["clean_gap"] = float(gap)
+    num["clean_gap_drop"] = float(gap0 - gap)
+    if gap < 20.0 or (gap0 - gap) > 2.0:
+        adm = False
+    dual = adm
+    for k in ("transient", "varying"):
+        if num.get(f"{k}_dN", -99.0) < 2.0 or num.get(f"{k}_dSDR", -99.0) < 0.2:
+            dual = False
+    num["admissible"] = float(adm)
+    num["dual_success"] = float(dual)
+    return dual, num
 
 
 def main():
@@ -134,6 +168,30 @@ def main():
         default=None,
         help="unix seconds; stop before an epoch that would breach it (exit 42)",
     )
+    p.add_argument(
+        "--stop-on-success",
+        action="store_true",
+        help=(
+            "phase 17 A: stop the run at the first epoch that is admissible "
+            "(dN>=-1, dSDR>=-0.1, S<=5, clean_gap>=20, drop<=2) and has dual "
+            "success (dN>=+2, dSDR>=+0.2 on transient AND varying) vs epoch 0"
+        ),
+    )
+    p.add_argument(
+        "--w-clean",
+        type=float,
+        default=2.0,
+        help="clean-clip silence loss weight (default 2.0 = historical)",
+    )
+    p.add_argument(
+        "--w-env",
+        type=float,
+        default=None,
+        help=(
+            "fix the env-loss weight instead of calibrating on the first batch "
+            "(phase 17 D1: reuse the paired A run's calibration)"
+        ),
+    )
     a = p.parse_args()
     random.seed(a.seed)
     np.random.seed(a.seed)
@@ -167,7 +225,7 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     if a.smoke:
         s, n = torch.randn(2, 2, 32000) * 0.03
-        loss, _ = step(model, arch, opt, s + n, s, n, a.leak)
+        loss, _, _ = step(model, arch, opt, s + n, s, n, a.leak, w_clean=a.w_clean)
         assert np.isfinite(loss)
         print("CPU smoke OK", d, loss)
         return
@@ -229,7 +287,7 @@ def main():
         return table(pred, epoch)
 
     table(va["input"], "input")
-    report(0)
+    summary0, gap0 = report(0)
     if a.epochs:
         tr = None
         if not a.refresh_mixes:
@@ -262,9 +320,10 @@ def main():
             dl_gen = torch.Generator()
             dl_gen.manual_seed(a.batch_seed)
 
-        w_env = None
+        w_env = a.w_env
         violations = 0
         last_epoch_sec = 60.0
+        clean_stats = []
         for epoch in range(1, a.epochs + 1):
             t0 = time.time()
             if a.deadline is not None:
@@ -279,9 +338,17 @@ def main():
                 check_overlap(tr)
             dl = make_dl(tr, dl_gen)
             for bi, batch in enumerate(dl):
-                loss, w_env = step(
-                    model, arch, opt, *batch, a.leak, env_mode=a.env_loss, w_env=w_env
+                loss, w_env, st = step(
+                    model,
+                    arch,
+                    opt,
+                    *batch,
+                    a.leak,
+                    env_mode=a.env_loss,
+                    w_env=w_env,
+                    w_clean=a.w_clean,
                 )
+                clean_stats.append(st.get("clean", 0.0))
                 if bi == 0:
                     print(
                         f"epoch {epoch} first batch signature: x_sum={float(batch[0].sum()):.6f} "
@@ -299,6 +366,27 @@ def main():
                 folder / f"epoch_{epoch}.pt",
             )
             summary, gap = report(epoch)
+            if clean_stats:
+                cm = float(np.mean(clean_stats))
+                sat = int(sum(1 for v in clean_stats if v >= 49.9))
+                print(
+                    f"epoch {epoch} clean_loss mean={cm:.4f} near-clamp batches={sat}/{len(clean_stats)}",
+                    flush=True,
+                )
+                clean_stats = []
+            ok, num = phase17_dual_success(summary, summary0, gap, gap0)
+            if ok:
+                print(
+                    f"epoch {epoch} PHASE17_DUAL_SUCCESS {json.dumps(num)}", flush=True
+                )
+            if a.stop_on_success and ok:
+                (folder / "STOPPED_SUCCESS.txt").write_text(
+                    f"stopped at epoch {epoch}: first admissible dual-success point\n"
+                    + json.dumps(num, indent=2)
+                    + "\n"
+                )
+                print(f"STOPPED_SUCCESS at epoch {epoch}", flush=True)
+                break
             # Safety stops: non-finite metrics on noise groups, 3 consecutive S/clean_gap violations.
             for kind in ("ambient", "transient", "varying"):
                 if kind in summary.index:

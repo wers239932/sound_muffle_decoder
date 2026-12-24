@@ -1,0 +1,16 @@
+subject,kind,N,S,SDR,Garb,env_r
+exp11c,ambient,45.55,3.96,2.45,50.51,0.52
+exp11c,transient,12.62,2.67,0.6,84.71,0.36
+exp11c,varying,40.14,2.87,2.1,56.97,0.53
+env42@20,ambient,50.42,4.14,2.93,45.47,0.46
+env42@20,transient,16.75,1.79,0.76,81.47,0.41
+env42@20,varying,43.0,3.11,2.34,53.87,0.5
+c3w512@10,ambient,45.6,3.92,2.45,50.5,0.52
+c3w512@10,transient,22.56,1.73,0.78,75.73,0.52
+c3w512@10,varying,40.3,2.83,2.11,56.85,0.53
+p17_env45c4@41,ambient,50.77,4.17,2.9,45.1,0.46
+p17_env45c4@41,transient,22.15,1.45,0.87,76.42,0.49
+p17_env45c4@41,varying,43.05,3.14,2.34,53.78,0.5
+p17_env45c4@41 vs exp11c (delta),ambient,5.22,4.17,0.45,,
+p17_env45c4@41 vs exp11c (delta),transient,9.53,1.45,0.27,,
+p17_env45c4@41 vs exp11c (delta),varying,2.91,3.14,0.24,,

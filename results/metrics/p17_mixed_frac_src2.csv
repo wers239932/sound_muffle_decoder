@@ -1,0 +1,7 @@
+subject,ambient_bgspeech,ambient_transient,ambient_transient_bgspeech,ambient_varying,varying_bgspeech,varying_transient
+exp11c,7.844,1.475,0.558,13.658,4.047,0.916
+input,3.411,1.601,1.503,1.526,2.901,1.805
+p15_env42@20,8.362,1.152,0.767,15.171,4.244,1.571
+p16_c3w512@10,7.279,1.965,1.375,13.68,3.954,2.286
+p17_env45c4@41,7.51,2.14,1.239,15.154,3.858,2.412
+p17_gate_c1_s45@3,7.964,1.235,1.342,15.082,4.257,2.215

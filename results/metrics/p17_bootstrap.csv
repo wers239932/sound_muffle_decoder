@@ -1,0 +1,7 @@
+comparison,kind,metric,mean,ci_lo,ci_hi,n_files
+env45c4@41 vs exp11c,ambient,N%,3.3967,1.2949,5.5649,64
+env45c4@41 vs exp11c,ambient,SDR,0.386,0.1498,0.6326,64
+env45c4@41 vs exp11c,transient,N%,11.2101,7.0891,15.2654,64
+env45c4@41 vs exp11c,transient,SDR,0.2108,-0.0205,0.4063,64
+env45c4@41 vs exp11c,varying,N%,4.4015,2.7456,6.1551,64
+env45c4@41 vs exp11c,varying,SDR,0.3302,0.2062,0.4635,64
