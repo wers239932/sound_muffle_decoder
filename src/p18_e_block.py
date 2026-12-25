@@ -56,6 +56,15 @@ def _no_recompute(y):
     raise RuntimeError("unexpected recompute: outputs must be cached")
 
 
+def source_ids(frame):
+    """ESC-50 fold-FreesoundID-take-class.wav; keep other names intact."""
+    files = frame["src_file"]
+    return files.str.extract(r"^\d+-(\d+)-", expand=False).fillna(files)
+
+
+CACHE_IDS = {}
+
+
 def load_thresholds() -> dict:
     """{system: thr} from every p18_*events_summary.csv."""
     thr = {}
@@ -63,18 +72,24 @@ def load_thresholds() -> dict:
         df = pd.read_csv(path)
         if "system" in df.columns and "thr" in df.columns:
             for _, r in df.iterrows():
-                thr[str(r["system"])] = float(r["thr"])
+                name = str(r["system"])
+                if name.startswith("w_"):
+                    digest = r.get("checkpoint_sha256")
+                    if not isinstance(digest, str) or len(digest) != 64:
+                        continue
+                    CACHE_IDS[name] = digest
+                thr[name] = float(r["thr"])
     return thr
 
 
 def per_pair(name: str, thr: float) -> pd.DataFrame:
-    _summary, pp, _diag, _neg = evaluate_system("val", name, thr, fn=_no_recompute)
+    _summary, pp, _diag, _neg = evaluate_system("val", name, thr, fn=_no_recompute, cache_id=CACHE_IDS.get(name), snapshot=True)
     return pp
 
 
 def fp_per_clip(name: str, thr: float) -> pd.DataFrame:
     data, meta = load_split("val")
-    outs = system_cache("val", name, data, fn=_no_recompute)
+    outs = system_cache("val", name, data, fn=_no_recompute, cache_id=CACHE_IDS.get(name), snapshot=True)
     events = data["events"]
     rows = []
     for i, row in enumerate(meta["extra_negatives"]):
@@ -97,14 +112,25 @@ def mean_recall(pp: pd.DataFrame) -> float:
 
 
 def boot_recall_diff(pp_a, pp_b, rng) -> tuple[float, float]:
-    cats = pp_a["src_category"].values
-    by_cat = [np.flatnonzero(cats == c) for c in np.unique(cats)]
-    diffs = []
-    for _ in range(N_BOOT):
-        sel = np.concatenate(
-            [rng.choice(idx, len(idx), replace=True) for idx in by_cat]
-        )
-        diffs.append(mean_recall(pp_a.iloc[sel]) - mean_recall(pp_b.iloc[sel]))
+    keys = ["src_category", "src_file", "lvl_db", "pair"]
+    if not pp_a[keys].reset_index(drop=True).equals(pp_b[keys].reset_index(drop=True)):
+        raise ValueError("Unpaired event panels")
+    a = pp_a.reset_index(drop=True)
+    a["src_file"] = source_ids(a)
+    if a.groupby("src_file").src_category.nunique().max() > 1:
+        raise ValueError("Source spans strata")
+    delta = a.matched.astype(float) - pp_b.matched.to_numpy(dtype=float)
+    # Sample entire recordings within each category, retaining both levels.
+    groups = a.assign(delta=delta).groupby(keys[:3]).delta.agg(["sum", "size"])
+    wide = groups.unstack("lvl_db", fill_value=0)
+    totals = np.zeros((N_BOOT, 2, len(LEVELS)))
+    for _, block in wide.groupby(level=0):
+        draws = rng.choice(len(block), (N_BOOT, len(block)), replace=True)
+        for i, stat in enumerate(("sum", "size")):
+            totals[:, i] += block[stat][list(LEVELS)].to_numpy()[draws].sum(axis=1)
+    if (totals[:, 1] == 0).any():
+        raise ValueError("Missing event level")
+    diffs = 100 * (totals[:, 0] / totals[:, 1]).mean(axis=1)
     return float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))
 
 
@@ -131,7 +157,13 @@ def cmd_bootstrap():
     thr_map = load_thresholds()
     rng = np.random.default_rng(SEED)
     rows = []
-    for label, exp_name, ctl_name in PAIRS:
+    for label, exp_name, ctl_name in PAIRS + [
+        (f"{arm}_vs_{base}", f"w_laptop_{arm}_s45_e21", base)
+        for arm in ("R1", "R2", "R3") for base in ("exp11c", "D1")
+    ] + [
+        (f"T09_v2_s{s}", f"w_t09_surgery_v2_s{s}", f"w_control_v2_s{s}")
+        for s in (48, 49, 50)
+    ]:
         if exp_name not in thr_map or ctl_name not in thr_map:
             print(
                 f"{label}: skipped (no threshold for "
@@ -148,11 +180,12 @@ def cmd_bootstrap():
             fp_per_clip(ctl_name, thr_map[ctl_name]),
         )
         ra, rb = mean_recall(pp_a), mean_recall(pp_b)
-        lo, hi = boot_recall_diff(pp_a, pp_b, rng)
+        lo, hi = boot_recall_diff(pp_a, pp_b, np.random.default_rng(SEED))
         flo, fhi = boot_fp_diff(fp_a, fp_b, rng)
         rows.append(
             dict(
                 pair=label,
+                legacy_snapshot=exp_name not in CACHE_IDS or ctl_name not in CACHE_IDS,
                 system=exp_name,
                 control=ctl_name,
                 recall_m12=round(
@@ -174,7 +207,7 @@ def cmd_bootstrap():
                 fp_diff_ci95_hi=round(fhi, 3),
                 uncertain=bool(lo <= 0.0 <= hi),
                 n_pairs=len(pp_a),
-                speakers_reused=int(len(pp_a) - pp_a["src_file"].nunique()),
+                n_sources=source_ids(pp_a).nunique(),
             )
         )
         print(
@@ -184,7 +217,7 @@ def cmd_bootstrap():
             flush=True,
         )
     df = pd.DataFrame(rows)
-    df.to_csv(METRICS / "p18_e_bootstrap.csv", index=False)
+    df.to_csv(METRICS / "p18_e_clustered.csv", index=False)
     print(df.to_string(), flush=True)
     # speaker / background reuse descriptives
     pp = per_pair("D1", thr_map["D1"])
@@ -192,7 +225,7 @@ def cmd_bootstrap():
         f"val pairs: {len(pp)}, unique source files "
         f"{pp['src_file'].nunique()}, categories "
         f"{pp['src_category'].nunique()}; "
-        f"speakers appearing in >1 pair: "
+        f"source files appearing in >1 pair: "
         f"{(pp['src_file'].value_counts() > 1).sum()}",
         flush=True,
     )
@@ -201,7 +234,17 @@ def cmd_bootstrap():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--boot", action="store_true")
+    p.add_argument("--frozen-only", action="store_true")
     a = p.parse_args()
+    if a.frozen_only:
+        df = pd.read_csv(METRICS / "p18_events_per_pair.csv")
+        x, y = (df[df.system == name] for name in ("D1", "C1"))
+        lo, hi = boot_recall_diff(x, y, np.random.default_rng(SEED))
+        pd.DataFrame([dict(pair="D1_vs_C1", n_pairs=len(x), n_sources=source_ids(x).nunique(),
+                           diff=mean_recall(x)-mean_recall(y), ci95_lo=lo, ci95_hi=hi,
+                           seed=SEED, repeats=N_BOOT)]).to_csv(
+            METRICS / "p18_frozen_clustered.csv", index=False)
+        return
     if a.boot:
         cmd_bootstrap()
     else:

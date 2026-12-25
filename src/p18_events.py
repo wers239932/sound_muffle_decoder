@@ -39,6 +39,7 @@ Commands:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -609,28 +610,35 @@ def load_systems():
 
 
 def system_cache(
-    split: str, name: str, data: dict, keys=("plus", "minus", "extra"), fn=None
+    split: str, name: str, data: dict, keys=("plus", "minus", "extra"), fn=None, *, cache_id=None, snapshot=False
 ):
     """System outputs on a split, cached on disk. `plus`/`minus` run on the
     quad members, `extra` on the extra negatives. `fn` overrides the system
     callable (phase-18 branch checkpoints, e.g. T03)."""
     path = CACHE / f"{split}_out_{name.replace('@', '_at_')}.npz"
-    if path.exists():
-        z = np.load(path)
-        if all(k in z.files for k in keys):
-            return {k: z[k] for k in keys}
+    src = {k: data["y_" + k] for k in keys}
+    # Unidentified predictors always run fresh. E5 may explicitly read an
+    # archived snapshot, but must never silently populate it on a miss.
+    if cache_id is not None:
+        h = hashlib.sha256(f"events-v2/{cache_id}".encode())
+        for key, arr in sorted(src.items()):
+            h.update(f"{key}/{arr.dtype}/{arr.shape}".encode())
+            h.update(np.ascontiguousarray(arr).view(np.uint8))
+        path = path.with_name(f"{path.stem}_{h.hexdigest()}.npz")
+    if path.exists() and (snapshot or cache_id is not None):
+        with np.load(path, allow_pickle=False) as z:
+            if all(k in z.files for k in keys):
+                out = {k: z[k] for k in keys}
+                if all(v.shape == src[k].shape and np.isfinite(v).all() for k, v in out.items()):
+                    return out
+    if snapshot:
+        raise ValueError(f"Missing or invalid prediction snapshot: {path}")
     if fn is None:
-        systems = load_systems()
-        fn = systems[name]
-    outs = {}
-    if path.exists():
-        z = np.load(path)
-        outs = {k: z[k] for k in z.files}
-    src = {"plus": data["y_plus"], "minus": data["y_minus"], "extra": data["y_extra"]}
-    for k in keys:
-        if k not in outs:
-            outs[k] = fn(src[k])
-            assert np.isfinite(outs[k]).all(), (name, k)
+        fn = load_systems()[name]
+    outs = {k: fn(arr) for k, arr in src.items()}
+    for k, v in outs.items():
+        if v.shape != src[k].shape or not np.isfinite(v).all():
+            raise ValueError(f"Invalid prediction for {name}/{k}")
     np.savez(path, **outs)
     return outs
 
@@ -649,9 +657,9 @@ def collect_negative_peaks(
     return per_clip
 
 
-def evaluate_system(split_val: str, name: str, thr: float, fn=None):
+def evaluate_system(split_val: str, name: str, thr: float, fn=None, *, cache_id=None, snapshot=False):
     data, meta = load_split(split_val)
-    outs = system_cache(split_val, name, data, fn=fn)
+    outs = system_cache(split_val, name, data, fn=fn, cache_id=cache_id, snapshot=snapshot)
     events = data["events"]
     rows = []
     fp_total = 0
@@ -720,9 +728,20 @@ def evaluate_system(split_val: str, name: str, thr: float, fn=None):
         )
         proj = float(np.dot(d_win, e) / (float(np.dot(e, e)) + 1e-20))
         outside = float(np.dot(diff, diff) - np.dot(d_win, d_win))
+        qi = p["quad_id"]
+        win = slice(pos, pos + L)
+        basis = np.column_stack((data["tgt_b"][qi, win], e, data["ref_s"][qi, win])).astype(np.float64)
+        actual = outs["plus"][i, win].astype(np.float64)
+        gains, _, rank, singular = np.linalg.lstsq(basis, actual, rcond=None)
+        residual_rms = np.sqrt(np.mean((actual - basis @ gains)**2))
+        if rank < 3:
+            gains[:] = np.nan
         diag.append(
             dict(
                 pair=i,
+                gain_b=gains[0], gain_e=gains[1], gain_s=gains[2],
+                residual_rms=residual_rms, rank=rank,
+                condition=singular[0]/max(singular[-1], 1e-20),
                 sdr_add_db=sdr_add,
                 proj_coef=proj,
                 err_out_ratio_db=10.0
@@ -871,6 +890,35 @@ def cmd_controls():
     rng = np.random.default_rng(1805)
     rows = []
 
+    from .p18_e_block import load_thresholds
+    thresholds = load_thresholds()
+    if not thresholds:
+        raise ValueError("Missing calibrated detector thresholds")
+    scores = {}
+    for i, pair in enumerate(meta["pairs"]):
+        qi, pos = pair["quad_id"], pair["pos"]
+        b = data["tgt_b"][qi]
+        e = data["tgt_bpe"][i] - b
+        t = events[pair["tmpl_idx"]]
+        for label, signal in (
+            ("reference", b+e), ("background", b), ("quiet_bg", 0.5*b+e),
+            ("weak_event", b+0.5*e), ("inverted", b-e), ("speech", data["ref_s"][qi]),
+            ("silence", np.zeros_like(b)), ("wrong_template", b+e),
+            ("delay", b+np.roll(e, 640)),
+        ):
+            template = events[(pair["tmpl_idx"]+1) % len(events)] if label == "wrong_template" else t
+            _, peaks = detect_peaks(signal, template)
+            hit = match(peaks, pos + (640 if label == "delay" else 0))
+            scores.setdefault((pair["lvl_db"], label), []).append(hit[1] if hit else -np.inf)
+    controls = []
+    for system, thr in thresholds.items():
+        for level in LEVELS:
+            rates = {k: 100 * np.mean(np.asarray(v) >= thr)
+                     for (lvl, k), v in scores.items() if lvl == level}
+            controls.append(dict(system=system, thr=thr, level=level, **rates,
+                                 reference_ok=rates["reference"] >= 95,
+                                 rewards_bg_loss=rates["quiet_bg"] > rates["reference"]))
+    pd.DataFrame(controls).to_csv(METRICS / "p18_controls_operating.csv", index=False)
     # 1. reference: detect on the ideal positive targets k*(b+e), per level.
     #    -12 dB must be >= 95%; -20 dB sits at the 0.15 correlation floor even
     #    on the ideal reference (corr ~= 0.10) — reported, not a failure.
@@ -892,8 +940,8 @@ def cmd_controls():
                 control=f"reference_{int(lvl)}db",
                 value=100.0 * frac,
                 median_corr=round(med, 4),
-                expect=">=95" if lvl == LEVELS[0] else "at floor, reported",
-                ok=(frac >= 0.95) if lvl == LEVELS[0] else True,
+                expect=">=95",
+                ok=frac >= 0.95,
             )
         )
 
@@ -984,7 +1032,7 @@ def cmd_controls():
 
     df = pd.DataFrame(rows)
     METRICS.mkdir(parents=True, exist_ok=True)
-    df.to_csv(METRICS / "p18_events_controls.csv", index=False)
+    df.to_csv(METRICS / "p18_events_controls_v2.csv", index=False)
     print(df.to_string())
     failed = df[~df["ok"]]
     if len(failed):

@@ -175,9 +175,13 @@ def merge_grads(params, g_rest):
     if conflict and float(nprot2) > 0.0:
         f = dot / nprot2
         for p, gr in zip(params, g_rest):
-            if p.grad is None or gr is None:
-                continue
-            p.grad.mul_(1.0 - f).add_(gr)
+            # Project in the full parameter space, treating missing entries as zero.
+            if p.grad is None:
+                p.grad = gr
+            else:
+                p.grad.mul_(1.0 - f)
+                if gr is not None:
+                    p.grad.add_(gr)
     else:
         for p, gr in zip(params, g_rest):
             if p.grad is None and gr is not None:
@@ -237,6 +241,7 @@ def train_w_branch(
     extra: dict | None = None,
     seed: int = SEED,
     dl_seed: int = DL_SEED,
+    deadline: float = DEADLINE,
 ):
     ck = torch.load(D1_CKPT, map_location="cpu", weights_only=True)
     w_env = resolve_w_env(ck)
@@ -349,7 +354,7 @@ def train_w_branch(
     rng = np.random.default_rng(dl_seed)
     last_epoch_sec = 60.0
     for epoch in range(1, EPOCHS + 1):
-        if time.time() + 1.3 * last_epoch_sec > DEADLINE:
+        if time.time() + 1.3 * last_epoch_sec > deadline:
             (folder / "TRUNCATED_DEADLINE.txt").write_text(
                 f"stopped before epoch {epoch}: deadline breach"
             )
@@ -496,7 +501,7 @@ def latest_epoch(folder: Path) -> int:
     return max(epochs)
 
 
-def eval_branch(tag: str, rows: list):
+def eval_branch(tag: str, rows: list, checkpoint: Path | None = None):
     from .p18_events import (
         calibrate_threshold,
         collect_negative_peaks,
@@ -506,9 +511,16 @@ def eval_branch(tag: str, rows: list):
     )
     from .p18_events import LENGTH, SR
 
-    folder = W_DIR / tag
-    epoch = latest_epoch(folder)
-    ck = torch.load(folder / f"epoch_{epoch}.pt", map_location="cpu", weights_only=True)
+    if checkpoint is None:
+        folder = W_DIR / tag
+        epoch = latest_epoch(folder)
+        checkpoint = folder / f"epoch_{epoch}.pt"
+    else:
+        epoch = 21
+    digest = sha256_file(checkpoint)
+    ck = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    if sha256_file(checkpoint) != digest:
+        raise RuntimeError("Checkpoint changed during load")
     model = build_model(ck["arch"], base_ch=ck["base_ch"])
     model.load_state_dict(ck["state_dict"])
     model.eval()
@@ -519,13 +531,16 @@ def eval_branch(tag: str, rows: list):
     name = f"w_{tag}"
     spikes = clean_spike_stats(model, ck["arch"])
     tr_data, tr_meta = load_events("train")
-    outs = system_cache("train", name, tr_data, keys=("extra",), fn=fn)
+    outs = system_cache("train", name, tr_data, keys=("extra",), fn=fn, cache_id=digest)
     per_clip = collect_negative_peaks(
         outs["extra"], tr_meta["extra_negatives"], tr_data["events"]
     )
     minutes = len(tr_meta["extra_negatives"]) * LENGTH / SR / 60.0
     thr, train_fp = calibrate_threshold(per_clip, minutes)
-    summary, per_pair, diag, neg = evaluate_system("val", name, thr, fn=fn)
+    summary, per_pair, diag, neg = evaluate_system("val", name, thr, fn=fn, cache_id=digest)
+    per_pair.merge(diag, on="pair", validate="one_to_one").to_csv(
+        METRICS / f"p18_{name}_pairs.csv", index=False)
+    summary["checkpoint_sha256"] = digest
     summary["train_fp_min"] = train_fp
     summary["epoch"] = epoch
     summary.update(spikes)
@@ -545,20 +560,21 @@ def cmd_eval():
     for tag in ("control", "t07_cleanmix", "t08_spikes", "t09_surgery"):
         if (W_DIR / tag).exists() and list((W_DIR / tag).glob("epoch_*.pt")):
             eval_branch(tag, rows)
-    out = METRICS / "p18_wfamily_events_summary.csv"
-    pd.DataFrame(rows).round(4).to_csv(out, index=False)
+    out = METRICS / "p18_wfamily_audit_events_summary.csv"
+    pd.DataFrame(rows).to_csv(out, index=False)
     print(f"saved {out}", flush=True)
 
 
-def cmd_repeat(seed: int):
+def cmd_repeat(seed: int, *, audit=False):
     """E4 protection-class repeat of the t09 pair at a new seed: retrain
     the W control and t09 surgery with a different batch order from the
     same D1 checkpoint, evaluate both, save a separate summary."""
     torch.set_num_threads(min(6, torch.get_num_threads()))
+    suffix = ("" if seed == 48 else f"_s{seed}") if audit else f"_v2_s{seed}"
     for tag, plan, extra in (
-        (f"control_s{seed}", control_batches, None),
+        (f"control{suffix}", control_batches, None),
         (
-            f"t09_surgery_s{seed}",
+            f"t09_surgery{suffix}",
             control_batches,
             dict(
                 variant="t09",
@@ -568,15 +584,20 @@ def cmd_repeat(seed: int):
             ),
         ),
     ):
-        if list((W_DIR / tag).glob("epoch_*.pt")):
+        if (W_DIR / tag / f"epoch_{EPOCHS}.pt").exists():
             print(f"{tag}: already trained, skip", flush=True)
             continue
-        train_w_branch(tag, plan, extra, seed=seed, dl_seed=seed)
+        if audit or list((W_DIR / tag).glob("epoch_*.pt")):
+            raise RuntimeError(f"Missing or incomplete branch: {tag}")
+        train_w_branch(tag, plan, extra, seed=seed, dl_seed=seed, deadline=float('inf'))
+        if not (W_DIR / tag / f"epoch_{EPOCHS}.pt").exists():
+            raise RuntimeError(f"Incomplete branch: {tag}")
     rows = []
-    for tag in (f"control_s{seed}", f"t09_surgery_s{seed}"):
+    for tag in (f"control{suffix}", f"t09_surgery{suffix}"):
         eval_branch(tag, rows)
-    out = METRICS / f"p18_w_repeat_s{seed}_summary.csv"
-    pd.DataFrame(rows).round(4).to_csv(out, index=False)
+    label = "audit" if audit else "v2"
+    out = METRICS / f"p18_w_{label}_s{seed}_events_summary.csv"
+    pd.DataFrame(rows).to_csv(out, index=False)
     print(f"saved {out}", flush=True)
 
 
@@ -591,9 +612,26 @@ def main():
         "--repeat",
         type=int,
         default=None,
-        help="E4 protection-class repeat seed (49 or 50)",
+        help="PCGrad v2 paired seed (48, 49 or 50)",
     )
+    p.add_argument("--audit-old", type=int, choices=(48, 49, 50))
+    p.add_argument("--laptop", action="store_true")
     a = p.parse_args()
+    if a.laptop:
+        torch.set_num_threads(min(6, torch.get_num_threads()))
+        rows = []
+        hashes = json.loads((METRICS / "laptop_s45_weights.json").read_text())
+        for arm in ("R1", "R2", "R3"):
+            tag = f"laptop_{arm}_s45_e21"
+            path = METRICS.parent / "checkpoints" / f"{tag}.pt"
+            if sha256_file(path) != hashes[path.name]:
+                raise ValueError(f"Wrong weights: {path}")
+            eval_branch(tag, rows, path)
+        pd.DataFrame(rows).to_csv(METRICS / "p18_laptop_events_summary.csv", index=False)
+        return
+    if a.audit_old is not None:
+        cmd_repeat(a.audit_old, audit=True)
+        return
     if a.control:
         train_w_branch("control", control_batches)
     if a.t07:
@@ -612,15 +650,7 @@ def main():
             ),
         )
     if a.t09:
-        train_w_branch(
-            "t09_surgery",
-            control_batches,
-            dict(
-                variant="t09",
-                protective="w_clean*l_clean + leak + garb + sp_bin",
-                rest="nmse + sdr + cplx + aux + env",
-            ),
-        )
+        cmd_repeat(48)
     if a.eval:
         cmd_eval()
     if a.repeat is not None:

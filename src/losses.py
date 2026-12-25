@@ -172,6 +172,7 @@ def compute_noise_loss(
     w_aux_mag: float = 0.25,
     w_stage1_s: float = 1.0,
     clean_ref_rms: float = 0.01,
+    sp_bin_mode: str = "legacy",
 ) -> tuple[torch.Tensor, dict[str, float]]:
     """Combined honest Bayes-MMSE anti-speech / anti-garbage loss (optional Stage 1 s_hat loss)."""
     win = torch.hann_window(512, device=wav_hat.device, dtype=wav_hat.dtype)
@@ -182,7 +183,15 @@ def compute_noise_loss(
     active = (noise ** 2).sum(dim=-1) > 1e-6
 
     l_cplx = complex_compressed_l1(pred_cplx_256[active], spec_n[active]) if active.any() else wav_hat.new_tensor(0.0)
-    l_sp_bin = speech_bin_leak_loss(pred_cplx_256[active], spec_s[active], spec_n[active]) if active.any() else wav_hat.new_tensor(0.0)
+    if sp_bin_mode not in ("legacy", "residual", "off"):
+        raise ValueError(f"Unknown sp_bin_mode: {sp_bin_mode}")
+    l_sp_bin = wav_hat.new_tensor(0.0)
+    if sp_bin_mode != "off" and active.any():
+        pred = pred_cplx_256[active]
+        if sp_bin_mode == "residual":
+            target = spec_n[active]
+            pred = pred - torch.stack((target.real, target.imag), dim=1)
+        l_sp_bin = speech_bin_leak_loss(pred, spec_s[active], spec_n[active])
 
     is_clean = ~active
     if is_clean.any():
@@ -227,6 +236,7 @@ def compute_noise_loss(
         "garb": float(d["l_garb_abs"].detach().item()),
         "sp_abs": float(d["l_sp_abs"].detach().item()),
         "sp_corr": float(d["l_sp_corr"].detach().item()),
+        "sp_bin": float(l_sp_bin.detach().item()),
         "clean": float(l_clean.detach().item()),
         "clean_count": int(is_clean.sum().item()),
         "clean_clamped": bool(clean_raw.detach().item() > 50.0),
