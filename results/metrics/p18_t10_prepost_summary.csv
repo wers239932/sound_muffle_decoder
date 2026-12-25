@@ -1,0 +1,7 @@
+subject,window,mean,median
+t02_control,outside,0.8196,0.8418
+t02_control,post,77999585.8352,0.861
+t02_control,pre,120033461.0945,0.8752
+t10_event,outside,0.8196,0.8417
+t10_event,post,78053101.6059,0.861
+t10_event,pre,120040513.5525,0.8751

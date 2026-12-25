@@ -1,0 +1,13 @@
+subject,family,N_pct,S_pct,SDR,Garb_pct,r_bgspeech,frac_src2,ev_contrast_out_db
+t02_control,ambient_bgspeech,31.6447,2.8624,1.3289,65.5468,0.2354,7.9109,
+t02_control,ambient_transient,33.1304,2.27,1.6392,64.6297,,1.3508,1.2833
+t02_control,ambient_transient_bgspeech,33.7621,2.3638,1.731,63.9129,0.2135,1.4734,0.7182
+t02_control,ambient_varying,32.4484,2.5575,1.6157,64.9658,,15.1277,
+t02_control,varying_bgspeech,23.7246,2.5632,0.9182,73.7376,0.1751,4.2393,
+t02_control,varying_transient,35.3766,1.242,1.7393,63.4058,,2.4769,0.1854
+t04_d1_triple,ambient_bgspeech,31.5667,2.8818,1.3366,65.61,0.2282,7.5485,
+t04_d1_triple,ambient_transient,33.5796,2.0224,1.6637,64.424,,1.7555,1.3151
+t04_d1_triple,ambient_transient_bgspeech,33.6053,2.5176,1.7124,63.9143,0.2066,1.3197,0.8134
+t04_d1_triple,ambient_varying,33.1639,2.3249,1.6855,64.4807,,15.2545,
+t04_d1_triple,varying_bgspeech,23.5867,2.743,0.9051,73.6975,0.1698,3.9629,
+t04_d1_triple,varying_transient,35.5429,1.141,1.7142,63.3389,,2.3715,0.0477

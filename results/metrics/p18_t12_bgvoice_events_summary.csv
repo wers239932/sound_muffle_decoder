@@ -1,0 +1,2 @@
+system,thr,val_fp_min,fp_min_clean_speech,fp_min_speech_bg,recall_m12,recall_m20,mean_recall,median_start_err_samples,median_match_corr,fp_min_outside_events,n_pairs,n_matched,sdr_add_median,proj_coef_median,err_out_median_db,neg_r_b_median,neg_r_s_median,neg_S_median,neg_SDR_median,train_fp_min,epoch
+t12_bgvoice,0.2962,2.3667,1.2667,3.4667,7.3171,0.6098,3.9634,0.0,0.4011,1.6463,328,13,0.8085,0.1144,-18.1079,0.6585,0.1049,1.1763,1.7349,1.0,3

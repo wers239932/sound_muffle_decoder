@@ -480,18 +480,26 @@ def _resume_checkpoint(folder: Path, variant: str, seed: int, legacy_env_loss: b
         if number.isdecimal():
             paths[int(number)] = path
     epoch = max(paths, default=0)
-    ck = torch.load(paths[epoch], map_location="cpu", weights_only=True) if paths else None
+    ck = (
+        torch.load(paths[epoch], map_location="cpu", weights_only=True)
+        if paths
+        else None
+    )
     for state in (config, ck):
         if state is None:
             continue
         if state["variant"] != variant or state.get("seed", config["seed"]) != seed:
             raise ValueError("Gate variant or seed differs from the saved run")
         if state.get("legacy_env_loss", True) != legacy_env_loss:
-            raise ValueError("Match --legacy-env-loss to the saved run (legacy for old runs)")
+            raise ValueError(
+                "Match --legacy-env-loss to the saved run (legacy for old runs)"
+            )
     if ck is None:
         # A deadline can stop a fresh run before the first training epoch.
         if any(p.stem != "val_0" for p in folder.glob("val_*.csv")):
-            raise FileNotFoundError(f"Validation results but no gate checkpoints in {folder}")
+            raise FileNotFoundError(
+                f"Validation results but no gate checkpoints in {folder}"
+            )
     elif ck["epoch"] != epoch or (
         ck["w_env"] is not None and config.get("w_env", ck["w_env"]) != ck["w_env"]
     ):
@@ -535,7 +543,11 @@ def _bind_strict_data(config, ck, sets, resume):
 
 
 def cmd_train(
-    variant: str, seed: int, epochs: int, deadline: float | None, resume: bool,
+    variant: str,
+    seed: int,
+    epochs: int,
+    deadline: float | None,
+    resume: bool,
     legacy_env_loss: bool = False,
     panel_manifest=None,
 ):
@@ -763,7 +775,14 @@ def cmd_train(
 # ------------------------------------------------------------------ cost
 
 
-def cmd_cost(gate_ckpt: str | None, d1_ckpt: str | None = None):
+def cost_out_path(cost_out: str | None) -> Path:
+    """Report path for cmd_cost: explicit --cost-out or the historical file."""
+    return Path(cost_out) if cost_out else (RUNS / "p17_gate_cost.json")
+
+
+def cmd_cost(
+    gate_ckpt: str | None, d1_ckpt: str | None = None, cost_out: str | None = None
+):
     """Time 30 single-clip calls per model after warming up the full pipeline."""
     ex = Experts()
     va, _ = load_set("normal_val")
@@ -818,10 +837,16 @@ def cmd_cost(gate_ckpt: str | None, d1_ckpt: str | None = None):
     report = dict(
         gate_ckpt=str(gate_ckpt) if gate_ckpt else None,
         d1_ckpt=str(d1_ckpt) if d1_ckpt else None,
-        warmup=warmup, repeats=repeats, batch_size=1, threads=torch.get_num_threads(),
+        warmup=warmup,
+        repeats=repeats,
+        batch_size=1,
+        threads=torch.get_num_threads(),
         timings=timings,
     )
-    (RUNS / "p17_gate_cost.json").write_text(json.dumps(report, indent=2))
+    out_path = cost_out_path(cost_out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(report, indent=2))
+    print(f"saved {out_path}")
 
 
 def main():
@@ -837,7 +862,14 @@ def main():
     p.add_argument("--deadline", type=float, default=None)
     p.add_argument("--gate-ckpt", default=None)
     p.add_argument("--d1-ckpt", help="Path to the actual D1 decoder checkpoint to time")
-    p.add_argument("--legacy-env-loss", action="store_true", help="Use the historical env loss")
+    p.add_argument(
+        "--cost-out",
+        default=None,
+        help="Write the cost report here instead of runs/specsub_soft/p17_gate_cost.json",
+    )
+    p.add_argument(
+        "--legacy-env-loss", action="store_true", help="Use the historical env loss"
+    )
     p.add_argument("--resume", action="store_true")
     p.add_argument("--panel-manifest", help="Check strict gate training against a frozen validation CSV")
     a = p.parse_args()
@@ -852,7 +884,7 @@ def main():
     elif a.train:
         cmd_train(a.variant, a.seed, a.epochs, a.deadline, a.resume, a.legacy_env_loss, a.panel_manifest)
     elif a.cost:
-        cmd_cost(a.gate_ckpt, a.d1_ckpt)
+        cmd_cost(a.gate_ckpt, a.d1_ckpt, a.cost_out)
     else:
         p.error("need one of --cache/--verify/--c0/--train/--cost")
 

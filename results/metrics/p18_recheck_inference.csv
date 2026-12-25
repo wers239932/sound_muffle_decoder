@@ -1,0 +1,12 @@
+system,metric,measured,journal,abs_diff,tol,pass
+exp11c,clean_gap,21.9848,21.9848,0.0,0.02,True
+d1_45_41,clean_gap,21.8666,21.8666,0.0,0.02,True
+d1_45_41,transient_dN,11.2101,11.2101,0.0,0.02,True
+d1_45_41,transient_dSDR,0.2108,0.2108,0.0,0.02,True
+d1_45_41,varying_dN,4.4015,4.4015,0.0,0.02,True
+d1_45_41,varying_dSDR,0.3302,0.3302,0.0,0.02,True
+c1_45_3,clean_gap,22.0984,22.0984,0.0,0.02,True
+c1_45_3,transient_dN,17.9637,17.9637,0.0,0.02,True
+c1_45_3,transient_dSDR,0.217,0.217,0.0,0.02,True
+c1_45_3,varying_dN,3.4826,3.4826,0.0,0.02,True
+c1_45_3,varying_dSDR,0.2883,0.2883,0.0,0.02,True

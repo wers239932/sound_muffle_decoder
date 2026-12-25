@@ -1,0 +1,3 @@
+system,epoch,clean_gap,ambient_N,ambient_SDR,ambient_S,transient_N,transient_SDR,transient_S,varying_N,varying_SDR,varying_S
+t02_control,3,21.958,48.86,2.708,4.707,28.262,0.638,1.598,42.318,2.363,2.39
+t05_phase,3,21.887,48.771,2.711,4.729,26.787,0.642,1.551,42.358,2.365,2.397

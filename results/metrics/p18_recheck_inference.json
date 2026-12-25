@@ -1,0 +1,11 @@
+{
+  "input_sha256": "aaa129fb6762b05d82b76c323a4c53413105015e7822a4791804c2d1e5a1779f",
+  "n_clips": 240,
+  "exp11c_fresh_vs_cached": 0.0,
+  "identity": {
+    "d1_val41": [],
+    "c1_val3": []
+  },
+  "all_within_tol": true,
+  "w_env_note": "D1 ckpt has no w_env key; phase-18 rule value 0.455580 applies"
+}

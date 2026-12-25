@@ -1,0 +1,3 @@
+subject,coef_bg_mean,coef_s_mean,frac_s_mean,swap_frac,n,swap_frac_eq,n_eq
+t02_control,0.2103,0.031,2.6053,0.0625,96,0.0833,48
+t12_bgvoice,0.2104,0.0311,2.6103,0.0625,96,0.0833,48

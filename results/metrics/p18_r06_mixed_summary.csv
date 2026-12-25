@@ -1,0 +1,13 @@
+system,family,N_pct,SDR,r_bgspeech
+r06_control,ambient_bgspeech,30.522,1.221,0.2242
+r06_control,ambient_transient,31.893,1.605,
+r06_control,ambient_transient_bgspeech,32.201,1.6,0.2209
+r06_control,ambient_varying,29.989,1.291,
+r06_control,varying_bgspeech,23.475,0.911,0.1763
+r06_control,varying_transient,30.336,1.51,
+r06_aux_layers,ambient_bgspeech,30.515,1.22,0.2242
+r06_aux_layers,ambient_transient,31.886,1.605,
+r06_aux_layers,ambient_transient_bgspeech,32.19,1.599,0.2209
+r06_aux_layers,ambient_varying,29.98,1.29,
+r06_aux_layers,varying_bgspeech,23.478,0.911,0.1764
+r06_aux_layers,varying_transient,30.342,1.51,

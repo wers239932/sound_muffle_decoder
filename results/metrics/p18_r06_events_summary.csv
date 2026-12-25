@@ -1,0 +1,3 @@
+system,thr,val_fp_min,fp_min_clean_speech,fp_min_speech_bg,recall_m12,recall_m20,mean_recall,median_start_err_samples,median_match_corr,fp_min_outside_events,n_pairs,n_matched,sdr_add_median,proj_coef_median,err_out_median_db,neg_r_b_median,neg_r_s_median,neg_S_median,neg_SDR_median,train_fp_min,epoch
+r06_control,0.2818,1.9667,0.3333,3.6,7.3171,1.8293,4.5732,0.0,0.413,2.7439,328,15,0.8875,0.1331,-18.0938,0.6228,0.1122,1.3462,1.7587,1.0,3
+r06_aux_layers,0.2818,1.9667,0.3333,3.6,7.3171,1.8293,4.5732,0.0,0.4131,2.7439,328,15,0.8868,0.133,-18.0953,0.6227,0.1123,1.3531,1.7586,1.0,3

@@ -1,0 +1,5 @@
+d1_c3_disagree,subject,N_pct,SDR,ev_contrast_out_db,r_bgspeech
+agree,t02_control,32.995,1.6022,0.3884,0.2104
+agree,t04_d1_triple,33.311,1.6232,0.4853,0.2037
+disagree,t02_control,27.7395,1.1751,1.0695,0.1968
+disagree,t04_d1_triple,27.4304,1.142,0.9655,0.1916
