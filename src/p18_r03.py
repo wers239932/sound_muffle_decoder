@@ -197,23 +197,24 @@ def false_tail(out_ev: np.ndarray, out_no: np.ndarray, rms_b: float) -> float:
     return float((above[-1] + 1) / SR)
 
 
-def cmd_run():
+def cmd_run(systems=None, thresholds=None, prefix="p18_r03"):
     from .p18_events import load_systems
 
     torch.set_num_threads(min(6, torch.get_num_threads()))
     data, rows = build_fragments()
     tmpl_rng = np.random.default_rng(SEEDS["train"])
     events, _src, _ = select_event_sources("train", tmpl_rng)
-    systems = load_systems()
+    if systems is None:
+        loaded = load_systems()
+        systems = {name: loaded[name] for name in ("D1", "C1")}
 
     out_rows = []
-    for name in ("D1", "C1"):
-        fn = systems[name]
-        thr = system_thr(name)
+    for name, fn in systems.items():
+        thr = system_thr(name) if thresholds is None else thresholds[name]
         # c3/C1 hard-codes a 2 s output (gate_to_samples uses a fixed
         # length), so an 8 s whole-clip pass is impossible for C1: long
         # recordings must be processed in 2 s windows.
-        modes = MODES if name == "D1" else MODES[1:]
+        modes = MODES[1:] if name == "C1" else MODES
         if name == "C1":
             print(
                 "C1: whole-clip mode unsupported (c3 fixed 2 s output) "
@@ -263,7 +264,7 @@ def cmd_run():
             )
 
     df = pd.DataFrame(out_rows)
-    df.to_csv(METRICS / "p18_r03_perfrag.csv", index=False)
+    df.to_csv(METRICS / f"{prefix}_perfrag.csv", index=False)
     summ = df.groupby(["system", "mode"]).agg(
         evA_frac=("evA", "mean"),
         evB_frac=("evB", "mean"),
@@ -273,7 +274,7 @@ def cmd_run():
         tail_s_max=("tail_s", "max"),
         sec_per_min_median=("sec_per_min", "median"),
     )
-    summ.round(4).to_csv(METRICS / "p18_r03_summary.csv")
+    summ.round(4).to_csv(METRICS / f"{prefix}_summary.csv")
     print(summ.round(3).to_string(), flush=True)
 
 

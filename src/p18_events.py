@@ -542,7 +542,7 @@ def calibrate_threshold(
         count = sum(1 for c in all_peaks if c >= v)
         if count <= budget:
             return float(v), count / minutes
-    return float("inf"), len(all_peaks) / minutes
+    return float("inf"), 0.0
 
 
 # -------------------------------------------------------------------- systems
@@ -617,15 +617,16 @@ def system_cache(
     callable (phase-18 branch checkpoints, e.g. T03)."""
     path = CACHE / f"{split}_out_{name.replace('@', '_at_')}.npz"
     src = {k: data["y_" + k] for k in keys}
-    # Unidentified predictors always run fresh. E5 may explicitly read an
-    # archived snapshot, but must never silently populate it on a miss.
+    # Unidentified predictors always run fresh and cannot overwrite archived outputs.
     if cache_id is not None:
         h = hashlib.sha256(f"events-v2/{cache_id}".encode())
         for key, arr in sorted(src.items()):
             h.update(f"{key}/{arr.dtype}/{arr.shape}".encode())
             h.update(np.ascontiguousarray(arr).view(np.uint8))
         path = path.with_name(f"{path.stem}_{h.hexdigest()}.npz")
-    if path.exists() and (snapshot or cache_id is not None):
+    if snapshot and cache_id is None:
+        raise ValueError("Unverified legacy snapshot")
+    if path.exists() and cache_id is not None:
         with np.load(path, allow_pickle=False) as z:
             if all(k in z.files for k in keys):
                 out = {k: z[k] for k in keys}
@@ -639,7 +640,9 @@ def system_cache(
     for k, v in outs.items():
         if v.shape != src[k].shape or not np.isfinite(v).all():
             raise ValueError(f"Invalid prediction for {name}/{k}")
-    np.savez(path, **outs)
+    if cache_id is not None:
+        with path.open("xb") as stream:
+            np.savez(stream, **outs)
     return outs
 
 
@@ -772,6 +775,7 @@ def evaluate_system(split_val: str, name: str, thr: float, fn=None, *, cache_id=
     summary = dict(
         system=name,
         thr=thr,
+        finite_threshold=bool(np.isfinite(thr)),
         val_fp_min=fp_min,
         fp_min_clean_speech=fp_clean,
         fp_min_speech_bg=fp_bg,
@@ -902,7 +906,7 @@ def cmd_controls():
         t = events[pair["tmpl_idx"]]
         for label, signal in (
             ("reference", b+e), ("background", b), ("quiet_bg", 0.5*b+e),
-            ("weak_event", b+0.5*e), ("inverted", b-e), ("speech", data["ref_s"][qi]),
+            ("quarter_bg", 0.25*b+e), ("tenth_bg", 0.1*b+e), ("weak_event", b+0.5*e), ("inverted", b-e), ("speech", data["ref_s"][qi]),
             ("silence", np.zeros_like(b)), ("wrong_template", b+e),
             ("delay", b+np.roll(e, 640)),
         ):
@@ -917,11 +921,10 @@ def cmd_controls():
                      for (lvl, k), v in scores.items() if lvl == level}
             controls.append(dict(system=system, thr=thr, level=level, **rates,
                                  reference_ok=rates["reference"] >= 95,
-                                 rewards_bg_loss=rates["quiet_bg"] > rates["reference"]))
+                                 rewards_bg_loss=max(rates[k] for k in ("quiet_bg", "quarter_bg", "tenth_bg")) > rates["reference"]))
     pd.DataFrame(controls).to_csv(METRICS / "p18_controls_operating.csv", index=False)
     # 1. reference: detect on the ideal positive targets k*(b+e), per level.
-    #    -12 dB must be >= 95%; -20 dB sits at the 0.15 correlation floor even
-    #    on the ideal reference (corr ~= 0.10) — reported, not a failure.
+    # Both levels must pass independently, including the weaker reference.
     for lvl in LEVELS:
         n_match, tot, corrs = 0, 0, []
         for i, p in enumerate(meta["pairs"]):

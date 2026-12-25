@@ -128,8 +128,7 @@ def system_thresholds() -> dict:
 def eval_shift(systems: dict, thr: dict, seed: int, tag: str):
     picked, pair_ids, (nv, nv_meta), (ev, ev_meta) = fixed_subsample(seed)
     rows = []
-    for name in SYSTEMS:
-        fn = systems[name]
+    for name, fn in systems.items():
         # ---- normal val clips ------------------------------------------------
         for g in ("ambient", "transient", "varying", "clean"):
             for i in picked[g]:
@@ -184,7 +183,7 @@ def eval_shift(systems: dict, thr: dict, seed: int, tag: str):
                         )
         # ---- event pairs -----------------------------------------------------
         events = ev["events"]
-        thr_s = thr.get(name, 0.15)
+        thr_s = thr[name]
         base_out = {pi: fn(ev["y_plus"][pi][None])[0] for pi in pair_ids}
         for sh in SHIFTS:
             matched0 = matched_b = matched_a = 0

@@ -1,0 +1,4 @@
+arm,epoch,clean_rms,clean_mean_p95_20ms_db,clean_max_20ms_db,delta_clean_rms,delta_clean_mean_p95_20ms_db,delta_clean_max_20ms_db,clean_guard,clean_reason
+R1,21,-57.15064014515146,-52.61977660523113,-9.353907903013507,4.57802294259583,3.988636247942594,12.446476589337724,False,delta_clean_rms delta_clean_mean_p95_20ms_db delta_clean_max_20ms_db
+R2,21,-58.58339235103306,-53.446277510499065,-11.585484760642519,3.145270736714231,3.1621353426746595,10.214899731708712,False,delta_clean_rms delta_clean_mean_p95_20ms_db delta_clean_max_20ms_db
+R3,21,-58.56146350475357,-53.349613482333815,-9.261248757253163,3.1671995829937245,3.2587993708399097,12.539135735098068,False,delta_clean_rms delta_clean_mean_p95_20ms_db delta_clean_max_20ms_db

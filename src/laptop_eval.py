@@ -65,6 +65,25 @@ def evaluate(model, arch, data, output_path):
     return df
 
 
+CLEAN_LIMIT_DB = 1.0
+CLEAN_FIELDS = ("clean_rms", "clean_mean_p95_20ms_db", "clean_max_20ms_db")
+
+
+def clean_levels(df):
+    clean = df.loc[df["bucket"] == "clean"]
+    cols = ["rms_db", "clean_p95_20ms_db", "clean_max_20ms_db"]
+    if clean.empty or not set(cols).issubset(clean) or not np.isfinite(clean[cols].to_numpy(float)).all():
+        raise ValueError("Missing or non-finite clean levels")
+    return dict(zip(CLEAN_FIELDS, (clean.rms_db.mean(), clean.clean_p95_20ms_db.mean(),
+                                   clean.clean_max_20ms_db.max())))
+
+
+def clean_guard(reference, current):
+    deltas = {f"delta_{k}": current[k] - reference[k] for k in CLEAN_FIELDS}
+    failed = [k for k, v in deltas.items() if not np.isfinite(v) or v > CLEAN_LIMIT_DB]
+    return dict(**current, **deltas, clean_guard=not failed, clean_reason=" ".join(failed))
+
+
 def summarize(root, seed):
     """Report only epochs completed by every arm, with diagnostics for partial epochs."""
     from .p19_train import arms
@@ -74,6 +93,7 @@ def summarize(root, seed):
     base = pd.read_csv(root / "baseline.csv", float_precision="round_trip")
     validate_panel(panel, base)
     reference = epoch_means(base)
+    base_levels = clean_levels(base)
     complete = {}
     for arm in branches:
         folder = root / f"{arm}_s{seed}"
@@ -114,6 +134,8 @@ def summarize(root, seed):
             row["transient_success"] = success(reference, current, "transient")
             row["varying_success"] = success(reference, current, "varying")
             row["dual_success"] = bool(admissible and row["transient_success"] and row["varying_success"])
+            row.update(clean_guard(base_levels, clean_levels(frame)))
+            row["guarded_success"] = row["dual_success"] and row["clean_guard"]
             rows.append(row)
     # Keep column names even before the first matched epoch exists.
     frame = pd.DataFrame(rows) if rows else pd.DataFrame(columns=["arm", "seed", "epoch", "admissible", "reason", "dual_success"])

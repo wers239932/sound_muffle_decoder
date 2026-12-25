@@ -1,6 +1,9 @@
 """Phase 19 training entry points. Each command selects exactly one study."""
 
 import argparse
+import time
+import math
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -72,11 +75,38 @@ def prepare_study(root, spec, threads):
     path.write_text(json.dumps(frozen, indent=2), encoding="utf8")
 
 
+def data_fingerprints(root):
+    """Canonical waveform bytes and ordered metadata, independent of NPZ and text encoding."""
+    from .laptop_train import _load_data
+    import numpy as np
+    result = {}
+    for split in ("train", "val"):
+        data = _load_data(root, split)
+        for key in ("input", "speech", "noise"):
+            arr = np.ascontiguousarray(data[key], dtype="<f4")
+            h = hashlib.sha256(str(arr.shape).encode())
+            h.update(arr.view(np.uint8))
+            result[f"{split}/{key}"] = h.hexdigest()
+        meta = json.dumps(data["meta"], sort_keys=True, separators=(",", ":"), allow_nan=False)
+        result[f"{split}/meta"] = hashlib.sha256(meta.encode()).hexdigest()
+    return result
+
+
+def verify_study_data(root, expected):
+    actual = data_fingerprints(root)
+    if actual != expected:
+        raise ValueError(f"Pilot data differs: {[k for k in actual if actual[k] != expected.get(k)]}")
+    import pandas as pd
+    from .p18_panel_guard import validate_panel
+    panel = pd.read_csv(root / "data/panel.csv", float_precision="round_trip")
+    base = pd.read_csv(ROOT / "results/metrics/laptop_s45_baseline.csv", float_precision="round_trip")
+    validate_panel(panel, base)
+
+
 def windows(job, seed, mode, threads, hours):
-    from .laptop_prepare import digest
-    spec = dict(job=job, mode=mode, seed=seed)
+    spec = dict(job=job, mode=mode, seed=seed, protocol="clean-v1")
     label = f"p19_{job}_{mode}_s{seed}"
-    root = ROOT / "runs" / label
+    root = ROOT / "runs" / (label + "_clean_v1")
     if not root.exists():
         prepare_study(root, spec, threads)
     if study(root) != spec:
@@ -85,8 +115,7 @@ def windows(job, seed, mode, threads, hours):
     pilot = json.loads((ROOT / "results/metrics/laptop_s45_frozen.json").read_text())
     if frozen["exp11c_sha256"] != pilot["exp11c_sha256"]:
         raise ValueError("Pilot baseline differs")
-    if digest(root / "data/panel.csv") != pilot["provenance"]["files"]["data/panel.csv"]:
-        raise ValueError("Pilot validation panel differs")
+    verify_study_data(root, json.loads((ROOT / "results/metrics/laptop_s45_data.json").read_text()))
     subprocess.run([sys.executable, "-u", "-m", "src.laptop_queue", "--root", ".",
                     "--seed", str(seed), "--threads", str(threads), "--epochs", "24",
                     "--hours", str(hours)], cwd=root, check=True,
@@ -106,7 +135,7 @@ def main():
     p.add_argument("--hours", type=float, default=4)
     p.add_argument("--plan", action="store_true", help="Print jobs without preparing or training")
     a = p.parse_args()
-    if a.threads < 1 or a.hours <= 0:
+    if a.threads < 1 or not math.isfinite(a.hours) or a.hours <= 0:
         p.error("Invalid budget")
     if a.job in ("init", "mixtures", "width"):
         if not a.mode:
@@ -118,22 +147,25 @@ def main():
     if a.seed is not None and a.seed not in allowed:
         p.error(f"Allowed seeds: {allowed}")
     seeds = (a.seed,) if a.seed is not None else defaults.get(a.job, (45,))
+    deadline = time.time() + 3600 * a.hours
     for seed in seeds:
         print(a.job, seed, GROUPS.get(a.job, "control + experimental"), a.mode or "", flush=True)
         if a.plan:
             continue
         if a.job in GROUPS:
             windows(a.job, seed, a.mode or "legacy", a.threads, a.hours)
+        elif time.time() >= deadline:
+            raise TimeoutError("Mac series budget exhausted")
         elif a.job == "t09":
             from .p18_wfamily import cmd_repeat
-            cmd_repeat(seed)
+            cmd_repeat(seed, threads=a.threads, deadline=deadline)
         elif a.job == "t03":
             from .p18_train import cmd_t03, cmd_t03_eval
-            cmd_t03()
-            cmd_t03_eval()
+            cmd_t03(threads=a.threads, deadline=deadline)
+            cmd_t03_eval(threads=a.threads)
         else:
             from .p18_r06 import cmd_run
-            cmd_run()
+            cmd_run(threads=a.threads, deadline=deadline)
 
 
 if __name__ == "__main__":

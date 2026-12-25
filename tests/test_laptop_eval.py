@@ -27,7 +27,7 @@ class LaptopEvaluationTests(unittest.TestCase):
         validation_panel(self.data).to_csv(self.root / "data" / "panel.csv", index=False)
 
     def fake_metrics(self, *args, **kwargs):
-        return pd.DataFrame(dict(bucket=["non_voice"] * 3 + ["clean"], rms_db=[-40.] * 3 + [-64.],
+        return pd.DataFrame(dict(clean_p95_20ms_db=[-60.] * 4, clean_max_20ms_db=[-50.] * 4, bucket=["non_voice"] * 3 + ["clean"], rms_db=[-40.] * 3 + [-64.],
                                  snr_db=[6.] * 3 + [100.], **{k: [1.] * 4 for k in ("N%", "S%", "SDR", "Garb%", "env_r", "rms_vs_n_db")}))
 
     def test_evaluation_rejects_changed_waveform_before_predict(self):

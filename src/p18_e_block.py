@@ -69,6 +69,7 @@ CACHE_IDS = {}
 
 def load_thresholds() -> dict:
     """{system: thr} from every p18_*events_summary.csv."""
+    CACHE_IDS.clear()
     thr = {}
     for path in sorted(METRICS.glob("p18_*events_summary*.csv")):
         df = pd.read_csv(path)
@@ -77,7 +78,8 @@ def load_thresholds() -> dict:
                 name = str(r["system"])
                 if name.startswith(("w_", "t03_v2_", "r06_v2_")):
                     digest = r.get("checkpoint_sha256")
-                    if not isinstance(digest, str) or len(digest) != 64:
+                    if (not isinstance(digest, str) or len(digest) != 64
+                            or any(c not in "0123456789abcdef" for c in digest)):
                         continue
                     CACHE_IDS[name] = digest
                 thr[name] = float(r["thr"])
@@ -160,7 +162,7 @@ def cmd_bootstrap():
     rng = np.random.default_rng(SEED)
     rows = []
     for label, exp_name, ctl_name in PAIRS + [
-        (f"{arm}_vs_{base}", f"w_laptop_{arm}_s45_e21", base)
+        (f"{arm}_vs_{base}", f"w_laptop_{arm}_s45_e21", f"w_ref_{base}")
         for arm in ("R1", "R2", "R3") for base in ("exp11c", "D1")
     ] + [
         (f"T09_v2_s{s}", f"w_t09_surgery_v2_s{s}", f"w_control_v2_s{s}")
@@ -172,6 +174,12 @@ def cmd_bootstrap():
                 f"{exp_name if exp_name not in thr_map else ctl_name})",
                 flush=True,
             )
+            continue
+        if exp_name not in CACHE_IDS or ctl_name not in CACHE_IDS:
+            print(f"{label}: skipped unverified legacy snapshot")
+            continue
+        if not np.isfinite([thr_map[exp_name], thr_map[ctl_name]]).all():
+            print(f"{label}: skipped non-finite threshold")
             continue
         pp_a, pp_b = (
             per_pair(exp_name, thr_map[exp_name]),
@@ -218,19 +226,11 @@ def cmd_bootstrap():
             f"{'НЕОПРЕДЕЛЁН' if lo <= 0 <= hi else 'значимо'})",
             flush=True,
         )
+    if not rows:
+        raise ValueError("No verified event pairs available")
     df = pd.DataFrame(rows)
     df.to_csv(METRICS / "p18_e_clustered.csv", index=False)
     print(df.to_string(), flush=True)
-    # speaker / background reuse descriptives
-    pp = per_pair("D1", thr_map["D1"])
-    print(
-        f"val pairs: {len(pp)}, unique source files "
-        f"{pp['src_file'].nunique()}, categories "
-        f"{pp['src_category'].nunique()}; "
-        f"source files appearing in >1 pair: "
-        f"{(pp['src_file'].value_counts() > 1).sum()}",
-        flush=True,
-    )
 
 
 def main():

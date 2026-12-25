@@ -144,7 +144,7 @@ def batches(rng, n: int):
         yield perm[bi * BATCH : (bi + 1) * BATCH]
 
 
-def train_branch(tag: str, mtr, meta, l1_all, l2_all, with_aux: bool):
+def train_branch(tag: str, mtr, meta, l1_all, l2_all, with_aux: bool, deadline=float("inf")):
     torch.manual_seed(SEED)
     model = TwoCorrectors()
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
@@ -226,6 +226,8 @@ def train_branch(tag: str, mtr, meta, l1_all, l2_all, with_aux: bool):
         model.train()
         tot, nb = 0.0, 0
         for idx in batches(rng, len(meta)):
+            if time.time() >= deadline:
+                raise TimeoutError("R06 training budget exhausted")
             y, b = y_all[idx], b_all[idx]
             n, s = n_all[idx], s_all[idx]
             l1, l2 = l1_t[idx], l2_t[idx]
@@ -316,8 +318,8 @@ def eval_events(name: str, fn, digest: str) -> dict:
     return summary
 
 
-def cmd_run():
-    torch.set_num_threads(min(6, torch.get_num_threads()))
+def cmd_run(*, threads=6, deadline=float("inf")):
+    torch.set_num_threads(threads)
     mtr, meta = load_split("train")
     l1_all, l2_all = layer_targets(mtr, meta)
     # split sanity: layer1 + layer2 == noise everywhere
@@ -332,7 +334,7 @@ def cmd_run():
             continue
         if list((R06_DIR / tag).glob("epoch_*.pt")):
             raise ValueError(f"Partial R06 run: {tag}")
-        train_branch(tag, mtr, meta, l1_all, l2_all, with_aux)
+        train_branch(tag, mtr, meta, l1_all, l2_all, with_aux, deadline=deadline)
 
     base_fn = exp11c_base_fn()
     rows_ev, rows_nv, rows_mx, rows_layer = [], [], [], []

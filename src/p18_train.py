@@ -352,7 +352,7 @@ def forward_loss(model, arch, xb, sb, nb, w_env, experimental, w_add, idx, data)
     return total, float(base.detach()), add_val, stats, env
 
 
-def train_branch(tag: str, data: dict, meta: dict, experimental: bool):
+def train_branch(tag: str, data: dict, meta: dict, experimental: bool, deadline=float("inf")):
     ck = torch.load(D1_CKPT, map_location="cpu", weights_only=True)
     w_env = resolve_w_env(ck)
     model = build_model(ck["arch"], base_ch=ck["base_ch"])
@@ -414,6 +414,8 @@ def train_branch(tag: str, data: dict, meta: dict, experimental: bool):
         t0 = time.time()
         model.train()
         for b in range(STEPS):
+            if time.time() >= deadline:
+                raise TimeoutError("T03 training budget exhausted")
             xb, sb, nb, idx = batch_tensors(data, (epoch - 1) * STEPS + b)
             opt.zero_grad(set_to_none=True)
             total, base_v, add_v, stats, env_v = forward_loss(
@@ -512,8 +514,8 @@ def val_table(folder: Path, epoch: int):
     return noisy, gap, clean_rms
 
 
-def cmd_t03():
-    torch.set_num_threads(min(6, torch.get_num_threads()))
+def cmd_t03(*, threads=6, deadline=float("inf")):
+    torch.set_num_threads(threads)
     data, meta = load_or_build_pairs()
     if (check_slots(data) != meta["histogram"] or meta["d1_sha256"] != sha256_file(D1_CKPT)
             or len(data["control"]) != EPOCHS * STEPS * PAIRS_PER_BATCH):
@@ -530,7 +532,7 @@ def cmd_t03():
             continue
         if list(folder.glob("epoch_*.pt")):
             raise ValueError(f"Partial T03 run: {folder}")
-        train_branch(tag, data, meta, exp)
+        train_branch(tag, data, meta, exp, deadline=deadline)
     print("T03 training complete", flush=True)
 
 
@@ -542,15 +544,23 @@ def latest_epoch(folder: Path) -> int:
     return max(epochs)
 
 
-def cmd_t03_eval():
+def common_epoch(root):
+    ends = {tag: latest_epoch(root / tag) for tag in ("control", "experimental")}
+    epoch = min(ends.values())
+    if not all((root / tag / f"epoch_{epoch}.pt").is_file() for tag in ends):
+        raise ValueError("Missing paired T03 checkpoint")
+    return epoch, ends
+
+
+def cmd_t03_eval(*, threads=6):
     """Event calibration + val for both T03 branches (E comparison)."""
     from .p18_events import collect_negative_peaks, evaluate_system, system_cache
 
-    torch.set_num_threads(min(6, torch.get_num_threads()))
+    torch.set_num_threads(threads)
     tr_data, tr_meta = load_events_split("train")
     rows = []
-    for tag in ("control", "experimental"):
-        epoch = latest_epoch(T03_DIR / tag)
+    epoch, ends = common_epoch(T03_DIR)
+    for tag in ends:
         ck = torch.load(
             T03_DIR / tag / f"epoch_{epoch}.pt", map_location="cpu", weights_only=True
         )
@@ -572,6 +582,7 @@ def cmd_t03_eval():
         summary, per_pair, diag, neg = evaluate_system("val", name, thr, fn=fn, cache_id=digest)
         summary["train_fp_min"] = train_fp
         summary["epoch"] = epoch
+        summary.update(last_epoch=ends[tag], pair_complete=epoch == EPOCHS)
         summary["checkpoint_sha256"] = digest
         per_pair.merge(diag, on="pair", validate="one_to_one").to_csv(
             METRICS / f"p18_{name}_pairs.csv", index=False)

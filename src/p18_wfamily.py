@@ -366,6 +366,8 @@ def train_w_branch(
         conflicts = 0
         step_norms = []
         for idx in batch_plan(rng, clean_idx, non_idx):
+            if time.time() >= deadline:
+                raise TimeoutError("W training budget exhausted")
             y, s, n = tensors(idx)
             if not (n**2).sum(dim=-1).le(1e-6).any():
                 no_clean_batches += 1
@@ -520,7 +522,7 @@ def eval_branch(tag: str, rows: list, checkpoint: Path | None = None):
         epoch = latest_epoch(folder)
         checkpoint = folder / f"epoch_{epoch}.pt"
     else:
-        epoch = 21
+        epoch = {"ref_D1": 41, "ref_exp11c": None}.get(tag, 21)
     digest = sha256_file(checkpoint)
     ck = torch.load(checkpoint, map_location="cpu", weights_only=True)
     if sha256_file(checkpoint) != digest:
@@ -556,6 +558,7 @@ def eval_branch(tag: str, rows: list, checkpoint: Path | None = None):
         f"clean p95 {spikes.get('clean_p95_db')} dB, max {spikes.get('clean_max_db')} dB",
         flush=True,
     )
+    return fn
 
 
 def cmd_eval():
@@ -569,11 +572,11 @@ def cmd_eval():
     print(f"saved {out}", flush=True)
 
 
-def cmd_repeat(seed: int, *, audit=False):
+def cmd_repeat(seed: int, *, audit=False, threads=6, deadline=float("inf")):
     """E4 protection-class repeat of the t09 pair at a new seed: retrain
     the W control and t09 surgery with a different batch order from the
     same D1 checkpoint, evaluate both, save a separate summary."""
-    torch.set_num_threads(min(6, torch.get_num_threads()))
+    torch.set_num_threads(threads)
     suffix = ("" if seed == 48 else f"_s{seed}") if audit else f"_v2_s{seed}"
     for tag, plan, extra in (
         (f"control{suffix}", control_batches, None),
@@ -593,7 +596,7 @@ def cmd_repeat(seed: int, *, audit=False):
             continue
         if audit or list((W_DIR / tag).glob("epoch_*.pt")):
             raise RuntimeError(f"Missing or incomplete branch: {tag}")
-        train_w_branch(tag, plan, extra, seed=seed, dl_seed=seed, deadline=float('inf'))
+        train_w_branch(tag, plan, extra, seed=seed, dl_seed=seed, deadline=deadline)
         if not (W_DIR / tag / f"epoch_{EPOCHS}.pt").exists():
             raise RuntimeError(f"Incomplete branch: {tag}")
     rows = []
@@ -624,13 +627,22 @@ def main():
     if a.laptop:
         torch.set_num_threads(min(6, torch.get_num_threads()))
         rows = []
+        from .p18_events import CKPT, D1_CK
+        from .p19_mac_eval import compare
+        systems = {}
         hashes = json.loads((METRICS / "laptop_s45_weights.json").read_text())
+        pilot = json.loads((METRICS / "laptop_s45_frozen.json").read_text())
+        if sha256_file(CKPT) != pilot["exp11c_sha256"]:
+            raise ValueError("Wrong exp11c")
+        for tag, path in (("ref_exp11c", CKPT), ("ref_D1", D1_CK)):
+            systems[f"w_{tag}"] = eval_branch(tag, rows, path)
         for arm in ("R1", "R2", "R3"):
             tag = f"laptop_{arm}_s45_e21"
             path = METRICS.parent / "checkpoints" / f"{tag}.pt"
             if sha256_file(path) != hashes[path.name]:
                 raise ValueError(f"Wrong weights: {path}")
-            eval_branch(tag, rows, path)
+            systems[f"w_{tag}"] = eval_branch(tag, rows, path)
+        compare(systems, {r["system"]: r["thr"] for r in rows}, METRICS)
         pd.DataFrame(rows).to_csv(METRICS / "p18_laptop_events_summary.csv", index=False)
         return
     if a.audit_old is not None:
