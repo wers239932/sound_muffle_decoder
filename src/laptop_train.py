@@ -19,9 +19,9 @@ from torch.utils.data import DataLoader, TensorDataset
 
 from .exp9_two_stage_bgvoice import build_model, forward_model
 from .losses import compute_noise_loss
+from .p19_train import GROUPS, MODES, arms, study, mixture_seed
 
 ARCH = "single_gru"
-MODES = {"R1": "legacy", "R2": "residual", "R3": "off"}
 _stop = False
 
 
@@ -51,10 +51,11 @@ def _identity(root):
     return files
 
 
-def _load_data(root, split):
-    with np.load(root / "data" / f"{split}.npz", allow_pickle=False) as data:
+def _load_data(root, split, refresh=None):
+    with np.load(refresh or root / "data" / f"{split}.npz", allow_pickle=False) as data:
         result = {key: data[key] for key in ("input", "speech", "noise")}
-    result["meta"] = json.loads((root / "data" / f"{split}_meta.json").read_text(encoding="utf8"))
+        result["meta"] = json.loads(str(data["metadata"]) if refresh else
+                                    (root / "data" / f"{split}_meta.json").read_text(encoding="utf8"))
     x = result["input"]
     if x.ndim != 2 or not len(x) or len(result["meta"]) != len(x):
         raise ValueError(f"invalid {split} data shape or metadata")
@@ -90,22 +91,31 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
     global _stop
     _stop = False
     root = Path(root).resolve()
-    if arm not in MODES or epochs < 1 or threads < 1 or steps < 0:
+    spec = study(root)
+    if spec.get("seed", seed) != seed:
+        raise ValueError("Wrong study seed")
+    width = 20 if arm == "ch20" else 14
+    mode = MODES.get(arm, spec["mode"])
+    if arm not in arms(root) or epochs < 1 or threads < 1 or steps < 0:
         raise ValueError("invalid arm, epochs, threads or steps")
     if deadline is not None and time.time() >= deadline:
         print("Deadline reached before epoch")
         return 42
     torch.set_num_threads(threads)
     identity = _identity(root)
+    if (root / "data/experiment.json").exists():
+        identity["data/experiment.json"] = _hash_file(root / "data/experiment.json")
+    frozen = {}
     if (root / "frozen.json").exists():
         frozen = json.loads((root / "frozen.json").read_text(encoding="utf-8"))
         expected = frozen["provenance"]["files"]
         for name, actual in identity.items():
             if expected.get(Path(name).as_posix()) != actual:
                 raise ValueError(f"Frozen input changed: {name}")
+        identity["frozen.json"] = _hash_file(root / "frozen.json")
     config = dict(arm=arm, seed=seed, epochs=epochs, threads=threads, steps=steps,
-                  architecture=ARCH, base_ch=14, batch=16, lr=0.0015,
-                  min_lr=0.0001, weight_decay=0.0001, mode=MODES[arm],
+                  architecture=ARCH, base_ch=width, batch=16, lr=0.0015,
+                  min_lr=0.0001, weight_decay=0.0001, mode=mode,
                   torch_version=str(torch.__version__), numpy_version=str(np.__version__),
                   files=identity)
     folder = root / f"{arm}_s{seed}"
@@ -117,7 +127,12 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    model = build_model(ARCH, base_ch=14)
+    model = build_model(ARCH, base_ch=width)
+    if arm == "exp11c" and not paths:
+        initial = root / "initial.pt"
+        if _hash_file(initial) != frozen["exp11c_sha256"]:
+            raise ValueError("Wrong initial checkpoint")
+        model.load_state_dict(torch.load(initial, weights_only=True, map_location="cpu")["state_dict"])
     optimizer = torch.optim.AdamW(model.parameters(), lr=config["lr"], weight_decay=config["weight_decay"])
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=config["min_lr"])
     generator = torch.Generator().manual_seed(seed + 10000)
@@ -137,7 +152,12 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
     if epoch > epochs:
         print(f"{arm} seed {seed} already complete")
         return 0
-    data = _load_data(root, "train")
+    refresh = None
+    if arm == "refresh" and epoch > 1:
+        refresh = root / "refresh" / f"{epoch}.npz"
+        if _hash_file(refresh) != frozen["mixtures"][str(epoch)]:
+            raise ValueError("Wrong epoch train mixtures")
+    data = _load_data(root, "train", refresh)
     val = _load_data(root, "val")
     _validate_panel(root, val)
     indexed = TensorDataset(torch.arange(len(data["input"])), *(torch.from_numpy(data[k]) for k in ("input", "speech", "noise")))
@@ -159,7 +179,7 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
             out = forward_model(model, ARCH, xb)
             loss, _ = compute_noise_loss(out["wav_n"], nb, sb, out["cplx_n"], out.get("log_mag_n"),
                                          w_garb_abs=0.55, w_sp_abs=2.5, w_sp_corr=3.0,
-                                         sp_bin_mode=MODES[arm])
+                                         sp_bin_mode=mode)
             if not torch.isfinite(loss):
                 raise ValueError("nonfinite training loss")
             loss.backward()
@@ -174,11 +194,13 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
         scheduler.step()
         from .laptop_eval import evaluate
         csv_path = folder / f"epoch_{epoch:03d}.csv"
-        evaluate(model, ARCH, val, csv_path)
+        evaluated = evaluate(model, ARCH, val, csv_path)
         if _stop or (deadline is not None and time.time() >= deadline):
             print("Epoch interrupted after evaluation")
             return 42
         result = dict(epoch=epoch, arm=arm, seed=seed, batches=len(losses),
+                      train_seed=mixture_seed(epoch) if refresh else 1301, base_ch=width,
+                      inference_sec_per_min=evaluated.attrs["inference_sec_per_min"], mode=mode, parameters=sum(p.numel() for p in model.parameters()),
                       batch_signature=order.hexdigest(), mean_loss=float(np.mean(losses)),
                       learning_rate=lr_used, elapsed_seconds=time.monotonic() - start)
         _atomic_json(folder / f"epoch_{epoch:03d}.json", result)
@@ -198,7 +220,7 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", required=True)
-    p.add_argument("--arm", choices=list(MODES), required=True)
+    p.add_argument("--arm", choices=sum(GROUPS.values(), ()), required=True)
     p.add_argument("--seed", type=int, default=45)
     p.add_argument("--epochs", type=int, default=24)
     p.add_argument("--threads", type=int, default=6)

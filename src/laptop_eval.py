@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import os
+import time
+import json
 import tempfile
 from pathlib import Path
 
@@ -45,7 +47,9 @@ def evaluate(model, arch, data, output_path):
     manifest = pd.read_csv(root / "data" / "panel.csv", float_precision="round_trip")
     panel = validation_panel(data)
     validate_panel(manifest, panel)
+    start = time.perf_counter()
     pred = predict_array(model, arch, data["input"], batch_size=8)
+    seconds = time.perf_counter() - start
     if pred.shape != data["input"].shape or not np.isfinite(pred).all():
         raise ValueError("invalid predictions")
     df = evaluate_predictions_df(pred, data["speech"], data["noise"], data["meta"],
@@ -57,18 +61,21 @@ def evaluate(model, arch, data, output_path):
     attach_panel(df, panel, manifest)
     epoch_means(df)
     _atomic_csv(df, path)
+    df.attrs["inference_sec_per_min"] = seconds * 60 * 16000 / data["input"].size
     return df
 
 
 def summarize(root, seed):
     """Report only epochs completed by every arm, with diagnostics for partial epochs."""
+    from .p19_train import arms
+    branches = arms(root)
     root = Path(root)
     panel = pd.read_csv(root / "data" / "panel.csv", float_precision="round_trip")
     base = pd.read_csv(root / "baseline.csv", float_precision="round_trip")
     validate_panel(panel, base)
     reference = epoch_means(base)
     complete = {}
-    for arm in ARMS:
+    for arm in branches:
         folder = root / f"{arm}_s{seed}"
         epochs = set()
         for checkpoint in folder.glob("epoch_*.pt"):
@@ -79,11 +86,11 @@ def summarize(root, seed):
                 if checkpoint.stem == stem and (folder / f"{stem}.csv").is_file() and (folder / f"{stem}.json").is_file():
                     epochs.add(epoch)
         complete[arm] = epochs
-    paired = set.intersection(*(complete[arm] for arm in ARMS))
-    union = set.union(*(complete[arm] for arm in ARMS))
+    paired = set.intersection(*(complete[arm] for arm in branches))
+    union = set.union(*(complete[arm] for arm in branches))
     rows = []
     for epoch in sorted(paired):
-        for arm in ARMS:
+        for arm in branches:
             path = root / f"{arm}_s{seed}" / f"epoch_{epoch:03d}.csv"
             frame = pd.read_csv(path, float_precision="round_trip")
             validate_panel(panel, frame)
@@ -93,6 +100,12 @@ def summarize(root, seed):
                        reason=reason, clean_gap=current["clean_gap"],
                        clean_rms=current["clean_rms"],
                        clean_gap_drop=reference["clean_gap"] - current["clean_gap"])
+            record = path.with_suffix(".json")
+            if record.exists():
+                timing = json.loads(record.read_text())
+                for key in ("inference_sec_per_min", "parameters", "base_ch", "train_seed", "mode"):
+                    if key in timing:
+                        row[key] = timing[key]
             for kind in KINDS:
                 for key, value in current[kind].items():
                     row[f"{kind}_{key}"] = value
@@ -107,7 +120,7 @@ def summarize(root, seed):
     _atomic_csv(frame, root / "summary.csv")
     print(f"Matched epochs: {sorted(paired)}")
     for epoch in sorted(union - paired):
-        missing = [arm for arm in ARMS if epoch not in complete[arm]]
+        missing = [arm for arm in branches if epoch not in complete[arm]]
         print(f"Incomplete epoch {epoch}: waiting for {', '.join(missing)}")
     return frame
 

@@ -59,6 +59,8 @@ class TestModel(unittest.TestCase):
         base = torch.randn(4, 32000)
         out = m(x, base)
         self.assertTrue(torch.isfinite(out["wav_n"]).all())
+        torch.testing.assert_close(out["layer1"] + out["corr2"], out["wav_n"])
+        self.assertEqual(float(aux_loss(out, base, torch.zeros_like(base)).detach()), 0.)
         self.assertEqual(out["cplx_n"].shape[1], 2)
         self.assertEqual(out["cplx_n"].shape[2], 256)
         # zero-init corrections: output equals the frozen base
@@ -74,9 +76,9 @@ class TestModel(unittest.TestCase):
         with torch.no_grad():
             c1 = m.corr1(x)["corr"]
             c2 = m.corr2(x)["corr"]
-        out = dict(corr1=l1, corr2=l2)
+        out = dict(layer1=l1, corr2=l2)
         self.assertLessEqual(float(aux_loss(out, l1, l2)), 1e-7)
-        self.assertGreater(float(aux_loss(dict(corr1=c1, corr2=c2), l1, l2)), 0.0)
+        self.assertGreater(float(aux_loss(dict(layer1=c1, corr2=c2), l1, l2)), 0.0)
 
 
 if __name__ == "__main__":

@@ -108,6 +108,8 @@ def run_worker(command, log):
 def run_queue(root, hours=24, threads=6, epochs=24, seed=45, steps=0):
     if hours <= 0 or threads < 1 or epochs < 1 or steps < 0:
         raise ValueError("hours, threads and epochs must be positive, steps nonnegative")
+    from .p19_train import arms
+    branches = arms(root)
     root = Path(root).resolve()
     if not (root / "data").is_dir():
         raise ValueError(f"missing prepared data directory: {root / 'data'}")
@@ -137,7 +139,7 @@ def run_queue(root, hours=24, threads=6, epochs=24, seed=45, steps=0):
 
             summarized = 0
             while True:
-                counts = {arm: completed_epochs(root / f"{arm}_s{seed}", epochs) for arm in ARMS}
+                counts = {arm: completed_epochs(root / f"{arm}_s{seed}", epochs) for arm in branches}
                 try:
                     validate_pairing(root, seed, counts)
                     if min(counts.values()) > summarized and (root / "frozen.json").exists():
@@ -160,7 +162,7 @@ def run_queue(root, hours=24, threads=6, epochs=24, seed=45, steps=0):
                     report("error", counts, "source code changed")
                     raise ValueError("source code changed during experiment")
                 # Complete the earliest epoch across all arms before advancing.
-                arm = min(ARMS, key=lambda a: (counts[a], ARMS.index(a)))
+                arm = min(branches, key=lambda a: (counts[a], branches.index(a)))
                 before = counts[arm]
                 command = [sys.executable, "-u", "-m", "src.laptop_train", "--root", str(root),
                            "--arm", arm, "--seed", str(seed), "--epochs", str(epochs),

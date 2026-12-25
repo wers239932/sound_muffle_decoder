@@ -37,6 +37,8 @@ SEED = 1804
 
 # (label, experimental, control) — pilot pairs and the frozen pair
 PAIRS = [
+    ("T03_v2", "t03_v2_experimental", "t03_v2_control"),
+    ("R06_v2", "r06_v2_aux_layers", "r06_v2_control"),
     ("T03", "t03_experimental", "t03_control"),
     ("T02", "t02_residual", "t02_control"),
     ("T01", "t01_experimental", "t01_control"),
@@ -73,7 +75,7 @@ def load_thresholds() -> dict:
         if "system" in df.columns and "thr" in df.columns:
             for _, r in df.iterrows():
                 name = str(r["system"])
-                if name.startswith("w_"):
+                if name.startswith(("w_", "t03_v2_", "r06_v2_")):
                     digest = r.get("checkpoint_sha256")
                     if not isinstance(digest, str) or len(digest) != 64:
                         continue

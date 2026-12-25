@@ -388,7 +388,11 @@ def train_w_branch(
                     params, GRAD_CLIP, error_if_nonfinite=True
                 )
                 step_norms.append(float(gn))
+                head = [p for n, p in model.named_parameters() if "head_mag" in n]
+                before = [p.detach().clone() for p in head]
                 opt.step()
+                head_delta = sum(float((p.detach()-old).square().sum())
+                                 for p, old in zip(head, before)) ** 0.5
                 loss_val = float(total.detach())
                 if not np.isfinite(loss_val):
                     raise ValueError(f"{tag}: non-finite loss at epoch {epoch}")
@@ -399,7 +403,7 @@ def train_w_branch(
                         loss=loss_val,
                         prot=float(prot.detach()),
                         rest=float(rest.detach()),
-                        conflict=conflict,
+                        conflict=conflict, head_mag_update=head_delta,
                         dot=dot_v,
                         prot_norm2=nprot2_v,
                         grad_norm=float(gn),

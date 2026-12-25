@@ -15,11 +15,11 @@ Unambiguous layer split over all mixed families (absent layers are zero):
 Paired branches (same init, same batch order, seed 48, 3 epochs, 78
 batches of 8 — every mixed-train clip exactly once per epoch):
 - control: learns only by the sum loss;
-- experimental: + auxiliary L1 of each correction against its known layer,
+- experimental: + auxiliary L1 of base + corr1 and corr2 against their targets,
   weight calibrated to 5% of the base loss on the first 10 fixed batches.
 
 Checks whether one layer improved at the other's expense: per-family
-median L1 of each correction against its layer on mixed val, plus the
+median L1 of each reconstructed layer against its layer on mixed val, plus the
 standard normal/mixed/events evaluation.
 
 Commands:
@@ -29,6 +29,7 @@ Commands:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -53,7 +54,7 @@ from .p18_events import (
 )
 
 RUNS = ROOT / "runs" / "specsub_soft"
-R06_DIR = RUNS / "p18_r06_s48"
+R06_DIR = RUNS / "p18_r06_v2_s48"
 METRICS = ROOT / "results" / "metrics"
 SEED = 48
 EPOCHS = 3
@@ -95,6 +96,7 @@ class TwoCorrectors(torch.nn.Module):
         )[:, :256, :]
         return dict(
             wav_n=wav_n,
+            layer1=base + c1,
             corr1=c1,
             corr2=c2,
             cplx_n=torch.stack([spec.real, spec.imag], dim=1),
@@ -133,7 +135,7 @@ def base_loss(out, n, s):
 
 
 def aux_loss(out, l1, l2):
-    return (out["corr1"] - l1).abs().mean() + (out["corr2"] - l2).abs().mean()
+    return (out["layer1"] - l1).abs().mean() + (out["corr2"] - l2).abs().mean()
 
 
 def batches(rng, n: int):
@@ -298,16 +300,19 @@ def exp11c_base_fn():
     return base
 
 
-def eval_events(name: str, fn) -> dict:
+def eval_events(name: str, fn, digest: str) -> dict:
     tr_data, tr_meta = load_events("train")
-    outs = system_cache("train", name, tr_data, keys=("extra",), fn=fn)
+    outs = system_cache("train", name, tr_data, keys=("extra",), fn=fn, cache_id=digest)
     per_clip = collect_negative_peaks(
         outs["extra"], tr_meta["extra_negatives"], tr_data["events"]
     )
     minutes = len(tr_meta["extra_negatives"]) * LENGTH / SR / 60.0
     thr, train_fp = calibrate_threshold(per_clip, minutes)
-    summary, _pp, _diag, _neg = evaluate_system("val", name, thr, fn=fn)
+    summary, _pp, _diag, _neg = evaluate_system("val", name, thr, fn=fn, cache_id=digest)
     summary["train_fp_min"] = train_fp
+    summary["checkpoint_sha256"] = digest
+    _pp.merge(_diag, on="pair", validate="one_to_one").to_csv(
+        METRICS / f"p18_{name}_pairs.csv", index=False)
     return summary
 
 
@@ -322,9 +327,11 @@ def cmd_run():
         raise ValueError("layer split does not sum to noise")
 
     for tag, with_aux in (("control", False), ("aux_layers", True)):
-        if list((R06_DIR / tag).glob("epoch_*.pt")):
+        if (R06_DIR / tag / f"epoch_{EPOCHS}.pt").exists():
             print(f"{tag}: already trained, skip", flush=True)
             continue
+        if list((R06_DIR / tag).glob("epoch_*.pt")):
+            raise ValueError(f"Partial R06 run: {tag}")
         train_branch(tag, mtr, meta, l1_all, l2_all, with_aux)
 
     base_fn = exp11c_base_fn()
@@ -337,10 +344,13 @@ def cmd_run():
 
     for tag in ("control", "aux_layers"):
         model, epoch = load_branch(tag)
-        name = f"r06_{tag}"
+        name = f"r06_v2_{tag}"
         fn = branch_fn(model, base_fn)
 
-        ev = eval_events(name, fn)
+        from .exp11b_real_pit_and_asr import CKPT_DIR
+        h = hashlib.sha256((CKPT_DIR / "exp11c_real_nonvoice_specsub_soft.pt").read_bytes())
+        h.update((R06_DIR / tag / f"epoch_{epoch}.pt").read_bytes())
+        ev = eval_events(name, fn, h.hexdigest())
         ev.update(system=name, epoch=epoch)
         rows_ev.append(ev)
         print(
@@ -386,15 +396,14 @@ def cmd_run():
                     else None,
                 )
             )
-        # corrections vs their layers (does one layer win at the other's
-        # expense?) - evaluated on the sum-output branches' corrections
+        # Use the same layer decomposition as auxiliary supervision.
         with torch.no_grad():
             c1s, c2s = [], []
             for s0 in range(0, len(mv["input"]), 8):
                 x = torch.from_numpy(np.ascontiguousarray(mv["input"][s0 : s0 + 8]))
                 b = torch.from_numpy(np.ascontiguousarray(mv["base"][s0 : s0 + 8]))
                 out = model(x, b)
-                c1s.append(out["corr1"].numpy())
+                c1s.append(out["layer1"].numpy())
                 c2s.append(out["corr2"].numpy())
             c1 = np.concatenate(c1s)
             c2 = np.concatenate(c2s)
@@ -414,12 +423,12 @@ def cmd_run():
             )
         print(f"{name}: mixed/normal eval done", flush=True)
 
-    pd.DataFrame(rows_ev).round(4).to_csv(
-        METRICS / "p18_r06_events_summary.csv", index=False
+    pd.DataFrame(rows_ev).to_csv(
+        METRICS / "p18_r06_v2_events_summary.csv", index=False
     )
-    pd.DataFrame(rows_nv).to_csv(METRICS / "p18_r06_normal_summary.csv", index=False)
-    pd.DataFrame(rows_mx).to_csv(METRICS / "p18_r06_mixed_summary.csv", index=False)
-    pd.DataFrame(rows_layer).to_csv(METRICS / "p18_r06_layer_errors.csv", index=False)
+    pd.DataFrame(rows_nv).to_csv(METRICS / "p18_r06_v2_normal_summary.csv", index=False)
+    pd.DataFrame(rows_mx).to_csv(METRICS / "p18_r06_v2_mixed_summary.csv", index=False)
+    pd.DataFrame(rows_layer).to_csv(METRICS / "p18_r06_v2_layer_errors.csv", index=False)
     lay = pd.DataFrame(rows_layer)
     summ = lay.groupby("system")[["l1_err", "l2_err"]].median()
     print(summ.round(5).to_string(), flush=True)

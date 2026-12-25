@@ -73,7 +73,7 @@ CAL_BATCHES = 10
 GRAD_CLIP = 2.0
 MIN_LOCAL_BG_RMS = 1e-5
 
-T03_DIR = RUNS / "p18_t03_s48"
+T03_DIR = RUNS / "p19_t03_v2_s48"
 PAIRS_NPZ = T03_DIR / "pairs_s48.npz"
 METRICS = ROOT / "results" / "metrics"
 
@@ -108,8 +108,29 @@ def sha256_file(path: Path) -> str:
 # ------------------------------------------------------------------ pair data
 
 
+def pair_slot(pi):
+    """Three active slots and one control. Rotate omissions within each background."""
+    batch, slot = divmod(pi, PAIRS_PER_BATCH)
+    combo = (batch // 2 + 2 * (batch % 2) + slot) % 4
+    return slot == 3, POSITIONS[combo % 2], LEVELS[combo // 2]
+
+
+def check_slots(data):
+    counts = {}
+    for i, (ctrl, pos, lvl) in enumerate(zip(data["control"], data["pos"], data["level"], strict=True)):
+        expected, location, level = pair_slot(i)
+        if ctrl != expected or (not ctrl and (pos != location or lvl != level)):
+            raise ValueError(f"Invalid T03 pair {i}")
+        if not ctrl:
+            key = f"{pos}/{lvl}"
+            counts[key] = counts.get(key, 0) + 1
+    if len(counts) != 4 or max(counts.values()) - min(counts.values()) > 1:
+        raise ValueError(f"Unbalanced T03: {counts}")
+    return counts
+
+
 def generate_pairs(seed: int = PAIR_SEED):
-    """1800 fresh train-only pairs (5 epochs x 360) + per-batch control pairs.
+    """1800 train-only pairs including one control per batch.
     Event templates reuse the p18_events TRAIN cache (train files only); the
     speech/background scenes are drawn fresh with the dedicated seed."""
     rng = np.random.default_rng(seed)
@@ -136,14 +157,13 @@ def generate_pairs(seed: int = PAIR_SEED):
     pos_arr = np.zeros(n_pairs, np.int64)
     k_arr = np.zeros(n_pairs, np.float32)
     ctrl_arr = np.zeros(n_pairs, bool)
+    levels = np.zeros(n_pairs, np.float32)
     reasons = []
 
     for pi in range(n_pairs):
-        control = pi % PAIRS_PER_BATCH == PAIRS_PER_BATCH - 1
-        # decouple position and level: over 4 consecutive pairs all four
-        # combos appear (A-12, B-12, A-20, B-20); the 4th is the control
-        pos = POSITIONS[pi % len(POSITIONS)]
-        lvl = LEVELS[(pi // 2) % len(LEVELS)]
+        control, pos, lvl = pair_slot(pi)
+        if not control:
+            levels[pi] = lvl
         for _attempt in range(30):
             si = int(spk_cycle.take())
             s_raw = np.asarray(speech[si], dtype=np.float32)
@@ -216,11 +236,11 @@ def generate_pairs(seed: int = PAIR_SEED):
         ref_e=ref_e,
         pos=pos_arr,
         k=k_arr,
-        control=ctrl_arr,
+        control=ctrl_arr, level=levels,
     )
     meta = dict(
         seed=seed,
-        n_pairs=n_pairs,
+        n_pairs=n_pairs, histogram=check_slots(data),
         reasons=reasons,
         event_sources=ev_meta["src_files"],
         d1_ckpt=str(D1_CKPT),
@@ -495,12 +515,21 @@ def val_table(folder: Path, epoch: int):
 def cmd_t03():
     torch.set_num_threads(min(6, torch.get_num_threads()))
     data, meta = load_or_build_pairs()
+    if (check_slots(data) != meta["histogram"] or meta["d1_sha256"] != sha256_file(D1_CKPT)
+            or len(data["control"]) != EPOCHS * STEPS * PAIRS_PER_BATCH):
+        raise ValueError("Inconsistent T03 v2 input")
+    print("Active T03 cells", meta["histogram"])
     print(
         f"pairs: {meta['n_pairs']} ({int(data['control'].sum())} controls), "
         f"{len(meta['reasons'])} redraw reasons",
         flush=True,
     )
     for tag, exp in (("control", False), ("experimental", True)):
+        folder = T03_DIR / tag
+        if (folder / f"epoch_{EPOCHS}.pt").exists() or (folder / "STOPPED_VIOLATIONS.txt").exists():
+            continue
+        if list(folder.glob("epoch_*.pt")):
+            raise ValueError(f"Partial T03 run: {folder}")
         train_branch(tag, data, meta, exp)
     print("T03 training complete", flush=True)
 
@@ -532,24 +561,28 @@ def cmd_t03_eval():
         def fn(y, _m=model, _a=ck["arch"]):
             return predict_array(_m, _a, y, batch_size=8)
 
-        name = f"t03_{tag}"
-        outs = system_cache("train", name, tr_data, keys=("extra",), fn=fn)
+        name = f"t03_v2_{tag}"
+        digest = sha256_file(T03_DIR / tag / f"epoch_{epoch}.pt")
+        outs = system_cache("train", name, tr_data, keys=("extra",), fn=fn, cache_id=digest)
         per_clip = collect_negative_peaks(
             outs["extra"], tr_meta["extra_negatives"], tr_data["events"]
         )
         minutes = len(tr_meta["extra_negatives"]) * LENGTH / SR / 60.0
         thr, train_fp = calibrate_threshold(per_clip, minutes)
-        summary, per_pair, diag, neg = evaluate_system("val", name, thr, fn=fn)
+        summary, per_pair, diag, neg = evaluate_system("val", name, thr, fn=fn, cache_id=digest)
         summary["train_fp_min"] = train_fp
         summary["epoch"] = epoch
+        summary["checkpoint_sha256"] = digest
+        per_pair.merge(diag, on="pair", validate="one_to_one").to_csv(
+            METRICS / f"p18_{name}_pairs.csv", index=False)
         rows.append(summary)
         print(
             f"{name}@{epoch}: thr {thr:.4f}, val FP/min {summary['val_fp_min']:.3f}, "
             f"recall -12 {summary['recall_m12']:.1f}% -20 {summary['recall_m20']:.1f}%",
             flush=True,
         )
-    out = METRICS / "p18_t03_events_summary.csv"
-    pd.DataFrame(rows).round(4).to_csv(out, index=False)
+    out = METRICS / "p18_t03_v2_events_summary.csv"
+    pd.DataFrame(rows).to_csv(out, index=False)
     print(f"saved {out}", flush=True)
 
 

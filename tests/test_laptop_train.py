@@ -29,7 +29,9 @@ def fake_loss(pred, noise, speech, cplx, logmag, **kwargs):
 
 
 def fake_evaluate(model, arch, data, output_path):
+    from types import SimpleNamespace
     Path(output_path).write_text("test\n1\n")
+    return SimpleNamespace(attrs={"inference_sec_per_min": 1.0})
 
 
 class WorkerTest(unittest.TestCase):
@@ -50,6 +52,38 @@ class WorkerTest(unittest.TestCase):
 
     def run_epoch(self, arm, **kw):
         return worker.run(self.root, arm, seed=45, epochs=3, threads=1, steps=0, **kw)
+
+    def freeze_study(self, job, **extra):
+        (self.root / "data/experiment.json").write_text(json.dumps(dict(job=job, seed=45, mode="off")))
+        files = {Path(k).as_posix():v for k,v in worker._identity(self.root).items()}
+        files["data/experiment.json"] = worker._hash_file(self.root / "data/experiment.json")
+        (self.root / "frozen.json").write_text(json.dumps(dict(provenance=dict(files=files), **extra)))
+
+    def test_init_and_resume(self):
+        p = self.root / "initial.pt"
+        torch.save(dict(state_dict=dict(gain=torch.tensor(9.))), p)
+        self.freeze_study("init", exp11c_sha256=worker._hash_file(p))
+        for arm in ("scratch", "exp11c"):
+            self.assertEqual(self.run_epoch(arm), 0)
+        ck = torch.load(self.root / "exp11c_s45/epoch_001.pt", weights_only=True)
+        self.assertGreater(ck["model"]["gain"].item(), 8.)
+        self.assertEqual(ck["config"]["mode"], "off")
+        self.assertEqual(self.run_epoch("exp11c"), 0)
+
+    def test_refresh_only_after_first_epoch(self):
+        p = self.root / "refresh/2.npz"
+        p.parent.mkdir()
+        x = np.ones((19,32), np.float32)
+        np.savez(p, input=x, speech=x, noise=x, metadata=json.dumps([{}]*19))
+        self.freeze_study("mixtures", mixtures={"2":worker._hash_file(p)})
+        for arm in ("fixed", "refresh"):
+            for epoch in (1,2):
+                self.assertEqual(self.run_epoch(arm), 0)
+        for epoch in (1,2):
+            a,b = [json.loads((self.root/f"{arm}_s45/epoch_{epoch:03d}.json").read_text())
+                   for arm in ("fixed", "refresh")]
+            self.assertEqual(a["batch_signature"], b["batch_signature"])
+            self.assertEqual(a["train_seed"] == b["train_seed"], epoch == 1)
 
     def test_paired_order_resume_and_identity_guard(self):
         self.assertEqual(self.run_epoch("R1"), 0)
