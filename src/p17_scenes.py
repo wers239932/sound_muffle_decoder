@@ -47,6 +47,7 @@ from .exp11b_real_pit_and_asr import CKPT_DIR, ROOT
 from .exp9_two_stage_bgvoice import load_phase9_ckpt, predict_array
 from .metrics_extra import clean_window_stats, decomp_np
 from .noise_only import GROUPS
+from .p18_event_support import support_rms, support_unit
 
 SR = 16000
 LENGTH = 32000
@@ -130,13 +131,15 @@ def unit_active(x: np.ndarray) -> np.ndarray:
     """Normalise to unit scale-invariant active RMS (relative VAD threshold),
     so source level ratios hold exactly at any measurement scale."""
     r = active_rms_rel(x)
-    if r < 1e-6:
+    if r < 1e-6 or not np.any(x):
         raise ValueError("silent source track")
     return (x / r).astype(np.float32)
 
 
-def transient_track(pool: Cycler, rng, used_files: set) -> tuple[np.ndarray, list]:
+def transient_track(pool: Cycler, rng, used_files: set, *, event_level="legacy"):
     """1-2 short events from distinct files, placed at non-overlapping spots."""
+    if event_level not in ("legacy", "support"):
+        raise ValueError(event_level)
     n_ev = int(rng.integers(1, 3))
     track = np.zeros(LENGTH, dtype=np.float32)
     events = []
@@ -153,7 +156,7 @@ def transient_track(pool: Cycler, rng, used_files: set) -> tuple[np.ndarray, lis
         z = read_audio_16k(str(m["path"]))
         L = int(rng.integers(800, 6401))
         ev = peak_crop(z, L, rng)
-        if rms(ev) < 1e-6:
+        if rms(ev, eps=0.0) <= 1e-6:
             raise ValueError(f"empty event: {m['path']}")
         for _attempt in range(50):
             a = int(rng.integers(0, LENGTH - L + 1))
@@ -167,10 +170,12 @@ def transient_track(pool: Cycler, rng, used_files: set) -> tuple[np.ndarray, lis
         events.append([a, a + L])
     if not events:
         raise ValueError("no events placed")
-    return unit_active(track), events, files
+    return (support_unit(track, events) if event_level == "support" else unit_active(track)), events, files
 
 
-def build_split(split: str, denoiser: str):
+def build_split(split: str, denoiser: str, *, event_level="legacy"):
+    if event_level not in ("legacy", "support"):
+        raise ValueError(event_level)
     rng = np.random.default_rng(SPLIT_SEEDS[split])
     n_scene, n_clean = SPLIT_SIZES[split]
     speech, sp_meta, sp_idx = speech_pool(split)
@@ -204,7 +209,7 @@ def build_split(split: str, denoiser: str):
             # src2
             ev2, bg2_idx, bg2_spk = [], -1, ""
             if src2_g == "transient":
-                t2, ev2, f2 = transient_track(pools["transient"], rng, used_files)
+                t2, ev2, f2 = transient_track(pools["transient"], rng, used_files, event_level=event_level)
                 used_files.update(f2)
             elif src2_g == "varying":
                 m2 = pools["varying"].take()
@@ -369,9 +374,11 @@ def active_rms_rel(x: np.ndarray) -> float:
     return float(np.sqrt(np.mean(sel**2))) if len(sel) else rms(x)
 
 
-def verify_split(split: str, data: dict, rows: list[dict]) -> dict:
+def verify_split(split: str, data: dict, rows: list[dict], *, event_level="legacy") -> dict:
     """Check actual levels, non-empty events, duplicates, split disjointness."""
-    rep = dict(split=split, n=len(rows))
+    if event_level not in ("legacy", "support"):
+        raise ValueError(event_level)
+    rep = dict(split=split, n=len(rows), event_level=event_level)
     snr_dev, lvl2_dev, bad_events, min_ev_rms = [], [], 0, 1e9
     for r, i in zip(rows, range(len(rows))):
         if r["group"] == "clean":
@@ -380,6 +387,10 @@ def verify_split(split: str, data: dict, rows: list[dict]) -> dict:
         snr_meas = 20.0 * np.log10(active_rms(s) / max(rms(bg), 1e-12))
         snr_dev.append(abs(snr_meas - r["snr_db"]))
         a1, a2 = active_rms_rel(data["src1"][i]), active_rms_rel(data["src2"][i])
+        if event_level == "support" and r["src2_group"] == "transient":
+            a2 = support_rms(data["src2"][i], json.loads(r["events"]))
+            if not a2 > 0:
+                raise ValueError("silent labelled event")
         if a1 > 1e-9 and a2 > 1e-9:
             lvl2_dev.append(abs(20.0 * np.log10(a2 / a1) - r["lvl2_db"]))
         if r["src2_group"] == "transient" or r["src3_group"] == "transient":
@@ -443,12 +454,13 @@ def build_all(denoiser: str):
     (CACHE / "build_report.json").write_text(json.dumps(reports, indent=2))
 
 
-def load_split(split: str):
-    z = np.load(CACHE / f"{split}.npz")
+def load_split(split: str, *, include_base=True):
+    keys = ("input", "speech", "noise", "src1", "src2", "src3")
+    if include_base:
+        keys += ("base",)
     rows = json.loads((CACHE / f"{split}_meta.json").read_text())
-    return {
-        k: z[k] for k in ("input", "speech", "noise", "src1", "src2", "src3", "base")
-    }, rows
+    with np.load(CACHE / f"{split}.npz", allow_pickle=False) as z:
+        return {k: z[k] for k in keys}, rows
 
 
 # ---------------------------------------------------------------- evaluation

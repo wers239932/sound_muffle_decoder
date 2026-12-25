@@ -39,6 +39,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 
@@ -140,6 +141,10 @@ def load_set(name: str):
 
 def expert_cache(name: str, ex: Experts) -> dict:
     """Expert outputs on a fixed set, cached by weights + input hash."""
+    strict_root = os.environ.get("SMD_P18_STRICT_CACHE")
+    if strict_root:
+        from .p18_strict_cache import expert_set
+        return expert_set(name, ex, Path(strict_root))
     GCACHE.mkdir(parents=True, exist_ok=True)
     data, meta = load_set(name)
     ih = hashlib.sha256(np.ascontiguousarray(data["input"]).tobytes()).hexdigest()[:16]
@@ -193,6 +198,8 @@ def cmd_verify():
     dev = float(np.max(np.abs(c3_shared - c3_fresh)))
     print(f"c3 shared-base vs fresh-base: max|diff| = {dev:.3e}")
     assert dev < 1e-6, dev
+    np.testing.assert_allclose(c3_fresh, va["c3"][:8], rtol=0, atol=1e-6)
+    np.testing.assert_allclose(ex.env_out(x), va["env42"][:8], rtol=0, atol=1e-6)
     # 3) zero-init gate == mean of the three experts
     torch.manual_seed(0)
     gate = GateNet()
@@ -513,10 +520,27 @@ def _previous_violations(folder, ck):
     return count
 
 
+def _bind_strict_data(config, ck, sets, resume):
+    keys = {name: data.get("cache_key") for name, data in sets.items()}
+    if not any(v is not None for v in keys.values()):
+        keys = None  # legitimate old run in non-strict mode
+    elif not all(isinstance(v, str) and len(v) == 64 for v in keys.values()):
+        raise ValueError("Incomplete strict cache identities")
+    if resume and (config.get("strict_cache_keys") != keys or
+                   (ck is not None and ck.get("strict_cache_keys") != keys)):
+        raise ValueError("Training inputs, experts or strict-cache settings differ; start a new run")
+    if keys is not None:
+        config["strict_cache_keys"] = keys
+    return keys
+
+
 def cmd_train(
     variant: str, seed: int, epochs: int, deadline: float | None, resume: bool,
     legacy_env_loss: bool = False,
+    panel_manifest=None,
 ):
+    if panel_manifest and not os.environ.get("SMD_P18_STRICT_CACHE"):
+        raise ValueError("--panel-manifest requires SMD_P18_STRICT_CACHE")
     folder = RUNS / f"p17_gate_{variant}_s{seed}"
     config = dict(variant=variant, seed=seed, legacy_env_loss=legacy_env_loss)
     ck = None
@@ -535,6 +559,7 @@ def cmd_train(
     ntr = expert_cache("normal_train", ex)
     nva = expert_cache("normal_val", ex)
     mtr = expert_cache("mixed_train", ex)
+    strict_keys = _bind_strict_data(config, ck, {"normal_train": ntr, "normal_val": nva, "mixed_train": mtr}, resume)
     freq_avg = variant == "c2"
     gate = GateNet(freq_avg=freq_avg)
     opt = torch.optim.AdamW(gate.parameters(), lr=1e-3, weight_decay=1e-4)
@@ -549,7 +574,19 @@ def cmd_train(
             torch.set_rng_state(ck["rng"])
         w_env = ck["w_env"]
         violations = _previous_violations(folder, ck)
+    if strict_keys:
+        from .p18_panel_guard import attach_panel, validation_panel, validate_panel
+
+        panel = validation_panel(nva)
+        if panel_manifest:
+            validate_panel(pd.read_csv(panel_manifest, float_precision="round_trip"), panel)
     folder.mkdir(parents=True, exist_ok=resume)
+    if strict_keys:
+        manifest_path = folder / "panel.csv"
+        if not resume:
+            panel.to_csv(manifest_path, index=False, mode="x")
+        manifest = pd.read_csv(manifest_path, float_precision="round_trip")
+        validate_panel(manifest, panel)
 
     def write_config():
         config.update(epochs=epochs, w_env=w_env, legacy_env_loss=legacy_env_loss)
@@ -572,6 +609,13 @@ def cmd_train(
         compute_stoi=False,
     )
     base_df["kind"] = [m.get("group", m["class"]) for m in meta_va]
+    if strict_keys:
+        _annotate_validation(base_df, meta_va)
+        attach_panel(base_df, panel, manifest)
+        reference = folder / "reference.csv"
+        tmp = reference.with_suffix(".csv.tmp")
+        base_df.to_csv(tmp, index=False)
+        tmp.replace(reference)
     s0 = summarize_metrics_df(base_df, ["kind"], decimals=None)
     g0 = clean_gap_from_df(base_df)
 
@@ -586,6 +630,8 @@ def cmd_train(
             compute_stoi=False,
         )
         gap = _annotate_validation(df, meta_va)
+        if strict_keys:
+            attach_panel(df, validation_panel(nva), manifest)
         tmp = folder / f"val_{tag}.csv.tmp"
         df.to_csv(tmp, index=False)
         tmp.replace(folder / f"val_{tag}.csv")
@@ -703,6 +749,7 @@ def cmd_train(
                 seed=seed,
                 legacy_env_loss=legacy_env_loss,
                 violations_before_val=violations,
+                strict_cache_keys=strict_keys,
             ),
             tmp,
         )
@@ -792,7 +839,10 @@ def main():
     p.add_argument("--d1-ckpt", help="Path to the actual D1 decoder checkpoint to time")
     p.add_argument("--legacy-env-loss", action="store_true", help="Use the historical env loss")
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--panel-manifest", help="Check strict gate training against a frozen validation CSV")
     a = p.parse_args()
+    if a.panel_manifest and (not a.train or a.cache or a.verify or a.c0 or a.cost):
+        p.error("--panel-manifest is only supported with --train")
     if a.cache:
         cmd_cache()
     elif a.verify:
@@ -800,7 +850,7 @@ def main():
     elif a.c0:
         cmd_c0()
     elif a.train:
-        cmd_train(a.variant, a.seed, a.epochs, a.deadline, a.resume, a.legacy_env_loss)
+        cmd_train(a.variant, a.seed, a.epochs, a.deadline, a.resume, a.legacy_env_loss, a.panel_manifest)
     elif a.cost:
         cmd_cost(a.gate_ckpt, a.d1_ckpt)
     else:

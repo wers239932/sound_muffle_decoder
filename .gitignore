@@ -6,6 +6,7 @@
 !/src/*.py
 !/tests/
 !/tests/test_p17_*.py
+!/tests/test_p18_*.py
 !/results/
 !/results/checkpoints/
 !/results/checkpoints/*.pt

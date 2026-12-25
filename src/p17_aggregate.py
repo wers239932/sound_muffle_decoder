@@ -69,12 +69,20 @@ def epoch_means(df: pd.DataFrame) -> dict:
         raise ValueError("missing clean")
     if not np.isfinite(df["rms_db"].to_numpy(dtype=float)).all():
         raise ValueError("non-finite rms_db")
-    if "clean_gap_db" not in df:
-        # Historical gate CSVs have no gap column. Never rewrite run artifacts.
-        df = df.assign(clean_gap_db=clean_gap_from_df(df))
-    gap = df["clean_gap_db"].to_numpy(dtype=float)
-    if not np.isfinite(gap).all() or not (gap == gap[0]).all():
-        raise ValueError("non-finite or inconsistent clean_gap_db")
+    actual_gap = clean_gap_from_df(df)
+    if not np.isfinite(actual_gap):
+        raise ValueError("cannot compute clean_gap_db from rms_db")
+    if "clean_gap_db" in df:
+        gap = df["clean_gap_db"].to_numpy(dtype=float)
+        if not np.isfinite(gap).all() or not (gap == gap[0]).all():
+            raise ValueError("non-finite or inconsistent clean_gap_db")
+        # Writers calculate this repeated field from the same full-precision
+        # per-clip RMS values. Allow only float/CSV arithmetic round-off.
+        if not np.isclose(gap[0], actual_gap, rtol=0.0, atol=1e-9):
+            raise ValueError("stale clean_gap_db disagrees with rms_db")
+    # Even within tolerance, use the recomputed value in every decision.
+    # Historical CSVs without the field remain supported; never rewrite them.
+    df = df.assign(clean_gap_db=actual_gap)
     for kind in KINDS:
         g = df.loc[~clean & (df["kind"] == kind), metrics]
         if g.empty:
@@ -95,7 +103,8 @@ def epoch_means(df: pd.DataFrame) -> dict:
     return means
 
 
-def collect(run: str) -> list[dict]:
+def collect(run: str, panel_manifest=None) -> list[dict]:
+    from .p18_panel_guard import validate_panel
     eps = sorted(
         int(p.stem[4:])
         for p in (RUNS_DIR / run).glob("val_*.csv")
@@ -106,13 +115,23 @@ def collect(run: str) -> list[dict]:
     # Gate epoch zero is the mean of the experts, not frozen exp11c.
     ref = "p17_base" if run.startswith("p17_gate") else run
     try:
-        m0 = epoch_means(load_epoch(ref, 0))
+        local_ref = RUNS_DIR / run / "reference.csv"
+        if run.startswith("p17_gate") and local_ref.is_file():
+            ref_df = pd.read_csv(local_ref, float_precision="round_trip")
+        else:
+            ref_df = load_epoch(ref, 0)
+        if panel_manifest is not None:
+            validate_panel(panel_manifest, ref_df)
+        m0 = epoch_means(ref_df)
     except (ValueError, FileNotFoundError) as error:
         raise ValueError(f"invalid reference {ref}@0: {error}") from error
     rows = []
     for ep in eps:
         try:
-            m1 = epoch_means(load_epoch(run, ep))
+            epoch_df = load_epoch(run, ep)
+            if panel_manifest is not None:
+                validate_panel(panel_manifest, epoch_df)
+            m1 = epoch_means(epoch_df)
         except ValueError as error:
             rows.append(
                 dict(
@@ -173,12 +192,23 @@ def run_status(run: str, rows: list[dict]) -> tuple[str, str]:
     return "failed", "no passing point"
 
 
-def cmd_table(runs: list[str], out: str):
+def cmd_table(runs: list[str], out: str, panel_manifest=None):
+    if panel_manifest is not None and not out:
+        raise ValueError("--panel-manifest requires a new --out path")
+    path = OUT_DIR / out
+    first_path = path.with_name(path.stem + "_first_pass.csv")
+    if panel_manifest is not None:
+        # Both outputs must be new. In particular, never truncate an older
+        # summary merely because its companion table is absent.
+        for dest in (path, first_path):
+            if dest.exists() or dest.is_symlink():
+                raise FileExistsError(f"strict output already exists: {dest}")
+    write_mode = "x" if panel_manifest is not None else "w"
     all_rows, summary = [], []
     statuses = {}
     for run in dict.fromkeys(runs):
         try:
-            rows = collect(run)
+            rows = collect(run, panel_manifest=panel_manifest)
             status, reason = run_status(run, rows)
         except ValueError as error:
             rows, status, reason = [], "invalid", str(error)
@@ -198,8 +228,7 @@ def cmd_table(runs: list[str], out: str):
     else:
         df = pd.DataFrame(all_rows)
         OUT_DIR.mkdir(parents=True, exist_ok=True)
-        path = OUT_DIR / out
-        df.to_csv(path, index=False)
+        df.to_csv(path, index=False, mode=write_mode)
         cols = [
             "run", "epoch", "admissible", "reason", "dual_success",
             "transient_success", "varying_success", "transient_dN", "transient_dSDR",
@@ -208,9 +237,7 @@ def cmd_table(runs: list[str], out: str):
         ]
         print(df.filter(items=cols).round(3).to_string(index=False))
         print(f"\nsaved {path}")
-        pd.DataFrame(summary).to_csv(
-            path.with_name(path.stem + "_first_pass.csv"), index=False
-        )
+        pd.DataFrame(summary).to_csv(first_path, index=False, mode=write_mode)
 
     print("\n=== first admissible dual-success point per run (rule E) ===")
     for item in summary:
@@ -302,12 +329,15 @@ def cmd_mixed_summary():
     print(f"\nsaved {OUT_DIR / 'p17_mixed_summary.csv'}")
 
 
-def paired_deltas(run_a: str, ep_a: int, run_b: str, ep_b: int):
+def paired_deltas(run_a: str, ep_a: int, run_b: str, ep_b: int, panel_manifest=None):
     """Validate one-to-one pairing and give each source file one bootstrap vote."""
     keys = ["kind", "category", "source_file", "fg_index", "snr_db"]
     frames = []
     for run, epoch in ((run_a, ep_a), (run_b, ep_b)):
         df = load_epoch(run, epoch)
+        if panel_manifest is not None:
+            from .p18_panel_guard import validate_panel
+            validate_panel(panel_manifest, df)
         missing = set(keys + ["N%", "SDR"]) - set(df)
         if missing:
             raise ValueError(f"{run}@{epoch}: missing columns {sorted(missing)}")
@@ -329,6 +359,7 @@ def main():
     p.add_argument("--runs", nargs="+", default=[r for r in P17_RUNS])
     p.add_argument("--out")
     p.add_argument("--mixed-summary", action="store_true")
+    p.add_argument("--panel-manifest", help="strict fixed-panel CSV; reject mismatch or missing per-row identities incl. clean")
     p.add_argument(
         "--bootstrap",
         nargs=2,
@@ -336,6 +367,11 @@ def main():
         help="runA:epA runB:epB paired per-file bootstrap on standard val",
     )
     a = p.parse_args()
+    if a.panel_manifest and a.mixed_summary:
+        p.error("--panel-manifest applies only to standard validation")
+    if a.panel_manifest and not a.out:
+        p.error("--panel-manifest requires a new --out path; do not overwrite a prior report")
+    manifest = pd.read_csv(a.panel_manifest, float_precision="round_trip") if a.panel_manifest else None
     if a.mixed_summary:
         cmd_mixed_summary()
         return
@@ -343,7 +379,7 @@ def main():
         try:
             ra, ea = a.bootstrap[0].split(":")
             rb, eb = a.bootstrap[1].split(":")
-            merged = paired_deltas(ra, int(ea), rb, int(eb))
+            merged = paired_deltas(ra, int(ea), rb, int(eb), manifest)
         except (ValueError, FileNotFoundError) as error:
             p.error(str(error))
         comparison = f"{rb}@{eb} vs {ra}@{ea}"
@@ -360,9 +396,13 @@ def main():
                         f"({ci['n_files']} files, {ci['n_categories']} categories)"
                     )
         OUT_DIR.mkdir(parents=True, exist_ok=True)
-        pd.DataFrame(result).to_csv(OUT_DIR / (a.out or "p17_bootstrap.csv"), index=False)
+        pd.DataFrame(result).to_csv(OUT_DIR / (a.out or "p17_bootstrap.csv"), index=False,
+                                    mode="x" if manifest is not None else "w")
         return
-    cmd_table(a.runs, a.out or "p17_decision_table.csv")
+    try:
+        cmd_table(a.runs, a.out or "p17_decision_table.csv", panel_manifest=manifest)
+    except FileExistsError as error:
+        p.error(str(error))
 
 
 if __name__ == "__main__":

@@ -218,7 +218,10 @@ def main():
             "(phase 17 D1: reuse the paired A run's calibration)"
         ),
     )
+    p.add_argument("--panel-manifest", help="Frozen normal validation CSV")
     a = p.parse_args()
+    if a.panel_manifest and (a.legacy_v4 or a.smoke):
+        p.error("--panel-manifest requires standard validation")
     if a.legacy_env_loss and not a.env_loss:
         p.error("--legacy-env-loss requires --env-loss")
     random.seed(a.seed)
@@ -261,13 +264,22 @@ def main():
         print("CPU smoke OK", d, loss)
         return
     folder = ROOT / "runs" / d / a.run
-    folder.mkdir(parents=True, exist_ok=False)
-    (folder / "config.json").write_text(json.dumps(vars(a), indent=2))
+    if folder.exists():
+        raise FileExistsError(folder)
 
     def data(split):
         return _subset(load_v4(split, d), NV_SET) if a.legacy_v4 else build(split, d)
 
     va = data("val")
+    if a.panel_manifest:
+        from .p18_panel_guard import attach_panel, validation_panel, validate_panel
+
+        manifest = pd.read_csv(a.panel_manifest, float_precision="round_trip")
+        validate_panel(manifest, validation_panel(va))
+    folder.mkdir(parents=True, exist_ok=False)
+    (folder / "config.json").write_text(json.dumps(vars(a), indent=2))
+    if a.panel_manifest:
+        manifest.to_csv(folder / "panel.csv", index=False, mode="x")
     demos = {}
     if a.demo_ref and not a.legacy_v4:
         ref = pd.read_csv(ROOT / "runs" / d / a.demo_ref / "val_0.csv")
@@ -289,6 +301,8 @@ def main():
         for key in ("category", "source_file", "fg_index", "speaker"):
             df[key] = [m.get(key) for m in va["meta"]]
         df["clean_gap_db"] = clean_gap_from_df(df)
+        if a.panel_manifest:
+            attach_panel(df, validation_panel(va), manifest)
         df.to_csv(folder / f"val_{tag}.csv", index=False)
         summary = summarize_metrics_df(df, ["kind"], decimals=None)
         print(tag, "clean gap", clean_gap_from_df(df), summary.to_string(), flush=True)

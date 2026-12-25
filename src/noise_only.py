@@ -48,7 +48,7 @@ def build(split, denoiser, seed=None):
     )
     rows, inputs, voices, targets = [], [], [], []
 
-    def append(group, category, source, noise, snr):
+    def append(group, category, source, noise, snr, clean_slot=None):
         i = int(next(indices))
         x, s, n = mix_at_active_snr(speech[i], noise, snr)
         y = apply_denoiser(denoiser, x)
@@ -59,6 +59,7 @@ def build(split, denoiser, seed=None):
         targets.append(n)
         rows.append(
             dict(
+                scene_id=f"normal-v1/{split}/{source or f'clean-{clean_slot}'}/fg-{i}",
                 group=group,
                 category=category,
                 source_file=source,
@@ -98,11 +99,11 @@ def build(split, denoiser, seed=None):
                     )
                 )
                 crop = z[start : start + length]
-                if rms(crop) < 1e-6:
+                if rms(crop, eps=0.0) <= 1e-6:
                     raise ValueError(f"Empty event: {path}")
                 append(group, cat, path.name, crop, float(snr))
-    for _ in range(6 * count):
-        append("clean", "clean", "", np.zeros(length, dtype=np.float32), 100.0)
+    for slot in range(6 * count):
+        append("clean", "clean", "", np.zeros(length, dtype=np.float32), 100.0, slot)
     print(split, len(rows), "clips", flush=True)
     return dict(
         input=np.stack(inputs),
