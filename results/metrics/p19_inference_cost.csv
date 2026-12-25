@@ -1,0 +1,8 @@
+system,median_ms,p95_ms,threads,batch_size,repeats
+exp11c,21.13,24.48,8,1,30
+D1_45@41,21.01,24.08,8,1,30
+laptop_R1@21,21.45,25.98,8,1,30
+laptop_R2@21,21.11,23.52,8,1,30
+laptop_R3@21,21.3,29.64,8,1,30
+w_control_v2_s48,21.49,30.75,8,1,30
+w_t09_surgery_v2_s48,21.68,24.18,8,1,30

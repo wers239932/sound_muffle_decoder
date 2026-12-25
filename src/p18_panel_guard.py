@@ -88,7 +88,10 @@ def _canonical(df):
 
 def validate_panel(manifest, actual):
     a, b = _canonical(manifest), _canonical(actual)
-    if "bucket" in actual and (actual.bucket.eq("clean") != actual.kind.eq("clean")).any():
+    if (
+        "bucket" in actual
+        and (actual.bucket.eq("clean") != actual.kind.eq("clean")).any()
+    ):
         raise ValueError("clean bucket disagrees with scene kind")
     if not a.index.equals(b.index):
         raise ValueError(
@@ -99,10 +102,65 @@ def validate_panel(manifest, actual):
         raise ValueError(f"identity differs: {list(changed.index[changed])}")
 
 
+SCENE_FIELDS = [c for c in IDENTITY if c not in DIGEST and c != "scene_id"]
+
+
+def panel_diff(manifest, actual):
+    """(scene-field mismatches, diverged digest columns). Digests may differ
+    across CPUs even for identical code, seeds and library versions: the DSP
+    chain picks platform-specific FFT/SIMD kernels, so the same scene renders
+    with last-bit float noise. Scene fields must still match exactly."""
+    a, b = _canonical(manifest), _canonical(actual)
+    if not a.index.equals(b.index):
+        raise ValueError(
+            f"panel rows differ: expected {len(a)}, got {len(b)}; missing {len(a.index.difference(b.index))}, extra {len(b.index.difference(a.index))}"
+        )
+    changed = [c for c in SCENE_FIELDS if not a[c].equals(b[c])]
+    digest_changed = [c for c in DIGEST if not a[c].equals(b[c])]
+    return changed, digest_changed
+
+
+def validate_metrics_cross(manifest, actual, tolerances):
+    """Per-scene metric equivalence for panels whose waveform digests
+    diverged cross-platform. `manifest`/`actual` are per-clip metric frames
+    with a scene_id column; `tolerances` maps column -> max abs difference."""
+    if not tolerances:
+        raise ValueError("no metric tolerances given")
+    left = manifest.set_index("scene_id")
+    right = actual.set_index("scene_id")
+    if not left.index.equals(right.index):
+        raise ValueError("metric frames are not scene-aligned")
+    report = {}
+    for col, tol in tolerances.items():
+        if col not in left or col not in right:
+            raise ValueError(f"missing metric column: {col}")
+        l = left[col].to_numpy(float)
+        r = right[col].to_numpy(float)
+        # Clean clips legitimately carry NaN in ratio metrics (no noise
+        # target); the NaN pattern itself must still agree exactly.
+        if (np.isnan(l) ^ np.isnan(r)).any():
+            raise ValueError(f"NaN pattern differs: {col}")
+        d = np.abs(l - r)[~(np.isnan(l) & np.isnan(r))]
+        if not np.isfinite(d).all():
+            raise ValueError(f"non-finite difference: {col}")
+        worst = float(d.max()) if d.size else 0.0
+        report[col] = dict(
+            max_abs_diff=worst, tolerance=float(tol), ok=bool(worst <= tol)
+        )
+        if not report[col]["ok"]:
+            raise ValueError(f"{col} differs by {worst:.6f} > {tol}")
+    return report
+
+
 def validation_panel(data):
     meta = data["meta"]
-    return identities([m["scene_id"] for m in meta], meta, data["input"],
-                      data["speech"], data["noise"])
+    return identities(
+        [m["scene_id"] for m in meta],
+        meta,
+        data["input"],
+        data["speech"],
+        data["noise"],
+    )
 
 
 def attach_panel(df, panel, manifest):

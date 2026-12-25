@@ -1,0 +1,7 @@
+{
+  "old": "/Users/vovabag/Desktop/personal/sound muffler/sound_muffle_decoder/runs/specsub_soft/p18_wfamily_s48/control/epoch_5.pt",
+  "new": "/Users/vovabag/Desktop/personal/sound muffler/sound_muffle_decoder/runs/specsub_soft/p18_wfamily_s48/control_v2_s48/epoch_5.pt",
+  "bit_exact": false,
+  "max_abs_diff": 3.814697265625e-06,
+  "worst_tensor": "net.d3.bn.running_var"
+}

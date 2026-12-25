@@ -1,0 +1,7 @@
+pair,status,same_horizon_epoch,pair_complete,init_weights_identical,d1_sha256_prefix,batch_order_identical,batch_hash_prefix,first_step_loss_absdiff,w_env,steps_control,steps_surgery,train_sec_control,train_sec_surgery,markers_control,markers_surgery,conflicts_total,conflicts_per_epoch,conflict_rate,dot_median_on_conflict,head_mag_zero_on_conflict,head_mag_median_on_conflict,head_mag_min_on_conflict
+T09_s48,ok,5,True,True,30c0432e2d5781f6,True,78691a6981ba6a31,1.1920928955078125e-07,0.45558,450,450,190.1,278.2,,,332,60;69;64;69;70,0.7378,-3.2256,,,
+T09_rep_s49,ok,5,True,True,30c0432e2d5781f6,True,cca3a841534c7db9,1.1920928955078125e-07,0.45558,450,450,206.6,300.4,,,333,63;65;67;67;71,0.74,-3.246,,,
+T09_rep_s50,ok,5,True,True,30c0432e2d5781f6,True,779b45094a132575,1.1920928955078125e-07,0.45558,450,450,208.8,307.5,,,335,62;67;66;68;72,0.7444,-3.1822,,,
+T09_v2_s48,ok,5,True,True,30c0432e2d5781f6,True,78691a6981ba6a31,1.1920928955078125e-07,0.45558,450,450,207.5,305.9,,,332,60;69;64;69;70,0.7378,-3.2255,0.0,1.2358185536831806e-05,5.531865748930265e-06
+T09_v2_s49,ok,5,True,True,30c0432e2d5781f6,True,cca3a841534c7db9,1.1920928955078125e-07,0.45558,450,450,214.6,310.6,,,333,63;65;67;67;71,0.74,-3.246,0.0,1.2607804593275513e-05,4.392742838607117e-06
+T09_v2_s50,ok,5,True,True,30c0432e2d5781f6,True,779b45094a132575,1.1920928955078125e-07,0.45558,450,450,208.2,299.9,,,335,62;67;66;68;72,0.7444,-3.182,0.0,1.1738026180943462e-05,5.771843235555697e-06

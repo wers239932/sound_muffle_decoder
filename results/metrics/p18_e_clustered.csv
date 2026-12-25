@@ -1,0 +1,13 @@
+pair,legacy_snapshot,system,control,recall_m12,recall_m20,mean_recall,control_mean_recall,diff,ci95_lo,ci95_hi,fp_min,control_fp_min,fp_diff_ci95_lo,fp_diff_ci95_hi,uncertain,n_pairs,n_sources
+T07,False,w_t07_cleanmix,w_control,9.15,1.22,5.183,5.183,0.0,0.0,0.0,2.367,2.133,-0.144,0.582,True,328,38
+T08,False,w_t08_spikes,w_control,9.15,1.22,5.183,5.183,0.0,0.0,0.0,2.533,2.133,0.06,0.744,True,328,38
+T09,False,w_t09_surgery,w_control,9.76,2.44,6.098,5.183,0.915,-0.305,2.439,2.733,2.133,0.196,0.988,True,328,38
+R1_vs_exp11c,False,w_laptop_R1_s45_e21,w_ref_exp11c,11.59,0.61,6.098,3.354,2.744,0.625,5.128,2.567,1.8,-0.152,1.657,False,328,38
+R1_vs_D1,False,w_laptop_R1_s45_e21,w_ref_D1,11.59,0.61,6.098,4.878,1.22,-1.645,3.87,2.567,2.333,-0.768,1.076,True,328,38
+R2_vs_exp11c,False,w_laptop_R2_s45_e21,w_ref_exp11c,13.41,0.0,6.707,3.354,3.354,0.962,6.09,2.0,1.8,-0.752,1.119,False,328,38
+R2_vs_D1,False,w_laptop_R2_s45_e21,w_ref_D1,13.41,0.0,6.707,4.878,1.829,-1.251,4.763,2.0,2.333,-1.26,0.623,True,328,38
+R3_vs_exp11c,False,w_laptop_R3_s45_e21,w_ref_exp11c,14.02,0.61,7.317,3.354,3.963,1.562,6.579,2.267,1.8,-0.268,1.219,False,328,38
+R3_vs_D1,False,w_laptop_R3_s45_e21,w_ref_D1,14.02,0.61,7.317,4.878,2.439,0.297,4.762,2.267,2.333,-0.839,0.669,False,328,38
+T09_v2_s48,False,w_t09_surgery_v2_s48,w_control_v2_s48,9.76,2.44,6.098,5.183,0.915,-0.305,2.439,2.733,2.133,0.194,0.995,True,328,38
+T09_v2_s49,False,w_t09_surgery_v2_s49,w_control_v2_s49,10.98,2.44,6.707,5.183,1.524,0.0,3.355,2.633,2.733,-0.441,0.188,True,328,38
+T09_v2_s50,False,w_t09_surgery_v2_s50,w_control_v2_s50,9.15,2.44,5.793,5.183,0.61,-0.872,2.303,2.667,2.367,-0.042,0.651,True,328,38

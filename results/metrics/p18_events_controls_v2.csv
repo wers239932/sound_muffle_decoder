@@ -1,0 +1,9 @@
+control,value,median_corr,expect,ok
+reference_-12db,98.78048780487805,0.2446,>=95,True
+reference_-20db,3.048780487804878,0.1692,>=95,False
+silence,0.0,,0,True
+shuffled_template,0.0,,<=5,True
+known_delay,98.78048780487805,,>=95,True
+exact_match,0.9999581941484124,,corr>0.99 at start,True
+no_event_clip,2.0,,<=2% of positions,True
+energy_floor,0.0,,0,True

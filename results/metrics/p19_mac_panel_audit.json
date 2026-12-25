@@ -1,0 +1,48 @@
+{
+  "digest_columns_diverged": [
+    "input_sha256",
+    "speech_sha256",
+    "target_sha256"
+  ],
+  "reason": "cross-platform float kernels (same code, seeds, numpy/scipy versions)",
+  "metric_tolerances": {
+    "snr_db": 1e-09,
+    "rms_db": 0.05,
+    "N%": 0.05,
+    "S%": 0.05,
+    "SDR": 0.05,
+    "Garb%": 0.05
+  },
+  "exp11c_metric_diff": {
+    "snr_db": {
+      "max_abs_diff": 0.0,
+      "tolerance": 1e-09,
+      "ok": true
+    },
+    "rms_db": {
+      "max_abs_diff": 0.03130105648746451,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    "N%": {
+      "max_abs_diff": 0.0016553549726125993,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    "S%": {
+      "max_abs_diff": 0.004085995083895622,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    "SDR": {
+      "max_abs_diff": 0.0036223592806229332,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    "Garb%": {
+      "max_abs_diff": 0.003990232795445081,
+      "tolerance": 0.05,
+      "ok": true
+    }
+  }
+}
