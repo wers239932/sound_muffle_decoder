@@ -8,6 +8,7 @@
 !/tests/test_p17_*.py
 !/tests/test_p18_*.py
 !/tests/test_p19_*.py
+!/tests/test_b15_*.py
 !/tests/test_laptop_*.py
 !/results/
 !/results/p18_*.md
