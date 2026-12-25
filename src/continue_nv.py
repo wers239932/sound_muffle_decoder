@@ -31,27 +31,43 @@ ENV_HOP = 160
 ENV_ACT_DB = -30.0
 
 
-def env_mae(out_wav, n_ref, frame_len=ENV_FRAME, hop=ENV_HOP, eps=1e-8, abs_floor=1e-5):
+def env_mae(
+    out_wav, n_ref, frame_len=ENV_FRAME, hop=ENV_HOP, eps=1e-8, abs_floor=1e-5,
+    *, legacy=False,
+):
     """Mean absolute error of the frame-RMS envelope on reference-active frames.
 
     Per-clip normalized by the peak reference frame RMS (scale-free), division and
     sqrt protected from zero. Activity needs both the relative threshold and an
     absolute RMS floor (silent/clean references yield no active frames).
-    Returns 0 for batches without any active frame.
+    Smooth both RMS values with eps in amplitude units so quiet nonzero
+    estimates still have a gradient. For historical runs, legacy=True
+    disables the absolute floor and clamps power at eps before taking RMS.
+    Returns a differentiable zero for batches without any active frame.
     """
     o = out_wav.unfold(-1, frame_len, hop)
     r = n_ref.unfold(-1, frame_len, hop)
-    rms_o = o.pow(2).mean(-1).clamp_min(eps).sqrt()
-    rms_raw = r.pow(2).mean(-1).sqrt()  # unclamped: exact zeros stay zero
+    power_o = o.pow(2).mean(-1)
+    power_r = r.pow(2).mean(-1)
+    rms_raw = power_r.detach().sqrt()  # fixed reference for masking and scaling
     peak = rms_raw.max(-1).values.unsqueeze(-1)
-    act = (rms_raw > 0.0) & (rms_raw > peak * (10.0 ** (ENV_ACT_DB / 20.0)))
+    floor = 0.0 if legacy else abs_floor
+    act = (rms_raw > floor) & (rms_raw > peak * (10.0 ** (ENV_ACT_DB / 20.0)))
     if not act.any():
-        return out_wav.new_zeros(())
-    rms_r = r.pow(2).mean(-1).clamp_min(eps).sqrt()
+        return out_wav.sum() * 0.0
+    if legacy:
+        rms_o = power_o.clamp_min(eps).sqrt()
+        rms_r = power_r.clamp_min(eps).sqrt()
+    else:
+        rms_o = (power_o + eps**2).sqrt()
+        rms_r = (power_r + eps**2).sqrt()
     return ((rms_o - rms_r).abs() / peak.clamp_min(eps))[act].mean()
 
 
-def step(model, arch, opt, x, s, n, leak, env_mode=False, w_env=None, w_clean=2.0):
+def step(
+    model, arch, opt, x, s, n, leak, env_mode=False, w_env=None, w_clean=2.0,
+    *, legacy_env_loss=False,
+):
     """One optimization step. With env_mode, calibrates w_env on the first batch
     with active reference frames so the envelope term adds 10% of the base loss.
     w_clean (phase 17 D1) scales the clean-clip silence term (default 2.0 =
@@ -71,7 +87,7 @@ def step(model, arch, opt, x, s, n, leak, env_mode=False, w_env=None, w_clean=2.
         w_clean=w_clean,
     )
     if env_mode:
-        e = env_mae(out["wav_n"], n)
+        e = env_mae(out["wav_n"], n, legacy=legacy_env_loss)
         if float(e.detach()) > 0.0:
             if w_env is None:
                 w_env = float(0.10 * loss.detach() / (e.detach() + 1e-8))
@@ -95,18 +111,23 @@ def phase17_dual_success(summary, summary0, gap, gap0):
     (dN >= -1 pp, dSDR >= -0.1 dB, S <= 5%, clean_gap >= 20 dB and drop <= 2 dB)
     plus dual success (dN >= +2 pp and dSDR >= +0.2 dB on EACH of transient
     and varying). Returns (bool, dict of the decision numbers)."""
-    num = {}
+    num = {"admissible": 0.0, "dual_success": 0.0}
+    if not np.isfinite([gap, gap0]).all():
+        return False, num
     adm = True
     for k in ("ambient", "transient", "varying"):
-        if k not in summary.index or k not in summary0.index:
-            return False, num
+        for frame in (summary, summary0):
+            if k not in frame.index or not np.isfinite(
+                frame.loc[k, ["N%", "S%", "SDR"]].to_numpy(dtype=float)
+            ).all():
+                return False, num
         dN = float(summary.loc[k, "N%"] - summary0.loc[k, "N%"])
         dS = float(summary.loc[k, "SDR"] - summary0.loc[k, "SDR"])
         S = float(summary.loc[k, "S%"])
         num[f"{k}_dN"] = dN
         num[f"{k}_dSDR"] = dS
         num[f"{k}_S"] = S
-        if dN < -1.0 or dS < -0.1 or S > 5.0:
+        if not np.isfinite([dN, dS]).all() or dN < -1.0 or dS < -0.1 or S > 5.0:
             adm = False
     num["clean_gap"] = float(gap)
     num["clean_gap_drop"] = float(gap0 - gap)
@@ -158,6 +179,11 @@ def main():
         help="Add active-frame RMS envelope MAE (weight fixed at 10%% of base loss)",
     )
     p.add_argument(
+        "--legacy-env-loss",
+        action="store_true",
+        help="With --env-loss, reproduce the historical power clamp and activity mask",
+    )
+    p.add_argument(
         "--demo-ref",
         default=None,
         help="Reuse demo indices from another run's val_0.csv (e.g. p14_c)",
@@ -193,6 +219,8 @@ def main():
         ),
     )
     a = p.parse_args()
+    if a.legacy_env_loss and not a.env_loss:
+        p.error("--legacy-env-loss requires --env-loss")
     random.seed(a.seed)
     np.random.seed(a.seed)
     torch.manual_seed(a.seed)
@@ -225,7 +253,10 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     if a.smoke:
         s, n = torch.randn(2, 2, 32000) * 0.03
-        loss, _, _ = step(model, arch, opt, s + n, s, n, a.leak, w_clean=a.w_clean)
+        loss, _, _ = step(
+            model, arch, opt, s + n, s, n, a.leak, env_mode=a.env_loss,
+            w_env=a.w_env, w_clean=a.w_clean, legacy_env_loss=a.legacy_env_loss,
+        )
         assert np.isfinite(loss)
         print("CPU smoke OK", d, loss)
         return
@@ -259,7 +290,7 @@ def main():
             df[key] = [m.get(key) for m in va["meta"]]
         df["clean_gap_db"] = clean_gap_from_df(df)
         df.to_csv(folder / f"val_{tag}.csv", index=False)
-        summary = summarize_metrics_df(df, ["kind"])
+        summary = summarize_metrics_df(df, ["kind"], decimals=None)
         print(tag, "clean gap", clean_gap_from_df(df), summary.to_string(), flush=True)
         if not a.legacy_v4 and isinstance(tag, int):
             if tag == 0 and not demos:
@@ -323,7 +354,6 @@ def main():
         w_env = a.w_env
         violations = 0
         last_epoch_sec = 60.0
-        clean_stats = []
         for epoch in range(1, a.epochs + 1):
             t0 = time.time()
             if a.deadline is not None:
@@ -337,6 +367,8 @@ def main():
                 tr = build("train", d, seed=1301 + 100 * (epoch - 1))
                 check_overlap(tr)
             dl = make_dl(tr, dl_gen)
+            clean_stats = []
+            clamped_batches = 0
             for bi, batch in enumerate(dl):
                 loss, w_env, st = step(
                     model,
@@ -347,8 +379,11 @@ def main():
                     env_mode=a.env_loss,
                     w_env=w_env,
                     w_clean=a.w_clean,
+                    legacy_env_loss=a.legacy_env_loss,
                 )
-                clean_stats.append(st.get("clean", 0.0))
+                if st["clean_count"]:
+                    clean_stats.append(st["clean"])
+                    clamped_batches += int(st["clean_clamped"])
                 if bi == 0:
                     print(
                         f"epoch {epoch} first batch signature: x_sum={float(batch[0].sum()):.6f} "
@@ -362,18 +397,21 @@ def main():
                     optimizer=opt.state_dict(),
                     epoch=epoch,
                     rng=torch.get_rng_state(),
+                    env_loss=a.env_loss,
+                    legacy_env_loss=a.legacy_env_loss,
+                    w_env=w_env,
+                    w_clean=a.w_clean,
                 ),
                 folder / f"epoch_{epoch}.pt",
             )
             summary, gap = report(epoch)
-            if clean_stats:
-                cm = float(np.mean(clean_stats))
-                sat = int(sum(1 for v in clean_stats if v >= 49.9))
-                print(
-                    f"epoch {epoch} clean_loss mean={cm:.4f} near-clamp batches={sat}/{len(clean_stats)}",
-                    flush=True,
-                )
-                clean_stats = []
+            cm = f"{np.mean(clean_stats):.4f}" if clean_stats else "n/a"
+            print(
+                f"epoch {epoch} clean_loss mean={cm} "
+                f"clamped/clean_batches={clamped_batches}/{len(clean_stats)} "
+                f"total_batches={len(dl)}",
+                flush=True,
+            )
             ok, num = phase17_dual_success(summary, summary0, gap, gap0)
             if ok:
                 print(
@@ -388,6 +426,8 @@ def main():
                 print(f"STOPPED_SUCCESS at epoch {epoch}", flush=True)
                 break
             # Safety stops: non-finite metrics on noise groups, 3 consecutive S/clean_gap violations.
+            if not np.isfinite(gap):
+                raise ValueError(f"Non-finite clean gap at epoch {epoch}")
             for kind in ("ambient", "transient", "varying"):
                 if kind in summary.index:
                     row = summary.loc[kind]

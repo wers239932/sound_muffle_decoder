@@ -4,6 +4,8 @@
 !/requirements.txt
 !/src/
 !/src/*.py
+!/tests/
+!/tests/test_p17_*.py
 !/results/
 !/results/checkpoints/
 !/results/checkpoints/*.pt

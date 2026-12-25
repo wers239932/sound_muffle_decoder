@@ -1,7 +1,7 @@
 """Shared honest evaluation metrics & common-scale WAV export utilities (Phase 9+).
 
 Always includes:
-  - 3-way orthogonal energy decomposition `N% / S_fg% / Garb%`
+  - Joint least-squares fit with legacy N/S/Garb and signed cross energy
   - True scale-aware `SDR_true` (dB) and scale-invariant `SI_SDR_n` (dB)
   - `N>S` (% of clips closer to noise/bg-voice than foreground speech)
   - `env_r`, `gap_supp_dB`, `wav_LSD`, `clean_rms_dB`, `clean_gap_dB`
@@ -50,14 +50,22 @@ def stoi_safe(ref: np.ndarray, est: np.ndarray, sr: int = SR) -> float:
         return float("nan")
 
 
-def decomp_np(rec: np.ndarray, sp: np.ndarray, nz: np.ndarray) -> tuple[float, float, float, float]:
-    """Exact orthogonal decomposition onto span(noise, speech) -> (N%, S%, Garb%, SDR_true_dB)."""
+def decomp_np(
+    rec: np.ndarray, sp: np.ndarray, nz: np.ndarray, *, diagnostics: dict | None = None
+) -> tuple[float, float, float, float]:
+    """Return historical N/S/Garb and SDR. Only the residual is orthogonal
+    to both sources. For nonzero output, add proj_cross_pct to balance energy.
+    The optional diagnostic coefficients are signed linear amplitude gains.
+    """
     n = min(len(rec), len(sp), len(nz))
     y = rec[:n] - np.mean(rec[:n])
     yn = float(np.dot(y, y))
     v = nz[:n] - np.mean(nz[:n])
     vn = float(np.dot(v, v))
     if yn < 1e-12:
+        if diagnostics is not None:
+            diagnostics.update(coef_n=0.0, coef_s=0.0, proj_cross_pct=0.0,
+                               proj_cond=np.nan, proj_balance_pct=np.nan)
         return 0.0, 0.0, 0.0, 0.0
     s = sp[:n] - np.mean(sp[:n])
     sn = float(np.dot(s, s))
@@ -68,15 +76,25 @@ def decomp_np(rec: np.ndarray, sp: np.ndarray, nz: np.ndarray) -> tuple[float, f
         e_n = float(np.dot(p_n, p_n) / yn)
         e_s = 0.0
         e_g = float(np.dot(resid, resid) / yn)
+        if diagnostics is not None:
+            diagnostics.update(coef_n=c_v, coef_s=0.0, proj_cross_pct=0.0, proj_cond=np.inf)
     else:
         A = np.stack([v, s], axis=1)
-        c, _, _, _ = np.linalg.lstsq(A, y, rcond=None)
+        c, _, rank, sigma = np.linalg.lstsq(A, y, rcond=None)
         p_n = c[0] * v
         p_s = c[1] * s
         resid = y - A @ c
         e_n = float(np.dot(p_n, p_n) / yn)
         e_s = float(np.dot(p_s, p_s) / yn)
         e_g = float(np.dot(resid, resid) / yn)
+        if diagnostics is not None:
+            diagnostics.update(
+                coef_n=float(c[0]), coef_s=float(c[1]),
+                proj_cross_pct=200.0 * float(np.dot(p_n, p_s)) / yn,
+                proj_cond=float(sigma[0] / sigma[-1]) if rank == 2 else np.inf,
+            )
+    if diagnostics is not None:
+        diagnostics["proj_balance_pct"] = 100.0 * (e_n + e_s + e_g) + diagnostics["proj_cross_pct"]
     err = y - v
     sdr = 10.0 * np.log10((vn + 1e-12) / (float(np.dot(err, err)) + 1e-12))
     return 100.0 * e_n, 100.0 * e_s, 100.0 * e_g, float(np.clip(sdr, -40.0, 40.0))
@@ -111,6 +129,19 @@ def bucket_for_class(cls: str) -> str:
     return "non_voice"
 
 
+def clean_window_stats(pred: np.ndarray) -> dict[str, float]:
+    """Per-clip RMS in consecutive 20 ms windows, including a short final window."""
+    x = np.asarray(pred, dtype=np.float64)
+    width = SR // 50
+    starts = np.arange(0, len(x), width)
+    power = np.add.reduceat(x * x, starts) / np.minimum(width, len(x) - starts)
+    p95, peak = np.percentile(np.sqrt(power), [95, 100])
+    return {
+        "clean_p95_20ms_db": float(20 * np.log10(p95 + 1e-12)),
+        "clean_max_20ms_db": float(20 * np.log10(peak + 1e-12)),
+    }
+
+
 def evaluate_predictions_df(
     preds: np.ndarray,
     speech: np.ndarray,
@@ -136,6 +167,7 @@ def evaluate_predictions_df(
                 "snr_act_db": 100.0,
                 "snr_bucket": "clean",
                 "rms_db": rms_p_db,
+                **clean_window_stats(preds[i]),
                 "rms_vs_n_db": np.nan,
                 "proj_gn_db": np.nan,
                 "N%": np.nan,
@@ -153,7 +185,8 @@ def evaluate_predictions_df(
             })
             continue
 
-        en, es, eg, sdr = decomp_np(preds[i], speech[i], noise[i])
+        diagnostics = {}
+        en, es, eg, sdr = decomp_np(preds[i], speech[i], noise[i], diagnostics=diagnostics)
         sn = si_sdr(preds[i], noise[i])
         ss = si_sdr(preds[i], speech[i])
         env = pearson_corr(frame_energy_db(preds[i]), frame_energy_db(noise[i]))
@@ -184,6 +217,7 @@ def evaluate_predictions_df(
             "N%": en,
             "S%": es,
             "Garb%": eg,
+            **diagnostics,
             "SDR": sdr,
             "SI_SDR_n": sn,
             "N>S": 100.0 * float(sn > ss),
@@ -197,12 +231,20 @@ def evaluate_predictions_df(
     return pd.DataFrame(rows)
 
 
-def summarize_metrics_df(df: pd.DataFrame, group_cols: list[str]) -> pd.DataFrame:
+def summarize_metrics_df(
+    df: pd.DataFrame, group_cols: list[str], *, decimals: int | None = 2
+) -> pd.DataFrame:
+    """Use decimals=None for selection. Keep historical rounding for display."""
     cols = ["N%", "S%", "Garb%", "SDR", "SI_SDR_n", "N>S", "r_n", "r_s", "env_r", "gap_supp_dB", "LSD", "rms_vs_n_db", "proj_gn_db", "STOI"]
     present = [c for c in cols if c in df.columns]
     noisy = df[df["bucket"] != "clean"]
-    summ = noisy.groupby(group_cols)[present].mean().round(2)
-    return summ
+    if decimals is None:
+        # pandas mean skips NaNs. A failed clip must not silently improve selection.
+        for col in ("N%", "S%", "SDR"):
+            if col in noisy and not np.isfinite(noisy[col].to_numpy(dtype=float)).all():
+                raise ValueError(f"Non-finite validation metric: {col}")
+    summ = noisy.groupby(group_cols)[present].mean()
+    return summ if decimals is None else summ.round(decimals)
 
 
 def clean_gap_from_df(df: pd.DataFrame) -> float:

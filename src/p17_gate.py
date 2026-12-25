@@ -31,7 +31,7 @@ Usage:
   python -m src.p17_gate --verify
   python -m src.p17_gate --c0
   python -m src.p17_gate --train --variant c1 --seed 45 --epochs 15 --deadline <unix>
-  python -m src.p17_gate --cost [--gate-ckpt path]
+  python -m src.p17_gate --cost [--gate-ckpt path] [--d1-ckpt path]
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ from .metrics_extra import (
 from .p15_corrector import build_corrector, compose_output
 from .p15_train import load_or_cache_split
 from .continue_nv import env_mae, phase17_dual_success
-from .p17_scenes import evaluate_subject, load_split as load_scenes
+from .p17_scenes import load_split as load_scenes
 
 RUNS = ROOT / "runs" / "specsub_soft"
 GCACHE = RUNS / "p17_gate_cache"
@@ -121,6 +121,7 @@ def load_set(name: str):
     if name.startswith("normal_"):
         split = "train" if name.endswith("train") else "val"
         cache = RUNS / "p15_cache"
+        cache.mkdir(parents=True, exist_ok=True)
         model, arch, _ = load_phase9_ckpt(
             CKPT_DIR / "exp11c_real_nonvoice_specsub_soft.pt"
         )
@@ -343,7 +344,6 @@ def spectral_flux_frames(x_np: np.ndarray) -> np.ndarray:
         sm = flux.clone()
         sm[:, 1:-1] = (flux[:, :-2] + flux[:, 1:-1] + flux[:, 2:]) / 3.0
     return sm.numpy()
-    return sm.numpy()
 
 
 def cmd_c0():
@@ -390,6 +390,15 @@ def cmd_c0():
     c0_eval(variants, oracle, nva)
 
 
+def _annotate_validation(df, meta):
+    df["kind"] = [m.get("group", m["class"]) for m in meta]
+    for key in ("category", "source_file", "fg_index", "speaker"):
+        df[key] = [m.get(key) for m in meta]
+    gap = clean_gap_from_df(df)
+    df["clean_gap_db"] = gap
+    return gap
+
+
 def c0_eval(variants: dict, oracle: np.ndarray, nva: dict):
     folder = RUNS / "p17_gate_c0"
     folder.mkdir(parents=True, exist_ok=True)
@@ -404,7 +413,7 @@ def c0_eval(variants: dict, oracle: np.ndarray, nva: dict):
         compute_stoi=False,
     )
     base_df["kind"] = [m.get("group", m["class"]) for m in meta]
-    s0 = summarize_metrics_df(base_df, ["kind"])
+    s0 = summarize_metrics_df(base_df, ["kind"], decimals=None)
     g0 = clean_gap_from_df(base_df)
     rows = []
     for name, pred in {**variants, "oracle_bin_diag": oracle}.items():
@@ -417,11 +426,9 @@ def c0_eval(variants: dict, oracle: np.ndarray, nva: dict):
             name,
             compute_stoi=False,
         )
-        df["kind"] = [m.get("group", m["class"]) for m in meta]
-        df["clean_gap_db"] = clean_gap_from_df(df)
+        gap = _annotate_validation(df, meta)
         df.to_csv(folder / f"val_{name}.csv", index=False)
-        s = summarize_metrics_df(df, ["kind"])
-        gap = clean_gap_from_df(df)
+        s = summarize_metrics_df(df, ["kind"], decimals=None)
         ok, num = phase17_dual_success(s, s0, gap, g0)
         print(f"\n=== {name} === clean_gap {gap:.2f} dual_success={ok}")
         print(s.to_string())
@@ -430,11 +437,6 @@ def c0_eval(variants: dict, oracle: np.ndarray, nva: dict):
                 variant=name,
                 clean_gap=gap,
                 dual_success=ok,
-                **{
-                    f"{k}_{m}_dN": float(s.loc[m, "N%"] - s0.loc[m, "N%"])
-                    for k in ()
-                    for m in ()
-                },
             )
         )
         for m in ("ambient", "transient", "varying"):
@@ -463,9 +465,69 @@ def base_loss_terms(out_wav, n, s, leak=2.5):
     )
 
 
+def _resume_checkpoint(folder: Path, variant: str, seed: int, legacy_env_loss: bool):
+    config = json.loads((folder / "config.json").read_text())
+    paths = {}
+    for path in folder.glob("epoch_*.pt"):
+        number = path.stem.removeprefix("epoch_")
+        if number.isdecimal():
+            paths[int(number)] = path
+    epoch = max(paths, default=0)
+    ck = torch.load(paths[epoch], map_location="cpu", weights_only=True) if paths else None
+    for state in (config, ck):
+        if state is None:
+            continue
+        if state["variant"] != variant or state.get("seed", config["seed"]) != seed:
+            raise ValueError("Gate variant or seed differs from the saved run")
+        if state.get("legacy_env_loss", True) != legacy_env_loss:
+            raise ValueError("Match --legacy-env-loss to the saved run (legacy for old runs)")
+    if ck is None:
+        # A deadline can stop a fresh run before the first training epoch.
+        if any(p.stem != "val_0" for p in folder.glob("val_*.csv")):
+            raise FileNotFoundError(f"Validation results but no gate checkpoints in {folder}")
+    elif ck["epoch"] != epoch or (
+        ck["w_env"] is not None and config.get("w_env", ck["w_env"]) != ck["w_env"]
+    ):
+        raise ValueError("Gate checkpoint epoch or w_env is inconsistent with the run")
+    return config, ck
+
+
+def _violates(summary, gap):
+    groups = summary.loc[["ambient", "transient", "varying"], ["S%", "N%", "SDR"]]
+    if not np.isfinite(gap) or not np.isfinite(groups.to_numpy()).all():
+        raise ValueError("Non-finite gate validation metrics")
+    return gap < 20.0 or bool((groups["S%"] > 5.0).any())
+
+
+def _previous_violations(folder, ck):
+    if "violations_before_val" in ck:
+        return ck["violations_before_val"]
+    # Legacy checkpoints predate the counter. At most two prior epochs matter.
+    count = 0
+    for epoch in range(ck["epoch"] - 1, max(0, ck["epoch"] - 3), -1):
+        df = pd.read_csv(folder / f"val_{epoch}.csv", float_precision="round_trip")
+        summary = summarize_metrics_df(df, ["kind"], decimals=None)
+        if not _violates(summary, clean_gap_from_df(df)):
+            break
+        count += 1
+    return count
+
+
 def cmd_train(
-    variant: str, seed: int, epochs: int, deadline: float | None, resume: bool
+    variant: str, seed: int, epochs: int, deadline: float | None, resume: bool,
+    legacy_env_loss: bool = False,
 ):
+    folder = RUNS / f"p17_gate_{variant}_s{seed}"
+    config = dict(variant=variant, seed=seed, legacy_env_loss=legacy_env_loss)
+    ck = None
+    if resume:
+        config, ck = _resume_checkpoint(folder, variant, seed, legacy_env_loss)
+        for marker in ("STOPPED_SUCCESS.txt", "TRUNCATED.txt"):
+            if (folder / marker).exists():
+                print(f"Already stopped: {folder / marker}", flush=True)
+                return
+        if ck and epochs < ck["epoch"]:
+            raise ValueError("--epochs is below the saved epoch")
     torch.set_num_threads(min(6, torch.get_num_threads()))
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -473,28 +535,29 @@ def cmd_train(
     ntr = expert_cache("normal_train", ex)
     nva = expert_cache("normal_val", ex)
     mtr = expert_cache("mixed_train", ex)
-    folder = RUNS / f"p17_gate_{variant}_s{seed}"
     freq_avg = variant == "c2"
     gate = GateNet(freq_avg=freq_avg)
-    if resume:
-        ck = torch.load(
-            sorted(folder.glob("epoch_*.pt"))[-1], map_location="cpu", weights_only=True
-        )
+    opt = torch.optim.AdamW(gate.parameters(), lr=1e-3, weight_decay=1e-4)
+    rng = np.random.default_rng(2000 + seed)
+    start, violations, w_env = 1, 0, config.get("w_env")
+    if ck is not None:
         gate.load_state_dict(ck["gate"])
         start = ck["epoch"] + 1
-        opt = torch.optim.AdamW(gate.parameters(), lr=1e-3, weight_decay=1e-4)
         opt.load_state_dict(ck["optimizer"])
         rng.bit_generator.state = ck["dl_gen"]
+        if "rng" in ck:
+            torch.set_rng_state(ck["rng"])
         w_env = ck["w_env"]
-    else:
-        folder.mkdir(parents=True, exist_ok=False)
-        (folder / "config.json").write_text(
-            json.dumps(dict(variant=variant, seed=seed, epochs=epochs), indent=2)
-        )
-        opt = torch.optim.AdamW(gate.parameters(), lr=1e-3, weight_decay=1e-4)
-        start = 1
-        dl_state = None
-        w_env = None
+        violations = _previous_violations(folder, ck)
+    folder.mkdir(parents=True, exist_ok=resume)
+
+    def write_config():
+        config.update(epochs=epochs, w_env=w_env, legacy_env_loss=legacy_env_loss)
+        tmp = folder / "config.json.tmp"
+        tmp.write_text(json.dumps(config, indent=2))
+        tmp.replace(folder / "config.json")
+
+    write_config()
     n_params = sum(q.numel() for q in gate.parameters())
     print(f"gate {variant} params={n_params}", flush=True)
 
@@ -509,7 +572,7 @@ def cmd_train(
         compute_stoi=False,
     )
     base_df["kind"] = [m.get("group", m["class"]) for m in meta_va]
-    s0 = summarize_metrics_df(base_df, ["kind"])
+    s0 = summarize_metrics_df(base_df, ["kind"], decimals=None)
     g0 = clean_gap_from_df(base_df)
 
     def evaluate(pred, tag):
@@ -522,22 +585,49 @@ def cmd_train(
             str(tag),
             compute_stoi=False,
         )
-        df["kind"] = [m.get("group", m["class"]) for m in meta_va]
-        gap = clean_gap_from_df(df)
-        df.to_csv(folder / f"val_{tag}.csv", index=False)
-        return summarize_metrics_df(df, ["kind"]), gap
+        gap = _annotate_validation(df, meta_va)
+        tmp = folder / f"val_{tag}.csv.tmp"
+        df.to_csv(tmp, index=False)
+        tmp.replace(folder / f"val_{tag}.csv")
+        return summarize_metrics_df(df, ["kind"], decimals=None), gap
 
-    # epoch 0: zero-init gate == mean of three
-    pred0 = gate_forward(gate, nva["input"], nva["base"], nva["env42"], nva["c3"])
-    mean3 = (nva["base"] + nva["env42"] + nva["c3"]) / 3.0
-    dev = float(np.max(np.abs(pred0 - mean3)))
-    print(f"epoch 0 max|gate - mean3| = {dev:.3e}", flush=True)
-    assert dev < 1e-5
-    evaluate(pred0, 0)
+    def validate_and_stop(epoch):
+        nonlocal violations
+        pred = gate_forward(gate, nva["input"], nva["base"], nva["env42"], nva["c3"])
+        if not np.isfinite(pred).all():
+            raise ValueError(f"Non-finite gate output at epoch {epoch}")
+        summ, gap = evaluate(pred, epoch)
+        violations = violations + 1 if _violates(summ, gap) else 0
+        ok, num = phase17_dual_success(summ, s0, gap, g0)
+        if ok:
+            print(f"epoch {epoch} PHASE17_DUAL_SUCCESS {json.dumps(num)}", flush=True)
+            (folder / "STOPPED_SUCCESS.txt").write_text(
+                f"stopped at epoch {epoch}: first admissible dual-success point\n"
+                + json.dumps(num, indent=2)
+            )
+            return True
+        if violations >= 3:
+            (folder / "TRUNCATED.txt").write_text(
+                f"stopped at epoch {epoch}: violations\n"
+            )
+            print(f"TRUNCATED at epoch {epoch}", flush=True)
+            return True
+        return False
 
-    rng = np.random.default_rng(2000 + seed)
+    if ck is None:
+        pred0 = gate_forward(gate, nva["input"], nva["base"], nva["env42"], nva["c3"])
+        mean3 = (nva["base"] + nva["env42"] + nva["c3"]) / 3.0
+        dev = float(np.max(np.abs(pred0 - mean3)))
+        print(f"epoch 0 max|gate - mean3| = {dev:.3e}", flush=True)
+        assert dev < 1e-5
+        evaluate(pred0, 0)
+    # A checkpoint precedes validation. Replay the last decision even if its CSV
+    # exists, in case the run stopped just before writing a marker.
+    elif validate_and_stop(ck["epoch"]):
+        return
+
     n_norm, n_mix = len(ntr["input"]), len(mtr["input"])
-    violations = 0
+    (folder / "TRUNCATED_DEADLINE.txt").unlink(missing_ok=True)
     last_epoch_sec = 120.0
     for epoch in range(start, epochs + 1):
         t0 = time.time()
@@ -558,7 +648,6 @@ def cmd_train(
             idx_m = perm_m[(bi * 4) % n_mix : (bi * 4) % n_mix + 4]
             if len(idx_m) < 4:
                 idx_m = rng.permutation(n_mix)[:4]
-            idx = np.concatenate([idx_n, idx_m])
             x = torch.from_numpy(
                 np.concatenate([ntr["input"][idx_n], mtr["input"][idx_m]])
             )
@@ -582,11 +671,12 @@ def cmd_train(
             w = softmax_weights(gate(gate_feats(x, *specs)), freq_avg)
             out = istft(combine(specs, w))
             loss, _ = base_loss_terms(out, n, s)
-            e = env_mae(out, n)
+            e = env_mae(out, n, legacy=legacy_env_loss)
             if float(e.detach()) > 0.0:
                 if w_env is None:
                     w_env = float(0.10 * loss.detach() / (e.detach() + 1e-8))
-                    print(f"env weight calibrated: w_env={w_env:.6f}", flush=True)
+                    write_config()
+                    print(f"env weight calibrated: w_env={w_env}", flush=True)
                 loss = loss + w_env * e
             loss.backward()
             torch.nn.utils.clip_grad_norm_(
@@ -600,40 +690,24 @@ def cmd_train(
             f"epoch {epoch} first_batch x_sum={first_sig[0]:.4f} n_sum={first_sig[1]:.4f} loss={v:.4f}",
             flush=True,
         )
+        tmp = folder / f"epoch_{epoch}.pt.tmp"
         torch.save(
             dict(
                 gate=gate.state_dict(),
                 optimizer=opt.state_dict(),
                 dl_gen=rng.bit_generator.state,
+                rng=torch.get_rng_state(),
                 w_env=w_env,
                 epoch=epoch,
                 variant=variant,
+                seed=seed,
+                legacy_env_loss=legacy_env_loss,
+                violations_before_val=violations,
             ),
-            folder / f"epoch_{epoch}.pt",
+            tmp,
         )
-        pred = gate_forward(gate, nva["input"], nva["base"], nva["env42"], nva["c3"])
-        assert np.isfinite(pred).all()
-        summ, gap = evaluate(pred, epoch)
-        ok, num = phase17_dual_success(summ, s0, gap, g0)
-        if ok:
-            print(f"epoch {epoch} PHASE17_DUAL_SUCCESS {json.dumps(num)}", flush=True)
-            (folder / "STOPPED_SUCCESS.txt").write_text(
-                f"stopped at epoch {epoch}: first admissible dual-success point\n"
-                + json.dumps(num, indent=2)
-            )
-            break
-        viol = bool(gap < 20.0) or bool(
-            (
-                summ.loc[summ.index.isin(("ambient", "transient", "varying")), "S%"]
-                > 5.0
-            ).any()
-        )
-        violations = violations + 1 if viol else 0
-        if violations >= 3:
-            (folder / "TRUNCATED.txt").write_text(
-                f"stopped at epoch {epoch}: violations\n"
-            )
-            print(f"TRUNCATED at epoch {epoch}", flush=True)
+        tmp.replace(folder / f"epoch_{epoch}.pt")
+        if validate_and_stop(epoch):
             break
         last_epoch_sec = time.time() - t0
         print(f"epoch {epoch} done in {last_epoch_sec:.1f}s", flush=True)
@@ -642,40 +716,65 @@ def cmd_train(
 # ------------------------------------------------------------------ cost
 
 
-def cmd_cost(gate_ckpt: str | None):
-    """Median full-inference time on 30 identical clips after warmup."""
+def cmd_cost(gate_ckpt: str | None, d1_ckpt: str | None = None):
+    """Time 30 single-clip calls per model after warming up the full pipeline."""
     ex = Experts()
-    va = expert_cache("normal_val", ex)
-    x30 = np.repeat(va["input"][:1], 30, axis=0)
+    va, _ = load_set("normal_val")
+    x = va["input"][:1]
+    d1 = None
+    if d1_ckpt:
+        d1, d1_arch, d1_info = load_phase9_ckpt(Path(d1_ckpt))
+        if "w_clean" in d1_info and d1_info["w_clean"] != 4.0:
+            raise ValueError("--d1-ckpt must be a D1 checkpoint (w_clean=4)")
     gate = None
     if gate_ckpt:
         ck = torch.load(gate_ckpt, map_location="cpu", weights_only=True)
         gate = GateNet(freq_avg=ck.get("variant") == "c2")
         gate.load_state_dict(ck["gate"])
         gate.eval()
-    # warmup
-    _ = ex.env_out(x30[:2])
-    _ = ex.c3_out(x30[:2], va["base"][:2])
-    t = {}
-    t0 = time.perf_counter()
-    base = predict_array(ex.base_model, ex.arch, x30, batch_size=8)
-    t["exp11c"] = time.perf_counter() - t0
-    t0 = time.perf_counter()
-    env = ex.env_out(x30)
-    t["env42"] = time.perf_counter() - t0
-    t0 = time.perf_counter()
-    c3 = ex.c3_out(x30, base)
-    t["c3_corrector"] = time.perf_counter() - t0
-    if gate is not None:
-        t0 = time.perf_counter()
-        _ = gate_forward(gate, x30, base, env, c3)
-        t["gate_combine"] = time.perf_counter() - t0
-        t["gate_full_system"] = (
-            t["exp11c"] + t["env42"] + t["c3_corrector"] + t["gate_combine"]
+    samples = {}
+    warmup, repeats = 3, 30
+    for i in range(warmup + repeats):
+        if d1 is not None:
+            start = time.perf_counter()
+            predict_array(d1, d1_arch, x, batch_size=1)
+            d1_sec = time.perf_counter() - start
+        start = time.perf_counter()
+        base = predict_array(ex.base_model, ex.arch, x, batch_size=1)
+        after_base = time.perf_counter()
+        env = ex.env_out(x)
+        after_env = time.perf_counter()
+        c3 = ex.c3_out(x, base)
+        after_c3 = time.perf_counter()
+        if gate is not None:
+            gate_forward(gate, x, base, env, c3, batch=1)
+            end = time.perf_counter()
+        if i < warmup:
+            continue
+        elapsed = dict(
+            exp11c=after_base - start,
+            env42=after_env - after_base,
+            c3_corrector=after_c3 - after_env,
         )
-    for k, v in t.items():
-        print(f"{k}: total {v:.2f}s, median per clip {v / 30 * 1000:.1f} ms")
-    (RUNS / "p17_gate_cost.json").write_text(json.dumps(t, indent=2))
+        if d1 is not None:
+            elapsed["d1"] = d1_sec
+        if gate is not None:
+            elapsed.update(gate_combine=end - after_c3, gate_full_system=end - start)
+        for name, seconds in elapsed.items():
+            samples.setdefault(name, []).append(seconds * 1000)
+
+    timings = {}
+    for name, ms in samples.items():
+        median, p95 = map(float, np.percentile(ms, [50, 95]))
+        timings[name] = dict(median_ms=median, p95_ms=p95, samples_ms=ms)
+        print(f"{name}: median {median:.2f} ms, p95 {p95:.2f} ms")
+    report = dict(
+        gate_ckpt=str(gate_ckpt) if gate_ckpt else None,
+        d1_ckpt=str(d1_ckpt) if d1_ckpt else None,
+        warmup=warmup, repeats=repeats, batch_size=1, threads=torch.get_num_threads(),
+        timings=timings,
+    )
+    (RUNS / "p17_gate_cost.json").write_text(json.dumps(report, indent=2))
 
 
 def main():
@@ -690,6 +789,8 @@ def main():
     p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--deadline", type=float, default=None)
     p.add_argument("--gate-ckpt", default=None)
+    p.add_argument("--d1-ckpt", help="Path to the actual D1 decoder checkpoint to time")
+    p.add_argument("--legacy-env-loss", action="store_true", help="Use the historical env loss")
     p.add_argument("--resume", action="store_true")
     a = p.parse_args()
     if a.cache:
@@ -699,9 +800,9 @@ def main():
     elif a.c0:
         cmd_c0()
     elif a.train:
-        cmd_train(a.variant, a.seed, a.epochs, a.deadline, a.resume)
+        cmd_train(a.variant, a.seed, a.epochs, a.deadline, a.resume, a.legacy_env_loss)
     elif a.cost:
-        cmd_cost(a.gate_ckpt)
+        cmd_cost(a.gate_ckpt, a.d1_ckpt)
     else:
         p.error("need one of --cache/--verify/--c0/--train/--cost")
 

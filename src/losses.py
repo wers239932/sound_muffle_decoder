@@ -186,9 +186,10 @@ def compute_noise_loss(
 
     is_clean = ~active
     if is_clean.any():
-        l_clean = ((wav_hat[is_clean] ** 2).mean() / (clean_ref_rms ** 2)).clamp(max=50.0)
+        clean_raw = (wav_hat[is_clean] ** 2).mean() / (clean_ref_rms ** 2)
     else:
-        l_clean = wav_hat.new_tensor(0.0)
+        clean_raw = wav_hat.new_tensor(0.0)
+    l_clean = clean_raw.clamp(max=50.0)
 
     l_aux_mag = wav_hat.new_tensor(0.0)
     if pred_logmag is not None and active.any():
@@ -227,6 +228,8 @@ def compute_noise_loss(
         "sp_abs": float(d["l_sp_abs"].detach().item()),
         "sp_corr": float(d["l_sp_corr"].detach().item()),
         "clean": float(l_clean.detach().item()),
+        "clean_count": int(is_clean.sum().item()),
+        "clean_clamped": bool(clean_raw.detach().item() > 50.0),
         "s1": float(l_s1.detach().item()),
     }
     return total, stats

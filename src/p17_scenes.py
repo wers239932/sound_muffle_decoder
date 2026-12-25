@@ -45,7 +45,7 @@ from .dataset import load_manifest, read_audio_16k
 from .denoisers import apply_denoiser
 from .exp11b_real_pit_and_asr import CKPT_DIR, ROOT
 from .exp9_two_stage_bgvoice import load_phase9_ckpt, predict_array
-from .metrics_extra import decomp_np
+from .metrics_extra import clean_window_stats, decomp_np
 from .noise_only import GROUPS
 
 SR = 16000
@@ -500,16 +500,15 @@ def load_subject(spec: str, va: dict):
     raise ValueError(spec)
 
 
-def component_projection(pred: np.ndarray, sources: list[np.ndarray]):
+def component_projection(
+    pred: np.ndarray, sources: list[np.ndarray], *, diagnostics: dict | None = None
+):
     """Joint least-squares projection of pred onto all sources.
     Returns (energy fractions, coefficients, condition number)."""
     A = np.stack([u - u.mean() for u in sources], axis=1)
     y = pred - pred.mean()
-    try:
-        cond = float(np.linalg.cond(A))
-    except np.linalg.LinAlgError:
-        cond = float("inf")
-    c, _, _, _ = np.linalg.lstsq(A, y, rcond=None)
+    c, _, rank, sigma = np.linalg.lstsq(A, y, rcond=None)
+    cond = float(sigma[0] / sigma[-1]) if rank == len(sources) else float("inf")
     proj = A @ c
     e_tot = float(np.dot(y, y)) + 1e-12
     fracs = [
@@ -517,6 +516,14 @@ def component_projection(pred: np.ndarray, sources: list[np.ndarray]):
         for j in range(len(sources))
     ]
     garb = float(np.dot(y - proj, y - proj) / e_tot)
+    if diagnostics is not None:
+        # Each off-diagonal product occurs twice in ||sum_i c_i x_i||².
+        parts = A.astype(np.float64) * c
+        cross = 200.0 * float(np.triu(parts.T @ parts, k=1).sum()) / e_tot
+        diagnostics["proj_cross_pct"] = cross
+        diagnostics["proj_balance_pct"] = (
+            100.0 * (sum(fracs) + garb) + cross if e_tot > 1e-12 else np.nan
+        )
     return fracs, [float(v) for v in c], cond, garb
 
 
@@ -565,11 +572,16 @@ def evaluate_subject(
             row.update(
                 kind="clean",
                 clean_rms_db=20.0 * np.log10(rms(p) + 1e-12),
+                **clean_window_stats(p),
             )
             out_rows.append(row)
             continue
         s, bg = va["speech"][i], va["noise"][i]
-        en, es, eg, sdr = decomp_np(p, s, bg)
+        legacy = {}
+        en, es, eg, sdr = decomp_np(p, s, bg, diagnostics=legacy)
+        # The two-source fit uses the entire background as one vector.
+        # Keep its coefficients and cross term separate from the joint fit.
+        row.update({f"sum_{key}": value for key, value in legacy.items()})
         row.update(
             kind="scene",
             N_pct=en,
@@ -586,7 +598,7 @@ def evaluate_subject(
         if r["src3_group"]:
             srcs.append(va["src3"][i])
             labels.append("src3")
-        fracs, coeffs, cond, garb = component_projection(p, srcs)
+        fracs, coeffs, cond, garb = component_projection(p, srcs, diagnostics=row)
         for lab, fr, co in zip(labels, fracs, coeffs):
             row[f"frac_{lab}"] = 100.0 * fr
             row[f"coef_{lab}"] = co
@@ -642,6 +654,10 @@ def cmd_eval(subjects: list[str], split: str = "val"):
                     "SDR",
                     "S_pct",
                     "Garb_pct",
+                    "proj_garb_pct",
+                    "proj_cross_pct",
+                    "proj_balance_pct",
+                    "ill_conditioned",
                     "env_r",
                     "r_s",
                     "frac_src2",

@@ -99,7 +99,6 @@ def smoke_gate():
         w = softmax_weights(gate(feats), freq_avg=False)
     assert torch.allclose(w.sum(1), torch.ones_like(w.sum(1)), atol=1e-6)
     out = istft(combine(specs, w))
-    mean3 = sum(s.real for s in [])  # placeholder to avoid confusion
     waves = [
         torch.istft(
             s, 512, 128, 512, window=torch.hann_window(512), center=True, length=32000
@@ -152,26 +151,48 @@ def smoke_gate():
 
 
 def smoke_w_clean_equivalence():
-    """One optimisation step with w_clean=2 must equal the historical default."""
+    """Compare the original loss call with train steps on a fixed mixed batch."""
     from .continue_nv import step
-    from .exp11b_real_pit_and_asr import CKPT_DIR
-    from .exp9_two_stage_bgvoice import load_phase9_ckpt
+    from .losses import compute_noise_loss
 
-    torch.manual_seed(42)
-    model, arch, _ = load_phase9_ckpt(CKPT_DIR / "exp11c_real_nonvoice_specsub_soft.pt")
-    s, n = torch.randn(2, 2, 32000) * 0.03
-    rng_state = torch.get_rng_state()
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-5)
-    l1, _, _ = step(model, arch, opt, s + n, s, n, 2.5, w_clean=2.0)
-    model2, arch2, _ = load_phase9_ckpt(
-        CKPT_DIR / "exp11c_real_nonvoice_specsub_soft.pt"
+    class Gain(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.gain = torch.nn.Parameter(torch.full((2, 1), 0.25))
+
+        def forward(self, x):
+            y = self.gain * x
+            spec = torch.stft(y, 512, 128, window=torch.hann_window(512), return_complex=True)
+            return {"wav_n": y, "cplx_n": torch.view_as_real(spec[:, :256]).movedim(-1, 1)}
+
+    s, n = torch.randn(2, 2, 2048, generator=torch.Generator().manual_seed(42)) * 0.03
+    n[1].zero_()
+    x = s + n
+    ref = Gain()
+    opt = torch.optim.SGD(ref.parameters(), lr=1e-3)
+    out = ref(x)
+    # Before phase 17, continue_nv relied on compute_noise_loss's default.
+    loss, stats = compute_noise_loss(
+        out["wav_n"], n, s, out["cplx_n"], w_garb_abs=0.55, w_sp_abs=2.5, w_sp_corr=3.0
     )
-    opt2 = torch.optim.AdamW(model2.parameters(), lr=1e-5)
-    torch.set_rng_state(rng_state)
-    l2, _, _ = step(model2, arch2, opt2, s + n, s, n, 2.5, w_clean=2.0)
-    assert abs(l1 - l2) < 1e-9, (l1, l2)
-    assert abs(l1 - 6.23240852355957) < 1e-9, l1
-    print("w_clean equivalence OK", l1)
+    assert 0 < stats["clean"] < 50
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(ref.parameters(), 2.0, error_if_nonfinite=True)
+    opt.step()
+
+    def run(**kwargs):
+        model = Gain()
+        opt = torch.optim.SGD(model.parameters(), lr=1e-3)
+        value, _, _ = step(model, "gain", opt, x, s, n, 2.5, **kwargs)
+        return value, model.gain.detach()
+
+    for value, gain in (run(), run(w_clean=2.0)):
+        assert np.isclose(value, loss.item(), rtol=1e-6, atol=1e-7)
+        torch.testing.assert_close(gain, ref.gain.detach(), rtol=1e-6, atol=1e-7)
+    doubled, gain4 = run(w_clean=4.0)
+    assert np.isclose(doubled - loss.item(), 2 * stats["clean"], rtol=1e-5)
+    assert not torch.allclose(gain4, ref.gain.detach())
+    print("w_clean equivalence OK", loss.item())
 
 
 def smoke_queue():

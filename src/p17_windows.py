@@ -8,10 +8,9 @@ subjects are the phase-17 systems: frozen exp11c, the two specialists
 (env42@20, c3w512@10) and the candidate (a continued checkpoint, a trained
 gate, or the C0 flux switch).
 
-Joints: same logic as src/p15_window_joints.py (consecutive 2 s windows with
-50% overlap, joint vs inside-window mismatch, cross-window inconsistency),
-new seed 1705. The gate/flux candidate is deployed on longer scenes as
-consecutive non-overlapping 2 s windows (experts computed per window).
+Joints: denoise one contiguous 4 s mixture (seed 1705), then decode identical
+2 s windows at 0, 1 and 2 s for both systems. Compare a hard join against
+50% overlap-add and measure the error relative to the same noise target.
 """
 
 from __future__ import annotations
@@ -31,6 +30,7 @@ from .exp11b_real_pit_and_asr import CKPT_DIR, ROOT
 from .exp9_two_stage_bgvoice import load_phase9_ckpt, predict_array
 from .metrics_extra import (
     clean_gap_from_df,
+    clean_window_stats,
     decomp_np,
     evaluate_predictions_df,
     summarize_metrics_df,
@@ -49,6 +49,9 @@ from .p17_gate import (
 EMPTY_DB = -40.0
 SR = 16000
 WIN = 2 * SR
+HOP = WIN // 2
+RADIUS = SR // 50  # 20 ms on each side
+CONTROLS = (WIN - HOP // 2, WIN + HOP // 2)
 KINDS = ("ambient", "transient", "varying")
 
 
@@ -86,7 +89,8 @@ def flux_switch_out(x_np, env_np, c3_np, thr: float, batch: int = 8):
 
 def load_gate(path: str) -> GateNet:
     ck = torch.load(path, map_location="cpu", weights_only=True)
-    gate = GateNet(freq_avg=ck.get("freq_avg", False))
+    freq_avg = ck["variant"] == "c2" if "variant" in ck else ck.get("freq_avg", False)
+    gate = GateNet(freq_avg=freq_avg)
     gate.load_state_dict(ck["gate"])
     gate.eval()
     return gate
@@ -168,7 +172,7 @@ def build_windows(seed: int, d: str):
         start = int(rng.integers(0, len(z) - length + 1))
         crop = z[start : start + length]
         full_rms = rms(z)
-        crop_rms = rms(crop)
+        crop_rms = rms(crop, eps=0.0)
         empty = crop_rms < 1e-9 or crop_rms < full_rms * 10.0 ** (EMPTY_DB / 20.0)
         if empty:
             x, s, n = mix_keep_noise_level(va["speech"][i], crop)
@@ -217,16 +221,24 @@ def cmd_windows(candidate: str, seed: int, d: str):
     }
     assert all(np.isfinite(p).all() for p in preds.values())
 
+    folder = ROOT / "runs" / d / "p17_random_windows" / f"{cand.tag}_s{seed}"
+    folder.mkdir(parents=True, exist_ok=True)
     if empty_flags.any():
+        empty_rows = []
         for tag, pr in preds.items():
-            r = [20 * np.log10(rms(pr[i]) + 1e-12) for i in np.where(empty_flags)[0]]
+            r = []
+            for i in np.flatnonzero(empty_flags):
+                r.append(20 * np.log10(rms(pr[i], eps=0.0) + 1e-12))
+                empty_rows.append(dict(
+                    clip=i, model=tag, source_file=metas[i]["source_file"],
+                    rms_db=r[-1], **clean_window_stats(pr[i]),
+                ))
             print(
                 f"empty windows false output RMS ({tag}): median {np.median(r):+.2f} dB, "
                 f"mean {np.mean(r):+.2f} dB, n={len(r)}"
             )
+        pd.DataFrame(empty_rows).to_csv(folder / "empty_windows.csv", index=False)
 
-    folder = ROOT / "runs" / d / "p17_random_windows"
-    folder.mkdir(parents=True, exist_ok=True)
     keep = ~empty_flags
     summaries = {}
     for tag, pr in preds.items():
@@ -244,12 +256,11 @@ def cmd_windows(candidate: str, seed: int, d: str):
             df[key] = [m.get(key) for m, k in zip(metas, keep) if k]
         df["clean_gap_db"] = clean_gap_from_df(df)
         df.to_csv(folder / f"val_{tag.replace('@', '_at_')}.csv", index=False)
-        summ = summarize_metrics_df(df, ["kind"])
+        summ = summarize_metrics_df(df, ["kind"], decimals=None)
         print(f"\n{tag} clean gap {clean_gap_from_df(df):.2f} dB")
-        print(summ.to_string())
+        print(summ.round(4).to_string())
         summaries[tag] = summ
     # deltas vs exp11c and vs both specialists on the target groups
-    ref = summaries["exp11c"]
     print("\n=== candidate deltas (active windows) ===")
     for ref_tag in ("exp11c", "env42@20", "c3w512@10"):
         r = summaries[ref_tag]
@@ -266,111 +277,116 @@ def cmd_windows(candidate: str, seed: int, d: str):
     print(f"saved {folder}")
 
 
+def _speech_crop(pool, speaker, rng):
+    """Use one real utterance of the paired val speaker, without tiling."""
+    paths = [item["path"] for item in pool if item["speaker"] == speaker]
+    for path in rng.permutation(paths):
+        speech = read_audio_16k(str(path))
+        if len(speech) >= 2 * WIN:
+            start = int(rng.integers(0, len(speech) - 2 * WIN + 1))
+            crop = speech[start : start + 2 * WIN]
+            if rms(crop) > 1e-5:
+                return crop, Path(path).name, start
+    raise ValueError(f"No continuous 4 s val speech for {speaker}")
+
+
+def _joint_metrics(pred, speech, noise):
+    """pred contains independent 2 s predictions starting at 0, 1 and 2 s."""
+    if pred.shape != (3, WIN) or not np.isfinite(pred).all():
+        raise ValueError("Expected three finite 2 s predictions")
+    first, middle, last = pred
+    hard = np.concatenate([first, last])
+    # Blend only the two shared seconds. Outside, keep full weight at the edges.
+    fade = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, HOP))
+    left = first[HOP:] + fade * (middle[:HOP] - first[HOP:])
+    right = middle[HOP:] + fade * (last[:HOP] - middle[HOP:])
+    ola = np.concatenate([first[:HOP], left, right, last[HOP:]])
+    # Both overlaps compare identical samples predicted in different contexts.
+    overlap_rms = rms(pred[:-1, HOP:] - pred[1:, :HOP], eps=0.0)
+    for stitch, out in (("hard", hard), ("overlap_add", ola)):
+        err = out - noise
+        control = np.stack([err[t - RADIUS : t + RADIUS] for t in CONTROLS])
+        diagnostics = {}
+        en, es, eg, sdr = decomp_np(out, speech, noise, diagnostics=diagnostics)
+        yield dict(
+            stitch=stitch,
+            N=en, S=es, Garb=eg, SDR=sdr,
+            error_jump=float(abs(err[WIN] - err[WIN - 1])),
+            control_jump=float(np.mean([abs(err[t] - err[t - 1]) for t in CONTROLS])),
+            joint_error_rms=rms(err[WIN - RADIUS : WIN + RADIUS], eps=0.0),
+            control_error_rms=rms(control, eps=0.0),
+            overlap_diff_rms=overlap_rms,
+            **diagnostics,
+        )
+
+
 def cmd_joints(candidate: str, seed: int, d: str):
     ex = Experts()
     cand = Candidate(candidate, ex)
-    va = build("val", d)
-    sources = load_manifest()["noise"]["val"]
+    # Keep the fixed val file/speaker/SNR pairing. Its original 2 s signals
+    # are never used as inputs or references in this experiment.
+    meta = build("val", d)["meta"]
+    manifest = load_manifest()
+    sources = manifest["noise"]["val"]
     rng = np.random.default_rng(seed)
     rows = []
-    for i, m in enumerate(va["meta"]):
-        grp = m.get("group")
-        if grp == "clean":
+    for i, m in enumerate(meta):
+        if m["group"] == "clean":
             continue
-        cand_files = [
-            q
-            for q in sources
+        matches = [
+            q for q in sources
             if q["category"] == m["category"]
             and Path(q["path"]).name == m["source_file"]
         ]
-        if len(cand_files) != 1:
-            raise ValueError((m["source_file"], len(cand_files)))
-        z = read_audio_16k(str(cand_files[0]["path"]))
-        if len(z) < WIN + WIN // 2:
-            continue
-        HOP = WIN // 2
-        start = int(rng.integers(0, len(z) - WIN - HOP + 1))
-        w1, w2 = z[start : start + WIN], z[start + HOP : start + HOP + WIN]
-        sp = va["speech"][i]
-        # joint scene: w1 then w2 (4 s); the joint is at sample WIN
-        for wtag, w, sw in (
-            ("w1", w1, sp),
-            ("w2", w2, sp),
-            ("joint", np.concatenate([w1, w2]), np.concatenate([sp, sp])),
-        ):
-            x, s, n = mix_at_active_snr(sw, w, float(m["snr_db"]))
-            y = apply_denoiser(d, x)
-            base_pred = predict_array(ex.base_model, ex.arch, y[None], batch_size=1)[0]
-            cpred = cand.on_clip(y[None])[0] if wtag != "joint" else cand.on_windows(y)
-            for tag, pred in (("exp11c", base_pred), (cand.tag, cpred)):
-                en, es, eg, sdr = decomp_np(pred, s, n)
-                rows.append(
-                    dict(
-                        clip=i,
-                        group=grp,
-                        category=m["category"],
-                        snr_db=m["snr_db"],
-                        window=wtag,
-                        model=tag,
-                        N=en,
-                        S=es,
-                        Garb=eg,
-                        SDR=sdr,
-                        rms_db=float(20 * np.log10(rms(pred) + 1e-12)),
-                    )
-                )
-        # joint-region mismatch: second half of the w1 output vs the same
-        # content inside the joint scene (windowed deployment for >2 s)
-        x1, s1, n1 = mix_at_active_snr(sp, w1, float(m["snr_db"]))
-        y1 = apply_denoiser(d, x1)
-        p1 = predict_array(ex.base_model, ex.arch, y1[None], batch_size=1)[0]
-        c1 = cand.on_clip(y1[None])[0]
-        xj, sj, nj = mix_at_active_snr(
-            np.concatenate([sp, sp]), np.concatenate([w1, w2]), float(m["snr_db"])
+        if len(matches) != 1:
+            raise ValueError((m["source_file"], len(matches)))
+        z = read_audio_16k(str(matches[0]["path"]))
+        if len(z) < 2 * WIN:
+            raise ValueError(f"Need 4 s of contiguous noise: {m['source_file']}")
+        start = int(rng.integers(0, len(z) - 2 * WIN + 1))
+        crop = z[start : start + 2 * WIN]
+        speech, speech_file, speech_start = _speech_crop(
+            manifest["speech"]["val"], m["speaker"], rng
         )
-        yj = apply_denoiser(d, xj)
-        pj = predict_array(ex.base_model, ex.arch, yj[None], batch_size=1)[0]
-        cj = cand.on_windows(yj)
-        for mtag, pw, pjj in (("exp11c", p1, pj), (cand.tag, c1, cj)):
-            sw_, sj_ = pw[SR:], pjj[SR : 2 * SR]
-            rows.append(
-                dict(
-                    clip=i,
-                    group=grp,
-                    category=m["category"],
-                    snr_db=m["snr_db"],
-                    window="joint_diff",
-                    model=mtag,
-                    N=float(np.sqrt(np.mean((sw_ - sj_) ** 2))),
-                    S=float(rms(sw_)),
-                    Garb=float(rms(sj_)),
-                    SDR=float("nan"),
-                    rms_db=float(20 * np.log10(rms(sw_ - sj_) + 1e-12)),
-                )
-            )
+        empty = rms(crop, eps=0.0) < max(1e-9, rms(z) * 10.0 ** (EMPTY_DB / 20.0))
+        if empty:
+            x, s, n = mix_keep_noise_level(speech, crop)
+        else:
+            x, s, n = mix_at_active_snr(speech, crop, float(m["snr_db"]))
+        y = apply_denoiser(d, x)
+        if y.shape != (2 * WIN,) or not np.isfinite([s, n, y]).all():
+            raise ValueError((i, m["source_file"]))
+        windows = np.stack([y[:WIN], y[HOP : HOP + WIN], y[WIN:]])
+        base = predict_array(ex.base_model, ex.arch, windows, batch_size=8)
+        for tag, pred in (("exp11c", base), (cand.tag, cand.on_clip(windows))):
+            for metrics in _joint_metrics(pred, s, n):
+                rows.append(dict(
+                    clip=i, group=m["group"], category=m["category"],
+                    source_file=m["source_file"], noise_start=start,
+                    speaker=m["speaker"], speech_file=speech_file,
+                    speech_start=speech_start, snr_db=m["snr_db"],
+                    empty_window=empty, model=tag, **metrics,
+                ))
+    if not rows:
+        raise ValueError("No joint scenes")
     df = pd.DataFrame(rows)
-    folder = ROOT / "runs" / d / "p17_window_joints"
+    folder = ROOT / "runs" / d / "p17_window_joints_v2" / f"{cand.tag}_s{seed}"
     folder.mkdir(parents=True, exist_ok=True)
     df.to_csv(folder / "joints.csv", index=False)
-    print(
-        f"scenes: {df['clip'].nunique()} (composite scenes are NOT independent records)"
-    )
-    print(
-        df[df["window"].isin(("w1", "w2", "joint"))]
-        .groupby(["window", "model"])[["N", "SDR", "S", "rms_db"]]
-        .mean()
-        .round(3)
-        .to_string()
-    )
-    jd = df[df["window"] == "joint_diff"]
-    for mtag, g in jd.groupby("model"):
-        print(
-            f"\njoint vs inside-window mismatch ({mtag}): median RMS of difference "
-            f"{g['N'].median():.6f}, median level {g['rms_db'].median():+.2f} dB "
-            f"(window level {g['S'].median():.6f})"
-        )
+    print(f"scenes: {df['clip'].nunique()} (repeated sources are dependent)")
+    print("Median by model and stitching method:")
+    cols = ["error_jump", "control_jump", "joint_error_rms", "control_error_rms",
+            "overlap_diff_rms"]
+    print(df.groupby(["model", "stitch"])[cols].median().to_string())
     (folder / "meta.json").write_text(
-        json.dumps(dict(candidate=candidate, tag=cand.tag, seed=seed), indent=2)
+        json.dumps(dict(
+            candidate=candidate, tag=cand.tag, seed=seed, denoiser=d,
+            sample_rate=SR, window_samples=WIN, hop_samples=HOP,
+            boundary=WIN, radius_samples=RADIUS, control_centers=CONTROLS,
+            error="output - scaled target noise", jump="abs(error[t] - error[t-1])",
+            overlap="RMS between raw predictions on both shared 1 s intervals",
+            overlap_add="complementary raised cosine",
+        ), indent=2)
     )
     print(f"saved {folder}")
 
@@ -378,7 +394,7 @@ def cmd_joints(candidate: str, seed: int, d: str):
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--denoiser", default="specsub_soft")
-    p.add_argument("--candidate", required=True, help="flux | gate:path")
+    p.add_argument("--candidate", required=True, help="flux | gate:path | env:path")
     p.add_argument("--windows", action="store_true")
     p.add_argument("--joints", action="store_true")
     p.add_argument("--seed", type=int, default=1704)

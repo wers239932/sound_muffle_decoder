@@ -48,6 +48,7 @@ def env_job(
         "--seed",
         str(seed),
         "--env-loss",
+        "--legacy-env-loss",  # A/D1 calibrations belong to the original loss.
         "--stop-on-success",
         "--deadline",
         str(deadline),
