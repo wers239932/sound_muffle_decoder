@@ -1,0 +1,68 @@
+{
+  "schema": "smd_fuss_metadata_selective_feasibility_v1",
+  "status": "NO_GO_SELECTIVE_ACQUISITION_CURRENT_PUBLIC_LAYOUT",
+  "scope": "official public metadata and source-code documentation only; no audio, model, E6, private roster access, or training",
+  "checked_utc": "2026-12-26",
+  "official_sources": {
+    "original_record": "https://zenodo.org/records/3710392",
+    "successor_record": "https://zenodo.org/records/3743844",
+    "google_project": "https://github.com/google-research/sound-separation/tree/master/datasets/fuss",
+    "license_documentation": "https://github.com/google-research/sound-separation/blob/master/datasets/fuss/FUSS_license_doc/README.md",
+    "raw_data_setup": "https://github.com/google-research/sound-separation/blob/master/datasets/fuss/get_raw_data.sh",
+    "generated_local_source_lists": "https://github.com/google-research/sound-separation/blob/master/datasets/fuss/make_fg_bg_file_lists.py",
+    "official_setup": "https://github.com/google-research/sound-separation/blob/master/datasets/fuss/setup.sh"
+  },
+  "raw_pool": {
+    "archive_name": "FUSS_fsd_data.tar.gz",
+    "approximate_display_size_GB": 1.9,
+    "published_md5_both_records": "79742c73e0d4164f35207e6e74487098",
+    "full_archive_md5_recomputed": false,
+    "container": "gzip-compressed sequential TAR (not ZIP)",
+    "license_individual_source_recordings": "CC0 per official dataset description",
+    "curated_fuss_dataset_license": "CC BY 4.0 per official documentation",
+    "published_format": "16-bit PCM mono 16 kHz",
+    "origin": "FSD50K prerelease Freesound recordings screened for likely single sound type without supplied semantic source labels",
+    "train_validation_origin": "FSD50K development material with uploader-disjoint FUSS train/validation",
+    "eval_origin": "FSD50K evaluation subset; explicitly excluded"
+  },
+  "checked_repository": {
+    "official_GitHub_contents_api_path": "datasets/fuss",
+    "directory_entries": 14,
+    "license_document_directory_entries": 2,
+    "get_raw_data_git_blob_sha1": "d68225f165184117d208c6bbb2e1f99a6eebfd92",
+    "make_fg_bg_file_lists_git_blob_sha1": "44de8fa8dba64d6b0eb6d6a19a409d6c14bbb48d",
+    "setup_git_blob_sha1": "b4b16deaa15bafd80912fe579a14ff74bc78caa0",
+    "raw_script_method": "download entire compressed archive then tar xzf",
+    "file_list_method": "glob locally extracted subset category WAVs then generate foreground/background lists",
+    "separate_original_id_roster_found_in_checked_official_sources": false,
+    "separate_archive_member_index_found_in_checked_official_sources": false,
+    "official_selective_individual_source_endpoint_found_in_checked_official_sources": false
+  },
+  "metadata_only_method": {
+    "allowed_metadata_budget_bytes": 15000000,
+    "used_raw_archive_HEAD_requests": 0,
+    "used_raw_archive_range_GET_requests": 0,
+    "audio_payload_GET_requests": 0,
+    "audio_bytes_downloaded": 0,
+    "full_or_partial_mixed_audio_archive_downloaded": false,
+    "archive_member_scan_performed": false,
+    "external_provider_or_account_substitution": false,
+    "authentication_or_access_control_bypass": false,
+    "official_metadata_provenance_only": true
+  },
+  "new_candidate_accounting": {
+    "verified_fresh_eligible_physical_source_groups": 0,
+    "actual_fuss_pool_qualified_new_source_count": null,
+    "actual_fuss_pool_overlap_count": null,
+    "fsd_dev_source_id_crossjoin_performed": false,
+    "esc_original_id_exclusion_crossjoin_performed": false,
+    "legacy_creator_exclusion_crossjoin_performed": false,
+    "existing_acquired_or_frozen_roster_crossjoin_performed": false,
+    "reason": "No verified published FUSS raw source ID roster or safe member access in checked official routes. Therefore exact overlap and source eligibility cannot be measured. Zero verified new groups does not mean zero candidates exist."
+  },
+  "decision": "Do not acquire FUSS raw TAR.GZ via byte ranges or full archive. Reconsider only if an authoritative standalone original Freesound ID manifest and legitimate bounded individual/member access become available. Exclude old/acquired/frozen IDs, ESC source IDs, legacy creators, evaluation material and uncertain music/speech/rights before any separately authorized pilot.",
+  "semantic_confirmation": false,
+  "ready": false,
+  "production_pass": false,
+  "optimizer_steps": 0
+}
