@@ -394,9 +394,7 @@ def run(root, arm, seed=45, epochs=EPOCHS_DEFAULT, threads=6, deadline=None, ste
             index_np = (
                 index.numpy() if isinstance(index, torch.Tensor) else np.asarray(index)
             )
-            order.update(
-                np.asarray(index_np, dtype="<i8", copy=False).tobytes(order="C")
-            )
+            order.update(np.asarray(index_np, dtype="<i8").tobytes(order="C"))
             batch_indices.append([int(v) for v in index_np])
             optimizer.zero_grad(set_to_none=True)
             out = forward_model(model, ARCH, xb)

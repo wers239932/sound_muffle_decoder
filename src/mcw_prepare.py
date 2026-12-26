@@ -44,11 +44,24 @@ def git_commit():
 
 
 def load_cache(split):
+    """Build the fixed mixture set with the current deterministic pipeline and
+    cross-check the waveforms bit-exactly against the verified Mac p15_cache
+    (the same mixtures used by every previous Mac-side evaluation)."""
+    from .noise_only import build
+
+    data = build(split, "specsub_soft")
     tag = f"{split}_specsub_soft_{1301 if split == 'train' else 1302}"
     with np.load(CACHE / f"{tag}.npz") as z:
-        data = {k: z[k] for k in ("input", "speech", "noise")}
-    meta = json.loads((CACHE / f"{tag}_meta.json").read_text(encoding="utf8"))
-    return data, meta
+        for key in ("input", "speech", "noise"):
+            if not np.array_equal(data[key], z[key]):
+                raise ValueError(f"{split}/{key} diverged from the p15_cache mixtures")
+    old_meta = json.loads((CACHE / f"{tag}_meta.json").read_text(encoding="utf8"))
+    fields = ("group", "category", "source_file", "speaker", "fg_index", "snr_db")
+    if len(old_meta) != len(data["meta"]) or not all(
+        all(a[f] == b[f] for f in fields) for a, b in zip(data["meta"], old_meta)
+    ):
+        raise ValueError(f"{split} metadata diverged from the p15_cache mixtures")
+    return data
 
 
 def write_data(folder, expected_n, expected_clean):
@@ -58,7 +71,8 @@ def write_data(folder, expected_n, expected_clean):
         ("train", expected_n[0], expected_clean[0]),
         ("val", expected_n[1], expected_clean[1]),
     ):
-        data, meta = load_cache(split)
+        data = load_cache(split)
+        meta = data["meta"]
         if len(meta) != n or data["input"].shape[0] != n:
             raise ValueError(f"unexpected {split} size: {len(meta)}")
         groups = [m["group"] for m in meta]
@@ -75,19 +89,19 @@ def write_data(folder, expected_n, expected_clean):
             folder / f"{split}.npz",
             **{k: data[k] for k in ("input", "speech", "noise")},
         )
-        frames[split] = (data, meta)
-    tr_meta, va_meta = frames["train"][1], frames["val"][1]
+        frames[split] = dict(data, meta=meta)
+    tr_meta, va_meta = frames["train"]["meta"], frames["val"]["meta"]
     for field in ("speaker", "source_file"):
         common = {m[field] for m in tr_meta} & {m[field] for m in va_meta}
         if common - {""}:
             raise ValueError(f"Overlapping train and val {field}")
-    return frames["val"][0]
+    return frames["val"]
 
 
 def prepare(root, variant, seed, threads):
     import pandas as pd
     from .laptop_eval import evaluate
-    from .p18_panel_guard import panel_diff, validation_panel
+    from .p18_panel_guard import panel_diff, validate_metrics_cross, validation_panel
     from .p19_mac_eval import CROSS_TOLERANCES
 
     root = Path(root).resolve()
