@@ -1,0 +1,162 @@
+{
+  "train_rows": 10000,
+  "class_counts": {
+    "loudspeaker_voice": 3333,
+    "demand_ambient": 2857,
+    "clean": 1905,
+    "esc50_events": 1905
+  },
+  "train_foreground_speakers": 311,
+  "unique_train_input_hashes": 10000,
+  "pools": {
+    "speech": {
+      "train": {
+        "rows": 32486,
+        "unique_paths": 32486,
+        "missing_paths": 0,
+        "unique_speakers": 311,
+        "unique_scenes": 0
+      },
+      "val": {
+        "rows": 578,
+        "unique_paths": 578,
+        "missing_paths": 0,
+        "unique_speakers": 8,
+        "unique_scenes": 0
+      },
+      "test": {
+        "rows": 798,
+        "unique_paths": 798,
+        "missing_paths": 0,
+        "unique_speakers": 12,
+        "unique_scenes": 0
+      },
+      "path_overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "speaker_overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "speaker_suffix_overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    },
+    "esc50": {
+      "train": {
+        "rows": 1200,
+        "unique_paths": 1200,
+        "missing_paths": 0,
+        "unique_speakers": 0,
+        "unique_scenes": 0
+      },
+      "val": {
+        "rows": 400,
+        "unique_paths": 400,
+        "missing_paths": 0,
+        "unique_speakers": 0,
+        "unique_scenes": 0
+      },
+      "test": {
+        "rows": 400,
+        "unique_paths": 400,
+        "missing_paths": 0,
+        "unique_speakers": 0,
+        "unique_scenes": 0
+      },
+      "path_overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    },
+    "demand": {
+      "train": {
+        "rows": 275,
+        "unique_paths": 275,
+        "missing_paths": 0,
+        "unique_speakers": 0,
+        "unique_scenes": 11
+      },
+      "val": {
+        "rows": 50,
+        "unique_paths": 50,
+        "missing_paths": 0,
+        "unique_speakers": 0,
+        "unique_scenes": 2
+      },
+      "test": {
+        "rows": 100,
+        "unique_paths": 100,
+        "missing_paths": 0,
+        "unique_speakers": 0,
+        "unique_scenes": 4
+      },
+      "path_overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "scene_overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    }
+  },
+  "rirs": {
+    "counts": {
+      "train": 4943,
+      "val": 632,
+      "test": 643
+    },
+    "path_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "missing_paths": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    }
+  },
+  "panels": {
+    "v4_val": {
+      "rows": 280,
+      "speakers": 8,
+      "foreground_speaker_overlap": 0,
+      "identical_input_hash_overlap": 0,
+      "unique_input_hashes": 280
+    },
+    "v4_test": {
+      "rows": 350,
+      "speakers": 12,
+      "foreground_speaker_overlap": 0,
+      "identical_input_hash_overlap": 0,
+      "unique_input_hashes": 350
+    },
+    "b17_val": {
+      "rows": 240,
+      "speakers": 8,
+      "foreground_speaker_overlap": 0,
+      "identical_input_hash_overlap": 0,
+      "unique_input_hashes": 240
+    }
+  },
+  "free_bytes": 272830717952,
+  "estimated_float32_array_bytes": {
+    "30000": 11520000128,
+    "50000": 19200000128
+  },
+  "known_limitations": [
+    "Existing B17 rows do not trace every original source or crop; path splits do not prove absence of identical recordings under different names.",
+    "Input hashes cover only the listed panels and exact float32 byte equality, not acoustic similarity.",
+    "Current B17 generator and training controller fix 10000 rows and class counts; larger datasets require code changes and a separate frozen recipe."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "recipe": "c68ec09f070a3970607261f2023a96e6cfaeb58cc8967f8df58a057c49905823",
+  "original_count": 10000,
+  "extra_count": 20000,
+  "counts": {
+    "loudspeaker_voice": 6666,
+    "demand_ambient": 5714,
+    "esc50_events": 3810,
+    "clean": 3810
+  },
+  "original_train_sha256": "8ef3a09148cc94cf7e442844b05bc963d7d79de8b3a86c84796cb073d16d68a9",
+  "original_manifest_sha256": "c0554cbbb8269409c69f910d9e5b6b051a8e9d7d2b9ba03476c95955617970fa",
+  "extra_array_sha256": "3fbb09790140ac3665527e3ab566b798ccc7ed53c8bbf3725a8d66bac8f16bb8",
+  "extra_manifest_sha256": "e3a21dcbcbc2361840bb9f0254ff88fb6e753f041aef1ced5eceb96a56a8275e"
+}
