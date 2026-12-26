@@ -1,0 +1,196 @@
+{
+  "scope": "FSD50K dev annotations only; duration not provided, no audio, not proof of eligible recordings",
+  "source_metadata_sha256": {
+    "FSD50K.doc.zip": "a5c314ad2bf93d01b5921aa4270c70c90e28ac9a283ba9f08167490e728deb85",
+    "FSD50K.ground_truth.zip": "db2396260a7b1fb06feb6ccac71685794fc89917d71c3a8d64a1de85c2cc0ebf",
+    "FSD50K.metadata.zip": "9a738e032546f9a2c6e3d04566928d04a65fb79b422cc9d78bb781723537bd19",
+    "esc50.csv": "ca660da60191a97de289983a05821c9382d852a38a2ba8428980816b68cf6246"
+  },
+  "dev_rows": 40966,
+  "dev_splits": {
+    "train": 36796,
+    "val": 4170
+  },
+  "dev_original_clip_licenses": {
+    "http://creativecommons.org/licenses/by/3.0/": 20017,
+    "http://creativecommons.org/licenses/by-nc/3.0/": 4616,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 14959,
+    "http://creativecommons.org/licenses/sampling+/1.0/": 1374
+  },
+  "ESC_all_src_file_exclusion_count": 1524,
+  "FSD_dev_ESC_intersection_count": 425,
+  "criteria": "CC0 or CC BY; conservative allowed labels, >=2 target PP votes, exclude ESC src_file; optional title/tag exclusion",
+  "allowed_label_sets": {
+    "Walk_and_footsteps": [
+      "Run",
+      "Walk_and_footsteps"
+    ],
+    "Knock": [
+      "Domestic_sounds_and_home_sounds",
+      "Door",
+      "Knock",
+      "Wood"
+    ],
+    "Tap": [
+      "Chink_and_clink",
+      "Dishes_and_pots_and_pans",
+      "Domestic_sounds_and_home_sounds",
+      "Glass",
+      "Hammer",
+      "Tap",
+      "Tools",
+      "Wood"
+    ],
+    "Thump_and_thud": [
+      "Domestic_sounds_and_home_sounds",
+      "Door",
+      "Slam",
+      "Tap",
+      "Thump_and_thud",
+      "Wood"
+    ],
+    "Slam": [
+      "Domestic_sounds_and_home_sounds",
+      "Door",
+      "Slam",
+      "Wood"
+    ],
+    "Clapping": [
+      "Clapping",
+      "Hands"
+    ],
+    "Wind": [
+      "Wind"
+    ],
+    "Fire": [
+      "Crack",
+      "Crackle",
+      "Fire",
+      "Hiss"
+    ],
+    "Siren": [
+      "Alarm",
+      "Motor_vehicle_(road)",
+      "Siren",
+      "Vehicle"
+    ],
+    "Church_bell": [
+      "Bell",
+      "Church_bell"
+    ]
+  },
+  "counts": {
+    "Walk_and_footsteps": {
+      "all_dev": 377,
+      "licensed_no_ESC": 321,
+      "strict_label": 272,
+      "predominant_2PP": 190,
+      "predominant_CC0": 116,
+      "predominant_uploaders": 106,
+      "also_title_tag_clean": 182,
+      "title_tag_clean_uploaders": 104,
+      "title_tag_clean_CC0": 110
+    },
+    "Knock": {
+      "all_dev": 270,
+      "licensed_no_ESC": 228,
+      "strict_label": 218,
+      "predominant_2PP": 200,
+      "predominant_CC0": 139,
+      "predominant_uploaders": 58,
+      "also_title_tag_clean": 199,
+      "title_tag_clean_uploaders": 57,
+      "title_tag_clean_CC0": 139
+    },
+    "Tap": {
+      "all_dev": 248,
+      "licensed_no_ESC": 228,
+      "strict_label": 198,
+      "predominant_2PP": 179,
+      "predominant_CC0": 92,
+      "predominant_uploaders": 55,
+      "also_title_tag_clean": 163,
+      "title_tag_clean_uploaders": 51,
+      "title_tag_clean_CC0": 86
+    },
+    "Thump_and_thud": {
+      "all_dev": 299,
+      "licensed_no_ESC": 273,
+      "strict_label": 263,
+      "predominant_2PP": 181,
+      "predominant_CC0": 146,
+      "predominant_uploaders": 52,
+      "also_title_tag_clean": 166,
+      "title_tag_clean_uploaders": 44,
+      "title_tag_clean_CC0": 137
+    },
+    "Slam": {
+      "all_dev": 351,
+      "licensed_no_ESC": 306,
+      "strict_label": 203,
+      "predominant_2PP": 102,
+      "predominant_CC0": 46,
+      "predominant_uploaders": 67,
+      "also_title_tag_clean": 101,
+      "title_tag_clean_uploaders": 66,
+      "title_tag_clean_CC0": 46
+    },
+    "Clapping": {
+      "all_dev": 378,
+      "licensed_no_ESC": 355,
+      "strict_label": 306,
+      "predominant_2PP": 256,
+      "predominant_CC0": 150,
+      "predominant_uploaders": 82,
+      "also_title_tag_clean": 194,
+      "title_tag_clean_uploaders": 73,
+      "title_tag_clean_CC0": 93
+    },
+    "Wind": {
+      "all_dev": 294,
+      "licensed_no_ESC": 272,
+      "strict_label": 216,
+      "predominant_2PP": 109,
+      "predominant_CC0": 82,
+      "predominant_uploaders": 54,
+      "also_title_tag_clean": 107,
+      "title_tag_clean_uploaders": 52,
+      "title_tag_clean_CC0": 82
+    },
+    "Fire": {
+      "all_dev": 385,
+      "licensed_no_ESC": 317,
+      "strict_label": 295,
+      "predominant_2PP": 127,
+      "predominant_CC0": 82,
+      "predominant_uploaders": 85,
+      "also_title_tag_clean": 122,
+      "title_tag_clean_uploaders": 81,
+      "title_tag_clean_CC0": 79
+    },
+    "Siren": {
+      "all_dev": 77,
+      "licensed_no_ESC": 66,
+      "strict_label": 60,
+      "predominant_2PP": 17,
+      "predominant_CC0": 8,
+      "predominant_uploaders": 12,
+      "also_title_tag_clean": 13,
+      "title_tag_clean_uploaders": 11,
+      "title_tag_clean_CC0": 7
+    },
+    "Church_bell": {
+      "all_dev": 81,
+      "licensed_no_ESC": 61,
+      "strict_label": 40,
+      "predominant_2PP": 28,
+      "predominant_CC0": 20,
+      "predominant_uploaders": 17,
+      "also_title_tag_clean": 28,
+      "title_tag_clean_uploaders": 17,
+      "title_tag_clean_CC0": 20
+    }
+  },
+  "unique_title_tag_clean_candidates": 1275,
+  "missing": "Freesound individual current license/availability/duration/pack; raw content and physical recording dedup; acoustic prior+target qualification; independent speech. No READY."
+}
