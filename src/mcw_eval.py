@@ -161,7 +161,7 @@ def panels(systems, thresholds):
     if "exp11c_metric_diff" not in audit:
         raise ValueError("exp11c reference frame missing")
     (METRICS / "mcw_panel_audit.json").write_text(json.dumps(audit, indent=2))
-    normal = pd.concat(ordinary)
+    normal = pd.concat(ordinary, ignore_index=True)
     normal.to_csv(METRICS / "mcw_normal.csv", index=False)
     pd.concat(mixed_rows).to_csv(METRICS / "mcw_mixed.csv", index=False)
     pd.DataFrame(
@@ -189,10 +189,10 @@ def panels(systems, thresholds):
 
     # fg-101 influence on the 48-clean-scene panel.
     clean = normal[normal["kind"] == "clean"]
-    fg = clean["fg_index"] == 101
     fg_rows = []
     for name, grp in clean.groupby("system"):
-        for label, sel in (("with_fg101", grp), ("without_fg101", grp[~fg])):
+        fg = grp["fg_index"] == 101
+        for label, sel in (("with_fg101", grp[fg]), ("without_fg101", grp[~fg])):
             fg_rows.append(
                 dict(
                     system=name,
