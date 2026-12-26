@@ -20,7 +20,7 @@ def false_peaks(signal, template):
 
 
 @torch.inference_mode()
-def evaluate(model, arch, val, quiet, events):
+def evaluate(model, arch, val, quiet, events, *, extended=False):
     model.eval()
     device = next(model.parameters()).device
 
@@ -35,16 +35,19 @@ def evaluate(model, arch, val, quiet, events):
 
     def measure(i, group, y, n):
         row = dict(scene=val["meta"][i]["scene_id"], group=group)
+        if extended or group == "clean":
+            eps = 1e-8 if extended else 1e-12
+            row["rms"] = float(20*np.log10(np.sqrt(np.mean(y*y))+eps))
         if group == "clean":
-            row.update(rms=float(20*np.log10(np.sqrt(np.mean(y*y))+1e-12)),
-                       **clean_window_stats(y))
+            row.update(clean_window_stats(y))
         else:
             diag = {}
             N, S, G, sdr = decomp_np(y, val["speech"][i], n, diagnostics=diag)
             row.update(N=N, S=S, G=G, sdr=sdr, gain_error=abs(diag["coef_n"] - 1))
         rows.append(row)
 
-    for i, y in enumerate(predict(val["input"])):
+    normal = predict(val["input"])
+    for i, y in enumerate(normal):
         measure(i, val["meta"][i]["group"], y, val["noise"][i])
     for j, y in enumerate(predict(quiet["input"])):
         measure(quiet["index"][j], f"quiet{quiet['level'][j]}", y, quiet["noise"][j])
@@ -61,6 +64,9 @@ def evaluate(model, arch, val, quiet, events):
                          positive=score(a, target), negative=score(b, target),
                          oracle=score(events["bed"][j]+target, target),
                          oracle_negative=score(events["bed"][j], target)))
+        if extended:
+            err = a-b-target
+            rows[-1]["event_sdr"] = float(10*np.log10((np.dot(target,target)+1e-12)/(np.dot(err,err)+1e-12)))
     summary = {}
     for group in sorted({r["group"] for r in rows}):
         part = [r for r in rows if r["group"] == group]
@@ -76,4 +82,21 @@ def evaluate(model, arch, val, quiet, events):
             else:
                 stats[k] = float(values.max() if k == "clean_max_20ms_db" else values.mean())
         summary[group] = stats
+    if extended:
+        summary["clean"]["gap"] = float(np.mean([r["rms"] for r in rows
+            if r["group"] in ("ambient", "transient", "varying")]) - summary["clean"]["rms"])
+        for ms in (1, 2, 4):
+            shift = 16*ms
+            x = val["input"]
+            shifted = predict(np.pad(x[:, :-shift], ((0, 0), (shift, 0))))
+            deltas = []
+            for i, y in enumerate(shifted):
+                if rows[i]["group"] == "clean":
+                    continue
+                s, n = (val[k][i, :-shift] for k in ("speech", "noise"))
+                original = decomp_np(normal[i, :-shift], s, n)[3]
+                delta = float(decomp_np(y[shift:], s, n)[3] - original)
+                rows[i][f"shift{ms}_delta"] = delta
+                deltas.append(delta)
+            summary[f"shift{ms}"] = dict(worst=min(deltas), median=float(np.median(deltas)))
     return summary, rows

@@ -1,0 +1,30 @@
+{
+  "original": {
+    "count": 1050,
+    "classes": {
+      "loudspeaker_voice": 350,
+      "demand_ambient": 300,
+      "clean": 200,
+      "esc50_events": 200
+    },
+    "foreground_speakers": 299,
+    "unique_inputs": 1050,
+    "hours": 0.5833333333333334
+  },
+  "expanded": {
+    "count": 10000,
+    "classes": {
+      "loudspeaker_voice": 3333,
+      "demand_ambient": 2857,
+      "clean": 1905,
+      "esc50_events": 1905
+    },
+    "foreground_speakers": 311,
+    "unique_inputs": 10000,
+    "hours": 5.555555555555555
+  },
+  "train_sha256": "8ef3a09148cc94cf7e442844b05bc963d7d79de8b3a86c84796cb073d16d68a9",
+  "manifest_sha256": "c0554cbbb8269409c69f910d9e5b6b051a8e9d7d2b9ba03476c95955617970fa",
+  "local_bundle_sha256": "8ce7235e2d92cadf8f3fbd1e955b6c069887c32d24ce0db306ef9b0993360d18",
+  "local_bundle_bytes": 3158661295
+}
