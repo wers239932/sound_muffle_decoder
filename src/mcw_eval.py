@@ -143,6 +143,7 @@ def panels(systems, thresholds):
             frame[key] = panel[key].to_numpy()
         for column in ("scene_id", *("input_sha256", "speech_sha256", "target_sha256")):
             frame[column] = panel[column].to_numpy()
+        frame["system"] = name
         frame["clean_gap_db"] = clean_gap_from_df(frame)
         if name == "w_ref_exp11c":
             audit["exp11c_metric_diff"] = validate_metrics_cross(
