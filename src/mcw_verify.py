@@ -93,7 +93,7 @@ def verify(seed, epochs=EPOCHS):
             steps = record["clean_steps"]
             if len(steps) != 45:
                 raise ValueError(
-                    f"{variant} s{s} e{epoch}: {len(steps)} clean_steps records"
+                    f"{variant} s{seed} e{epoch}: {len(steps)} clean_steps records"
                 )
             if sum(s["clean_count"] for s in steps) != 144:
                 raise ValueError(f"{variant} s{seed} e{epoch}: clean_count sum != 144")
