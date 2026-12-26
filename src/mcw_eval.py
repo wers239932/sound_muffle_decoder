@@ -234,16 +234,73 @@ def panels(systems, thresholds):
 
 
 def loudspeaker_check():
-    """Report loudspeaker_voice availability explicitly."""
-    b17 = ROOT / "results" / "metrics" / "b17_dataset.json"
-    if b17.exists():
-        info = json.loads(b17.read_text())
-        return dict(available=True, source="b17_dataset.json", info=info)
+    """Report loudspeaker_voice availability explicitly.
+
+    The local bench_v4_real cache carries 40 v4_loudspeaker_voice validation
+    clips (measured by voice_panel); the fresh B17 loudspeaker panel needs the
+    runs/b17 bundle, which does not exist on this Mac.
+    """
+    home = ROOT / "runs" / "b17"
+    fresh_ok = home.exists() and (home / "manifest.jsonl").exists()
     return dict(
-        available=False,
-        reason="no B17 loudspeaker_voice data on this Mac; "
-        "the dataset is being prepared on Windows / Google Colab",
+        v4_loudspeaker_voice=dict(
+            available=True, clips=40, source="data/cache/bench_v4_real/val"
+        ),
+        fresh_loudspeaker_voice=dict(
+            available=fresh_ok,
+            reason=None
+            if fresh_ok
+            else "runs/b17 bundle absent on this Mac "
+            "(B17 runs on Google Colab; dataset prepared on Windows)",
+        ),
     )
+
+
+def voice_panel(systems):
+    """Measure the local v4 voice groups (incl. v4_loudspeaker_voice) per system."""
+    from .metrics_extra import clean_window_stats, decomp_np
+    from .prepare_bench_v4_real import OUT_DIR
+
+    root = OUT_DIR / "val"
+    meta = json.loads((root / "meta.json").read_text(encoding="utf8"))
+    x, s, n = [
+        np.load(root / (k + ".npy"))
+        for k in ("denoised_specsub_soft", "speech", "noise")
+    ]
+    if not all(a.shape == (280, 32000) and np.isfinite(a).all() for a in (x, s, n)):
+        raise ValueError("invalid v4 validation cache")
+    groups = ["v4_" + m["class"] for m in meta]
+    rows = []
+    for name, fn in systems.items():
+        pred = fn(x)
+        if pred.shape != x.shape or not np.isfinite(pred).all():
+            raise ValueError(f"invalid voice predictions: {name}")
+        for i, y in enumerate(pred):
+            row = dict(system=name, scene=i, group=groups[i])
+            if groups[i] == "v4_clean":
+                row.update(
+                    rms=float(20 * np.log10(np.sqrt(np.mean(y * y)) + 1e-8)),
+                    **clean_window_stats(y),
+                )
+            else:
+                diag = {}
+                N, S, G, sdr = decomp_np(y, s[i], n[i], diagnostics=diag)
+                row.update(
+                    N=N,
+                    S=S,
+                    G=G,
+                    sdr=sdr,
+                    gain=diag["coef_n"],
+                    gain_error=abs(diag["coef_n"] - 1),
+                )
+            if not all(np.isfinite(v) for v in row.values() if not isinstance(v, str)):
+                raise ValueError(f"non-finite voice metric: {name} {groups[i]} {i}")
+            rows.append(row)
+    frame = pd.DataFrame(rows)
+    summary = frame.groupby(["system", "group"], as_index=False).mean(numeric_only=True)
+    summary.to_csv(METRICS / "mcw_voice.csv", index=False)
+    frame.to_csv(METRICS / "mcw_voice_clips.csv", index=False)
+    return summary
 
 
 def main():
@@ -287,6 +344,7 @@ def main():
     if not thresholds:
         raise ValueError("no thresholds available for the shift evaluation")
     panels(systems, thresholds)
+    voice_panel(systems)
     (METRICS / "mcw_loudspeaker.json").write_text(
         json.dumps(loudspeaker_check(), indent=2)
     )
