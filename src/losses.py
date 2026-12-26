@@ -239,6 +239,7 @@ def compute_noise_loss(
         "sp_bin": float(l_sp_bin.detach().item()),
         "clean": float(l_clean.detach().item()),
         "clean_count": int(is_clean.sum().item()),
+        "clean_raw": float(clean_raw.detach().item()),
         "clean_clamped": bool(clean_raw.detach().item() > 50.0),
         "s1": float(l_s1.detach().item()),
     }

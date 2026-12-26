@@ -84,6 +84,27 @@ def clean_guard(reference, current):
     return dict(**current, **deltas, clean_guard=not failed, clean_reason=" ".join(failed))
 
 
+def decision_row(panel, reference, base_levels, frame, arm, seed, epoch):
+    validate_panel(panel, frame)
+    current = epoch_means(frame)
+    admissible, reason = feasible(reference, current)
+    row = dict(arm=arm, seed=seed, epoch=epoch, admissible=admissible,
+               reason=reason, clean_gap=current["clean_gap"],
+               clean_rms=current["clean_rms"],
+               clean_gap_drop=reference["clean_gap"] - current["clean_gap"])
+    for kind in KINDS:
+        for key, value in current[kind].items():
+            row[f"{kind}_{key}"] = value
+        row[f"{kind}_dN"] = current[kind]["N"] - reference[kind]["N"]
+        row[f"{kind}_dSDR"] = current[kind]["SDR"] - reference[kind]["SDR"]
+    row["transient_success"] = success(reference, current, "transient")
+    row["varying_success"] = success(reference, current, "varying")
+    row["dual_success"] = bool(admissible and row["transient_success"] and row["varying_success"])
+    row.update(clean_guard(base_levels, clean_levels(frame)))
+    row["guarded_success"] = row["dual_success"] and row["clean_guard"]
+    return row
+
+
 def summarize(root, seed):
     """Report only epochs completed by every arm, with diagnostics for partial epochs."""
     from .p19_train import arms
@@ -113,29 +134,13 @@ def summarize(root, seed):
         for arm in branches:
             path = root / f"{arm}_s{seed}" / f"epoch_{epoch:03d}.csv"
             frame = pd.read_csv(path, float_precision="round_trip")
-            validate_panel(panel, frame)
-            current = epoch_means(frame)
-            admissible, reason = feasible(reference, current)
-            row = dict(arm=arm, seed=seed, epoch=epoch, admissible=admissible,
-                       reason=reason, clean_gap=current["clean_gap"],
-                       clean_rms=current["clean_rms"],
-                       clean_gap_drop=reference["clean_gap"] - current["clean_gap"])
+            row = decision_row(panel, reference, base_levels, frame, arm, seed, epoch)
             record = path.with_suffix(".json")
             if record.exists():
                 timing = json.loads(record.read_text())
                 for key in ("inference_sec_per_min", "parameters", "base_ch", "train_seed", "mode"):
                     if key in timing:
                         row[key] = timing[key]
-            for kind in KINDS:
-                for key, value in current[kind].items():
-                    row[f"{kind}_{key}"] = value
-                row[f"{kind}_dN"] = current[kind]["N"] - reference[kind]["N"]
-                row[f"{kind}_dSDR"] = current[kind]["SDR"] - reference[kind]["SDR"]
-            row["transient_success"] = success(reference, current, "transient")
-            row["varying_success"] = success(reference, current, "varying")
-            row["dual_success"] = bool(admissible and row["transient_success"] and row["varying_success"])
-            row.update(clean_guard(base_levels, clean_levels(frame)))
-            row["guarded_success"] = row["dual_success"] and row["clean_guard"]
             rows.append(row)
     # Keep column names even before the first matched epoch exists.
     frame = pd.DataFrame(rows) if rows else pd.DataFrame(columns=["arm", "seed", "epoch", "admissible", "reason", "dual_success"])

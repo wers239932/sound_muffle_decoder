@@ -30,6 +30,35 @@ class LaptopEvaluationTests(unittest.TestCase):
         return pd.DataFrame(dict(clean_p95_20ms_db=[-60.] * 4, clean_max_20ms_db=[-50.] * 4, bucket=["non_voice"] * 3 + ["clean"], rms_db=[-40.] * 3 + [-64.],
                                  snr_db=[6.] * 3 + [100.], **{k: [1.] * 4 for k in ("N%", "S%", "SDR", "Garb%", "env_r", "rms_vs_n_db")}))
 
+    def test_seed_summary_recomputes_flags_and_rejects_invalid_clips(self):
+        from src.p19_clean_analysis import load_seed_summary
+        with patch.object(laptop_eval, "predict_array", return_value=self.data["input"]), \
+             patch.object(laptop_eval, "evaluate_predictions_df", side_effect=self.fake_metrics):
+            frame = laptop_eval.evaluate(None, "single_gru", self.data, self.root / "baseline.csv")
+        rows = []
+        for arm in ("R1", "R2", "R3"):
+            folder = self.root / f"{arm}_s46"
+            folder.mkdir()
+            for ep in range(1, 25):
+                rows.append(dict(arm=arm, seed=46, epoch=ep, dual_success=True, guarded_success=True))
+                stem = folder / f"epoch_{ep:03d}"
+                stem.with_suffix(".csv").write_bytes((self.root / "baseline.csv").read_bytes())
+                stem.with_suffix(".json").write_text(
+                    '{"batches":45,"batch_signature":"x","mean_loss":1,"learning_rate":0.001,"elapsed_seconds":1}')
+        pd.DataFrame(rows).to_csv(self.root / "summary.csv", index=False)
+        result = load_seed_summary(46, self.root)
+        self.assertFalse(result.dual_success.any())
+        self.assertFalse(result.guarded_success.any())
+        path = self.root / "R1_s46/epoch_001.csv"
+        for invalid in (frame.assign(scene_id=["foreign", "s1", "s2", "s3"]), frame.drop(columns="N%")):
+            invalid.to_csv(path, index=False)
+            with self.assertRaises(ValueError):
+                load_seed_summary(46, self.root)
+        rows[-1] = rows[0]
+        pd.DataFrame(rows).to_csv(self.root / "summary.csv", index=False)
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            load_seed_summary(46, self.root)
+
     def test_evaluation_rejects_changed_waveform_before_predict(self):
         path = self.root / "baseline.csv"
         with patch.object(laptop_eval, "predict_array", return_value=self.data["input"]) as predict, \

@@ -22,7 +22,8 @@ import torch
 from torch.utils.data import DataLoader, TensorDataset
 
 from .exp9_two_stage_bgvoice import build_model, forward_model, predict_array
-from .laptop_eval import CLEAN_FIELDS, clean_guard, clean_levels
+from .p18_panel_guard import validate_panel
+from .laptop_eval import decision_row, CLEAN_FIELDS, clean_levels
 from .metrics_extra import SR, save_honest_wav
 from .p17_aggregate import epoch_means
 
@@ -178,6 +179,13 @@ def load_seed_summary(
     summary_path = root / "summary.csv"
     df = pd.read_csv(summary_path, float_precision="round_trip")
     base = pd.read_csv(root / "baseline.csv", float_precision="round_trip")
+    expected = {(arm, seed, ep) for arm in ARMS for ep in range(1, 25)}
+    keys = df[["arm", "seed", "epoch"]]
+    if len(df) != len(expected) or set(keys.itertuples(index=False, name=None)) != expected:
+        raise ValueError(f"Invalid arm/seed/epoch coverage for seed {seed}")
+    panel = pd.read_csv(root / "data" / "panel.csv", float_precision="round_trip")
+    validate_panel(panel, base)
+    reference = epoch_means(base)
     base_levels = clean_levels(base)
 
     # Recompute/verify clean levels directly from per-clip epoch CSVs for every row
@@ -196,8 +204,7 @@ def load_seed_summary(
         stem = root / f"{arm}_s{seed}" / f"epoch_{ep:03d}"
         clip_df = pd.read_csv(stem.with_suffix(".csv"), float_precision="round_trip")
         rec = json.loads(stem.with_suffix(".json").read_text(encoding="utf-8"))
-        guard = clean_guard(base_levels, clean_levels(clip_df))
-        clean_rows.append(guard)
+        clean_rows.append(decision_row(panel, reference, base_levels, clip_df, arm, seed, ep))
         inf_sec = rec.get("inference_sec_per_min", float("nan"))
         inf_src = "recorded" if pd.notna(inf_sec) else "missing"
         if pd.isna(inf_sec) and seed == 45 and measure_s45_inf and ep in s45_inf_epochs:
@@ -221,19 +228,9 @@ def load_seed_summary(
 
     clean_df = pd.DataFrame(clean_rows)
     json_df = pd.DataFrame(json_rows)
-    out = df.copy()
-    for col in clean_df.columns:
-        if col in out.columns:
-            # Verify exact match with existing column
-            if clean_df[col].dtype == bool:
-                assert (out[col].astype(bool) == clean_df[col]).all(), (seed, col)
-            elif np.issubdtype(clean_df[col].dtype, np.number):
-                assert np.allclose(out[col].to_numpy(float), clean_df[col].to_numpy(float), atol=1e-9, rtol=0), (seed, col)
-        else:
-            out[col] = clean_df[col]
+    out = clean_df
     for col in json_df.columns:
         out[col] = json_df[col]
-    out["guarded_success"] = out["dual_success"].astype(bool) & out["clean_guard"].astype(bool)
     out["queue_wall_seconds"] = _queue_wall_seconds(root)
 
     if seed == 45:

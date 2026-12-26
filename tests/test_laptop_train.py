@@ -25,7 +25,7 @@ class Tiny(torch.nn.Module):
 
 def fake_loss(pred, noise, speech, cplx, logmag, **kwargs):
     factor = {"legacy": 1., "residual": 2., "off": 0.5}[kwargs["sp_bin_mode"]]
-    return ((pred - noise).square().mean() * factor, {})
+    return ((pred - noise).square().mean() * factor, dict(clean_count=3, clean_raw=51.0, clean_clamped=True))
 
 
 def fake_evaluate(model, arch, data, output_path):
@@ -89,6 +89,9 @@ class WorkerTest(unittest.TestCase):
         self.assertEqual(self.run_epoch("R1"), 0)
         self.assertEqual(self.run_epoch("R2"), 0)
         one = json.loads((self.root / "R1_s45/epoch_001.json").read_text())
+        self.assertEqual(one["clean_steps"], [
+            dict(step=i+1, clean_count=3, clean_raw=51.0, clean_clamped=True)
+            for i in range(one["batches"])])
         two = json.loads((self.root / "R2_s45/epoch_001.json").read_text())
         self.assertEqual(one["batch_signature"], two["batch_signature"])
         self.assertEqual(one["batches"], 2)

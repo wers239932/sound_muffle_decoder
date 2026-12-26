@@ -167,6 +167,7 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
     start = time.monotonic()
     order = hashlib.sha256()
     losses = []
+    clean_steps = []
     lr_used = float(optimizer.param_groups[0]["lr"])
     try:
         model.train()
@@ -177,7 +178,7 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
             order.update(index.numpy().astype("<i8", copy=False).tobytes())
             optimizer.zero_grad(set_to_none=True)
             out = forward_model(model, ARCH, xb)
-            loss, _ = compute_noise_loss(out["wav_n"], nb, sb, out["cplx_n"], out.get("log_mag_n"),
+            loss, stats = compute_noise_loss(out["wav_n"], nb, sb, out["cplx_n"], out.get("log_mag_n"),
                                          w_garb_abs=0.55, w_sp_abs=2.5, w_sp_corr=3.0,
                                          sp_bin_mode=mode)
             if not torch.isfinite(loss):
@@ -185,6 +186,8 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
             loss.backward()
             grad = torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0, error_if_nonfinite=True)
             optimizer.step()
+            clean_steps.append(dict(step=len(losses) + 1, clean_count=stats["clean_count"],
+                                    clean_raw=stats["clean_raw"], clean_clamped=stats["clean_clamped"]))
             losses.append(float(loss.detach()))
             if steps and len(losses) >= steps:
                 break
@@ -198,7 +201,7 @@ def run(root, arm, seed=45, epochs=24, threads=6, deadline=None, steps=0):
         if _stop or (deadline is not None and time.time() >= deadline):
             print("Epoch interrupted after evaluation")
             return 42
-        result = dict(epoch=epoch, arm=arm, seed=seed, batches=len(losses),
+        result = dict(epoch=epoch, arm=arm, seed=seed, batches=len(losses), clean_steps=clean_steps,
                       train_seed=mixture_seed(epoch) if refresh else 1301, base_ch=width,
                       inference_sec_per_min=evaluated.attrs["inference_sec_per_min"], mode=mode, parameters=sum(p.numel() for p in model.parameters()),
                       batch_signature=order.hexdigest(), mean_loss=float(np.mean(losses)),
