@@ -9,6 +9,7 @@ import pandas as pd
 import torch
 
 from .b15_eval import evaluate
+from .b17_clean import clean_guard
 from .b17_guard import verify_rows, NOISY, SHIFTS, EVENTS
 from .b17_voice import (HOME, ARCH, ARMS, WEIGHTS, WEIGHT_HASH, digest, panel,
                         measure, check, build_model, load_phase9_ckpt, _atomic_csv)
@@ -66,6 +67,11 @@ def main(seed, hours):
                     model = build_model(ARCH, base_ch=width)
                     model.load_state_dict(ck["model"])
                     audit(model, out/f"{arm}_{step}", data, voices, sha)
+                    folder = out/f"{arm}_{step}"
+                    clean, ranked = clean_guard(pd.read_csv(out/"exp11c/voice.csv"),
+                                                pd.read_csv(folder/"voice.csv"))
+                    _atomic_csv(ranked, folder/"v4_clean.csv")
+                    print(clean, flush=True)
                     done[path] = sha
                 except Exception as exc:
                     print("rejected", path, repr(exc), flush=True)

@@ -8,6 +8,8 @@ import numpy as np
 import pandas as pd
 import torch
 
+from .b17_clean import clean_guard
+
 from .audio_utils import mix_at_active_snr
 from .b15_prepare import WEIGHTS, WEIGHT_HASH, digest
 from .b17_colab import HOME, ARMS, ARCH, build_model, check, decisions
@@ -100,8 +102,8 @@ def main(seed):
     data = panel()
     dest = HOME/"voice_audit"/f"s{seed}"
     dest.mkdir(exist_ok=True, parents=True)
-    clips, ref = measure(load_phase9_ckpt(WEIGHTS)[0], data)
-    _atomic_csv(clips, dest/"baseline.csv")
+    reference, ref = measure(load_phase9_ckpt(WEIGHTS)[0], data)
+    _atomic_csv(reference, dest/"baseline.csv")
     _atomic_csv(ref.reset_index(), dest/"baseline_groups.csv")
     print(ref.to_string(), flush=True)
     results = []
@@ -116,6 +118,8 @@ def main(seed):
             m.load_state_dict(ck["model"])
             clips, scores = measure(m, data)
             _atomic_csv(clips, dest/f"{arm}_{step}.csv")
+            clean, worst = clean_guard(reference, clips)
+            _atomic_csv(worst, dest/f"{arm}_{step}_v4_clean.csv")
             delta = scores-ref
             _atomic_csv(scores.join(delta.add_prefix("delta_")).reset_index(), dest/f"{arm}_{step}_groups.csv")
             voice = delta.loc[["v4_loudspeaker_voice","fresh_loudspeaker_voice"]]
@@ -124,7 +128,7 @@ def main(seed):
             hist = decisions(b,c)
             ext = extended(b,c,hist)
             results.append(dict(arm=arm,step=step,**hist,**ext,voice_pass=passed,
-                                quality_pass=passed and ext["panel_pass"]))
+                                **clean, quality_pass=passed and clean["v4_clean_pass"] and ext["panel_pass"]))
     _atomic_csv(pd.DataFrame(results,columns=None if results else ["arm","step","quality_pass"]),dest/"quality.csv")
 
 

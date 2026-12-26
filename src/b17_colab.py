@@ -85,9 +85,20 @@ def latest(folder, digest, arm, seed, total, device="cuda"):
             step = int(path.stem.split("-")[1])
             checksum = path.with_suffix(".sha256").read_text().strip()
             return step, path, check(path, checksum, digest, arm, seed, total, step, device)
+        except FileNotFoundError as exc:
+            if exc.filename != str(path.with_suffix(".sha256")):
+                raise
+            print("INVALID", path, repr(exc), flush=True)
         except Exception as exc:
             print("INVALID", path, repr(exc), flush=True)
     return 0, None, None
+
+
+def resume_point(folder, digest, arm, seed, total):
+    previous = latest(folder, digest, arm, seed, total)
+    if not previous[0] and any(folder.glob("step-*")):
+        raise ValueError(f"No verified checkpoint in {folder}, inspect or recover before restart")
+    return previous
 
 
 def decisions(base, current):
@@ -252,13 +263,11 @@ def operate(home, mode, seed):
                 if (home/"active.json").exists():
                     raise RuntimeError("operator still active")
                 recover_partial(dest, digest, arm, s, total)
-            prev = latest(dest, digest, arm, s, total)
+            prev = (resume_point if mode == "run" else latest)(dest, digest, arm, s, total)
             print(phase, s, arm, prev[0], "/", total, flush=True)
             if prev[2]:
                 states[arm] = prev[2]
             if prev[0] < total:
-                if mode == "run" and not prev[0] and any(dest.glob("step-*.zip")):
-                    raise ValueError("no valid checkpoint, inspect archives")
                 jobs.append((dest, arm, s, total, prev, states))
         if mode != "status" and states:
             report(folder, states)

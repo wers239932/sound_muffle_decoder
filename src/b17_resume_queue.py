@@ -2,8 +2,8 @@
 import sys
 import time
 from . import b17_sparse_colab as stage
-from .b17_colab import HOME, Operator, latest
-from .b15_colab import safe_balance, sha
+from .b17_colab import HOME, Operator, resume_point
+from .b15_colab import safe_balance
 from .b17_full_continue import main as finish
 
 
@@ -28,11 +28,15 @@ def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     digest = (HOME/"bundle.sha256").read_text().strip()
-    print("verified A", latest(HOME/"full/s45/A",digest,"A",45,1250)[0], flush=True)
-    wait_idle()
-    stage.run()
-    wait_idle()
-    finish(0)
+    smoke = resume_point(HOME/"smoke/s45/D", digest, "D", 45, 8)[0]
+    steps = {a: resume_point(HOME/"full/s45"/a, digest, a, 45, 1250)[0] for a in "ABCD"}
+    print("Verified", smoke, steps, flush=True)
+    if smoke < 8 or any(steps[a] < 1250 for a in "AC"):
+        wait_idle()
+        stage.run()
+    if any(steps[a] < 1250 for a in "BD"):
+        wait_idle()
+        finish(0)
 
 
 if __name__ == "__main__":

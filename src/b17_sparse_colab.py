@@ -17,12 +17,12 @@ import zipfile
 import numpy as np
 
 from .b15_colab import safe_balance, sha
-from .b17_colab import HOME, Operator, latest, report
+from .b17_colab import HOME, Operator, resume_point, report
 from .b17_prepare import verify_artifacts
 from .b17_train import schedule
 
 
-def build(digest):
+def build(digest, needed=('smoke', 'small')):
     source = HOME / "bundle.zip"
     verify_artifacts(HOME, digest)
     out = HOME / "sparse_transport"
@@ -31,6 +31,8 @@ def build(digest):
     stages = {"smoke": sorted(set(schedule(10000, 45, 8).flatten().tolist())),
               "small": list(range(1050))}
     for stage, ids in stages.items():
+        if stage not in needed:
+            continue
         path = out / (stage + ".zip")
         tmp = path.with_suffix(".tmp")
         rows = np.asarray(train[ids])
@@ -43,7 +45,7 @@ def build(digest):
             manifest["files"]["rows.npy"] = sha(data)
             with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=1, allowZip64=True) as dst:
                 dst.write(data, "rows.npy")
-                if stage == "smoke":
+                if stage == needed[0]:
                     with zipfile.ZipFile(source) as src:
                         for info in src.infolist():
                             if info.filename in ("train.npy", "manifest.jsonl"):
@@ -145,7 +147,17 @@ print('verified required indices',len(ids))
 
 def run():
     digest=(HOME/'bundle.sha256').read_text().strip()
-    out=build(digest)
+    smoke = resume_point(HOME/'smoke/s45/D', digest, 'D', 45, 8)
+    full = HOME/'full/s45'
+    prior = {a: resume_point(full/a, digest, a, 45, 1250) for a in 'AC'}
+    needed = []
+    if smoke[0] < 8:
+        needed.append('smoke')
+    if any(v[0] < 1250 for v in prior.values()):
+        needed.append('small')
+    if not needed:
+        return
+    out = build(digest, needed)
     c=Operator(HOME)
     c.prefix=['colab','--config',str(HOME/'sparse_sessions.json')]
     lock=HOME/'active.json'
@@ -161,17 +173,20 @@ def run():
         attempted=True
         c.call('new','--gpu','T4')
         c.execute("import torch, numpy as np\nif not torch.cuda.is_available() or 'T4' not in torch.cuda.get_device_name(): raise RuntimeError('T4 required')\nif np.random.default_rng(45).permutation(1050).dtype.str != '<i8': raise RuntimeError('legacy requires int64')\nprint(torch.cuda.get_device_name())")
-        send(c,out/'smoke.zip'); extract(c,'smoke',digest); guard(c,'smoke',8,10000)
-        folder=HOME/'smoke/s45/D'
-        prev=latest(folder,digest,'D',45,8)
-        c.train_arm(folder,digest,'D',45,8,prev)
-        send(c,out/'small.zip'); extract(c,'small',digest); guard(c,'small',1250,1050)
-        states={}
-        for arm in 'AC':
-            folder=HOME/'full/s45'/arm
-            prev=latest(folder,digest,arm,45,1250)
-            states[arm]=c.train_arm(folder,digest,arm,45,1250,prev)
-            report(folder.parent,states)
+        if 'smoke' in needed:
+            send(c, out/'smoke.zip')
+            extract(c, 'smoke', digest)
+            guard(c, 'smoke', 8, 10000)
+            c.train_arm(HOME/'smoke/s45/D', digest, 'D', 45, 8, smoke)
+        if 'small' in needed:
+            send(c, out/'small.zip')
+            extract(c, 'small', digest)
+            guard(c, 'small', 1250, 1050)
+            states = {a: v[2] for a, v in prior.items() if v[0] == 1250}
+            for arm, prev in prior.items():
+                if prev[0] < 1250:
+                    states[arm] = c.train_arm(full/arm, digest, arm, 45, 1250, prev)
+                    report(full, states)
     finally:
         if attempted:
             try:

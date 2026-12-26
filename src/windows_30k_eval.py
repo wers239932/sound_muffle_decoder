@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 import torch
 
+from .b17_clean import clean_guard
+
 from .b17_train import ARCH, schedule, fingerprint
 from .b17_windows_expand import HOME
 from .b17_voice import (HOME as ORIGINAL, WEIGHTS, WEIGHT_HASH, digest, panel,
@@ -58,7 +60,11 @@ def main():
         ok = bool(((delta.sdr >= -.1) & (delta.S <= 1) & (delta.gain_error <= .01)).all())
         hist = decisions(base, metrics)
         ext = extended(base, metrics, hist)
-        results.append(dict(step=step, **hist, **ext, voice_pass=ok, quality_pass=ok and ext["panel_pass"]))
+        clean, worst = clean_guard(pd.read_csv(dest/"exp11c/voice.csv"),
+                                   pd.read_csv(folder/"voice.csv"))
+        _atomic_csv(worst, folder/"v4_clean.csv")
+        results.append(dict(step=step, **hist, **ext, voice_pass=ok, **clean,
+                            quality_pass=ok and clean["v4_clean_pass"] and ext["panel_pass"]))
         _atomic_csv(pd.DataFrame(results), dest/"quality.csv")
 
 
