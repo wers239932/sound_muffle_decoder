@@ -1,0 +1,23 @@
+{
+  "aggregates/analytic_control_summary.json": "4fd7da02730ed7f12556abf4acffa3b12a87704af203b5f11a29b4c889c154d3",
+  "aggregates/compare_C1_minus_C0.json": "ea7a6450e0d7c7f153c99e9a2cf76d4725e121765cbb6743f11555c262e59e8f",
+  "aggregates/compare_C3_minus_C0.json": "6c3e9b3736e56ac9077cd34d13a24afbf794e67c80a7499bc1673ac66efcf860",
+  "aggregates/compare_C3_minus_C1.json": "7ebe8f7ef387a7f4e2bcfd8fb88bec3d326f0025108d384afa2dc77fe7e4cc1c",
+  "aggregates/manifest.json": "25a2842158d023c664094278fb93e599d1cd7dfbf46cb0ef06e8d55f60327f1f",
+  "aggregates/private_aggregate_C0.json": "28a53162a2001f627cdc2fd29c426358f9da91fa5ba1d4a22e32208a1976f887",
+  "aggregates/private_aggregate_C1.json": "cf8ce49c26963b543ee130ab60349e07b560d74a868abad1acee2c9e08d6a343",
+  "aggregates/private_aggregate_C3.json": "6c74799abd4e8ce19e233493ad45b2c2e9b8c995345ae15245a09b3cda84a3be",
+  "aggregates/synthetic_aggregate_C0.json": "3534d5242f2da27d9d799434a3655f1f0c9ad65ee7c721a9cf7b42656d432f21",
+  "aggregates/synthetic_aggregate_C1.json": "5a58305e4073e6b70ee3dd1bf4e7de33c915102e54da46e843e81cc80da7240d",
+  "aggregates/synthetic_aggregate_C3.json": "4fe42f2c77be937b6978c9b05f7a9bc580d61c05d52a38c4a9b69a8b16ebfc91",
+  "collect_b0.py": "044a9ded50260b2699945eabfd8d25502773ebda6ec0610eda259277c9fb31e9",
+  "evaluator/context_core.py": "cc93897fcf62b78848f5891d6731a9c4279fbd9b34b9e3eaff514297ed423f7d",
+  "evaluator/private_val.py": "53b898fa8e008ba805ec5ae14e3633c00dad3a9c18b75e3903663eed032ed299",
+  "evaluator/README_RU.md": "78437a6e88d426db1fb6adcdbd4f21e2f4cd0a97bcbfb5db1d379caf636aab48",
+  "evaluator/SOURCE_ARCHIVE_MANIFEST.sha256.json": "00839a101b75276353566461cf33b395cdec5c4ad9219aac27403af29335cd8d",
+  "evaluator/synthetic_bench.py": "04a79b63471d5833bda6fea30183aaa144bc4d75dcdc053d934e2b263a58e42d",
+  "planning/context_plan.md": "9f94274fd3fa29f5cd9fbcd1e541e875026ddb2873aadd16b1341ab9c303dcbf",
+  "planning/research_protocol.md": "eceb1b41b3b1d3a596c28311fb3276c5732abf6ced0a49eebed29ecb2984f139",
+  "README_RU.md": "c04752a063c1cba19117a8efbca25b2049e8fed18a120f393a843d8f2d54bf4c",
+  "reproduce_b0.py": "e811a00bd4e208126ce3173b54284f07e229b0acecaaabc052818ed1a94159a3"
+}

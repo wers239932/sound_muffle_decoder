@@ -1,0 +1,9 @@
+{
+  "README_RU.md": "78437a6e88d426db1fb6adcdbd4f21e2f4cd0a97bcbfb5db1d379caf636aab48",
+  "context_core.py": "cc93897fcf62b78848f5891d6731a9c4279fbd9b34b9e3eaff514297ed423f7d",
+  "synthetic_bench.py": "04a79b63471d5833bda6fea30183aaa144bc4d75dcdc053d934e2b263a58e42d",
+  "private_val.py": "53b898fa8e008ba805ec5ae14e3633c00dad3a9c18b75e3903663eed032ed299",
+  "synthetic_results_final/summary.json": "904fc3e76aa6139bc563e36edbda0ff3a32ede7d2cc5a25f6b435d8d6514780e",
+  "synthetic_results_final/synthetic_controls.csv": "d9895441687bc545ddcd5947106626569dda8a2cb8b391cafcf67d796ad4ca39",
+  "synthetic_results_final/dsp_raw_vs_postD.csv": "1f0ab2ad26e31c76b6ea05cf106bcd31d1e653d7551f3a60667b6d72b92e05d5"
+}

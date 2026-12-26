@@ -1,0 +1,79 @@
+{
+  "tests": {
+    "sham": "bitwise identical",
+    "target_guard": "bitwise identical",
+    "C0": "input invariant",
+    "C1_future": "input invariant",
+    "pairing": "missing ID rejected; cluster equal weighting verified",
+    "clean_peaks": {
+      "rms_dbfs": -36.98969390151089,
+      "p95_20ms_dbfs": -240.0,
+      "max20_nonoverlap_dbfs": -23.010299956516974,
+      "max20_sliding_dbfs": -19.999999131411112
+    },
+    "collinearity": "rejected"
+  },
+  "controls": {
+    "oracle": {
+      "n": 32,
+      "source_clusters": 8,
+      "null_count": 0,
+      "null_fraction": 0.0,
+      "positive_count": 32,
+      "positive_fraction": 1.0,
+      "threshold": 1e-05,
+      "exposure": "one known target window per pair, NOT FP/min"
+    },
+    "miss": {
+      "n": 32,
+      "source_clusters": 8,
+      "null_count": 0,
+      "null_fraction": 0.0,
+      "positive_count": 0,
+      "positive_fraction": 0.0,
+      "threshold": 1e-05,
+      "exposure": "one known target window per pair, NOT FP/min"
+    },
+    "shared_fake": {
+      "n": 32,
+      "source_clusters": 8,
+      "null_count": 32,
+      "null_fraction": 1.0,
+      "positive_count": 32,
+      "positive_fraction": 1.0,
+      "threshold": 1e-05,
+      "exposure": "one known target window per pair, NOT FP/min"
+    },
+    "repeat_prior": {
+      "n": 32,
+      "source_clusters": 8,
+      "null_count": 32,
+      "null_fraction": 1.0,
+      "positive_count": 32,
+      "positive_fraction": 1.0,
+      "threshold": 1e-05,
+      "exposure": "one known target window per pair, NOT FP/min"
+    }
+  },
+  "mode": "analytic synthetic controls; no model unless explicitly requested",
+  "dsp": {
+    "postD_swap_both": {
+      "n": 16,
+      "changed": 0,
+      "median_target_rel": 0.0,
+      "max_target_rel": 0.0
+    },
+    "raw_first_vs_repeat": {
+      "n": 16,
+      "changed": 16,
+      "median_target_rel": 0.000646339863065359,
+      "max_target_rel": 0.005061343779756969
+    },
+    "raw_zero_both": {
+      "n": 16,
+      "changed": 16,
+      "median_target_rel": 3.4687293560255212,
+      "max_target_rel": 4.2704337858950385
+    }
+  }
+}
