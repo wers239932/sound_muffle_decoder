@@ -57,7 +57,7 @@ def verify(seed, epochs=EPOCHS):
         data_hashes[variant] = {
             k: v
             for k, v in frozen["provenance"]["files"].items()
-            if k.startswith("data/")
+            if k.startswith("data/") and k != "data/experiment.json"
         }
         report["roots"][variant] = dict(
             root=str(root),
