@@ -1,0 +1,27 @@
+{
+  "scope": "existing known validation, controlled deletion not an isolated natural event, never training",
+  "panel_seed": 194531,
+  "wanted_sources": 32,
+  "minimum_sources": 24,
+  "eligible_sources": 23,
+  "candidate_source_groups": 49,
+  "pairs": 69,
+  "alphas": {
+    "1.0": 23,
+    "0.5": 23,
+    "0.25": 23
+  },
+  "rejection_counts": {
+    "no qualified prior/target aperture": 45
+  },
+  "parity_checked": 68,
+  "parity_exact": 0,
+  "parity_max_rel": 9.339542370788297e-08,
+  "parity_max_abs": 2.384185791015625e-07,
+  "canonical_hashes": {
+    "val.npy": "2fe0a454c0f2a010282dacc7a3c6d9a6c6d218ed0aa1d242c54aad47a6c1d549",
+    "val.json": "5f56142216fad4e36d50980441f65ec6958e5b525754af6fb3b850bfc88d1995",
+    "train.json": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea"
+  },
+  "ready": false
+}

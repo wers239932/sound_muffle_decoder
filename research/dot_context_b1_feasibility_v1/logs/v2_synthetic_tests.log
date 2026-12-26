@@ -1,0 +1,12 @@
+test_no_go_insufficient_sources (__main__.Test.test_no_go_insufficient_sources) ... ok
+test_parity_fail_closed (__main__.Test.test_parity_fail_closed) ... ok
+test_physical_source_normalization_and_overlap (__main__.Test.test_physical_source_normalization_and_overlap) ... ok
+test_physical_source_quota_across_takes (__main__.Test.test_physical_source_quota_across_takes) ... ok
+test_production_cache_requires_ready_receipt (__main__.Test.test_production_cache_requires_ready_receipt) ... ok
+test_ready_and_same_plan (__main__.Test.test_ready_and_same_plan) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.104s
+
+OK
+synthetic eligible {'ready': True, 'count': 6, 'sources': 6, 'max_per_source': 1, 'alpha_counts': {'1.0': 2, '0.5': 2, '0.25': 2}, 'scanned': 6, 'reject_counts': {}, 'candidate_sources': 6, 'candidate_rows': 6, 'anchor_parity_count': 4, 'anchor_exact': 4, 'anchor_max_rel': 0.0, 'anchor_max_abs': 0.0}

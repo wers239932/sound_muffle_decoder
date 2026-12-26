@@ -1,0 +1,41 @@
+{
+  "train_folds": [
+    1,
+    2,
+    3
+  ],
+  "val_folds": [
+    4
+  ],
+  "train_physical_sources": 353,
+  "val_physical_sources": 91,
+  "physical_overlap": 0,
+  "accepted_physical_sources": 85,
+  "max_per_physical_source": 3,
+  "physical_pair_count_histogram": {
+    "1": 26,
+    "2": 43,
+    "3": 16
+  },
+  "accepted_speakers": 125,
+  "alpha_counts": {
+    "1.0": 50,
+    "0.5": 60,
+    "0.25": 50
+  },
+  "group_counts": {
+    "repeat": 119,
+    "impact": 41
+  },
+  "selected_replay_count": 160,
+  "selected_replay_exact": 0,
+  "selected_replay_max_rel": 9.45798452083183e-08,
+  "selected_replay_max_abs": 1.7881393432617188e-07,
+  "cache_total_bytes": 297078080,
+  "sha256": {
+    "summary.json": "ae5321f50f33c3c70f7ac6fa2dfcc218e65c5e83042f84a3ac468a893ced73cd",
+    "READY.json": "a6bd00bc56c78f12aed9609838de440932274b86d590bf89145582f51a3f2799",
+    "private_manifest.json": "221b6de47e9d26a80fc47b99487d7adf837ee9141ba88b7cda7063e013aeae67"
+  },
+  "decision": "READY_PHYSICAL_SOURCE_GATES_PASS"
+}

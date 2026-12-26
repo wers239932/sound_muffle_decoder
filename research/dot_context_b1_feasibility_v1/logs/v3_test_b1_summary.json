@@ -1,0 +1,71 @@
+{
+  "scope": "synthetic DSP and pure NumPy invariants; no model training",
+  "raw_cases": [
+    {
+      "spikes": 0,
+      "raw_exact": true,
+      "raw_changed_count": 0,
+      "raw_maxabs": 0.0,
+      "match": true,
+      "expected_sha": "03238fb572064fdf0a093dabacdc0e34823b3f6bc9633e034a7adb25ea01b793",
+      "regenerated_sha": "03238fb572064fdf0a093dabacdc0e34823b3f6bc9633e034a7adb25ea01b793",
+      "rel_l2": 0.0,
+      "max_abs": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "spikes": 1,
+      "raw_exact": false,
+      "raw_changed_count": 28383,
+      "raw_maxabs": 1.862645149230957e-09,
+      "match": false,
+      "expected_sha": "0d270ad1ab252a4672457e50e8b43f1217bc7dd0a33db0c4b7ab80d860d49726",
+      "regenerated_sha": "347d45b08fa1b38b198420b43722fbcd61fda9a3bc995b5c415c07792a421529",
+      "rel_l2": 4.196553166827713e-08,
+      "max_abs": 5.820766091346741e-09,
+      "within_tolerance": true
+    },
+    {
+      "spikes": 12,
+      "raw_exact": false,
+      "raw_changed_count": 25448,
+      "raw_maxabs": 5.960464477539063e-08,
+      "match": false,
+      "expected_sha": "918b59c2c9fee8cbb7a6d42e1d25072a23256c49841bd522e815a5f9f2963928",
+      "regenerated_sha": "36f0a6280c0d1da28a9a8faafd4efe6022e83305703f86d774dc5bded36f504d",
+      "rel_l2": 6.827797963906819e-08,
+      "max_abs": 5.960464477539063e-08,
+      "within_tolerance": true
+    }
+  ],
+  "pair_count": 18,
+  "loss_checks": 90,
+  "max_grad_error": 2.5475621612258692e-11,
+  "max_projection_error": 2.8182784994612575e-09,
+  "q_residual_fraction_min": 0.9983284121996188,
+  "q_cond_max": 1.0363845501613098,
+  "denoised_outside_delta_nonzero": 18,
+  "p95_bootstrap": {
+    "n": 32,
+    "clusters": 8,
+    "A_p95": 0.24835,
+    "B_p95": 0.09934,
+    "difference": 0.14900999999999998,
+    "relative": 0.6,
+    "ci95": [
+      0.13461,
+      0.1518
+    ],
+    "seed": 194509,
+    "reps": 4000,
+    "absolute_screen": true,
+    "relative_screen": true
+  },
+  "guards": {
+    "silence_rejected": true,
+    "collinear_rejected": true,
+    "outside_template_aux_zero": true,
+    "missing_pair_rejected": true,
+    "val_plan_rejected": true
+  }
+}

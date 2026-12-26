@@ -1,0 +1,67 @@
+{
+  "schema": "smd-b1-feasibility-v1",
+  "decision": "NO_GO_FIXED_HELDOUT_AVAILABILITY",
+  "model_failure": false,
+  "training_updates": 0,
+  "model_inference_executed": false,
+  "sealed_holdout_accessed": false,
+  "thresholds_relaxed": false,
+  "v1_train_state": "BLOCKED_PHYSICAL_SOURCE_QUOTA despite historical basename READY",
+  "v2_train_state": "READY_VERIFIED_NOT_AUTHORIZED_TRAIN",
+  "v3_heldout_state": "NO_GO",
+  "heldout_required_physical_sources": 24,
+  "heldout_eligible_physical_sources": 23,
+  "heldout_required_pairs": 72,
+  "heldout_actual_pairs": 69,
+  "heldout_ready_exists": false,
+  "heldout_private_arrays_written": false,
+  "code_commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+  "execution_head": "9a8f3fe1f4f71a2df4d820ffcd17d55171854ad4",
+  "source_tree_sha256": "1fbbda1f27977a8f032e146b2b067311ba49fd961973db910ec81010a29260fb",
+  "runtime": {
+    "python": "3.11.9",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "device": "CPU only (G5)"
+  },
+  "package_sha256": {
+    "eligibility_v1": "efb6d7200bab9b09cc24f697b3574d1ae71fb08a510e3f9d19b24fb40d82635c",
+    "eligibility_v2": "bf9f3c5c3f42bde0648212e3e60fa63d1d481107d185e78322bf5e1d47415f11",
+    "frozen_eval_v3": "f9069f714c20cea234708cd71e31eadbbf83248efc0790ade21a8e0030836ba0"
+  },
+  "code_sha256": {
+    "audit/audit_physical_source_v1.py": "4d48f8c2f02ff154ee415bec2072d9f828aba833862b6f3a1d4467a3bfd23d8d",
+    "audit/audit_physical_source_v2.py": "55ebaaf6c83dbe5464ced001d0531a54f4a273fd7ae789f1897a88ac4e6fbee8",
+    "source/eligibility_v1/b1_core.py": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13",
+    "source/eligibility_v1/eligibility.py": "33726a6f82993f360fe56d3ac44781233ead1f71827e67d02a68aaa761049570",
+    "source/eligibility_v1/test_eligibility.py": "b83de19544d4fac3aa7e0c28c6d0f329a084b01c29eab2b43e9768ca8ed08e7b",
+    "source/eligibility_v2/b1_core.py": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13",
+    "source/eligibility_v2/eligibility.py": "4c6e9fcf4c6085ee07a14f9e48ecfe3cc4b4d2ad69c2f81f09ae2223895a2c7c",
+    "source/eligibility_v2/test_eligibility.py": "1d0bf6db626fe32385a162f70a13eba278f39dc8969d7cf63cadbb01cdfd7222",
+    "source/holdout_v3/b1_core.py": "05247189e3cf481ea793223f05f272145a20cfa92f94271a8d3ae0272e6c4d97",
+    "source/holdout_v3/b1_eval_report.py": "b64d1d4a150157a0a246626058aaa880b33bf260a5192133c91c16b7b663a075",
+    "source/holdout_v3/b1_real_holdout.py": "4457492aa3e675af298ceb3a520cd316ed080cf64276a150f5c6701d74b1d6de",
+    "source/holdout_v3/b1_synthetic_eval.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+    "source/holdout_v3/context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "source/holdout_v3/test_b1.py": "b05560db1104e1c6a6f426dd5a81f31b8de83dc4df58addec5eafb3bb9844a45",
+    "source/holdout_v3/test_real_holdout.py": "72381a753474fb8411146d3c07c71e4653d7a72dc8927ec5b57b39c4e9d88f57",
+    "source/holdout_v3/test_report.py": "d372ea15a6a0c4e230bbc0cf3a34eed28c4caae3c94078ef77822a55fe988d6b"
+  },
+  "source_cache_sha256": {
+    "train.json": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+    "train.npy": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+    "val.json": "5f56142216fad4e36d50980441f65ec6958e5b525754af6fb3b850bfc88d1995",
+    "val.npy": "2fe0a454c0f2a010282dacc7a3c6d9a6c6d218ed0aa1d242c54aad47a6c1d549"
+  },
+  "elapsed_seconds": {
+    "v1_prepare": 21.347553,
+    "v1_verify": 2.4388724,
+    "v2_prepare": 21.8417539,
+    "v2_utf8_verify": 2.4088004,
+    "heldout_v3_tests": 4.8640954,
+    "heldout_v3_prepare": 6.5818652
+  },
+  "heldout_prepare_error": "insufficient actual val sources; no forced fallback; no complete panel",
+  "holdout_status_sha256": "3ee1b6f419538950fe03fb26990207e9fb278504b3a73510793b753a4d923c22",
+  "reason": "23 physical Freesound sources < frozen minimum 24. No sound model was evaluated."
+}

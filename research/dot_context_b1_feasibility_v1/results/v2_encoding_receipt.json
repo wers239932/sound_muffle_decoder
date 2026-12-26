@@ -1,0 +1,27 @@
+{
+  "plain_verify_command": "python -B eligibility.py verify --out NEW_V2_CACHE",
+  "plain_verify_utc": "2026-12-26T19:47:16Z",
+  "plain_verify_exit": 1,
+  "plain_verify_error": "obsolete source policy; prepare fresh under Freesound-v2 (old READY is invalid)",
+  "locale_preferred_encoding": "cp1251",
+  "utf8_mode_before": 0,
+  "schema_match_default_and_utf8": true,
+  "source_policy_equals_expected_utf8": true,
+  "source_policy_equals_expected_default": false,
+  "expected_dash_codepoint": "U+2013",
+  "default_decode_codepoints": [
+    "U+0432",
+    "U+0402",
+    "U+201C"
+  ],
+  "verified_command": "python -X utf8 -B eligibility.py verify --out NEW_V2_CACHE",
+  "verify_start_utc": "2026-12-26T19:47:50Z",
+  "verify_elapsed_seconds": 2.4088004,
+  "verify_exit": 0,
+  "verified_pairs": 160,
+  "verified_physical_sources": 85,
+  "manifest_sha256_before_and_after": "221b6de47e9d26a80fc47b99487d7adf837ee9141ba88b7cda7063e013aeae67",
+  "same_immutable_cache": true,
+  "no_guard_weakened": true,
+  "fix_scope": "explicit correct decoding, future code should read UTF-8 explicitly"
+}

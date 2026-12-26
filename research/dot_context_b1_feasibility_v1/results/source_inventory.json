@@ -1,0 +1,23 @@
+{
+  "scope": "G5 original project configured source paths and immediate project sibling dataset-like names only; no raw/audio open or broader scan",
+  "configured_raw_root": "data/raw",
+  "configured_cache_manifest": "data/cache/manifest.json",
+  "raw_root_present": false,
+  "cache_manifest_present": false,
+  "esc50_configured_directory_present": false,
+  "librispeech_configured_directory_present": false,
+  "matching_project_or_immediate_sibling_source_directories": 0,
+  "raw_source_archive_found": false,
+  "sound_only_cache_zip_members": 4,
+  "canonical_members": [
+    "train.json",
+    "train.npy",
+    "val.json",
+    "val.npy"
+  ],
+  "raw_audio_members": 0,
+  "raw_source_metadata_members": 0,
+  "unused_fold4_raw_pool_verified": false,
+  "independent_speech_raw_pool_verified": false,
+  "observation": "Only cached canonical mixture arrays and metadata available in checked project scope; no authorized raw source library established; obtain owner-approved source or separate preregistered data plan."
+}

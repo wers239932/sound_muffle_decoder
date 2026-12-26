@@ -1,0 +1,17 @@
+{
+  "B1_FROZEN_EVAL_RU.md": "42d620d22748113b3dc9d80b043d375f60dee8b568a9681cfd73e0ac2f190b83",
+  "b1_core.py": "05247189e3cf481ea793223f05f272145a20cfa92f94271a8d3ae0272e6c4d97",
+  "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+  "b1_synthetic_eval.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+  "b1_real_holdout.py": "4457492aa3e675af298ceb3a520cd316ed080cf64276a150f5c6701d74b1d6de",
+  "b1_eval_report.py": "b64d1d4a150157a0a246626058aaa880b33bf260a5192133c91c16b7b663a075",
+  "test_b1.py": "b05560db1104e1c6a6f426dd5a81f31b8de83dc4df58addec5eafb3bb9844a45",
+  "test_real_holdout.py": "72381a753474fb8411146d3c07c71e4653d7a72dc8927ec5b57b39c4e9d88f57",
+  "test_report.py": "d372ea15a6a0c4e230bbc0cf3a34eed28c4caae3c94078ef77822a55fe988d6b",
+  "real_holdout_test_physical_id.txt": "c0d11ab77177deaeada3125db83956e00c013ed25b16bedf10496d28bd80f4f9",
+  "report_test_physical_id.txt": "6a10ca27904efe0d3097ae1eebe95dfa3a4f253a2bba484dcedb4ce166cc21ed",
+  "fresh_seed_dsp_physical_id/summary.json": "2c559d339d9b74bb81786879df51848c9da4d0286b9df2754655895cb923f64e",
+  "fresh_seed_dsp_physical_id/synthetic_controls.csv": "58e0f54215c60a1c68184d7def15c6338284120bf7a3563482daeb0d04aa079d",
+  "fresh_seed_dsp_physical_id/dsp_raw_vs_postD.csv": "4dbbfa60421337ed13da9b0257bf1a3ad57ac02412ad0a4215965d3296843af5",
+  "synthetic_results_physical_id/summary.json": "c456917bdeeb5c730324ffd5b18130cb2ebc72f68d39aff334eff09762a0321f"
+}

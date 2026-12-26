@@ -1,0 +1,43 @@
+{
+  "freesound_train_clusters": 353,
+  "freesound_val_clusters": 91,
+  "freesound_train_val_overlap_count": 0,
+  "freesound_accepted_clusters": 88,
+  "max_pairs_per_freesound_cluster": 11,
+  "pairs_per_cluster_histogram": {
+    "1": 39,
+    "2": 41,
+    "3": 3,
+    "4": 3,
+    "7": 1,
+    "11": 1
+  },
+  "number_clusters_over_cap5": 2,
+  "pairs_in_overrepresented_clusters": 18,
+  "pairs_excess_over_cap5": 8,
+  "alpha_counts": {
+    "1.0": 53,
+    "0.5": 47,
+    "0.25": 60
+  },
+  "accepted_group_counts": {
+    "repeat": 106,
+    "impact": 54
+  },
+  "accepted_speakers_count": 128,
+  "selected_replay_count": 160,
+  "selected_replay_within_tolerance": 160,
+  "selected_replay_exact": 0,
+  "selected_replay_max_rel": 9.45798452083183e-08,
+  "selected_replay_max_abs": 1.7881393432617188e-07,
+  "cache_pair_files": 160,
+  "cache_total_bytes": 297078080,
+  "physical_source_gate_pass": false,
+  "basename_ready": true,
+  "decision": "BLOCKED_PHYSICAL_SOURCE_QUOTA",
+  "sha256": {
+    "summary.json": "ee0b58d17fdb1bbdc5c9702e6eb7c47a3be0bf61678a6fc5ad938601d8ebd93d",
+    "READY.json": "eb8e7ab507fd43ca91e3caf2f0239267a8094b38e6c0004dcbe7db05ad526711",
+    "private_manifest.json": "7ba5a227b99429fab2bd36c9e9e9bc4ba34789f239c18bccc5e2d165c898ca3d"
+  }
+}
