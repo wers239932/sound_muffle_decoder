@@ -1,0 +1,8 @@
+{
+  "dot_data_v1c_yamnet_qc/README_RU.md": "4bce801fd6e97034666fb1b82541650d9fbca551bd9b2b4fda0d2527707ce862",
+  "dot_data_v1c_yamnet_qc/RULE_FROZEN.json": "42b98e3019202462d6421073d03b154de7a002f55aa4fab5558f810651db4d00",
+  "dot_data_v1c_yamnet_qc/aggregate.json": "8ae143bb491acfd17aebfda6db92d9ffbdf397d8adc3e7b16196c8db6e0545af",
+  "dot_data_v1c_yamnet_qc/classify_local.py": "0c2b07a5c23a3017787c0e2ba0d56a2b0024ab7f90e7bc1653b8f0cb4d5a5a65",
+  "dot_data_v1c_yamnet_qc/freeze_rule.py": "8d59f7de48c28f8d07217d66f1c5350f9220dc014923549123b3085e9a079631",
+  "dot_data_v1c_yamnet_qc/repeatability.json": "a055bafc71250c89e85094cb60c77b5659525fab7cdf18ba1c617cde0a6ab30a"
+}

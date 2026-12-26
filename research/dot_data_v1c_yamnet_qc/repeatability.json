@@ -1,0 +1,6 @@
+{
+  "all_34": 3,
+  "candidate_24": 1,
+  "repeatability": "PASS second complete CPU run byte-identical private flags and review CSV, aggregate identical excluding elapsed times",
+  "repeat_elapsed_s": 2.430985574999795
+}

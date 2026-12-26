@@ -1,0 +1,251 @@
+{
+  "schema": "fsd_yamnet_offline_review_v1",
+  "rule_sha256": "42b98e3019202462d6421073d03b154de7a002f55aa4fab5558f810651db4d00",
+  "model_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "label_sha256": "8e1267a120c1932b7273c0d0e0c5529edbb9a35512b437b1c8982baa59047051",
+  "script_sha256": "0c2b07a5c23a3017787c0e2ba0d56a2b0024ab7f90e7bc1653b8f0cb4d5a5a65",
+  "model_url": "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet/resolve/main/yamnet.tflite",
+  "model_card": "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet",
+  "official_docs": "https://developers.google.com/edge/mediapipe/solutions/audio/audio_classifier",
+  "model_license": "Apache-2.0",
+  "runtime": {
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "litert": "2.5.0",
+    "numpy": "2.5.5",
+    "scipy": "1.17.0",
+    "cpu_threads": 1,
+    "synthetic_smoke": "PASS finite/range/repeatability/nonconstant pulse vs silence",
+    "smoke_seconds": 0.01749805000008564,
+    "whole_corpus_elapsed_s": 2.32976349799992,
+    "total_inference_windows": 762,
+    "source_audio_duration_resampled_s": 378.2565625,
+    "real_time_factor": 0.006159215011636236,
+    "input_shape": [
+      15600
+    ],
+    "output_shape": [
+      1,
+      521
+    ]
+  },
+  "all_34": {
+    "count": 34,
+    "windows": 762,
+    "group_flag_counts": {
+      "music_or_singing": 9,
+      "instrument_including_bells": 8,
+      "speech_or_spoken_voice": 11,
+      "non_speech_human_vocals": 3,
+      "broadcast": 0
+    },
+    "group_strong_priority_counts": {
+      "music_or_singing": 2,
+      "instrument_including_bells": 2,
+      "speech_or_spoken_voice": 0,
+      "non_speech_human_vocals": 0,
+      "broadcast": 0
+    },
+    "speech_music_instrument_broadcast_review_holds": 17,
+    "target_not_supported_reviews": 4,
+    "dominant_unrelated_reviews": 13,
+    "raw_aperture_proxy_passes": 31,
+    "aperture_support_missing_reviews": 8,
+    "any_classifier_review_flags": 24,
+    "resample_clamped_samples_total": 18,
+    "human_semantically_confirmed": 0,
+    "ready_for_model_panel": 0
+  },
+  "creator_distinct_27": {
+    "count": 27,
+    "windows": 608,
+    "group_flag_counts": {
+      "music_or_singing": 8,
+      "instrument_including_bells": 7,
+      "speech_or_spoken_voice": 9,
+      "non_speech_human_vocals": 3,
+      "broadcast": 0
+    },
+    "group_strong_priority_counts": {
+      "music_or_singing": 2,
+      "instrument_including_bells": 2,
+      "speech_or_spoken_voice": 0,
+      "non_speech_human_vocals": 0,
+      "broadcast": 0
+    },
+    "speech_music_instrument_broadcast_review_holds": 13,
+    "target_not_supported_reviews": 4,
+    "dominant_unrelated_reviews": 11,
+    "raw_aperture_proxy_passes": 25,
+    "aperture_support_missing_reviews": 7,
+    "any_classifier_review_flags": 18,
+    "resample_clamped_samples_total": 18,
+    "human_semantically_confirmed": 0,
+    "ready_for_model_panel": 0
+  },
+  "creator_overlap_7": {
+    "count": 7,
+    "windows": 154,
+    "group_flag_counts": {
+      "music_or_singing": 1,
+      "instrument_including_bells": 1,
+      "speech_or_spoken_voice": 2,
+      "non_speech_human_vocals": 0,
+      "broadcast": 0
+    },
+    "group_strong_priority_counts": {
+      "music_or_singing": 0,
+      "instrument_including_bells": 0,
+      "speech_or_spoken_voice": 0,
+      "non_speech_human_vocals": 0,
+      "broadcast": 0
+    },
+    "speech_music_instrument_broadcast_review_holds": 4,
+    "target_not_supported_reviews": 0,
+    "dominant_unrelated_reviews": 2,
+    "raw_aperture_proxy_passes": 6,
+    "aperture_support_missing_reviews": 1,
+    "any_classifier_review_flags": 6,
+    "resample_clamped_samples_total": 0,
+    "human_semantically_confirmed": 0,
+    "ready_for_model_panel": 0
+  },
+  "creator_distinct_nonfoley_rawproxy_24": {
+    "count": 24,
+    "windows": 557,
+    "group_flag_counts": {
+      "music_or_singing": 5,
+      "instrument_including_bells": 4,
+      "speech_or_spoken_voice": 8,
+      "non_speech_human_vocals": 3,
+      "broadcast": 0
+    },
+    "group_strong_priority_counts": {
+      "music_or_singing": 1,
+      "instrument_including_bells": 1,
+      "speech_or_spoken_voice": 0,
+      "non_speech_human_vocals": 0,
+      "broadcast": 0
+    },
+    "speech_music_instrument_broadcast_review_holds": 10,
+    "target_not_supported_reviews": 1,
+    "dominant_unrelated_reviews": 8,
+    "raw_aperture_proxy_passes": 24,
+    "aperture_support_missing_reviews": 6,
+    "any_classifier_review_flags": 15,
+    "resample_clamped_samples_total": 18,
+    "human_semantically_confirmed": 0,
+    "ready_for_model_panel": 0
+  },
+  "candidate_by_group": {
+    "cal/repeat": {
+      "count": 10,
+      "windows": 273,
+      "group_flag_counts": {
+        "music_or_singing": 1,
+        "instrument_including_bells": 2,
+        "speech_or_spoken_voice": 5,
+        "non_speech_human_vocals": 2,
+        "broadcast": 0
+      },
+      "group_strong_priority_counts": {
+        "music_or_singing": 0,
+        "instrument_including_bells": 0,
+        "speech_or_spoken_voice": 0,
+        "non_speech_human_vocals": 0,
+        "broadcast": 0
+      },
+      "speech_music_instrument_broadcast_review_holds": 5,
+      "target_not_supported_reviews": 0,
+      "dominant_unrelated_reviews": 5,
+      "raw_aperture_proxy_passes": 10,
+      "aperture_support_missing_reviews": 5,
+      "any_classifier_review_flags": 7,
+      "resample_clamped_samples_total": 18,
+      "human_semantically_confirmed": 0,
+      "ready_for_model_panel": 0
+    },
+    "cal/impact": {
+      "count": 9,
+      "windows": 176,
+      "group_flag_counts": {
+        "music_or_singing": 3,
+        "instrument_including_bells": 2,
+        "speech_or_spoken_voice": 2,
+        "non_speech_human_vocals": 1,
+        "broadcast": 0
+      },
+      "group_strong_priority_counts": {
+        "music_or_singing": 1,
+        "instrument_including_bells": 1,
+        "speech_or_spoken_voice": 0,
+        "non_speech_human_vocals": 0,
+        "broadcast": 0
+      },
+      "speech_music_instrument_broadcast_review_holds": 4,
+      "target_not_supported_reviews": 1,
+      "dominant_unrelated_reviews": 2,
+      "raw_aperture_proxy_passes": 9,
+      "aperture_support_missing_reviews": 1,
+      "any_classifier_review_flags": 6,
+      "resample_clamped_samples_total": 0,
+      "human_semantically_confirmed": 0,
+      "ready_for_model_panel": 0
+    },
+    "confirm/repeat": {
+      "count": 3,
+      "windows": 56,
+      "group_flag_counts": {
+        "music_or_singing": 0,
+        "instrument_including_bells": 0,
+        "speech_or_spoken_voice": 0,
+        "non_speech_human_vocals": 0,
+        "broadcast": 0
+      },
+      "group_strong_priority_counts": {
+        "music_or_singing": 0,
+        "instrument_including_bells": 0,
+        "speech_or_spoken_voice": 0,
+        "non_speech_human_vocals": 0,
+        "broadcast": 0
+      },
+      "speech_music_instrument_broadcast_review_holds": 0,
+      "target_not_supported_reviews": 0,
+      "dominant_unrelated_reviews": 1,
+      "raw_aperture_proxy_passes": 3,
+      "aperture_support_missing_reviews": 0,
+      "any_classifier_review_flags": 1,
+      "resample_clamped_samples_total": 0,
+      "human_semantically_confirmed": 0,
+      "ready_for_model_panel": 0
+    },
+    "confirm/impact": {
+      "count": 2,
+      "windows": 52,
+      "group_flag_counts": {
+        "music_or_singing": 1,
+        "instrument_including_bells": 0,
+        "speech_or_spoken_voice": 1,
+        "non_speech_human_vocals": 0,
+        "broadcast": 0
+      },
+      "group_strong_priority_counts": {
+        "music_or_singing": 0,
+        "instrument_including_bells": 0,
+        "speech_or_spoken_voice": 0,
+        "non_speech_human_vocals": 0,
+        "broadcast": 0
+      },
+      "speech_music_instrument_broadcast_review_holds": 1,
+      "target_not_supported_reviews": 0,
+      "dominant_unrelated_reviews": 0,
+      "raw_aperture_proxy_passes": 2,
+      "aperture_support_missing_reviews": 0,
+      "any_classifier_review_flags": 1,
+      "resample_clamped_samples_total": 0,
+      "human_semantically_confirmed": 0,
+      "ready_for_model_panel": 0
+    }
+  },
+  "result": "Review queue only; no semantic proof, no score-based changes to split/roster, no automatically accepted or rejected data. Scores are uncalibrated, instrument and voice classes may be false positives. Every recording still requires human annotation before eligibility. No new audio GET or remote processing."
+}
