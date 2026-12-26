@@ -1,0 +1,129 @@
+{
+  "schema": "dot_data_vctk_short_carrier_partial_aggregate_v1",
+  "scope": "prospective distinct short speech carrier for exact four-second model input, technical acquisition only, not prior long protocol rescue",
+  "source": "University of Edinburgh CSTR VCTK corpus v0.92, CC BY4",
+  "metadata_stage": {
+    "state": "STOP_DOT_EXEC_SERVER_DISCONNECTED_PARTIAL_PROOF_ONLY",
+    "fixed_new_speaker_slots": 32,
+    "roles": {
+      "cal": 16,
+      "confirm": 16
+    },
+    "prior_planned_VCTK_speakers_excluded": 48,
+    "prior_normalized_text_hashes_excluded": 35,
+    "completed_slots": 26,
+    "partially_processed_slots": 1,
+    "unstarted_or_unconfirmed_slots": 5,
+    "exact_text_receipts_verified": 39,
+    "text_range_bytes_verified": 5135,
+    "text_reasons": {
+      "pass": 24,
+      "normalized_duplicate_prior_v1_v2": 13,
+      "normalized_duplicate_selected_short": 2
+    },
+    "selected_partial_roster": 24,
+    "selected_roles": {
+      "cal": 11,
+      "confirm": 13
+    },
+    "unknown_possible_inflight_request": true,
+    "no_restarts_or_remaining_metadata_requests": true
+  },
+  "audio_stage": {
+    "state": "STOP_DOT_TRANSPORT_OR_APPROVAL_CANCELLED_PARTIAL_PROOF_ONLY",
+    "plan_sha256": "1ed8797c6a7ecef03bebc2b81801bf1a8655203d6ad880c18e61380b162479e2",
+    "partial_roster_sha256": "1c2ad1c650750b1239fa7b96c5bc03cbab96c68218e01ec7fbfceb00b493a0f2",
+    "protocol_sha256": "07bcad000cf30c1dc0b2818f370ac680686e58953e65aeffac176c18f29bed0e",
+    "original_planned_slots": 32,
+    "completed_metadata_slots": 26,
+    "approved_partial_slots": 24,
+    "approved_roles": {
+      "cal": 11,
+      "confirm": 13
+    },
+    "known_completed_audio_receipts": 17,
+    "known_completed_audio_outcomes": 17,
+    "unconfirmed_or_unstarted_approved_slots": 7,
+    "unknown_possible_inflight_request": true,
+    "observed_http_denial": false,
+    "executor_transport_or_approval_cancelled": true,
+    "technical_pass": 16,
+    "technical_reject": 1,
+    "accepted_role_counts": {
+      "cal": 7,
+      "confirm": 9
+    },
+    "known_received_audio_range_bytes": 3724522,
+    "raw_bytes_accepted": 3515293,
+    "duration_seconds_accepted": 80.9575625,
+    "center_total_seconds": 64.0,
+    "duration_min_s": 4.354708333333333,
+    "duration_max_s": 5.4189375,
+    "target_active_frames_min": 37,
+    "full_active_frames_min": 130,
+    "minimum_guard_samples": 2838,
+    "waveform_reasons": {
+      "pass": 16,
+      "short_carrier_duration_outside_locked_samples": 1
+    },
+    "unique_accepted_raw_pcm_center_speaker_text": 16,
+    "prior_planned_VCTK_speaker_overlap": 0,
+    "prior_normalized_text_overlap": 0,
+    "prior_exact_audio_hash_overlap": 0,
+    "independent_redecode_and_center_gate_verified": 16,
+    "no_replacements": true,
+    "no_retry_or_restart": true,
+    "semantic_qc_pending": true,
+    "private_project_source_disjointness_verified": false,
+    "source_recording_room_independent": false,
+    "no_model_or_E6": true,
+    "B1r_READY": false
+  },
+  "fixed_short_carrier_gate": {
+    "resampled_length_samples_min_inclusive": 68096,
+    "resampled_length_samples_max_exclusive": 96000,
+    "center_samples": 64000,
+    "guard_samples_min_each_side": 2048,
+    "center_crop_no_padding_loop_retime_or_alternative": true,
+    "target_second_samples": [
+      16000,
+      32000
+    ],
+    "activity_frame_samples": 320,
+    "min_target_active_frames": 25,
+    "target_frame_count": 50,
+    "min_full_active_frames": 100,
+    "full_frame_count": 200,
+    "raw_and_center_rms_min": 0.001,
+    "clip_fraction_max": 0.001,
+    "finite": true,
+    "original_format": "48k mono PCM16 FLAC",
+    "resample_method": "scipy resample_poly 1:3 Kaiser beta5 constant boundary filter, float32 no gain normalization"
+  },
+  "source_plan_archive_sha256": "ed9700161dbf2c930d58397260d0470952afc0205fae6793c8e6637ef44cb708",
+  "private_accepted_archive_sha256": "573fd6ddec8fab8fe1c7159a6e7c6b42f05a2891da35456d113d9d02d6c97f08",
+  "current_technical_speech_pool": {
+    "long_speech_stratum": {
+      "accepted": 16,
+      "roles": {
+        "cal": 6,
+        "confirm": 10
+      },
+      "note": "LibriSpeech13 and first VCTK3; long v2 zero unchanged"
+    },
+    "short_carrier_stratum": {
+      "accepted": 16,
+      "roles": {
+        "cal": 7,
+        "confirm": 9
+      }
+    },
+    "total_accepted": 32,
+    "roles": {
+      "cal": 13,
+      "confirm": 19
+    },
+    "semantic_qc_and_panel_READY": false,
+    "do_not_merge_without_preregistered_protocol": true
+  }
+}
