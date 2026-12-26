@@ -202,10 +202,10 @@ def events_deltas():
 
 
 def main():
+    global SEEDS
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--seeds", type=int, nargs="*", default=list(SEEDS))
     a = p.parse_args()
-    global SEEDS
     SEEDS = tuple(a.seeds)
     summary = load_summary()
     summary.to_csv(METRICS / "mcw_summary.csv", index=False)

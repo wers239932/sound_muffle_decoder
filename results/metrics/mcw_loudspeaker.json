@@ -1,0 +1,11 @@
+{
+  "v4_loudspeaker_voice": {
+    "available": true,
+    "clips": 40,
+    "source": "data/cache/bench_v4_real/val"
+  },
+  "fresh_loudspeaker_voice": {
+    "available": false,
+    "reason": "runs/b17 bundle absent on this Mac (B17 runs on Google Colab; dataset prepared on Windows)"
+  }
+}
