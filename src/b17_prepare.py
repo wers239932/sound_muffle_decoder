@@ -8,23 +8,38 @@ from pathlib import Path
 import numpy as np
 
 from .b15_prepare import ROOT, WEIGHTS, WEIGHT_HASH, digest, quiet, events
+from .b17_provenance import freeze, traced_mixer
 from .dataset import load_manifest
 from .denoisers import apply_denoiser
 from .laptop_train import _load_data
 from .p19_train import verify_study_data
-from .prepare_bench_v4_real import OUT_DIR, LENGTH, SNR_CHOICES, _build_pools, _make_v4_mixture
+from .prepare_bench_v4_real import OUT_DIR, LENGTH, SNR_CHOICES, _build_pools
 
 HOME = ROOT / "runs/b17"
 COUNTS = dict(loudspeaker_voice=3333, demand_ambient=2857, esc50_events=1905, clean=1905)
 FIELDS = ("denoised_specsub_soft", "speech", "noise")
 
 
+def verify_artifacts(home, bundle_hash=None):
+    published = json.loads((ROOT/"results/metrics/b17_dataset.json").read_text())
+    if (home/"recipe.json").exists():
+        if digest(home/"manifest.jsonl") != (home/"manifest.sha256").read_text().strip():
+            raise ValueError("manifest changed")
+        if digest(home/"train.npy") != (home/"train.sha256").read_text().strip():
+            raise ValueError("train changed")
+    else:
+        for filename, key in (("train.npy","train_sha256"), ("manifest.jsonl","manifest_sha256")):
+            if digest(home/filename) != published[key]:
+                raise ValueError("published artifact mismatch "+filename)
+        if bundle_hash and bundle_hash != published["local_bundle_sha256"]:
+            raise ValueError("published bundle mismatch")
+
+
 def generate(home=HOME):
     home.mkdir(parents=True, exist_ok=True)
     dest = home / "train.npy"
     if dest.exists():
-        if digest(dest) != (home / "train.sha256").read_text().strip():
-            raise ValueError("training array changed")
+        verify_artifacts(home)
         return
     src = OUT_DIR / "train"
     meta = json.loads((src / "meta.json").read_text())
@@ -49,6 +64,8 @@ def generate(home=HOME):
     arrays = [np.load(src / (k+".npy"), mmap_mode="r") for k in FIELDS]
     plan = [(cls, j) for cls, n in COUNTS.items() for j in range(n-counts[cls])]
     np.random.default_rng(17045).shuffle(plan)
+    recipe, files = freeze(home, pools, plan, ids, [src/"meta.json", *(src/(k+".npy") for k in FIELDS)])
+    mix = traced_mixer(files)
     tmp = home / "partial.npy"
     shape = (10000, 3, LENGTH)
     log = home / "partial.jsonl"
@@ -62,6 +79,8 @@ def generate(home=HOME):
                 row = json.loads(line)
             except ValueError:
                 break
+            if row["recipe"] != recipe or row["input_hash"] in seen or row["input_hash"] != hashlib.sha256(data[len(rows), 0]).hexdigest():
+                raise ValueError("invalid partial provenance")
             if row["id"] != len(rows) or hashlib.sha256(data[len(rows)]).hexdigest() != row["sha256"]:
                 raise ValueError("invalid partial array")
             rows.append(row)
@@ -79,7 +98,7 @@ def generate(home=HOME):
                     seed = 17000000 + i*32 + attempt
                     rng = np.random.default_rng(seed)
                     snr = 100. if cls == "clean" else SNR_CHOICES[j%5] + rng.uniform(-1.5, 1.5)
-                    d = _make_v4_mixture(pools, "train", cls, snr, LENGTH, rng)
+                    d = mix(pools, "train", cls, snr, LENGTH, rng)
                     data[i] = [apply_denoiser("specsub_soft", d["noisy"]), d["speech"], d["noise"]]
                     m = dict(d["meta"], seed=seed)
                     if hashlib.sha256(data[i, 0]).hexdigest() not in seen:
@@ -88,13 +107,14 @@ def generate(home=HOME):
             if key in seen or not np.isfinite(data[i]).all():
                 raise ValueError(f"duplicate or invalid scene {i}")
             seen.add(key)
-            f.write(json.dumps(dict(m, id=i, input_hash=key, sha256=hashlib.sha256(data[i]).hexdigest()))+"\n")
+            f.write(json.dumps(dict(m, id=i, recipe=recipe, input_hash=key, sha256=hashlib.sha256(data[i]).hexdigest()))+"\n")
             if (i+1)%100 == 0:
                 data.flush()
                 f.flush()
                 print("prepared", i+1, flush=True)
     del data
     (home/"train.sha256").write_text(digest(tmp))
+    (home/"manifest.sha256").write_text(digest(log))
     log.replace(home/"manifest.jsonl")
     tmp.replace(dest)
 
@@ -102,7 +122,9 @@ def generate(home=HOME):
 def bundle(home=HOME):
     path = home/"bundle.zip"
     if path.exists():
-        if digest(path) != path.with_suffix(".sha256").read_text().strip():
+        actual = digest(path)
+        verify_artifacts(home, actual)
+        if actual != path.with_suffix(".sha256").read_text().strip():
             raise ValueError("bundle changed")
         return
     generate(home)

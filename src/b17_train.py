@@ -21,7 +21,7 @@ ARCH = "single_gru"
 
 def schedule(n, seed, total):
     rng = np.random.default_rng(seed)
-    return np.concatenate([rng.permutation(n) for _ in range((16*total+n-1)//n)])[:16*total].reshape(total, 16)
+    return np.concatenate([rng.permutation(n) for _ in range((16*total+n-1)//n)])[:16*total].reshape(total, 16).astype("<i8", copy=False)
 
 
 def fingerprint(model):

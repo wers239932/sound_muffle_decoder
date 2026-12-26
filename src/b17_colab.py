@@ -13,6 +13,7 @@ import zipfile
 import pandas as pd
 import torch
 
+from .b17_guard import extended, finite, verify_rows
 from .b15_colab import Colab, safe_balance, sha
 from .b17_train import ARMS, ARCH, build_model, schedule
 from .exp9_two_stage_bgvoice import save_phase9_ckpt, load_phase9_ckpt
@@ -60,11 +61,21 @@ def check(path, checksum, digest, arm, seed, total, step, device="cuda"):
     torch.Generator().set_state(ck["rng"])
     if device == "cuda" and not ck["gpu_rng"].numel():
         raise ValueError("missing CUDA RNG")
-    for mark in (625, total):
-        if mark <= step:
-            for key in ("baseline", str(mark)):
-                if not ck["clips"][key] or not ck["metrics"][key]["clean"]:
-                    raise ValueError("missing evaluation")
+    finite(ck["history"])
+    for row in ck["history"]:
+        for field in ("loss", "lr", "grad", "clean_raw", "clean_count"):
+            if type(row[field]) not in (int, float):
+                raise ValueError("invalid training history")
+        if (not 0 <= row["clean_count"] <= 16 or row["clean_clamped"] is not (row["clean_raw"] > 50.0)):
+            raise ValueError("invalid clean statistics")
+    marks = {str(m) for m in (625, total) if m <= step}
+    if marks:
+        marks.add("baseline")
+    if set(ck["metrics"]) != marks or set(ck["clips"]) != marks:
+        raise ValueError("unexpected evaluations")
+    for key in marks:
+        verify_rows(ck["clips"][key], ck["metrics"][key])
+        decisions(ck["metrics"]["baseline"], ck["metrics"][key])
     return ck
 
 
@@ -80,6 +91,9 @@ def latest(folder, digest, arm, seed, total, device="cuda"):
 
 
 def decisions(base, current):
+    finite(base)
+    finite(current)
+
     def convert(m):
         return dict(clean_gap=m["clean"]["gap"], **{
             k: dict(N=m[k]["N"], S=m[k]["S"], SDR=m[k]["sdr"])
@@ -113,6 +127,7 @@ def report(folder, states):
         for key, metrics in ck["metrics"].items():
             row = dict(arm=arm, step=key, seed=ck["config"]["seed"])
             row.update(decisions(ck["metrics"]["baseline"], metrics))
+            row.update(extended(ck["metrics"]["baseline"], metrics, row))
             row.update({g+"."+k: v for g, group in metrics.items() for k, v in group.items()})
             rows.append(row)
             path = folder/f"{arm}_{key}_clips.json"
@@ -206,6 +221,23 @@ subprocess.run([sys.executable, '-u', '-m', 'src.b17_train']+{args!r},
         return state
 
 
+def recover_partial(folder, digest, arm, seed, total):
+    for path in folder.glob("step-*.partial"):
+        step = int(path.stem.split("-")[1])
+        checksum = path.with_suffix(".check")
+        dest = path.with_suffix(".zip")
+        if dest.exists() or not checksum.exists():
+            continue
+        try:
+            check(path, checksum.read_text().strip(), digest, arm, seed, total, step)
+        except Exception as exc:
+            print("INVALID partial", path, repr(exc))
+            continue
+        shutil.copyfile(checksum, dest.with_suffix(".sha256"))
+        path.replace(dest)
+        print("RECOVERED", dest)
+
+
 def operate(home, mode, seed):
     torch.set_num_threads(2)
     bundle = home/"bundle.zip"
@@ -216,6 +248,10 @@ def operate(home, mode, seed):
         states = {}
         for arm in arms:
             dest = folder/arm
+            if mode == "recover":
+                if (home/"active.json").exists():
+                    raise RuntimeError("operator still active")
+                recover_partial(dest, digest, arm, s, total)
             prev = latest(dest, digest, arm, s, total)
             print(phase, s, arm, prev[0], "/", total, flush=True)
             if prev[2]:
@@ -230,12 +266,20 @@ def operate(home, mode, seed):
         return
     if sha(bundle) != digest or shutil.disk_usage(home).free < 4*1024**3:
         raise ValueError("bundle SHA mismatch or insufficient disk")
+    if home == HOME:
+        from .b17_prepare import verify_artifacts
+        verify_artifacts(home, digest)
+    legacy = digest == "8ce7235e2d92cadf8f3fbd1e955b6c069887c32d24ce0db306ef9b0993360d18"
     with zipfile.ZipFile(bundle) as z:
         for path in z.namelist():
             if not path.startswith("src/"):
                 continue
             local = Path(__file__).resolve().parents[1]/path
-            if z.read(path).decode("utf8").replace("\r\n", "\n") != local.read_text(encoding="utf8"):
+            original = z.read(path).decode("utf8").replace("\r\n", "\n")
+            if legacy and path == "src/b17_train.py":
+                # Only permit the canonical dtype change on the pinned Linux bundle.
+                original = original.replace(".reshape(total, 16)", '.reshape(total, 16).astype("<i8", copy=False)')
+            if original != local.read_text(encoding="utf8"):
                 raise ValueError("worker sources changed since preparation: "+path)
     c = Operator(home)
     lock = home/"active.json"
@@ -251,6 +295,8 @@ def operate(home, mode, seed):
             raise RuntimeError("free idle account not confirmed")
         attempted = True
         c.call("new", "--gpu", "T4")
+        if legacy:
+            c.execute("import numpy as np\nif np.random.default_rng(45).permutation(1050).dtype.str != '<i8': raise RuntimeError('legacy worker needs Linux int64')")
         c.upload(bundle, digest)
         for dest, arm, s, total, prev, states in jobs:
             states[arm] = c.train_arm(dest, digest, arm, s, total, prev)
@@ -269,6 +315,6 @@ def operate(home, mode, seed):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=("run", "status", "report"))
+    p.add_argument("mode", choices=("run", "status", "report", "recover"))
     p.add_argument("--seed", type=int, choices=(45, 46, 47), default=45)
     operate(HOME, **vars(p.parse_args()))
