@@ -1,0 +1,11 @@
+test_attribution_failure (__main__.Tests.test_attribution_failure) ... ok
+test_attribution_positive (__main__.Tests.test_attribution_positive) ... ok
+test_buffer_mismatch (__main__.Tests.test_buffer_mismatch) ... ok
+test_fidelity_filter (__main__.Tests.test_fidelity_filter) ... ok
+test_hybrid_exact_weights_and_buffers (__main__.Tests.test_hybrid_exact_weights_and_buffers) ... ok
+test_tools_exact (__main__.Tests.test_tools_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.066s
+
+OK

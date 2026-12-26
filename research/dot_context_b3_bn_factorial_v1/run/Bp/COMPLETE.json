@@ -1,0 +1,35 @@
+{
+  "state": "COMPLETE",
+  "hybrid": "Bp",
+  "plan_sha256": "08713765a3b7f858f20b8ae6680922a27871b884454f067a847f94b2687ab510",
+  "state_hash": {
+    "weights_sha256": "7a8c9786b4678496565cb9371fb4c497055be9a5df5a099b35bed7af79fdd518",
+    "bn_sha256": "ade4358f223f2ae4b38941c82c65087358ec7c4163c23bec1053e20fb74ec729",
+    "full_state_sha256": "bbfd5bfa1fb94a95d397b4e8539008f64fa21e440c68abcabfceb83831c9b7ed"
+  },
+  "aggregate_sha256": "31a617b4a268eb3aad5895f4c052a26fbec11cb41b038ca34641ed7d8a86ce20",
+  "files": {
+    "PRIVATE_geometry.csv": {
+      "sha256": "37116671b8c7dcbd06804cc74ef4858841f870484fb8f45a34608c8734502530",
+      "bytes": 76347,
+      "rows": 200
+    },
+    "PRIVATE_offsets.csv": {
+      "sha256": "520920e8d6ff56278e335abf28c8c2a53d4eb2cabbf126135c1d1c3a9b940693",
+      "bytes": 1413454,
+      "rows": 3400
+    },
+    "PRIVATE_synthetic_offsets.csv": {
+      "sha256": "a92754391de5a19dd11ee9b36644cf7a08d85f0e9b2b59964f2a29f8e3af1d47",
+      "bytes": 864084,
+      "rows": 768
+    },
+    "PRIVATE_clean_after.csv": {
+      "sha256": "5c70e30d4d91bad1eac91bca44c6c2f01adc2a543a4bc47e6a78d614102d04bd",
+      "bytes": 102032,
+      "rows": 192
+    }
+  },
+  "optimizer_steps": 0,
+  "production_pass": false
+}

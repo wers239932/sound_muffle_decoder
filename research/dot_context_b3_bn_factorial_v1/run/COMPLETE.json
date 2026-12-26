@@ -1,0 +1,14 @@
+{
+  "state": "COMPLETE",
+  "report_sha256": "2598ff1effc3417bf197ca224dfbd1b2b16bedc4283fb9050fe61b119502eee4",
+  "plan_sha256": "08713765a3b7f858f20b8ae6680922a27871b884454f067a847f94b2687ab510",
+  "hybrid_receipt_sha256": {
+    "Ap": "c25f186e14c95f12b92e2c7f9d42d1b50c04e1a8560e6d9a1bd824cc95e12885",
+    "Pa": "ea0be711e32f6f58955f9f51baa529161aec92a11d71721a1ad33d6d5aaa3d50",
+    "Bp": "4c497817c5ff44b01d11d2433e0a3d36a3582e5c5c129044ad16c80aeaaeb117",
+    "Pb": "d952a3e9304eeb3a178cdff110264bdb0e0a7c985502d8aed4dbc2da01738925"
+  },
+  "private_failure_cells_sha256": "c3b32b7c7058a7294be9148e9145ec1fd5342973b96015c56e9ce29330d1d15f",
+  "optimizer_steps": 0,
+  "production_pass": false
+}

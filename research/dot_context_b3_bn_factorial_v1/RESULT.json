@@ -1,0 +1,121 @@
+{
+  "strong_directional_BN_both": false,
+  "practical_counterfactual_both": false,
+  "optimizer_steps": 0,
+  "production_pass": false,
+  "original_B2c_NO_GO_unchanged": true,
+  "report_original_sha256": "2598ff1effc3417bf197ca224dfbd1b2b16bedc4283fb9050fe61b119502eee4",
+  "complete_original_sha256": "16cc37114783bfeaa0abc5c4a038d13e1c6de6a09ca38c9305ec30c04a472dc9",
+  "arms": {
+    "A": {
+      "attribution": {
+        "fixed_original_catastrophic_scenes": 2,
+        "speakers": 1,
+        "original_worst_paired_db": 10.586675430601893,
+        "restored_worst_paired_db": 3.6457290830720623,
+        "stats_only_worst_paired_db": 10.656167707338632,
+        "fixed_cells_removal_power_fraction": 0.8452085984663441,
+        "fixed_cells_median_removal_fraction": 0.8957252406598134,
+        "fixed_cells_stats_only_max_delta_db": 7.157381288763581,
+        "fixed_cells_stats_only_median_excess_fraction": 0.4066574063955234,
+        "interaction_allphase_mean_db": -1.0445223921207563,
+        "interaction_allphase_median_db": -0.5674847749549308,
+        "interaction_allphase_max_abs_db": 6.748926376419583,
+        "interaction_fixed_median_db": 1.0639944413084024,
+        "interaction_fixed_power_fraction": 0.4356384342626233,
+        "strong_directional_BN": false
+      },
+      "fidelity_failed": 52,
+      "fidelity_checks": 364,
+      "catastrophic_failed": 0,
+      "catastrophic_checks": 132,
+      "practical_counterfactual": false,
+      "native_SDR_and_N": [
+        {
+          "name": "native_SDR_vs_A",
+          "value": -0.4084217781396031,
+          "limit": -0.05,
+          "pass_check": false
+        },
+        {
+          "name": "native_N_vs_A",
+          "value": -4.2125267100401445,
+          "limit": -0.5,
+          "pass_check": false
+        },
+        {
+          "name": "native_SDR_vs_parent",
+          "value": -0.2149725020766411,
+          "limit": -0.05,
+          "pass_check": false
+        },
+        {
+          "name": "native_N_vs_parent",
+          "value": -2.8892372541553404,
+          "limit": -0.5,
+          "pass_check": false
+        }
+      ]
+    },
+    "B": {
+      "attribution": {
+        "fixed_original_catastrophic_scenes": 2,
+        "speakers": 1,
+        "original_worst_paired_db": 10.106238087629322,
+        "restored_worst_paired_db": 0.711033228659474,
+        "stats_only_worst_paired_db": 16.676598227935003,
+        "fixed_cells_removal_power_fraction": 1.0,
+        "fixed_cells_median_removal_fraction": 1.0,
+        "fixed_cells_stats_only_max_delta_db": 12.655165667061198,
+        "fixed_cells_stats_only_median_excess_fraction": 1.4439146303554211,
+        "interaction_allphase_mean_db": -1.8916913193394624,
+        "interaction_allphase_median_db": -1.2899447035195593,
+        "interaction_allphase_max_abs_db": 13.202559124980958,
+        "interaction_fixed_median_db": 0.599427057207393,
+        "interaction_fixed_power_fraction": -0.15567083030677153,
+        "strong_directional_BN": true
+      },
+      "fidelity_failed": 208,
+      "fidelity_checks": 364,
+      "catastrophic_failed": 0,
+      "catastrophic_checks": 132,
+      "practical_counterfactual": false,
+      "native_SDR_and_N": [
+        {
+          "name": "native_SDR_vs_A",
+          "value": -0.68701653992159,
+          "limit": -0.05,
+          "pass_check": false
+        },
+        {
+          "name": "native_N_vs_A",
+          "value": -7.624673002597181,
+          "limit": -0.5,
+          "pass_check": false
+        },
+        {
+          "name": "native_SDR_vs_parent",
+          "value": -0.5210311064522328,
+          "limit": -0.05,
+          "pass_check": false
+        },
+        {
+          "name": "native_N_vs_parent",
+          "value": -6.606868021278385,
+          "limit": -0.5,
+          "pass_check": false
+        }
+      ]
+    }
+  },
+  "state_D": {
+    "Pp": 0.11455565330452738,
+    "Aa": 0.12233638776406,
+    "Bb": 0.11793988694066992,
+    "Ap": 0.09069370509971865,
+    "Pa": 0.1628063618863748,
+    "Bp": 0.07528521874423295,
+    "Pb": 0.20729127832562036
+  },
+  "decision": "NO_GO further blind warm continuation; prioritize independent source qualification"
+}

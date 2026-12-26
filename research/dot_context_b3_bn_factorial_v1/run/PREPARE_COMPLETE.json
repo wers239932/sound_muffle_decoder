@@ -1,0 +1,7 @@
+{
+  "state": "COMPLETE",
+  "plan_sha256": "08713765a3b7f858f20b8ae6680922a27871b884454f067a847f94b2687ab510",
+  "original_gate_reproduced": true,
+  "optimizer_steps": 0,
+  "production_pass": false
+}

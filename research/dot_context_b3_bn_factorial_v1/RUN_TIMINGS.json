@@ -1,0 +1,12 @@
+{
+  "observed_console_monotonic_seconds": {
+    "prepare": 8.6907186,
+    "Ap": 28.9438607,
+    "Pa": 29.5848286,
+    "Bp": 29.166896,
+    "Pb": 28.0938288,
+    "report": 11.182491
+  },
+  "finish_utc": "2026-12-26T21:21:14.2643163Z",
+  "optimizer_steps": 0
+}
