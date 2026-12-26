@@ -1,0 +1,64 @@
+{
+  "state": "FINISHED_FIXED_PILOT_ZERO_ACCEPTED",
+  "schema": "dot_data_vctk_v2_duration_negative_v1",
+  "source": "University of Edinburgh CSTR VCTK Corpus v0.92 CC BY4",
+  "metadata_plan_sha256": "fdf5f3fc126f9ebc951a88fb6c7c6d2d99f7ce2f0fbb19b4fb2c01108a80e161",
+  "frozen_audio_roster_sha256": "b6d8fda08e0ab15448fbf10e0ec847259b21c868c6eb7b67e6cb9c6b462aeabc",
+  "acquisition_protocol_sha256": "950cb632749cd330cd97806781e5527ad48e49e05bf9e72fdfbab8afe3a4faa1",
+  "prior_VCTK_planned_speaker_overlap": 0,
+  "prior_normalized_text_overlap": 0,
+  "fixed_new_speaker_slots": 24,
+  "preassigned_roles": {
+    "cal": 12,
+    "confirm": 12
+  },
+  "fixed_text_candidates_max": 72,
+  "completed_speaker_slots": 24,
+  "text_requests": 58,
+  "text_range_bytes": 7893,
+  "text_reasons": {
+    "text_word_count": 19,
+    "pass": 11,
+    "normalized_duplicate_prior_v1": 17,
+    "normalized_duplicate_selected_v2": 11
+  },
+  "metadata_eligible_speakers": 11,
+  "eligible_roles": {
+    "cal": 3,
+    "confirm": 8
+  },
+  "exhausted_speaker_slots": 13,
+  "audio_completed": 11,
+  "audio_exact_range_receipts": 11,
+  "audio_range_bytes": 2515141,
+  "original_FLAC_bytes_before_QC": 2514763,
+  "original_format": {
+    "codec": "FLAC",
+    "sample_rate_hz": 48000,
+    "channels": 1,
+    "PCM_bits": 16
+  },
+  "duration_gate_seconds": [
+    6,
+    15
+  ],
+  "observed_duration_min_s": 4.428604166666666,
+  "observed_duration_median_s": 4.99475,
+  "observed_duration_max_s": 5.643666666666666,
+  "observed_duration_total_s": 55.122875,
+  "below_duration_gate_count": 11,
+  "technical_accepted": 0,
+  "technical_rejected": 11,
+  "retained_audio_files": 0,
+  "retained_resampled_files": 0,
+  "no_replacements": true,
+  "http_errors": 0,
+  "retries": 0,
+  "semantic_qc_performed": false,
+  "private_project_source_disjointness_verified": false,
+  "source_recording_room_independent": false,
+  "B1r_READY": false,
+  "no_model_or_E6": true,
+  "prior_VCTK_pilot3_unchanged": true,
+  "private_receipt_archive_sha256": "0ba86ebdb82c43c133a9a62e894322050442dae281958adfc261da064f04702d"
+}
