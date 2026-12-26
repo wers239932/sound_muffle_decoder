@@ -1,0 +1,79 @@
+{
+  "schema": "smd-alternative-environmental-audio-exploratory-v1",
+  "scope": "individually metadata-reviewed nonmusic PD/CC0/CC BY, bounded public official requests; no semantic annotation, model, E6, or training",
+  "planned": 11,
+  "metadata_approved": 11,
+  "metadata_rejected": 0,
+  "provider_plan": {
+    "Commons": 9,
+    "LaSonotheque": 2
+  },
+  "accepted_downloads": 9,
+  "download_failures": 2,
+  "official_requests": 16,
+  "discarded_first_pass_requests": 5,
+  "first_pass_reason": "local SHA1 format bug (hex vs base36), exact same official URL list retried after correction; no access denial or alternate route",
+  "first_pass_byte_upper_bound": 1522376,
+  "accepted_source_file_bytes": 1987496,
+  "maximum_possible_candidate_response_bytes": 15509872,
+  "technical_pass": 9,
+  "technical_rejected": 0,
+  "eligible_exploratory_files": 9,
+  "eligible_source_file_bytes": 1987496,
+  "eligible_duration_s": 102.88933333333333,
+  "eligible_creators": 9,
+  "cross_split_creator_overlap": 0,
+  "source_types": {
+    "own": 3,
+    "pdsounds": 6
+  },
+  "codecs": {
+    "mp3": 1,
+    "vorbis": 8
+  },
+  "license_counts": {
+    "CC BY 4.0": 1,
+    "CC0": 1,
+    "Public domain": 7
+  },
+  "raw_hash_unique": 9,
+  "pcm_hash_unique": 9,
+  "source_audio_clipping_max": 1.9236688211757463e-05,
+  "raw_aperture_proxy_pass": 7,
+  "raw_aperture_proxy_pass_nonstudio_metadata": 7,
+  "metadata_creator_alias_possible_overlap_count": 0,
+  "no_explicit_freesound_origin": true,
+  "esc_complete_original_id_denylist_size": 1524,
+  "fsd_dev_metadata_count": 40966,
+  "duplicate_author_title_in_fsd_dev": 0,
+  "intra_technical_source_dedup_pairs": 36,
+  "dedup_flags": 0,
+  "max_abs_4k_NCC_4s_overlap": 0.15223163660097586,
+  "groups": {
+    "provisional_cal/repeat": {
+      "files": 2,
+      "proxy_pass": 2,
+      "creators": 2
+    },
+    "provisional_cal/impact": {
+      "files": 3,
+      "proxy_pass": 2,
+      "creators": 3
+    },
+    "provisional_confirm/repeat": {
+      "files": 1,
+      "proxy_pass": 1,
+      "creators": 1
+    },
+    "provisional_confirm/impact": {
+      "files": 3,
+      "proxy_pass": 2,
+      "creators": 3
+    }
+  },
+  "human_semantics_confirmed": 0,
+  "independent_physical_groups_accepted": 0,
+  "training_updates": 0,
+  "production_ready": false,
+  "caution": "No explicit Freesound IDs or normalized author-title duplicates in FSD dev. Cross-source/session and creator alias overlap unresolved; all exploratory/quarantined. Lossy Commons media, some PDSounds MP3-to-Ogg. No human acoustic annotation or cross-old-data near-duplicate proof. No actual B1 cal/confirm assignment."
+}
