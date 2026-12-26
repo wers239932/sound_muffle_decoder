@@ -1,0 +1,9 @@
+{
+  "zip_sha256": "18bbd365f443bc64a3a0cd40e51480b6072a0a33d881b61e7b2ff1c9f6f075a6",
+  "files": {
+    "val.npy": "2fe0a454c0f2a010282dacc7a3c6d9a6c6d218ed0aa1d242c54aad47a6c1d549",
+    "val.json": "5f56142216fad4e36d50980441f65ec6958e5b525754af6fb3b850bfc88d1995",
+    "train.npy": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+    "train.json": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea"
+  }
+}
