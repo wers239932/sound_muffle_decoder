@@ -1,0 +1,23 @@
+{
+  "b2c_train.py": "f44ebb0795a614dcc5bf42eeaf4a13fb7ca5c8884d7f7d92ebdbe6758b13fb19",
+  "b2c_eval.py": "703e9db005e216f0cc7a8bbe986df0870e366bfcf5f079a475dd3b3d8ae01f84",
+  "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+  "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+  "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+  "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+  "det_stft.py": "7518e265713b98128999a52dde333e0c01d4702117ae878b8eeddca848fdf5bc",
+  "parity_det_stft.py": "1ee652c680cbd72954de5000d29f2d4c7872b91eeffbf12db5d48db5cf840b8f",
+  "reflect_candidates.py": "0a5ebba46213ac1c7f91c1f836b2d0d2ec1dce24d340b337f58244e7ec364b9e",
+  "gru_reserve.py": "01a24ff8089369b3e2e2b9918a1b710da04dc7a8a36ea754542d3cacdbbf9245",
+  "runtime_evidence.py": "709a4e0b4ccf1dacc943d955985e517603338a0b4724d1213049274fe4080d0c",
+  "test_b2c.py": "3208a49b0b458f4b230a7188b563c75f4dcf57b26cdbe5ea90851b89b300d670",
+  "test_b2c_eval.py": "d8c8213aa60eb0de91674770468af743ec86b06503c189f46dd8c2a22d0d639a",
+  "test_gru_reserve.py": "fc1ad409163645e8e617f24c050c12381468e50cd219678520c267a3e4793684",
+  "train_test.log": "cc5184ab80017de2516cbb0f14bac8abeeed95bdc5293ee42b7d5c142623c2f3",
+  "gru_test.log": "810dbc1ef6d272fac3ba90a2c4e89681262d9de68b264f0600a7cf13653c80de",
+  "eval_test.log": "be655513919caa7010ccbbccafc1eceb2005768ac7c36da55404507aba6e6702",
+  "fresh_seed_dsp_test.json": "ced07b8b5c00db8cebf48be5700977f49e88770f63c2e1dbfb6e302f43432621",
+  "README_RU.md": "4cf7a80056351e044413468f534072129db3a928bab11814b63f0c7266a87c21",
+  "README_V1_TRAIN_RU.md": "23221f3acb2018423a4ed20fee446f6fc1dd02a800ac63be1816f7ceca2de17f",
+  "README_EVAL_RU.md": "c7d4b056133063a326d751485a2f27dbe08cd5cd9d53bba62862ca3f810693ef"
+}

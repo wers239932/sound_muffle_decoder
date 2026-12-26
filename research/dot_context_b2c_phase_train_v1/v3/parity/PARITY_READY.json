@@ -1,0 +1,22 @@
+{
+  "state": "READY",
+  "passed": true,
+  "parent_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.2.6",
+    "cuda": "13.0",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "tf32": false,
+    "deterministic": true,
+    "cublas": ":4096:8"
+  },
+  "adapter_sha256": "0a5ebba46213ac1c7f91c1f836b2d0d2ec1dce24d340b337f58244e7ec364b9e",
+  "gru_reserve_sha256": "01a24ff8089369b3e2e2b9918a1b710da04dc7a8a36ea754542d3cacdbbf9245",
+  "trainer_sha256": "f44ebb0795a614dcc5bf42eeaf4a13fb7ca5c8884d7f7d92ebdbe6758b13fb19",
+  "parity_script_sha256": "1ee652c680cbd72954de5000d29f2d4c7872b91eeffbf12db5d48db5cf840b8f",
+  "report_sha256": "6b1bd8101caad4555f3b0cc45b5729bfe8a0cfb432816dcdb4bcaaf18c11df22",
+  "runtime_evidence_sha256": "89503848b34b922dff4129641efaba8367837da8e3c1c5acdba326ee78cf05e0",
+  "optimizer_steps": 0
+}

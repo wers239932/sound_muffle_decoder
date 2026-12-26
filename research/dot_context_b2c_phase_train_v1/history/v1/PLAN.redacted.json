@@ -1,0 +1,173 @@
+{
+  "schema": "B2c-one-factor-phase-v1",
+  "repo": {
+    "commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "actual_head": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "src_manifest_sha": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "repo_path": "<isolated-research>\\dot_inputs_b2\\pinned_fe16_lf",
+  "data_path": "<original-project-read-only>\\runs\\sound_only_s45",
+  "dataset": {
+    "data_sha256": {
+      "val.npy": "2fe0a454c0f2a010282dacc7a3c6d9a6c6d218ed0aa1d242c54aad47a6c1d549",
+      "val.json": "5f56142216fad4e36d50980441f65ec6958e5b525754af6fb3b850bfc88d1995",
+      "train.json": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+      "train.npy": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772"
+    },
+    "train_count": 1600,
+    "val_meta_count": 200,
+    "train_noisy_sources": 353,
+    "val_noisy_sources": 91,
+    "train_speakers": 307,
+    "val_speakers": 8,
+    "val_waveforms_loaded_by_trainer": false
+  },
+  "tools": {
+    "b2c_train.py": "fd2319a95a447e6bab2cf2f064553e9dea89fdf1a024aa65214b41e1e8a2fe42",
+    "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "eval_script": "<isolated-research>\\dot_inputs_b2c\\code\\b2c_eval.py",
+  "eval_tools": {
+    "b2c_eval.py": "703e9db005e216f0cc7a8bbe986df0870e366bfcf5f079a475dd3b3d8ae01f84",
+    "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "baseline": {
+    "path": "<isolated-research>\\dot_inputs_b2c\\parent_eval\\COMPLETE.json",
+    "sha256": "c811df539265e3c9b72d3714e14c0e833f4717b8dc4c56c13cb53b483705b85d",
+    "aggregate_sha256": "14fa754b404e75d9ae85cf2a1c2708e771769b8d0c74e3effa223e83c882f611",
+    "plan_sha256": "f3416163da485b911948b079b2924e9bb0e76370e1c27bab1c2ad01aa2416c29"
+  },
+  "baseline_dir": "<isolated-research>\\dot_inputs_b2c\\parent_eval",
+  "parent_path": "<original-project-read-only>\\runs\\sound_only_cuda_s45\\C1_600.pt",
+  "parent_sha": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "initial": "abb9c7291a09b5029049177e40da6b9cc7c74cbc905413ff03401e0e37e3ac2d",
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.2.6",
+    "cuda": "13.0",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "tf32": false,
+    "deterministic": true,
+    "cublas": ":4096:8"
+  },
+  "seed_orders": {
+    "45": {
+      "order_sha256": "10e296613d57638f72394a3273a6d02fa412866093502b76bb306158f62e498b",
+      "base_clips": 900,
+      "unique_base_clips": 900,
+      "base_groups": {
+        "clean": 180,
+        "repeat": 270,
+        "nature": 90,
+        "impact": 180,
+        "texture": 45,
+        "tonal": 135
+      },
+      "clean_views": 288,
+      "views": 1440,
+      "phase_views": {
+        "2048": 65,
+        "2176": 61,
+        "2304": 66,
+        "2432": 65,
+        "2560": 67,
+        "2688": 65,
+        "2816": 72,
+        "2944": 79,
+        "3072": 76,
+        "3200": 68,
+        "3328": 62,
+        "3456": 66,
+        "3584": 63,
+        "3712": 79,
+        "3840": 70,
+        "3968": 56
+      },
+      "native_views": 360
+    },
+    "46": {
+      "order_sha256": "1a3b9905b626f59169ddc642016b09e597b41581118e1f9b695ff53b3e7a70cf",
+      "base_clips": 900,
+      "unique_base_clips": 900,
+      "base_groups": {
+        "clean": 180,
+        "impact": 180,
+        "repeat": 270,
+        "tonal": 135,
+        "nature": 90,
+        "texture": 45
+      },
+      "clean_views": 288,
+      "views": 1440,
+      "phase_views": {
+        "2048": 63,
+        "2176": 61,
+        "2304": 66,
+        "2432": 57,
+        "2560": 68,
+        "2688": 86,
+        "2816": 65,
+        "2944": 74,
+        "3072": 81,
+        "3200": 60,
+        "3328": 68,
+        "3456": 65,
+        "3584": 61,
+        "3712": 73,
+        "3840": 75,
+        "3968": 57
+      },
+      "native_views": 360
+    }
+  },
+  "order_file_sha": "2bb7431578db693248eec09474e5b431445d89166298485c9ac0503af9dc7203",
+  "seeds": [
+    45,
+    46
+  ],
+  "arms": [
+    "A",
+    "B"
+  ],
+  "stops": [
+    25,
+    50,
+    75,
+    90,
+    100,
+    125,
+    150,
+    175,
+    180
+  ],
+  "marks": [
+    90,
+    180
+  ],
+  "steps": 180,
+  "batch": 8,
+  "pairs": 3,
+  "native_anchors": 2,
+  "lr": 0.0001,
+  "eta_min": 1e-05,
+  "weight_decay": 0.0001,
+  "grad_clip": 2.0,
+  "base_loss": "unchanged sound_only_train.objective on all eight aligned targets, model.train()",
+  "auxiliary": "deterministic model.eval() second forward on six paired views, no BN/RNG changes, restore train mode; A evaluates no_grad, B backward coefficient .05",
+  "weight_B": 0.05,
+  "beta": 0.1,
+  "noise_rms_floor": 0.001,
+  "consistency_core": [
+    2048,
+    13952
+  ],
+  "synthetic_seed": 194557,
+  "production_pass": false
+}

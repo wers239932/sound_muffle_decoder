@@ -1,0 +1,8 @@
+{
+  "seed": 45,
+  "arm": "A",
+  "step": 75,
+  "plan_sha256": "58e7d63cca48a79057489d3a851f7f5b03b0bdbb953f60aa49f73076cb122f0e",
+  "checkpoint_sha256": "b04da86595049f631af1dcf278050de0d8b7d31e5777580a09a380d7270d7ada",
+  "history_sha256": "afc5d45cbc38df6585de6ed08edcc946a584e7224354301b14142eca8864717e"
+}

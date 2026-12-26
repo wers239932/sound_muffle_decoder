@@ -1,0 +1,52 @@
+{
+  "runtime_evidence": {
+    "gru_dir": "<isolated-research>\\dot_inputs_gru_diag\\run1",
+    "gru_report_sha256": "4e82950c4cc0433fb215b81be4cb59b4600f6e9d25b1ae6398a0afe0f08b7227",
+    "gru_receipt_sha256": "63d300759997f16fdcb894c4564a6b6b7ce16fe0c174f800d9bd47609bb9c5f6",
+    "gru_plan_sha256": "8161d45613b1be72e00b3d78e0d7381ecd1d8f95e18a534e6986d342200208c4",
+    "cpu_dir": "<isolated-research>\\dot_inputs_reflect_diag\\cpu_run1",
+    "cpu_report_sha256": "5f86a4a7650434b6f0bcfe823e40904ad68a5a52946cf130b2bb66a12edfa40c",
+    "cpu_receipt_sha256": "5e3ce42075bb0b53e3a0f4d0811968dce177f6dacc76171b085157a82dc505f2",
+    "failed_cuda_dir": "<isolated-research>\\dot_inputs_reflect_diag\\cuda_run1",
+    "failed_cuda_plan_sha256": "dda40e331ca91afe6accf8d60e1b7898370b5d15b2c80195aaf44bb9b8d68a73",
+    "failed_cuda_log": "<isolated-research>\\dot_inputs_reflect_diag\\cuda_run1.log",
+    "failed_cuda_log_sha256": "a40049b375e17627098dceadf7658c08f0da579e2566327c7bd4260515b71adf",
+    "failed_v2_parity_dir": "<isolated-research>\\dot_inputs_b2c_v2\\parity_run1",
+    "failed_v2_parity_plan_sha256": "246408286da36d218289a577d22325365211079569a736288a17c5e8a2c0d926",
+    "failed_v2_parity_log": "<isolated-research>\\dot_inputs_b2c_v2\\parity_run1.log",
+    "failed_v2_parity_log_sha256": "4ca339bb0cde13a0af35fd19719c35d11dbe57c044d4493bd3440de76dc52653",
+    "optimizer_steps": 0
+  },
+  "pinned_repo": {
+    "commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "actual_head": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "src_manifest_sha": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "parent_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "initial": "abb9c7291a09b5029049177e40da6b9cc7c74cbc905413ff03401e0e37e3ac2d",
+  "tools": {
+    "b2c_train.py": "f44ebb0795a614dcc5bf42eeaf4a13fb7ca5c8884d7f7d92ebdbe6758b13fb19",
+    "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+    "det_stft.py": "7518e265713b98128999a52dde333e0c01d4702117ae878b8eeddca848fdf5bc",
+    "parity_det_stft.py": "1ee652c680cbd72954de5000d29f2d4c7872b91eeffbf12db5d48db5cf840b8f",
+    "reflect_candidates.py": "0a5ebba46213ac1c7f91c1f836b2d0d2ec1dce24d340b337f58244e7ec364b9e",
+    "gru_reserve.py": "01a24ff8089369b3e2e2b9918a1b710da04dc7a8a36ea754542d3cacdbbf9245",
+    "runtime_evidence.py": "709a4e0b4ccf1dacc943d955985e517603338a0b4724d1213049274fe4080d0c"
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.2.6",
+    "cuda": "13.0",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "tf32": false,
+    "deterministic": true,
+    "cublas": ":4096:8"
+  },
+  "seed": 194563,
+  "optimizer_steps": 0,
+  "scope": "runtime equivalence only, not quality"
+}

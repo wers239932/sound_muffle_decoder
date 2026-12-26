@@ -1,0 +1,25 @@
+synthetic 1 /24
+synthetic 2 /24
+synthetic 3 /24
+synthetic 4 /24
+synthetic 5 /24
+synthetic 6 /24
+synthetic 7 /24
+synthetic 8 /24
+synthetic 9 /24
+synthetic 10 /24
+synthetic 11 /24
+synthetic 12 /24
+synthetic 13 /24
+synthetic 14 /24
+synthetic 15 /24
+synthetic 16 /24
+synthetic 17 /24
+synthetic 18 /24
+synthetic 19 /24
+synthetic 20 /24
+synthetic 21 /24
+synthetic 22 /24
+synthetic 23 /24
+synthetic 24 /24
+PASS actual pinned DSP + identity predictor seed194557, 768 event /192 clean-after /24 clusters; guards and finite

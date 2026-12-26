@@ -1,0 +1,11 @@
+test_bad_flag_restore (__main__.Tests.test_bad_flag_restore) ... ok
+test_expected_inventory (__main__.Tests.test_expected_inventory) ... ok
+test_internal_dropout_fail (__main__.Tests.test_internal_dropout_fail) ... ok
+test_only_gru_and_restore (__main__.Tests.test_only_gru_and_restore) ... ok
+test_output_bytes (__main__.Tests.test_output_bytes) ... ok
+test_rng_buffer_guard (__main__.Tests.test_rng_buffer_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

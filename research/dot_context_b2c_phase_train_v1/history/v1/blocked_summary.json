@@ -1,0 +1,29 @@
+{
+  "state": "RUNTIME_BLOCKED",
+  "phase": "train-only dry gradient, initial seed45/base autograd.grad",
+  "optimizer_steps": 0,
+  "gradient_ready": false,
+  "no_go_science": false,
+  "exit_code": 1,
+  "finished_utc": "2026-12-26T20:26:19.424508Z",
+  "elapsed_s": 13.5176018,
+  "error": "RuntimeError: reflection_pad1d_backward_out_cuda does not have a deterministic implementation, but you set torch.use_deterministic_algorithms(True).",
+  "plan_sha256": "735de52cb21458047aebe407eadc8f40dd35d969f36eef2562c9d0b5432ebd44",
+  "order_sha256": "2bb7431578db693248eec09474e5b431445d89166298485c9ac0503af9dc7203",
+  "private_gradient_log_sha256": "b8e57b7cee073d3dc3d9c2dcb2b29d2acf39ca774850bba73331acf5f51ceb2a",
+  "parent_complete_sha256": "c811df539265e3c9b72d3714e14c0e833f4717b8dc4c56c13cb53b483705b85d",
+  "parent_aggregate_sha256": "14fa754b404e75d9ae85cf2a1c2708e771769b8d0c74e3effa223e83c882f611",
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.2.6",
+    "cuda": "13.0",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "tf32": false,
+    "deterministic": true,
+    "cublas": ":4096:8"
+  },
+  "input_package_sha256": "286ba5b2db826ae9f0097ae1aca72a06dc64650e144b0940a80eeaab7bab4150",
+  "trainer_sha256": "fd2319a95a447e6bab2cf2f064553e9dea89fdf1a024aa65214b41e1e8a2fe42",
+  "no_retry_no_determinism_relaxation": true
+}

@@ -1,0 +1,8 @@
+{
+  "path": "<isolated-research>\\dot_inputs_b2c_v3\\gate_s45_90\\GATE.json",
+  "sha256": "6dab9e95279ccf50fbde788959d4e33d30118281afe9cb5f9e222cb028a4c2ac",
+  "decision": "no_go",
+  "seed": 45,
+  "step": 90,
+  "plan_sha256": "58e7d63cca48a79057489d3a851f7f5b03b0bdbb953f60aa49f73076cb122f0e"
+}

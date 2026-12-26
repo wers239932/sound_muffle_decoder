@@ -1,0 +1,31 @@
+{
+  "time_zone": "UTC",
+  "observed_console_monotonic_seconds": {
+    "v1_parent_eval": 29.2168855,
+    "v1_init": 20.3534278,
+    "v1_gradient_error": 13.5176018,
+    "v2_parity_error": 14.1253818,
+    "reflect_cpu_diagnostic": 25.4718587,
+    "reflect_cuda_error": 13.4231753,
+    "gru_reserve_diagnostic": 21.2255969,
+    "v3_parity": 17.3300823,
+    "v3_init": 13.1931804,
+    "v3_gradient": 17.1962487,
+    "seed45_AB_steps25": 19.6855544,
+    "seed45_AB_steps50": 20.197479,
+    "seed45_AB_steps75": 19.6997558,
+    "seed45_AB_steps90": 17.1883118,
+    "A90_eval": 29.2122121,
+    "B90_eval": 29.1312854,
+    "gate": 1.5767152,
+    "register_no_go": 11.5424833
+  },
+  "v3_start_parity": "2026-12-26T20:58:10.162169Z",
+  "v3_registered_no_go_utc": "2026-12-26T21:04:54.5900949Z",
+  "observed_GPU_sample_first_training_block": {
+    "memory_MiB": 817,
+    "temperature_C": 55,
+    "power_W": 44.7
+  },
+  "no_seed46_or_any_step_above90": true
+}

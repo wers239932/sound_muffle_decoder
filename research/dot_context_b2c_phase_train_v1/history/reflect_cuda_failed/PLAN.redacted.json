@@ -1,0 +1,49 @@
+{
+  "scope": "synthetic runtime diagnosis only; no optimizer/validation/E6",
+  "phase": "cuda",
+  "tools": {
+    "b2c_train.py": "96af463290dbfb7735c1a340f19becccf45eb37df6c58c9ca5843005ee44b6b6",
+    "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+    "det_stft.py": "7518e265713b98128999a52dde333e0c01d4702117ae878b8eeddca848fdf5bc",
+    "parity_det_stft.py": "9c0defee3953af5bd5b3a89a84e48d95ee7131aa7bbb32618a18591b0faa9db0",
+    "diagnose_reflect_sha256": "74d57ef0f1e1686b03fdd96a5c0fc5a150404fc24015b7644f46327bc9754ef4",
+    "reflect_candidates_sha256": "0a5ebba46213ac1c7f91c1f836b2d0d2ec1dce24d340b337f58244e7ec364b9e"
+  },
+  "repo": {
+    "commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "actual_head": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "src_manifest_sha": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.2.6",
+    "cuda": "13.0",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "tf32": false,
+    "deterministic": true,
+    "cublas": ":4096:8"
+  },
+  "parent_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "initial": "abb9c7291a09b5029049177e40da6b9cc7c74cbc905413ff03401e0e37e3ac2d",
+  "cases": [
+    {
+      "seed": 194563,
+      "scale": 1.0
+    },
+    {
+      "seed": 194579,
+      "scale": 0.2
+    }
+  ],
+  "original_v2_thresholds": {
+    "max_abs": 1e-06,
+    "relative_l2": 1e-06,
+    "allclose_atol": 1e-07,
+    "allclose_rtol": 1e-05
+  },
+  "optimizer_steps": 0
+}

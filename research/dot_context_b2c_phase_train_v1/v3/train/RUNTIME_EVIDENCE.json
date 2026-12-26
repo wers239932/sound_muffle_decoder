@@ -1,0 +1,18 @@
+{
+  "gru_dir": "<isolated-research>\\dot_inputs_gru_diag\\run1",
+  "gru_report_sha256": "4e82950c4cc0433fb215b81be4cb59b4600f6e9d25b1ae6398a0afe0f08b7227",
+  "gru_receipt_sha256": "63d300759997f16fdcb894c4564a6b6b7ce16fe0c174f800d9bd47609bb9c5f6",
+  "gru_plan_sha256": "8161d45613b1be72e00b3d78e0d7381ecd1d8f95e18a534e6986d342200208c4",
+  "cpu_dir": "<isolated-research>\\dot_inputs_reflect_diag\\cpu_run1",
+  "cpu_report_sha256": "5f86a4a7650434b6f0bcfe823e40904ad68a5a52946cf130b2bb66a12edfa40c",
+  "cpu_receipt_sha256": "5e3ce42075bb0b53e3a0f4d0811968dce177f6dacc76171b085157a82dc505f2",
+  "failed_cuda_dir": "<isolated-research>\\dot_inputs_reflect_diag\\cuda_run1",
+  "failed_cuda_plan_sha256": "dda40e331ca91afe6accf8d60e1b7898370b5d15b2c80195aaf44bb9b8d68a73",
+  "failed_cuda_log": "<isolated-research>\\dot_inputs_reflect_diag\\cuda_run1.log",
+  "failed_cuda_log_sha256": "a40049b375e17627098dceadf7658c08f0da579e2566327c7bd4260515b71adf",
+  "failed_v2_parity_dir": "<isolated-research>\\dot_inputs_b2c_v2\\parity_run1",
+  "failed_v2_parity_plan_sha256": "246408286da36d218289a577d22325365211079569a736288a17c5e8a2c0d926",
+  "failed_v2_parity_log": "<isolated-research>\\dot_inputs_b2c_v2\\parity_run1.log",
+  "failed_v2_parity_log_sha256": "4ca339bb0cde13a0af35fd19719c35d11dbe57c044d4493bd3440de76dc52653",
+  "optimizer_steps": 0
+}

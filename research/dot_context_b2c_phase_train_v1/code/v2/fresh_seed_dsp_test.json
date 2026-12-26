@@ -1,0 +1,9 @@
+{
+  "scope": "actual fixed specsub_soft DSP + identity decoder only; not learned model quality",
+  "seed": 194557,
+  "event_rows": 768,
+  "clean_after_rows": 192,
+  "source_clusters": 24,
+  "finite_event_metrics": true,
+  "checks": "exact aligned target+guard, synthetic event projection validity, clean-after target zero by generator"
+}

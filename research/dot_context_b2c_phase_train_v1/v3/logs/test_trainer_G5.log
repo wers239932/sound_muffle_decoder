@@ -1,0 +1,14 @@
+test_aligned_batch (test_b2c.Tests.test_aligned_batch) ... ok
+test_aux_delegates_exact_approved_helper (test_b2c.Tests.test_aux_delegates_exact_approved_helper) ... ok
+test_gate_receipt (test_b2c.Tests.test_gate_receipt) ... ok
+test_matched_history (test_b2c.Tests.test_matched_history) ... ok
+test_paired_schedule (test_b2c.Tests.test_paired_schedule) ... ok
+test_pinned_repo (test_b2c.Tests.test_pinned_repo) ... ok
+test_schedule_corruption (test_b2c.Tests.test_schedule_corruption) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.263s
+
+45 edbd82cc406631307a754360994ae48b7a088dc93b3799cecfc8f62c4896122e {'clean': 180, 'impact': 180, 'repeat': 270, 'tonal': 135, 'texture': 45, 'nature': 90} {'2048': 68, '2176': 60, '2304': 66, '2432': 60, '2560': 70, '2688': 72, '2816': 73, '2944': 71, '3072': 66, '3200': 77, '3328': 69, '3456': 57, '3584': 65, '3712': 65, '3840': 78, '3968': 63}
+46 3e021802fe09e188892907edd3a0beabfd11bef653cc2a4afdd19630bcd334db {'clean': 180, 'impact': 180, 'repeat': 270, 'tonal': 135, 'nature': 90, 'texture': 45} {'2048': 64, '2176': 72, '2304': 56, '2432': 61, '2560': 76, '2688': 63, '2816': 75, '2944': 73, '3072': 70, '3200': 69, '3328': 78, '3456': 68, '3584': 65, '3712': 69, '3840': 58, '3968': 63}
+OK

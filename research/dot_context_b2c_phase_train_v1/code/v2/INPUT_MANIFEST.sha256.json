@@ -1,0 +1,20 @@
+{
+  "b2c_train.py": "96af463290dbfb7735c1a340f19becccf45eb37df6c58c9ca5843005ee44b6b6",
+  "b2c_eval.py": "703e9db005e216f0cc7a8bbe986df0870e366bfcf5f079a475dd3b3d8ae01f84",
+  "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+  "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+  "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+  "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+  "det_stft.py": "7518e265713b98128999a52dde333e0c01d4702117ae878b8eeddca848fdf5bc",
+  "parity_det_stft.py": "9c0defee3953af5bd5b3a89a84e48d95ee7131aa7bbb32618a18591b0faa9db0",
+  "test_det_stft.py": "a940da78b072aeb5caeaec8192aa3140ae5cfdec575971a6df5208e694116603",
+  "test_b2c.py": "b676cbf9e8eb81d48e9068c1966535246ab00494b24d21165400934adfbeb0cc",
+  "test_b2c_eval.py": "d8c8213aa60eb0de91674770468af743ec86b06503c189f46dd8c2a22d0d639a",
+  "test.log": "eb0c9e2e948184403449d0e1768d15ec771c80c0f45e0abe56786954f4b57f85",
+  "det_test.log": "5e538528404d3a62145d60e1550c11340686fd891636ae5107d70411bf8f2116",
+  "eval_test.log": "be655513919caa7010ccbbccafc1eceb2005768ac7c36da55404507aba6e6702",
+  "fresh_seed_dsp_test.json": "ced07b8b5c00db8cebf48be5700977f49e88770f63c2e1dbfb6e302f43432621",
+  "README_RU.md": "5a489fab9f6387cd6f2a4781730494da0bc8327a8ad8565680370e4aebab387e",
+  "README_V1_TRAIN_RU.md": "23221f3acb2018423a4ed20fee446f6fc1dd02a800ac63be1816f7ceca2de17f",
+  "README_EVAL_RU.md": "c7d4b056133063a326d751485a2f27dbe08cd5cd9d53bba62862ca3f810693ef"
+}

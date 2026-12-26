@@ -1,0 +1,38 @@
+{
+  "plan_sha256": "58e7d63cca48a79057489d3a851f7f5b03b0bdbb953f60aa49f73076cb122f0e",
+  "original_report_sha256": "a3ade2a3f4bef89ae23d2ae26628ba88464df3eae45bb2b539ed2c95c6943a87",
+  "optimizer_steps": 0,
+  "passed": true,
+  "seeds": [
+    {
+      "seed": 45,
+      "batches": 16,
+      "median_weighted_ratio": 0.02033429902722361,
+      "p95_weighted_ratio": 0.06476442815488641,
+      "min_weighted_ratio": 0.0016331242910711348,
+      "max_weighted_ratio": 0.0745273553782931,
+      "nonzero_aux": 16,
+      "finite_nonzero_base": 16,
+      "base_grad_min": 3.2458512783050537,
+      "base_grad_max": 36.57189178466797,
+      "raw_aux_grad_min": 0.35788026452064514,
+      "raw_aux_grad_max": 16.772254943847656,
+      "pass": true
+    },
+    {
+      "seed": 46,
+      "batches": 16,
+      "median_weighted_ratio": 0.02022080861959948,
+      "p95_weighted_ratio": 0.11402391269379747,
+      "min_weighted_ratio": 0.004429704770887419,
+      "max_weighted_ratio": 0.12033434807892886,
+      "nonzero_aux": 16,
+      "finite_nonzero_base": 16,
+      "base_grad_min": 2.622006416320801,
+      "base_grad_max": 28.986156463623047,
+      "raw_aux_grad_min": 0.2696356177330017,
+      "raw_aux_grad_max": 23.143672943115234,
+      "pass": true
+    }
+  ]
+}

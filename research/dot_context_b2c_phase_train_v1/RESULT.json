@@ -1,0 +1,150 @@
+{
+  "state": "REGISTERED_NO_GO",
+  "optimizer_updates_total": 180,
+  "seed45": {
+    "A": 90,
+    "B": 90
+  },
+  "seed46": {
+    "A": 0,
+    "B": 0
+  },
+  "production_pass": false,
+  "checkpoint_count": 8,
+  "inference_export_count": 2,
+  "gate_original_sha256": "6dab9e95279ccf50fbde788959d4e33d30118281afe9cb5f9e222cb028a4c2ac",
+  "gate_record_original_sha256": "9ada9077d312bc8536543b5f35a32db0e0430ce6910f12e2e2a5b9cccf2635db",
+  "paired_geometry": {
+    "A": {
+      "delta_norm": 0.12233638776406,
+      "same_norm": 0.02196368294863492,
+      "cross_norm": 0.14430007071269493,
+      "spread_norm": 0.09552254328742965
+    },
+    "B": {
+      "delta_norm": 0.11793988694066992,
+      "same_norm": 0.021283160695686452,
+      "cross_norm": 0.13922304763635635,
+      "spread_norm": 0.09202081953885816
+    },
+    "parent": {
+      "delta_norm": 0.11455565330452738,
+      "same_norm": 0.019050667426367515,
+      "cross_norm": 0.13360632073089493,
+      "spread_norm": 0.08627719897929137
+    }
+  },
+  "paired_delta_norm": {
+    "metric": "delta_norm",
+    "cluster": "source",
+    "n_scenes": 160,
+    "n_clusters": 91,
+    "scene_mean_delta": -0.0043389371330963536,
+    "scene_median_delta": -0.002585841340674723,
+    "equal_cluster_mean_delta": -0.004396500823390107,
+    "ci95_low": -0.0055851839604177216,
+    "ci95_high": -0.003281872175623456,
+    "fraction_improved": null,
+    "min_delta": -0.06262549346842572,
+    "max_delta": 0.003924126832212826,
+    "bootstrap_seed": 194541,
+    "bootstrap_reps": 4000,
+    "interpretation": "descriptive percentile CI; few clusters and repeated speakers limited"
+  },
+  "geometry_relative_reduction_B_vs_A": {
+    "delta_norm": 0.035937801530230296,
+    "cross_norm": 0.03518378786138687,
+    "spread_norm": 0.036658610921138535
+  },
+  "native_noisy_paired": {
+    "native_SDR_vs_A": -0.027463842593604872,
+    "native_SDR_vs_parent": 0.16598543346935712,
+    "native_SDR_CI_lower_vs_A": -0.043179883520593605,
+    "native_SDR_CI_lower_vs_parent": 0.08383918742744037,
+    "native_N_vs_A": -0.30548447456600686,
+    "native_N_vs_parent": 1.0178049813187968,
+    "native_S_vs_A": -0.07280593219086175,
+    "native_S_vs_parent": 0.23102532380183513,
+    "native_gain_error_vs_A": 0.0046333880768833005,
+    "native_gain_error_vs_parent": -0.018788464870150356
+  },
+  "catastrophic_failed": [
+    {
+      "name": "ordinary_clean_catastrophic_B_vs_parent",
+      "value": 10.106238087629322,
+      "limit": 6.0,
+      "pass_check": false
+    },
+    {
+      "name": "ordinary_clean_catastrophic_A_vs_parent",
+      "value": 10.586675430601893,
+      "limit": 6.0,
+      "pass_check": false
+    }
+  ],
+  "intermediate_screen_failed": [
+    {
+      "name": "phase_delta_norm_relative",
+      "value": 0.11793988694066992,
+      "limit": 0.09175229082304501,
+      "pass_check": false
+    },
+    {
+      "name": "cross_norm_relative",
+      "value": 0.13922304763635635,
+      "limit": 0.11544005657015595,
+      "pass_check": false
+    },
+    {
+      "name": "spread_norm_relative",
+      "value": 0.09202081953885816,
+      "limit": 0.07641803462994373,
+      "pass_check": false
+    },
+    {
+      "name": "ordinary_clean_native_worst_sliding_vs_parent",
+      "value": 8.672685127987059,
+      "limit": 1.0,
+      "pass_check": false
+    },
+    {
+      "name": "ordinary_clean_allphase_worst_sliding_vs_parent",
+      "value": 10.106238087629322,
+      "limit": 1.0,
+      "pass_check": false
+    },
+    {
+      "name": "clean_after_native_worst_sliding_vs_parent",
+      "value": 1.5345584148393492,
+      "limit": 1.0,
+      "pass_check": false
+    },
+    {
+      "name": "clean_after_allphase_worst_sliding_vs_parent",
+      "value": 1.5837936093957126,
+      "limit": 1.0,
+      "pass_check": false
+    },
+    {
+      "name": "synth_null:raw_chain_true:first:-12:2048:vs_parent",
+      "value": 0.010056187852780216,
+      "limit": 0.01,
+      "pass_check": false
+    },
+    {
+      "name": "synth_null:postD_common_true:first:-12:2048:vs_parent",
+      "value": 0.010056187852780216,
+      "limit": 0.01,
+      "pass_check": false
+    }
+  ],
+  "identity_counts": {
+    "geometry": 200,
+    "ordinary_offsets": 3400,
+    "synthetic_offsets": 768,
+    "clean_after": 192
+  },
+  "total_intermediate_checks": 369,
+  "total_catastrophic_checks": 198,
+  "scope": "exploratory reused development; math-only synthetic, no E6, no independent real production acceptance, both arms catastrophic; no more training"
+}

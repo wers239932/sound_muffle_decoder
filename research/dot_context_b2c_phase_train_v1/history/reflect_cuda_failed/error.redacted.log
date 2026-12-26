@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<isolated-research>\dot_inputs_reflect_diag\code\diagnose_reflect.py", line 176, in <module>
+    a=p.parse_args();__import__('sys').exit(a.fn(a))
+                                            ^^^^^^^
+  File "<isolated-research>\dot_inputs_reflect_diag\code\diagnose_reflect.py", line 153, in cuda
+    ar=case(seed,scale);u,t0=model_pass(ctx,parent,ar,'cuda',mode);v,t1=model_pass(ctx,parent,ar,'cuda',mode);z=compare(torch,u,v,True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-research>\dot_inputs_reflect_diag\code\diagnose_reflect.py", line 80, in model_pass
+    with variant(mode):q=P.model_pass(ctx,parent,a,device,True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-research>\dot_inputs_reflect_diag\code\parity_det_stft.py", line 84, in model_pass
+    ga=torch.autograd.grad(aux,(x,*params),allow_unused=True)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-research>\.venv\Lib\site-packages\torch\autograd\__init__.py", line 532, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-research>\.venv\Lib\site-packages\torch\autograd\graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cudnn RNN backward can only be called in training mode

@@ -1,0 +1,9 @@
+{
+  "state": "COMPLETE",
+  "diagnostic_sha256": "5f86a4a7650434b6f0bcfe823e40904ad68a5a52946cf130b2bb66a12edfa40c",
+  "plan_sha256": "9074b17b0d3eea8b307a48b69702be014581ea8c8242c2aa16c9ec4129ff7aaa",
+  "parent_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "selected_for_cuda_diagnostic": "custom",
+  "optimizer_steps": 0,
+  "training_authorized": false
+}

@@ -1,0 +1,11 @@
+test_direct_adjoint_exact_order (__main__.Tests.test_direct_adjoint_exact_order) ... ok
+test_dot_adjoint (__main__.Tests.test_dot_adjoint) ... ok
+test_guard_overlap (__main__.Tests.test_guard_overlap) ... ok
+test_old_gate_not_relaxed (__main__.Tests.test_old_gate_not_relaxed) ... ok
+test_ulp_order (__main__.Tests.test_ulp_order) ... ok
+test_version_provenance (__main__.Tests.test_version_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.042s
+
+OK

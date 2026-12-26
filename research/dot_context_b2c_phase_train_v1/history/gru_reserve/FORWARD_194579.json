@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "seed": 194579,
+  "result": {
+    "exact_stock_vs_gru_train": true,
+    "exact_stock_vs_custom_gru_nograd": true,
+    "exact_stock_vs_custom_gru_grad": true,
+    "grad_enabled": true,
+    "inventory": {
+      "net.bot.0.gru_f": {
+        "input_size": 56,
+        "hidden_size": 28,
+        "num_layers": 1,
+        "batch_first": true,
+        "bidirectional": true,
+        "dropout": 0.0
+      },
+      "net.bot.0.gru_t": {
+        "input_size": 56,
+        "hidden_size": 28,
+        "num_layers": 1,
+        "batch_first": true,
+        "bidirectional": true,
+        "dropout": 0.0
+      },
+      "net.bot.1.gru_f": {
+        "input_size": 56,
+        "hidden_size": 28,
+        "num_layers": 1,
+        "batch_first": true,
+        "bidirectional": true,
+        "dropout": 0.0
+      },
+      "net.bot.1.gru_t": {
+        "input_size": 56,
+        "hidden_size": 28,
+        "num_layers": 1,
+        "batch_first": true,
+        "bidirectional": true,
+        "dropout": 0.0
+      }
+    },
+    "other_eval_modules": 51,
+    "buffers_rng_exact": true,
+    "output_shapes": {
+      "wav_n": [
+        6,
+        32000
+      ],
+      "cplx_n": [
+        6,
+        2,
+        256,
+        251
+      ],
+      "log_mag_n": [
+        6,
+        256,
+        251
+      ]
+    }
+  },
+  "optimizer_steps": 0
+}

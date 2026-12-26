@@ -1,0 +1,18 @@
+CPU primitive reflect/FFT/VJP PASS
+Traceback (most recent call last):
+  File "<isolated-research>\dot_inputs_b2c_v2\code\parity_det_stft.py", line 158, in <module>
+    p.add_argument('--parent-sha',required=True);run(p.parse_args())
+                                                 ^^^^^^^^^^^^^^^^^^^
+  File "<isolated-research>\dot_inputs_b2c_v2\code\parity_det_stft.py", line 143, in run
+    cpu=compare_model(torch,cpu0,cpu1,False);del cpu0,cpu1
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-research>\dot_inputs_b2c_v2\code\parity_det_stft.py", line 101, in compare_model
+    g={k:eq(torch,a[label][k],b[label][k],label+'.'+k,exact_grad) for k in a[label]}
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-research>\dot_inputs_b2c_v2\code\parity_det_stft.py", line 101, in <dictcomp>
+    g={k:eq(torch,a[label][k],b[label][k],label+'.'+k,exact_grad) for k in a[label]}
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-research>\dot_inputs_b2c_v2\code\parity_det_stft.py", line 25, in eq
+    if not passed:raise ValueError(f'parity {name}: equal={equal} maxabs={ma} rel={rel}')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: parity base_grad.input: equal=False maxabs=1.1444091796875e-05 rel=1.1695187668846941e-07

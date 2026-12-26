@@ -1,0 +1,5 @@
+CPU primitive reflect/FFT/VJP PASS
+CPU full C1 base/aux/input+parameter VJP PASS
+CUDA adapter full C1 base/aux and gradients repeat bitwise PASS
+CUDA frozen parent stock/adapter forward bitwise PASS, 12 real scenes ├Ч17 offsets
+PARITY READY 9392b51bbecd8a0b542ce5c30c3db1a8634f65df0827cfb5e7cc30ccbd0f98ec

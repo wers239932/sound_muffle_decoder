@@ -1,0 +1,11 @@
+test_adjoint (__main__.Tests.test_adjoint) ... ok
+test_exact_reflect (__main__.Tests.test_exact_reflect) ... ok
+test_old_failed_plan_guard (__main__.Tests.test_old_failed_plan_guard) ... ok
+test_parity_receipt_guard (__main__.Tests.test_parity_receipt_guard) ... ok
+test_scoped_signature (__main__.Tests.test_scoped_signature) ... ok
+test_synthetic_real_geometry (__main__.Tests.test_synthetic_real_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.181s
+
+OK
