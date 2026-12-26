@@ -1,0 +1,73 @@
+{
+  "scope": "original CC0 nonmusic metadata review+technical and raw energy QC only. No model, no listening or semantic/onset approval, no E6, no training, not READY",
+  "planned": 16,
+  "metadata_rejected_before_fetch": 2,
+  "metadata_approved": 14,
+  "acquired": 14,
+  "failed_or_not_attempted": 0,
+  "duration_total_s": 155.4781179138322,
+  "raw_wav_bytes": 13714262,
+  "requested_exact_range_bytes": 8397792,
+  "source_technical_pass": 14,
+  "raw_aperture_proxy_pass": 12,
+  "raw_aperture_proxy_pass_nonfoley": 11,
+  "raw_hash_unique": 14,
+  "pcm_hash_unique": 14,
+  "near_duplicate_pairs_tested": 91,
+  "near_duplicate_flags": 0,
+  "max_pair_ncc_4s_overlap_4k": 0.17433407375037327,
+  "groups": {
+    "cal/impact": {
+      "acquired": 3,
+      "technical_pass": 3,
+      "raw_aperture_proxy_pass": 2,
+      "foley": 0,
+      "natural_semantics_confirmed": 0
+    },
+    "cal/repeat": {
+      "acquired": 4,
+      "technical_pass": 4,
+      "raw_aperture_proxy_pass": 4,
+      "foley": 1,
+      "natural_semantics_confirmed": 0
+    },
+    "confirm/impact": {
+      "acquired": 3,
+      "technical_pass": 3,
+      "raw_aperture_proxy_pass": 2,
+      "foley": 0,
+      "natural_semantics_confirmed": 0
+    },
+    "confirm/repeat": {
+      "acquired": 4,
+      "technical_pass": 4,
+      "raw_aperture_proxy_pass": 4,
+      "foley": 0,
+      "natural_semantics_confirmed": 0
+    }
+  },
+  "natural_semantic_events_confirmed": 0,
+  "note": "Proxy crops deterministic one-second grid + terminal 4s; earliest passing, frozen B1 energy rise/apertures and centered floor, source scale unnormalized. B1 paired mixture, true event labeling, q and independent speech not evaluated.",
+  "schema": "smd-cc0-selective-acquisition-public-v1",
+  "roster_sha256": "52dc5daa703be7c37e28cf61b388a44841ce92b8482aa9bdce13ca3efe0c440d",
+  "source_review_sha256": "0991509bdb7f17db91c3e47953e04cbbd6c80e7877e4986cd575082a001c06bc",
+  "official_index_sha256": "a52c8e77acf8c01e5108a3872461a65f2a583b2ddc3e0bb6554e51dc7ae12c5f",
+  "all_individual_clips_CC0": true,
+  "creator_groups": 14,
+  "cross_split_creator_overlap": 0,
+  "exact_http_range_requests": 43,
+  "compressed_selected_member_bytes": 8396603,
+  "split_crossed_recordings": 1,
+  "duration_min_s": 6.627913832199546,
+  "duration_max_s": 24.467120181405896,
+  "clipped_samples_total": 5,
+  "max_clipped_fraction": 1.3684992011385913e-05,
+  "metadata_pre_rejection_reasons": {
+    "mixed musical-note actions": 1,
+    "percussion instrument ambiguity": 1
+  },
+  "published_private_source_ids": false,
+  "training_updates": 0,
+  "sealed_holdout_accessed": false,
+  "production_ready": false
+}
