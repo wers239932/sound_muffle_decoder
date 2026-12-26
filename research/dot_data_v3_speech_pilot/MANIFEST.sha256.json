@@ -1,0 +1,13 @@
+{
+  "schema": "aggregate_only_release_manifest_v1",
+  "files": {
+    "README_RU.md": {
+      "sha256": "eec45de31e05de4fcfd3fcbc23e50e0dfb78d24f1901d35d06f2c48ca48ff65a",
+      "bytes": 7096
+    },
+    "aggregate.json": {
+      "sha256": "e37830ba34208f92cedc4b5dcd205e168ebaee8e6abafc4135f6e322a0bace95",
+      "bytes": 2292
+    }
+  }
+}

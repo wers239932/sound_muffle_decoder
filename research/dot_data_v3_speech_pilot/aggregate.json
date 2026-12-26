@@ -1,0 +1,58 @@
+{
+  "schema": "B1r_speech_acquisition_pilot_v1",
+  "scope": "independent public-source speech acquisition only; no model scoring/training, no E6, no READY",
+  "dataset": "LibriSpeech/OpenSLR CC BY 4.0",
+  "subset": "train-clean-360 via official OpenSLR dataset",
+  "dataset_revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+  "fixed_slots": 24,
+  "metadata_eligible": 14,
+  "metadata_rejected": 10,
+  "individually_fetched": 14,
+  "waveform_qc_pass": 13,
+  "waveform_qc_rejected": 1,
+  "waveform_rejection": {
+    "duration_outside_fixed_6_to_20s": 1
+  },
+  "role_counts": {
+    "confirm": 8,
+    "cal": 5
+  },
+  "duration_seconds": 172.3599375,
+  "original_FLAC_bytes": 3087956,
+  "sample_rate_hz": 16000,
+  "channels": 1,
+  "bits_per_sample": 16,
+  "distinct_speakers": 13,
+  "distinct_chapters": 13,
+  "distinct_projects": 13,
+  "distinct_books": 13,
+  "old_official_speaker_exclusion_count": 331,
+  "new_official_partition_speakers": 921,
+  "official_old_speaker_overlap": 0,
+  "source_metadata_archive_sha256": "0515c9b9eb7b25b5f102942cef65aa8b532b47cb17edf85dd90e255cb4fbe20d",
+  "source_metadata_archive_md5": "25eced105e10f4081585af89b8d27cd2",
+  "plan_sha256": "39501ab6ced4ea1a9bbb9f7c2c3d3f1d2f836ae8d494c2af5272def1dc4da60b",
+  "private_archive_sha256": "7fa9dd5ba53c69ccab7a35e897f7265e2a648355ccb0cdf213982238db3cb998",
+  "raw_and_pcm_sha_verified": true,
+  "semantic_speech_QC": "pending blinded review; automatic waveform QC only",
+  "project_private_metadata_overlap": "not independently checked; official split exclusions verified",
+  "B1r_READY": false,
+  "role_ready": false,
+  "notes": "No replacements, no protected music requested, no transcript/public IDs, no alternate hosts. Acquisition authorized only for official clean speech source.",
+  "prospective_next_tranche": {
+    "state": "BLOCKED_METADATA_ONLY",
+    "plan_sha256": "b3cb89a2bdf336ea2b2efbba0e8f2bb5d18a45a9f2b6b784b48d1a61d79c6b46",
+    "metadata_slots": 64,
+    "planned_metadata_eligible": 20,
+    "role_counts": {
+      "cal": 11,
+      "confirm": 9
+    },
+    "http_error_count": 32,
+    "other_metadata_rejections": 12,
+    "audio_fetches": 0,
+    "status_code": "not captured",
+    "action": "paused; no repeat, alternate host or asset GET; root review required",
+    "B1r_READY": false
+  }
+}
