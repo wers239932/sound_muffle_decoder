@@ -1,0 +1,9 @@
+{
+  "README_RU.md": "74ed161c92abf9f11eb987534e60c0a8a77a83d62f8e54544bcd14997d55080b",
+  "b2_observability.py": "c4321ebc2e6e8b88bb1ae0c13c43b60148c657811bdee2721925ee61f01678e9",
+  "test_b2b.py": "152d0290df3cdb0ca8f26e3a3897be9a08aa9b7315cc58eb940fc3e925567155",
+  "b1_core.py": "05247189e3cf481ea793223f05f272145a20cfa92f94271a8d3ae0272e6c4d97",
+  "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+  "b1_real_holdout.py": "4457492aa3e675af298ceb3a520cd316ed080cf64276a150f5c6701d74b1d6de",
+  "synthetic_test_final/summary.json": "bd32d3c7e019c2b591fc9bb85aefa0fc28a1160c27b8c037cfa303cc8a5260fb"
+}

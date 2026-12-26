@@ -1,0 +1,25 @@
+C0 complete; aggregate only
+C1 complete; aggregate only
+C3 complete; aggregate only
+{
+  "state": "DIAGNOSTIC_COMPLETE",
+  "historical_status_sha256": "3ee1b6f419538950fe03fb26990207e9fb278504b3a73510793b753a4d923c22",
+  "pair_manifest_sha256": "a9e9f34b96736089b5c0419a88e397787195394ff23967e1e6579b0e7700476c",
+  "verified_pairs": 69,
+  "physical_sources": 23,
+  "models": {
+    "C0": "926c1eb01b04ab7e3a13f3ffd7905c6b1081ec0ae570524c141b4622ea316bb7",
+    "C1": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+    "C3": "fa9b24e8dc44e2946c0396f4fb7c3978b984e75bdc10f3039414ebfa389e1371"
+  },
+  "aggregate_file_sha256": {
+    "aggregate_C0.json": "e2160227ba20b1189ed64793ed1cc5fc6d9a3fff5d2ac089d3284ab98ed5b608",
+    "aggregate_C1.json": "91ac87e40a4f3dd6a3629e378d263542bad7b00d751d41e1bf3eec5a23436031",
+    "aggregate_C3.json": "497dda9f414910309accb6b650f1eed7493bb52138ffd1c84f061737841c2406",
+    "aggregate_dsp.json": "438c5cfe772715260bf2147dd8b5f24ab8b37005e1a4e4c27d445c6fcbf959ab"
+  },
+  "b1_ready": false,
+  "no_training": true,
+  "promotion": false,
+  "interpretation": "Compare differential evidence before/after D and model; small projection does not prove lost information; exact collision only supplies lower bound."
+}

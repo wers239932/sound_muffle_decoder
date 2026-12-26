@@ -1,0 +1,11 @@
+{
+  "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+  "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+  "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+  "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+  "test_b2_phase.py": "100aff039c55b39cb9747aa5dd752ea3f075d3bc73b5c7a3af60c8d67f4e6e11",
+  "test_integration_mock.py": "350ea63f20921b888bb0b47682619ee3e5d24f64881bea1219620c2bc4234847",
+  "test.log": "49b7ddcb4679fb38991fc408a395ed7c814579acaf6c682602ca08baff93e87f",
+  "integration.log": "3ef0ff394de456b729034aaacb61868dced6699449dc9aa33df4b76e2ff2831f",
+  "README_RU.md": "85fd508c2247109ec6fb002f480ba66658b52192cb7e3afcfe92aa650f39141e"
+}

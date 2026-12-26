@@ -1,0 +1,26 @@
+{
+  "state": "COMPLETE",
+  "mode": "ordinary",
+  "model_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "plan_sha256": "fbf4feeb00dd2fca56ecc743ed531b35d63f4c44a76ea426991e4c6258408b32",
+  "aggregate_sha256": "49bd685ab31e6567e6d89c7ac00ea9a407aafa5b469be62f77f86ece84b6e18e",
+  "files": {
+    "PRIVATE_geometry.csv": {
+      "sha256": "a7451b181bfc62fbb674989973dc17bcbda402a3824194f2cc55c0475c09a83d",
+      "bytes": 76068,
+      "rows": 200
+    },
+    "PRIVATE_quality.csv": {
+      "sha256": "165783b1beb274c64b3c7eff5b82e3ba344f0425bdfaa197b2e5663424488f9b",
+      "bytes": 352297,
+      "rows": 1000
+    },
+    "PRIVATE_offsets.csv": {
+      "sha256": "69e76324c50c80a176df182bc0160476c2eb15c9897bd3ea11db0fe1e5b3d540",
+      "bytes": 1144674,
+      "rows": 3400
+    }
+  },
+  "production_pass": false,
+  "optimizer_steps": 0
+}

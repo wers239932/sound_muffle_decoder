@@ -1,0 +1,48 @@
+{
+  "mode": "ordinary",
+  "scope": "exploratory frozen diagnostics; no independent acceptance/FPmin/production",
+  "offsets": [
+    0,
+    2048,
+    2176,
+    2304,
+    2432,
+    2560,
+    2688,
+    2816,
+    2944,
+    3072,
+    3200,
+    3328,
+    3456,
+    3584,
+    3712,
+    3840,
+    3968
+  ],
+  "core": [
+    2048,
+    13952
+  ],
+  "repo": {
+    "commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "actual_head": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "src_manifest_sha": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "model": {
+    "model_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+    "parameters": 171043,
+    "torch": "2.11.0+cu130",
+    "numpy": "2.2.6",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "device": "cuda"
+  },
+  "tools": {
+    "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a"
+  },
+  "boot_seed": 194541,
+  "boot_reps": 4000
+}

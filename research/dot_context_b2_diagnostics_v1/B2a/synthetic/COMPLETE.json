@@ -1,0 +1,26 @@
+{
+  "state": "COMPLETE",
+  "mode": "synthetic",
+  "model_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "plan_sha256": "4298a6641fa47d98605e833ce1f2ff987ca989e4bf28bfbb1f82d07e28ffd11d",
+  "aggregate_sha256": "42f28a9ac28f96bdb9cd4b4b1413c6d635657d5fc11d6012c8cc9c17af0ea2d0",
+  "files": {
+    "PRIVATE_synthetic_geometry.csv": {
+      "sha256": "a91bce713f61a13ac8b029393b1235685d9f06d7c8e017610b7dd5da0c8b0b01",
+      "bytes": 349071,
+      "rows": 576
+    },
+    "PRIVATE_synthetic_quality.csv": {
+      "sha256": "8d40a9ae26d8e47a10c2732de376c434db80696007a33def61af921af45196b9",
+      "bytes": 958437,
+      "rows": 1440
+    },
+    "PRIVATE_synthetic_offsets.csv": {
+      "sha256": "c5a83fde5f0ff6d6b955fa9fbc72fd916ddce97f82e93caff3d3794ee8c0ba05",
+      "bytes": 3257164,
+      "rows": 4896
+    }
+  },
+  "production_pass": false,
+  "optimizer_steps": 0
+}

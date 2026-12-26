@@ -1,0 +1,12 @@
+{
+  "scope": "synthetic-only test; no G5 data/inference, no model quality claims",
+  "pairs": 12,
+  "sources": 4,
+  "raw_gain_max_error": 1.370416957691134e-08,
+  "oracle_gain_max_error": 2.5464061970126295e-09,
+  "guards": {
+    "exact_collision_bound": true,
+    "changed_input_hash_rejected": true,
+    "rejected_status_contract": true
+  }
+}

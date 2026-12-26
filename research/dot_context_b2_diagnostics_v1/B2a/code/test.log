@@ -1,0 +1,14 @@
+test_aligned_identity (__main__.Tests.test_aligned_identity) ... ok
+test_eight_phase_mechanism (__main__.Tests.test_eight_phase_mechanism) ... ok
+test_pinned_repo (__main__.Tests.test_pinned_repo) ... ok
+test_smooth_offset_control (__main__.Tests.test_smooth_offset_control) ... ok
+test_source_cluster_weighting (__main__.Tests.test_source_cluster_weighting) ... ok
+test_synthetic_bytes (__main__.Tests.test_synthetic_bytes) ... ok
+test_wrong_output (__main__.Tests.test_wrong_output) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.563s
+
+OK
+periodic mock {'same_rms': 7.027356270603334e-17, 'cross_rms': 0.005415676127129317, 'delta_rms': 0.005415676127129247, 'same_norm': 1.421950641265674e-15, 'cross_norm': 0.10958351683509535, 'delta_norm': 0.10958351683509393, 'phase_pattern_cos': 1.0000000000000002, 'spread_norm': 0.1430795454554623, 'native_interior_delta_rms': 8.322378461602921e-17, 'normalizer_rms': 0.04942053589390632}
+smooth drift mock {'same_rms': 0.001024, 'cross_rms': 0.001024, 'delta_rms': 0.0, 'same_norm': 0.020720131448964355, 'cross_norm': 0.020720131448964355, 'delta_norm': 0.0, 'phase_pattern_cos': 1.0000000000000007, 'spread_norm': 0.0059344731733946355, 'native_interior_delta_rms': 0.002048, 'normalizer_rms': 0.04942053589390632}
