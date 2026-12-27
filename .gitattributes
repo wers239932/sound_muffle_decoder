@@ -1,0 +1,14 @@
+* text=auto eol=lf
+# Frozen files are byte-identical to the historical pre-lock records.
+studies/*.py -text
+studies/*PRE.md -text
+studies/NR_LOCAL_IDENTIFIABILITY_RU.md -text
+evidence/development_CAL.json -text
+evidence/standalone_front_parity.json -text
+*.png binary
+# Keep signed/fingerprinted CRLF input bytes intact rather than normalizing their digests.
+studies/* whitespace=trailing-space,space-before-tab,cr-at-eol
+evidence/*.json whitespace=trailing-space,space-before-tab,cr-at-eol
+portable_whole_nr/calibration.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# The frozen B78 source includes an original trailing space; its SHA is verified.
+studies/b78_continuous_eval.py whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

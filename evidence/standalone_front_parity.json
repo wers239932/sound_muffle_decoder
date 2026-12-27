@@ -1,0 +1,35 @@
+{
+  "comparison": "new function operating directly on re-rendered CAL WAV vs cached front fit pipeline; no test set touched",
+  "detail": [
+    {
+      "n": 12,
+      "point_max_abs_by_dimension": [
+        0.0,
+        0.0
+      ],
+      "relative_mean_observable_l2": 2.736049282248132e-06,
+      "gain_max_abs": 8.881784197001252e-16,
+      "probability_max_abs": 0.0
+    },
+    {
+      "n": 12,
+      "point_max_abs_by_dimension": [
+        0.0,
+        0.0
+      ],
+      "relative_mean_observable_l2": 7.406973963952623e-06,
+      "gain_max_abs": 4.440892098500626e-16,
+      "probability_max_abs": 0.0
+    },
+    {
+      "n": 12,
+      "point_max_abs_by_dimension": [
+        0.0,
+        0.0
+      ],
+      "relative_mean_observable_l2": 9.933220098901074e-06,
+      "gain_max_abs": 0.0,
+      "probability_max_abs": 0.0
+    }
+  ]
+}

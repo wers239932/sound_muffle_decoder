@@ -1,0 +1,27 @@
+{
+  "lambda_global": 0.6346277607736703,
+  "lambda_bins": [
+    0.611666389292839,
+    0.590030403907768,
+    0.7117701881479384
+  ],
+  "confidence_terciles": [
+    0.4520180111671604,
+    0.5641340077497173
+  ],
+  "stationary_cut_at90": 0.5557194650722518,
+  "uncertainty_width_cut_at75": 1.9196640792150095,
+  "joint_radius": 2.3949363282017,
+  "prior_effective_scenes": 12,
+  "records": 203,
+  "original_scenes": 81,
+  "train_roles": [
+    "TRAIN: ID1/ID2 settings, plus known NONSTAT examples for binary trained router only"
+  ],
+  "cal_roles": [
+    "CAL: ID1 / ID2 and predetermined NONSTAT"
+  ],
+  "model_sha": "e876ce4f05f67d4d0ba14f57e723af0569177912ba297a543dad3cfe6717d85d",
+  "standalone_parity_sha": "0845bcdf9c30eb19f6d7820388d6d3e97d31773120a523c2d6c91f2a33dca02d",
+  "wall_seconds": 23.360774999993737
+}

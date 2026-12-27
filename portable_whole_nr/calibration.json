@@ -1,0 +1,16 @@
+{
+  "lambda_global": 0.6346277607736703,
+  "lambda_bins": [
+    0.611666389292839,
+    0.590030403907768,
+    0.7117701881479384
+  ],
+  "confidence_terciles": [
+    0.4520180111671604,
+    0.5641340077497173
+  ],
+  "stationary_cut_at90": 0.5557194650722518,
+  "uncertainty_width_cut_at75": 1.9196640792150095,
+  "joint_radius": 2.3949363282017,
+  "numeric_model_sha": "8b268093ab39a48cebcb880f824e82058b3d43177f4e7a667da1226b66099c3e"
+}

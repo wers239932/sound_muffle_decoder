@@ -1,0 +1,65 @@
+{
+  "method": "B78 family continuous primary; B78 TRAIN weights, B78 CAL-only trust factors, no B70 donors used to choose",
+  "expected_scenes": 108,
+  "private_weights": {
+    "file": "development_estimator.joblib",
+    "sha256": "e876ce4f05f67d4d0ba14f57e723af0569177912ba297a543dad3cfe6717d85d",
+    "bytes": 4257061,
+    "distributed": false
+  },
+  "development_calibration_sha256": "a52e9bdc799f554200b68be89f188d8b8111a3eb4f457fe369c28281100025dd",
+  "standalone_front_parity_sha256": "0845bcdf9c30eb19f6d7820388d6d3e97d31773120a523c2d6c91f2a33dca02d",
+  "files_matching_pre_lock": {
+    "b73_nr90_whitebox.py": "b6b9ea79695dc5ca6dbb26b203c7b0cebf0eb7965a7c94ad38fe716273a79289",
+    "b76_nr_family.py": "cd3aae3ee50f96333c10e5256c7918df39740d81198869fb8721f78fee6acf89",
+    "b78_continuous_nr.py": "416e36a16ff01948a895c231992c23e47cda5200ff28426b02f8eea68060047b",
+    "b78_continuous_eval.py": "fcb7aa632e0edddf44deba1e91c01d61149105726716150df9c1fd1c6b31afaa",
+    "b78_waveform_metrics.py": "c9366b6d585010458f0e27ea488a6e47a58af761e7079cdfff92022e16128e3b",
+    "b80_frozen_inverse.py": "d73b6de70c9468c4fb8b0b26b06349707d7c68a8f40141bcdb130b0b343dfe89",
+    "b80_wave_scoring.py": "851aac3fcbae223be3ca584edb0c3f9a3d6448ef68051c703c32c20b5babaa73",
+    "b80_one_shot.py": "9966cab118a2061a6dc560cba9445f207d949262633a33e5170d3d0d2c11b7fb",
+    "B78_CONTINUOUS_NR_PRE.md": "31027bed466635e5efacedc4815c97121c6652ba63c0c48a4a537cf7d817007b",
+    "B78_WHOLE_MIXTURE_PRE.md": "7d547d0a415f22a8f2bfbdc1f52a677e0370179bb220769e25c98da7ae34bf04",
+    "B78_FULL_RESIDUAL_TRUST_PRE.md": "fa842c7979ae6e97b511a9873f0da231fcd45b8f3dd4dc34dd4f45fd77da5d9f",
+    "B80_LOCKBOX_MIXTURE_PRE.md": "98cb673880143c289ceef0f8b6a75826d96ce16a5b78adde883c04109ed6a86f"
+  },
+  "additional_study_files_sha256": {
+    "b78_local_identifiability.py": "c4dfc745b07d08f276fbdb714634ac187c38c38aa2799183fb5b677c7c7446b0",
+    "b81_nr_nonstationary_native.py": "537f94539d06948dbefaf4f1ab38240573a0d60db77a7a87e5277ed859c0f5e2",
+    "b82_dual_front.py": "6871171a1b416ceecd5f8349dbc3eab8f3d040759d6fbe9ccd6028ce5cc193a0",
+    "B73_REAL_WHITEBOX_PRE.md": "46705982f78fc1764f097f54998bb74da2702c523eb9643dc1838989a4ee7080",
+    "B76_TYPE_ONLY_PRE.md": "63bcee066e035c74115f7abc18f4643e19cb94ac7409eb105f8b21f12e8d25f8",
+    "B81_NONSTATIONARY_NATIVE_PRE.md": "a627f3deb60eec13742b1bf49668bc8f4e98b99b745b620d1ccdece40e186bd5",
+    "B82_DUAL_NR_PRE.md": "5f9da715342eadabb631a32074e4a1ca076eddd8535f0578a7581c73a0626365",
+    "NR_LOCAL_IDENTIFIABILITY_RU.md": "73d194911115aeff05983055c158782b64dd26ff998adfb754eca07d7d7e3b13"
+  },
+  "native_reference_implementation_sha256": {
+    "wrapper": "b14de53b0a51a10fd146174a471d10e166aed4aea81264354d21075e0e33317b",
+    "stationary": "cd3c1f078ecb0964f0eb7a6adce030374694c13a5f9a1e459896ee307c0088f2",
+    "mask_smoothing_and_padding": "23b8319deb636eb59ddbf26c5642232958a650a57f36b7d5384877c5704b846f",
+    "reduce_noise_defaults": "588ae18a56d209e5a961084886abe249034e9a52f99549c5ac7c1193394f51c8"
+  },
+  "portable_source_sha256": {
+    ".gitignore": "248a1bb8da50bbb91bf327e513c13f4f003263f255b7aeea32d7d2f83809927a",
+    "README.md": "d87adaeaffe6d271073c00df84e1fe46d2676b0a2e41fe8cfd06362a2833af4e",
+    "DATA_AND_THIRD_PARTY.md": "44a6737d8c77bec42dbe3fc13e726dd90f9fa1c7c8c0be114972837a525a07f5",
+    "requirements-runtime.txt": "48b7e4417465ff8c835a1274f860c0f1bfdb38743407ecf07cedac3117207bd9",
+    "requirements-train.txt": "48c9a96fa9672d8dad581110e0383ca4225a6e22a069221cfb9a05e2d7137148",
+    "inverse_nr.py": "185d131f24051db9c3b8dbd913de2a483d5e2a20b56fe0651c4c12636fe542e5",
+    "export_verified_forest.py": "69ee34d7f37269d0f5e9c2197ac4daab9db4673352b865f8d5e66d6b3679fa95",
+    "train_from_manifest.py": "c56f337f3cbf68db06e8046b43e1b5aef10df305fb4ae99402f43bff7691a692",
+    "test_smoke.py": "3e917d3661e487744d9a6bdf3a5cb09e1da9e15afeaee30ad2cea49248279c63",
+    "evaluate_pairs.py": "bff9c773051f32135c24e6ce721021f97f924c39000dc9273d48c3bc2aa7e1e5",
+    "calibration.json": "ec8b12d90ca8e18b14141e43d8ea25d75651f4835404b4dcd528d4b7fa5eabb4"
+  },
+  "portable_private_weights": {
+    "file": "noise_reduce_b80_trees.npz",
+    "sha256": "8b268093ab39a48cebcb880f824e82058b3d43177f4e7a667da1226b66099c3e",
+    "bytes": 2433736,
+    "distributed": false
+  },
+  "public_evidence_sha256": {
+    "aggregate_metrics.json": "fc18e0541c7f2ec8e108bd3aaae4c0912eaed4f5ef123beb4c74854fdd2f3b32",
+    "b80-whole-mixture.png": "5fab09364f38d915518260019d43d9cff48975a3a77288cd6a35579c8dcf38d4"
+  }
+}

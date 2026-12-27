@@ -1,0 +1,754 @@
+{
+  "description": "Fixed group-level metrics only. Relative RMS is a fraction; smaller is better. SDRs in dB: larger is better. Paired deltas are within-file, not differences of medians.",
+  "B73_native_parity": {
+    "n": 672,
+    "rows_quantized": 84,
+    "pad": 30000,
+    "equivalent_pad_with_same_STFT_phase": 1584,
+    "window": 512,
+    "hop": 128,
+    "sample_rate": 16000,
+    "native_parity_relative_RMSE": {
+      "q10": 1.478983108427201e-07,
+      "median": 1.6032387861741881e-07,
+      "q90": 1.8305328666201604e-07,
+      "max": 0.000258331565419212
+    },
+    "OLA_identity_max": 2.101329954484754e-07,
+    "adjoint_relative_max": 4.4927528364269165e-09,
+    "median_original_mix_relative_RMSE_dB": {
+      "Y_observed": -3.040157476699862,
+      "blind_1": -13.827578287466807,
+      "blind_iter": -24.446861142107306,
+      "sham_iter": 7.41839183124718,
+      "oracle_exact_mask": -126.8489052459037,
+      "oracle_raw": -240.0
+    }
+  },
+  "B76_discrete_family": {
+    "stationary_grid": [
+      [
+        0.6,
+        1.0
+      ],
+      [
+        0.6,
+        1.8
+      ],
+      [
+        0.9,
+        1.0
+      ],
+      [
+        0.9,
+        1.8
+      ],
+      [
+        0.975,
+        1.0
+      ],
+      [
+        0.975,
+        1.8
+      ]
+    ],
+    "internal_grouped_cv": true,
+    "conditions": {
+      "known_grid": {
+        "observations": 1088,
+        "unique_base_scenes": 544,
+        "median_relative_mixture_RMSE_dB": {
+          "Y_only": -4.81300163269043,
+          "fixed_NR90": -2.3227274417877197,
+          "min_forward_profile": -8.820454597473145,
+          "family_estimated": -16.479068756103516,
+          "true_setting": -27.459049224853516
+        }
+      },
+      "unseen_interior_setting": {
+        "observations": 139,
+        "unique_base_scenes": 139,
+        "median_relative_mixture_RMSE_dB": {
+          "Y_only": -4.772180557250977,
+          "fixed_NR90": -5.302684307098389,
+          "min_forward_profile": -8.411823272705078,
+          "family_estimated": -9.041658401489258,
+          "true_setting": -31.265478134155273
+        }
+      },
+      "unseen_nonstationary": {
+        "observations": 139,
+        "unique_base_scenes": 139,
+        "median_relative_mixture_RMSE_dB": {
+          "Y_only": -6.033149242401123,
+          "fixed_NR90": -0.18573784828186035,
+          "min_forward_profile": -11.46536636352539,
+          "family_estimated": -12.038374900817871
+        }
+      }
+    }
+  },
+  "B78_OPEN_DEV_whole_wave": {
+    "trained_support": {
+      "n": 226,
+      "unique_scenes": 113,
+      "median_by_method": {
+        "observed": {
+          "relative_RMS": 0.6154563426971436,
+          "gain_dependent_SDR_dB": 4.216139078140259,
+          "SI_SDR_dB": 7.828596830368042
+        },
+        "learned_volume": {
+          "relative_RMS": 0.4824274927377701,
+          "gain_dependent_SDR_dB": 6.331360340118408,
+          "SI_SDR_dB": 7.828595876693726
+        },
+        "oracle_scalar": {
+          "relative_RMS": 0.3762113153934479,
+          "gain_dependent_SDR_dB": 8.491371154785156,
+          "SI_SDR_dB": 7.828595876693726
+        },
+        "estimated_family": {
+          "relative_RMS": 0.277325764298439,
+          "gain_dependent_SDR_dB": 11.140209674835205,
+          "SI_SDR_dB": 17.271124839782715
+        },
+        "given_parameters": {
+          "relative_RMS": 0.045662425458431244,
+          "gain_dependent_SDR_dB": 26.8088436126709,
+          "SI_SDR_dB": 32.14417266845703
+        }
+      }
+    },
+    "new_continuous_gap": {
+      "n": 113,
+      "unique_scenes": 113,
+      "median_by_method": {
+        "observed": {
+          "relative_RMS": 0.6603033542633057,
+          "gain_dependent_SDR_dB": 3.6051299571990967,
+          "SI_SDR_dB": 6.9963555335998535
+        },
+        "learned_volume": {
+          "relative_RMS": 0.4551815986633301,
+          "gain_dependent_SDR_dB": 6.836305618286133,
+          "SI_SDR_dB": 6.9963555335998535
+        },
+        "oracle_scalar": {
+          "relative_RMS": 0.40798765420913696,
+          "gain_dependent_SDR_dB": 7.787059783935547,
+          "SI_SDR_dB": 6.9963555335998535
+        },
+        "estimated_family": {
+          "relative_RMS": 0.1849903017282486,
+          "gain_dependent_SDR_dB": 14.657020568847656,
+          "SI_SDR_dB": 18.624610900878906
+        },
+        "given_parameters": {
+          "relative_RMS": 0.0490642711520195,
+          "gain_dependent_SDR_dB": 26.1846923828125,
+          "SI_SDR_dB": 32.89895248413086
+        }
+      }
+    },
+    "known_nonstationary_reject_type": {
+      "n": 57,
+      "unique_scenes": 57,
+      "median_by_method": {
+        "observed": {
+          "relative_RMS": 0.5038948059082031,
+          "gain_dependent_SDR_dB": 5.953202247619629,
+          "SI_SDR_dB": 10.138334274291992
+        },
+        "learned_volume": {
+          "relative_RMS": 0.38049760460853577,
+          "gain_dependent_SDR_dB": 8.392961502075195,
+          "SI_SDR_dB": 10.138335227966309
+        },
+        "oracle_scalar": {
+          "relative_RMS": 0.2971712052822113,
+          "gain_dependent_SDR_dB": 10.539865493774414,
+          "SI_SDR_dB": 10.138334274291992
+        },
+        "estimated_family": {
+          "relative_RMS": 0.24452804028987885,
+          "gain_dependent_SDR_dB": 12.233427047729492,
+          "SI_SDR_dB": 15.94593620300293
+        }
+      }
+    },
+    "new_unhandled_geometry": {
+      "n": 29,
+      "unique_scenes": 29,
+      "median_by_method": {
+        "observed": {
+          "relative_RMS": 0.5936282277107239,
+          "gain_dependent_SDR_dB": 4.529709339141846,
+          "SI_SDR_dB": 7.544885635375977
+        },
+        "learned_volume": {
+          "relative_RMS": 0.49502187967300415,
+          "gain_dependent_SDR_dB": 6.1075119972229,
+          "SI_SDR_dB": 7.544886589050293
+        },
+        "oracle_scalar": {
+          "relative_RMS": 0.3868584632873535,
+          "gain_dependent_SDR_dB": 8.248957633972168,
+          "SI_SDR_dB": 7.544885635375977
+        },
+        "estimated_family": {
+          "relative_RMS": 0.3634248375892639,
+          "gain_dependent_SDR_dB": 8.791707992553711,
+          "SI_SDR_dB": 13.19584846496582
+        }
+      }
+    }
+  },
+  "B78_nonuniqueness": {
+    "n_independent_recorded_sources": 16,
+    "number_tested_nonzero_shifts": 192,
+    "number_same_branch_different_input": 100,
+    "cases_with_at_least_one_such_example": 16,
+    "max_repeat_forward_relative_error_when_same_branch": 9.746812685478829e-14,
+    "largest_distinct_wave_RMS_fraction": 0.00019294012969533063
+  },
+  "B80_source_held_out_lockbox": {
+    "unique_scenes": 108,
+    "observations": 460,
+    "prior_exposure": "same donors were used for other B71 envelope/peaks task; separate for this new inverse but not globally new external corpus",
+    "exposure": "no training, tuning, threshold, lambda, example selection, or iterative tests on these sources in this lockbox",
+    "source_groups": {
+      "recorded_speakers": 14,
+      "physical_household_sources": 20,
+      "recording_creators": 19,
+      "assigned_noise_mixtures": 80,
+      "clean_controls": 28,
+      "true_nonzero_noise_primary": 80
+    },
+    "conditions": {
+      "PRIMARY": {
+        "n": 108,
+        "unique_base_scenes": 108,
+        "readers": 14,
+        "nonempty_real_noise_scenes": 80,
+        "n_accepted": 60,
+        "medians_and_counts": {
+          "adaptive_trust": {
+            "n": 108,
+            "relative_RMS": 0.2850775122642517,
+            "gain_SDR_dB": 10.902971267700195,
+            "SI_SDR_dB": 17.489370346069336,
+            "multi_res_spectral_convergence": 0.28827492892742157,
+            "multi_res_log_RMSE_dB": 3.83204448223114,
+            "n_files_worse_than_identity": 5
+          },
+          "estimated_family": {
+            "n": 108,
+            "relative_RMS": 0.28914791345596313,
+            "gain_SDR_dB": 10.779514789581299,
+            "SI_SDR_dB": 17.33721160888672,
+            "multi_res_spectral_convergence": 0.2894103229045868,
+            "multi_res_log_RMSE_dB": 3.912217855453491,
+            "n_files_worse_than_identity": 19
+          },
+          "global_trust": {
+            "n": 108,
+            "relative_RMS": 0.2804771661758423,
+            "gain_SDR_dB": 11.04237413406372,
+            "SI_SDR_dB": 17.410433769226074,
+            "multi_res_spectral_convergence": 0.2828833609819412,
+            "multi_res_log_RMSE_dB": 3.861366868019104,
+            "n_files_worse_than_identity": 6
+          },
+          "learned_volume": {
+            "n": 108,
+            "relative_RMS": 0.5008740723133087,
+            "gain_SDR_dB": 6.005490303039551,
+            "SI_SDR_dB": 6.885775566101074,
+            "multi_res_spectral_convergence": 0.5035676956176758,
+            "multi_res_log_RMSE_dB": 8.052924633026123,
+            "n_files_worse_than_identity": 20
+          },
+          "observed": {
+            "n": 108,
+            "relative_RMS": 0.6168246269226074,
+            "gain_SDR_dB": 4.19676661491394,
+            "SI_SDR_dB": 6.885776042938232,
+            "multi_res_spectral_convergence": 0.6284263134002686,
+            "multi_res_log_RMSE_dB": 12.202728271484375,
+            "n_files_worse_than_identity": 0
+          },
+          "oracle_scalar": {
+            "n": 108,
+            "relative_RMS": 0.4123314321041107,
+            "gain_SDR_dB": 7.6950907707214355,
+            "SI_SDR_dB": 6.885776042938232,
+            "multi_res_spectral_convergence": 0.41888678073883057,
+            "multi_res_log_RMSE_dB": 7.960309982299805,
+            "n_files_worse_than_identity": 0
+          },
+          "oracle_settings": {
+            "n": 108,
+            "relative_RMS": 0.04889073222875595,
+            "gain_SDR_dB": 26.215835571289062,
+            "SI_SDR_dB": 31.900646209716797,
+            "multi_res_spectral_convergence": 0.050297586247324944,
+            "multi_res_log_RMSE_dB": 1.1057066321372986,
+            "n_files_worse_than_identity": 0
+          }
+        },
+        "paired_deltas": {
+          "estimated_family_minus_observed_gain_SDR": {
+            "median": 6.881872057914734,
+            "crossed_bootstrap95": [
+              3.973983407020569,
+              10.150751799345015
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_observed_SI_SDR": {
+            "median": 10.722917556762695,
+            "crossed_bootstrap95": [
+              8.61422348022461,
+              12.97549866437911
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_oracle_scalar_gain_SDR": {
+            "median": 2.452805995941162,
+            "crossed_bootstrap95": [
+              -0.10077190399169922,
+              6.273972511291504
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_oracle_scalar_SI_SDR": {
+            "median": 10.722918033599854,
+            "crossed_bootstrap95": [
+              8.614222526550293,
+              12.975498908758155
+            ],
+            "n": 108,
+            "replicates": 1600
+          }
+        }
+      },
+      "GAP": {
+        "n": 108,
+        "unique_base_scenes": 108,
+        "readers": 14,
+        "nonempty_real_noise_scenes": 80,
+        "n_accepted": 58,
+        "medians_and_counts": {
+          "adaptive_trust": {
+            "n": 108,
+            "relative_RMS": 0.34546521306037903,
+            "gain_SDR_dB": 9.232120990753174,
+            "SI_SDR_dB": 16.55300235748291,
+            "multi_res_spectral_convergence": 0.34547683596611023,
+            "multi_res_log_RMSE_dB": 3.842406749725342,
+            "n_files_worse_than_identity": 0
+          },
+          "estimated_family": {
+            "n": 108,
+            "relative_RMS": 0.25513339042663574,
+            "gain_SDR_dB": 11.864788055419922,
+            "SI_SDR_dB": 18.398818016052246,
+            "multi_res_spectral_convergence": 0.2569035738706589,
+            "multi_res_log_RMSE_dB": 2.7858028411865234,
+            "n_files_worse_than_identity": 5
+          },
+          "global_trust": {
+            "n": 108,
+            "relative_RMS": 0.3313669264316559,
+            "gain_SDR_dB": 9.593874454498291,
+            "SI_SDR_dB": 16.24978256225586,
+            "multi_res_spectral_convergence": 0.33127255737781525,
+            "multi_res_log_RMSE_dB": 4.1788458824157715,
+            "n_files_worse_than_identity": 0
+          },
+          "learned_volume": {
+            "n": 108,
+            "relative_RMS": 0.5261105895042419,
+            "gain_SDR_dB": 5.578498840332031,
+            "SI_SDR_dB": 5.504043340682983,
+            "multi_res_spectral_convergence": 0.5289904475212097,
+            "multi_res_log_RMSE_dB": 8.884990692138672,
+            "n_files_worse_than_identity": 13
+          },
+          "observed": {
+            "n": 108,
+            "relative_RMS": 0.6889870166778564,
+            "gain_SDR_dB": 3.235779881477356,
+            "SI_SDR_dB": 5.504042625427246,
+            "multi_res_spectral_convergence": 0.6921779811382294,
+            "multi_res_log_RMSE_dB": 13.281796932220459,
+            "n_files_worse_than_identity": 0
+          },
+          "oracle_scalar": {
+            "n": 108,
+            "relative_RMS": 0.46873387694358826,
+            "gain_SDR_dB": 6.581504583358765,
+            "SI_SDR_dB": 5.504042625427246,
+            "multi_res_spectral_convergence": 0.4722349941730499,
+            "multi_res_log_RMSE_dB": 8.695098876953125,
+            "n_files_worse_than_identity": 0
+          },
+          "oracle_settings": {
+            "n": 108,
+            "relative_RMS": 0.05406084842979908,
+            "gain_SDR_dB": 25.34332847595215,
+            "SI_SDR_dB": 30.361092567443848,
+            "multi_res_spectral_convergence": 0.05508190393447876,
+            "multi_res_log_RMSE_dB": 1.2862171530723572,
+            "n_files_worse_than_identity": 0
+          }
+        },
+        "paired_deltas": {
+          "estimated_family_minus_observed_gain_SDR": {
+            "median": 9.120185613632202,
+            "crossed_bootstrap95": [
+              6.9786951541900635,
+              10.974583625793457
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_observed_SI_SDR": {
+            "median": 12.909760236740112,
+            "crossed_bootstrap95": [
+              11.478602886199951,
+              15.036334037780762
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_oracle_scalar_gain_SDR": {
+            "median": 5.591129541397095,
+            "crossed_bootstrap95": [
+              3.5405192375183105,
+              7.585944652557373
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_oracle_scalar_SI_SDR": {
+            "median": 12.90976071357727,
+            "crossed_bootstrap95": [
+              11.478601455688477,
+              15.036334991455078
+            ],
+            "n": 108,
+            "replicates": 1600
+          }
+        }
+      },
+      "NONSTAT": {
+        "n": 108,
+        "unique_base_scenes": 108,
+        "readers": 14,
+        "nonempty_real_noise_scenes": 80,
+        "n_accepted": 53,
+        "medians_and_counts": {
+          "adaptive_trust": {
+            "n": 108,
+            "relative_RMS": 0.2179010584950447,
+            "gain_SDR_dB": 13.234815120697021,
+            "SI_SDR_dB": 17.52093505859375,
+            "multi_res_spectral_convergence": 0.2187574803829193,
+            "multi_res_log_RMSE_dB": 3.449008822441101,
+            "n_files_worse_than_identity": 22
+          },
+          "estimated_family": {
+            "n": 108,
+            "relative_RMS": 0.3936636745929718,
+            "gain_SDR_dB": 8.097666263580322,
+            "SI_SDR_dB": 14.769456386566162,
+            "multi_res_spectral_convergence": 0.3937729001045227,
+            "multi_res_log_RMSE_dB": 3.5140204429626465,
+            "n_files_worse_than_identity": 40
+          },
+          "global_trust": {
+            "n": 108,
+            "relative_RMS": 0.2174273133277893,
+            "gain_SDR_dB": 13.253727436065674,
+            "SI_SDR_dB": 17.380769729614258,
+            "multi_res_spectral_convergence": 0.21871425956487656,
+            "multi_res_log_RMSE_dB": 3.584262251853943,
+            "n_files_worse_than_identity": 22
+          },
+          "learned_volume": {
+            "n": 108,
+            "relative_RMS": 0.48109838366508484,
+            "gain_SDR_dB": 6.356067657470703,
+            "SI_SDR_dB": 10.323708534240723,
+            "multi_res_spectral_convergence": 0.474324107170105,
+            "multi_res_log_RMSE_dB": 6.697571516036987,
+            "n_files_worse_than_identity": 44
+          },
+          "observed": {
+            "n": 108,
+            "relative_RMS": 0.45867182314395905,
+            "gain_SDR_dB": 6.770298004150391,
+            "SI_SDR_dB": 10.323709964752197,
+            "multi_res_spectral_convergence": 0.4692907780408859,
+            "multi_res_log_RMSE_dB": 10.555214881896973,
+            "n_files_worse_than_identity": 0
+          },
+          "oracle_scalar": {
+            "n": 108,
+            "relative_RMS": 0.2914344072341919,
+            "gain_SDR_dB": 10.709184169769287,
+            "SI_SDR_dB": 10.323708057403564,
+            "multi_res_spectral_convergence": 0.29206617176532745,
+            "multi_res_log_RMSE_dB": 7.686676979064941,
+            "n_files_worse_than_identity": 0
+          }
+        },
+        "paired_deltas": {
+          "estimated_family_minus_observed_gain_SDR": {
+            "median": 2.0930840969085693,
+            "crossed_bootstrap95": [
+              -0.4026474952697754,
+              6.209192013740531
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_observed_SI_SDR": {
+            "median": 3.826233386993408,
+            "crossed_bootstrap95": [
+              2.7804670333862305,
+              6.9390058517456055
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_oracle_scalar_gain_SDR": {
+            "median": -2.3426411151885986,
+            "crossed_bootstrap95": [
+              -5.951896911859512,
+              2.9054250717163086
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_oracle_scalar_SI_SDR": {
+            "median": 3.8262314796447754,
+            "crossed_bootstrap95": [
+              2.7804670333862305,
+              6.9390058517456055
+            ],
+            "n": 108,
+            "replicates": 1600
+          }
+        }
+      },
+      "GEOMETRY": {
+        "n": 108,
+        "unique_base_scenes": 108,
+        "readers": 14,
+        "nonempty_real_noise_scenes": 80,
+        "n_accepted": 69,
+        "medians_and_counts": {
+          "adaptive_trust": {
+            "n": 108,
+            "relative_RMS": 0.2880936414003372,
+            "gain_SDR_dB": 10.809332370758057,
+            "SI_SDR_dB": 13.899327754974365,
+            "multi_res_spectral_convergence": 0.2861412465572357,
+            "multi_res_log_RMSE_dB": 4.038980603218079,
+            "n_files_worse_than_identity": 5
+          },
+          "estimated_family": {
+            "n": 108,
+            "relative_RMS": 0.39488130807876587,
+            "gain_SDR_dB": 8.071041822433472,
+            "SI_SDR_dB": 13.185497760772705,
+            "multi_res_spectral_convergence": 0.3940187245607376,
+            "multi_res_log_RMSE_dB": 3.853969931602478,
+            "n_files_worse_than_identity": 26
+          },
+          "global_trust": {
+            "n": 108,
+            "relative_RMS": 0.28391028940677643,
+            "gain_SDR_dB": 10.93735122680664,
+            "SI_SDR_dB": 14.039759159088135,
+            "multi_res_spectral_convergence": 0.2880006432533264,
+            "multi_res_log_RMSE_dB": 3.8560590744018555,
+            "n_files_worse_than_identity": 4
+          },
+          "learned_volume": {
+            "n": 108,
+            "relative_RMS": 0.5753727555274963,
+            "gain_SDR_dB": 4.8010804653167725,
+            "SI_SDR_dB": 6.0838093757629395,
+            "multi_res_spectral_convergence": 0.5697316825389862,
+            "multi_res_log_RMSE_dB": 7.689852714538574,
+            "n_files_worse_than_identity": 36
+          },
+          "observed": {
+            "n": 108,
+            "relative_RMS": 0.639018177986145,
+            "gain_SDR_dB": 3.889766573905945,
+            "SI_SDR_dB": 6.083808898925781,
+            "multi_res_spectral_convergence": 0.6457452476024628,
+            "multi_res_log_RMSE_dB": 12.878815174102783,
+            "n_files_worse_than_identity": 0
+          },
+          "oracle_scalar": {
+            "n": 108,
+            "relative_RMS": 0.4446147084236145,
+            "gain_SDR_dB": 7.040355920791626,
+            "SI_SDR_dB": 6.0838093757629395,
+            "multi_res_spectral_convergence": 0.4441557377576828,
+            "multi_res_log_RMSE_dB": 8.978668689727783,
+            "n_files_worse_than_identity": 0
+          }
+        },
+        "paired_deltas": {
+          "estimated_family_minus_observed_gain_SDR": {
+            "median": 4.401873409748077,
+            "crossed_bootstrap95": [
+              2.2558727264404297,
+              6.324476097524159
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_observed_SI_SDR": {
+            "median": 7.501874208450317,
+            "crossed_bootstrap95": [
+              5.673874855041504,
+              8.569226264953613
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_oracle_scalar_gain_SDR": {
+            "median": 1.7005481719970703,
+            "crossed_bootstrap95": [
+              -0.9080953598022461,
+              3.6821982860565186
+            ],
+            "n": 108,
+            "replicates": 1600
+          },
+          "estimated_family_minus_oracle_scalar_SI_SDR": {
+            "median": 7.501873731613159,
+            "crossed_bootstrap95": [
+              5.673873424530029,
+              8.569225311279297
+            ],
+            "n": 108,
+            "replicates": 1600
+          }
+        }
+      }
+    }
+  },
+  "B81_native_viability_only": {
+    "N_distinct": 40,
+    "nonzero_noises": 32,
+    "distinct_speakers": 40,
+    "native_forward_relative_RMS": {
+      "median": 1.6311835082660764e-07,
+      "max": 2.3835262652482925e-07,
+      "pass_threshold_1e_minus4": true
+    },
+    "status": "Operator viability / TRAIN only; privileged settings are diagnostic, not estimated settings.",
+    "scores": {
+      "DEFAULT_TIME_SLOPE": {
+        "observed": {
+          "median_rel_RMS": 0.5339509844779968,
+          "median_SI_SDR_dB": 10.407751560211182,
+          "median_logRMSE_dB": 11.741343021392822,
+          "fraction_better_identity": 0.0
+        },
+        "oracle_scalar": {
+          "median_rel_RMS": 0.2888789474964142,
+          "median_SI_SDR_dB": 10.407751560211182,
+          "median_logRMSE_dB": 7.820594787597656,
+          "fraction_better_identity": 1.0
+        },
+        "stationary_wrong_operator_oracle_strength": {
+          "median_rel_RMS": 0.5079936385154724,
+          "median_SI_SDR_dB": 14.5709810256958,
+          "median_logRMSE_dB": 2.454255223274231,
+          "fraction_better_identity": 0.45
+        },
+        "NS_naive_all_hidden": {
+          "median_rel_RMS": 0.16219647228717804,
+          "median_SI_SDR_dB": 21.21860122680664,
+          "median_logRMSE_dB": 3.6317790746688843,
+          "fraction_better_identity": 0.8
+        },
+        "NS_oracle_strength_only": {
+          "median_rel_RMS": 0.021267065778374672,
+          "median_SI_SDR_dB": 39.422176361083984,
+          "median_logRMSE_dB": 0.7120852172374725,
+          "fraction_better_identity": 1.0
+        },
+        "NS_oracle_strength_tau_slope": {
+          "median_rel_RMS": 0.021267065778374672,
+          "median_SI_SDR_dB": 39.422176361083984,
+          "median_logRMSE_dB": 0.7120852172374725,
+          "fraction_better_identity": 1.0
+        },
+        "NS_oracle_fixed_mask": {
+          "median_rel_RMS": 0.000918454461498186,
+          "median_SI_SDR_dB": 60.739131927490234,
+          "median_logRMSE_dB": 0.41822004318237305,
+          "fraction_better_identity": 1.0
+        }
+      },
+      "VARY_TIME_SLOPE": {
+        "observed": {
+          "median_rel_RMS": 0.6116558015346527,
+          "median_SI_SDR_dB": 7.911845684051514,
+          "median_logRMSE_dB": 14.41615104675293,
+          "fraction_better_identity": 0.0
+        },
+        "oracle_scalar": {
+          "median_rel_RMS": 0.37315894663333893,
+          "median_SI_SDR_dB": 7.911844730377197,
+          "median_logRMSE_dB": 9.931709289550781,
+          "fraction_better_identity": 1.0
+        },
+        "stationary_wrong_operator_oracle_strength": {
+          "median_rel_RMS": 0.24666590243577957,
+          "median_SI_SDR_dB": 15.308874607086182,
+          "median_logRMSE_dB": 1.7729238867759705,
+          "fraction_better_identity": 0.775
+        },
+        "NS_naive_all_hidden": {
+          "median_rel_RMS": 0.3283349871635437,
+          "median_SI_SDR_dB": 15.80301284790039,
+          "median_logRMSE_dB": 5.15158224105835,
+          "fraction_better_identity": 0.875
+        },
+        "NS_oracle_strength_only": {
+          "median_rel_RMS": 0.1965310052037239,
+          "median_SI_SDR_dB": 21.634626388549805,
+          "median_logRMSE_dB": 2.011343002319336,
+          "fraction_better_identity": 1.0
+        },
+        "NS_oracle_strength_tau_slope": {
+          "median_rel_RMS": 0.033963942900300026,
+          "median_SI_SDR_dB": 32.74078178405762,
+          "median_logRMSE_dB": 1.1921246647834778,
+          "fraction_better_identity": 1.0
+        },
+        "NS_oracle_fixed_mask": {
+          "median_rel_RMS": 0.002038041828200221,
+          "median_SI_SDR_dB": 53.81584167480469,
+          "median_logRMSE_dB": 0.6199790239334106,
+          "fraction_better_identity": 1.0
+        }
+      }
+    }
+  }
+}

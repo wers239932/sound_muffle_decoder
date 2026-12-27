@@ -1,0 +1,67 @@
+"""Offline integrity check for the published, source-only NoiseReduce snapshot.
+
+Does not load models, install dependencies, inspect personal audio, or contact a server.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def require(ok: bool, message: str) -> None:
+    if not ok:
+        raise ValueError(message)
+
+
+def main() -> None:
+    ev = ROOT / "evidence"
+    provenance = json.loads((ev / "provenance.json").read_bytes())
+    groups = ("files_matching_pre_lock", "additional_study_files_sha256")
+    count = 0
+    for table in groups:
+        for name, expected in provenance[table].items():
+            require(Path(name).name == name, "Invalid study filename")
+            require(digest(ROOT / "studies" / name) == expected, f"Study digest differs: {name}")
+            count += 1
+
+    cal_file = ev / "development_CAL.json"
+    parity_file = ev / "standalone_front_parity.json"
+    require(digest(cal_file) == provenance["development_calibration_sha256"], "B80 CAL digest differs")
+    require(digest(parity_file) == provenance["standalone_front_parity_sha256"], "B80 parity digest differs")
+    cal = json.loads(cal_file.read_bytes())
+    ref = provenance["private_weights"]
+    require(cal["model_sha"] == ref["sha256"] and not ref["distributed"], "Wrong historic forest record")
+    require(cal["standalone_parity_sha"] == digest(parity_file), "Wrong parity reference")
+
+    report = json.loads((ev / "aggregate_metrics.json").read_bytes())
+    b80 = report["B80_source_held_out_lockbox"]
+    n = b80["unique_scenes"]
+    require(n == provenance["expected_scenes"], "B80 scene count differs")
+    for name, row in b80["conditions"].items():
+        require(row["n"] == n and row["unique_base_scenes"] == n, f"Unexpected sample count: {name}")
+
+    mod = ROOT / "portable_whole_nr"
+    require((mod / "inverse_nr.py").is_file(), "Missing standalone inference")
+    public_cal = json.loads((mod / "calibration.json").read_bytes())
+    numeric = provenance["portable_private_weights"]
+    require(numeric["sha256"] == public_cal["numeric_model_sha"] and not numeric["distributed"], "Wrong numeric forest record")
+    for key, directory in (("portable_source_sha256", mod), ("public_evidence_sha256", ev)):
+        for name, expected in provenance[key].items():
+            require(Path(name).name == name, "Invalid package filename")
+            require(digest(directory / name) == expected, f"Published file digest differs: {name}")
+    for key in ("lambda_global", "lambda_bins", "confidence_terciles"):
+        require(public_cal[key] == cal[key], f"Portable calibration differs: {key}")
+    for path in [ROOT / "verify_snapshot.py", *(ROOT / "studies").glob("*.py"), *mod.glob("*.py")]:
+        compile(path.read_bytes(), path.name, "exec", dont_inherit=True)
+    print(f"OK: {count} historical files; B80 CAL and parity match; {n} source-held-out scenes. No weights or data required.")
+
+
+if __name__ == "__main__":
+    main()
