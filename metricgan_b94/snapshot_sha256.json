@@ -1,0 +1,46 @@
+{
+  ".gitattributes": {
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "size": 8
+  },
+  "B94_METRICGAN_PRE.md": {
+    "sha256": "3889f0d6eaf117cb3823db0c3568e20a4901e20ac9a31ee8db03a82512c8c082",
+    "size": 4026
+  },
+  "B94_RECIPE.md": {
+    "sha256": "848d8eef553c1de93bdf5ab6f24f3e696ee83fcf4118eb2488771bee02b6cc5c",
+    "size": 4109
+  },
+  "B94_REPORT_RU.md": {
+    "sha256": "14a344058b93ded4842af5c6cf1e9d79df2ad6740280cd4f7ddae86458375660",
+    "size": 7504
+  },
+  "CAL_aggregates_public.json": {
+    "sha256": "203867b1c89e8f37099c483c27fe6f6ba8eac06a9f1f00f6d87220c5ed9d17d8",
+    "size": 192314
+  },
+  "OPEN_DEV_equalRMS_aggregates.json": {
+    "sha256": "f9504bcf44807cc30df2e0d0577e2016241cdf5cbebbe54655300c18e3e379d1",
+    "size": 2193
+  },
+  "TEST_aggregates.json": {
+    "sha256": "afdf6ffe5979107c4dd5186ebfb52bc31b0e8525175805b1db7d28251a1a2b9b",
+    "size": 257592
+  },
+  "TEST_equal_RMS_aggregates.json": {
+    "sha256": "eb0727f958b36f8b063102619ad0076359e745e2cca4cc068d2c97bfaf66b4a1",
+    "size": 75017
+  },
+  "metricgan_b94_calibration.py": {
+    "sha256": "6f7a759823ed72b9abc26fedaf54403ffd17a07076368148bd708d5171575f34",
+    "size": 1985
+  },
+  "metricgan_iterate.py": {
+    "sha256": "1e9c07d24adc60aab34f2e09ffdf99f46aa6a5ed652e81c5670b2ac48949d268",
+    "size": 2069
+  },
+  "train_metricgan_expanded.py": {
+    "sha256": "8f86a2c0e94b64358e3d99b8548dd68eaa98ba60dce5baa866e394ada7fbe8fb",
+    "size": 3404
+  }
+}

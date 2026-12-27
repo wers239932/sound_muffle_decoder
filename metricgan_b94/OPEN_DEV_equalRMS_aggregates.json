@@ -1,0 +1,89 @@
+{
+  "estimator_sha256": "67f697096fea45158cdce28bebf21c3cee36527ba9b73abb5f5885a90d35886f",
+  "measurement": "Same-RMS shape error with positive ratio evaluated against reference; no training, same frozen earlier-opened scenes.",
+  "metrics": {
+    "eY": {
+      "median": 0.7144009265292897,
+      "crossed_cluster_95pct": [
+        0.5903032925829574,
+        0.8406158450768964
+      ]
+    },
+    "eZ": {
+      "median": 0.5704123655890728,
+      "crossed_cluster_95pct": [
+        0.45436933831943105,
+        0.6866021544341288
+      ]
+    },
+    "sameRMS_R": {
+      "median": 0.3666476785520698,
+      "crossed_cluster_95pct": [
+        0.2638166371583991,
+        0.46034745968749335
+      ]
+    },
+    "paired_err_reduction": {
+      "median": 0.14415244605340816,
+      "crossed_cluster_95pct": [
+        0.11139058397504886,
+        0.16982580259883712
+      ]
+    },
+    "rawY": {
+      "median": 0.8070759332313416,
+      "crossed_cluster_95pct": [
+        0.6929866111927064,
+        0.9099827304932135
+      ]
+    },
+    "rawZ": {
+      "median": 0.5821982325802634,
+      "crossed_cluster_95pct": [
+        0.4836429897246813,
+        0.6808133621725599
+      ]
+    },
+    "lvlY": {
+      "median": 0.822925562245555,
+      "crossed_cluster_95pct": [
+        -0.493806228789933,
+        2.79756420466342
+      ]
+    },
+    "lvlZ": {
+      "median": -2.8670412912949423,
+      "crossed_cluster_95pct": [
+        -3.3336483236237946,
+        -1.8828708054364003
+      ]
+    },
+    "absY": {
+      "median": 1.9409544522358655,
+      "crossed_cluster_95pct": [
+        0.8669884498979362,
+        3.030692152773959
+      ]
+    },
+    "absZ": {
+      "median": 2.889766624907687,
+      "crossed_cluster_95pct": [
+        2.322748851177914,
+        3.3336483236237946
+      ]
+    },
+    "R": {
+      "median": 0.45356497686545105,
+      "crossed_cluster_95pct": [
+        0.3512214462659694,
+        0.6412027204277484
+      ]
+    },
+    "n": 73,
+    "speakers": 8,
+    "noise_creators": 34,
+    "positive": 73,
+    "level_MAE_Y": 2.3251238140034394,
+    "level_MAE_Z": 3.0375502052485728
+  }
+}

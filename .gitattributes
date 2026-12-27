@@ -18,3 +18,6 @@ metricgan/* -text -whitespace
 
 # Preserve entire signed router snapshot, including frozen mixed line endings.
 metricgan_router/* -text -whitespace
+
+# Preserve exact preregistered B94 source and aggregate file hashes.
+metricgan_b94/* -text -whitespace

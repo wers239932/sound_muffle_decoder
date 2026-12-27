@@ -25,6 +25,7 @@ portable_whole_nr/*
 !portable_whole_nr/ADVANCED_AGGREGATES.json
 !portable_whole_nr/PHYSICAL_AMI_AGGREGATES.json
 !portable_whole_nr/CONTINUITY_AGGREGATES.json
+!portable_whole_nr/EXPANSION_ITERATION_AGGREGATES.json
 **/__pycache__/
 **/.venv/
 **/.env*
@@ -87,3 +88,19 @@ metricgan_router/*
 !metricgan_router/snapshot_sha256.json
 !metricgan_router/train_metricgan_router.py
 !metricgan_router/train_metricgan_shape.py
+
+# Matched-budget source-only MetricGAN B94; no training state or private manifests.
+!/metricgan_b94/
+metricgan_b94/*
+!metricgan_b94/.gitattributes
+!metricgan_b94/B94_METRICGAN_PRE.md
+!metricgan_b94/B94_RECIPE.md
+!metricgan_b94/B94_REPORT_RU.md
+!metricgan_b94/CAL_aggregates_public.json
+!metricgan_b94/OPEN_DEV_equalRMS_aggregates.json
+!metricgan_b94/TEST_aggregates.json
+!metricgan_b94/TEST_equal_RMS_aggregates.json
+!metricgan_b94/metricgan_b94_calibration.py
+!metricgan_b94/metricgan_iterate.py
+!metricgan_b94/snapshot_sha256.json
+!metricgan_b94/train_metricgan_expanded.py

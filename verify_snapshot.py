@@ -78,6 +78,15 @@ def main() -> None:
         if name.endswith(".py"):
             compile((routed / name).read_bytes(), name, "exec", dont_inherit=True)
     print("OK: independent source-only MetricGAN router snapshot verified.")
+    expanded = ROOT / "metricgan_b94"
+    b94_manifest = json.loads((expanded / "snapshot_sha256.json").read_bytes())
+    for name, entry in b94_manifest.items():
+        require(Path(name).name == name, "Invalid MetricGAN B94 snapshot filename")
+        file = expanded / name
+        require(file.stat().st_size == entry["size"] and digest(file) == entry["sha256"], f"MetricGAN B94 snapshot differs: {name}")
+        if name.endswith(".py"):
+            compile(file.read_bytes(), name, "exec", dont_inherit=True)
+    print("OK: source-only MetricGAN B94 expanded-data/iteration snapshot verified.")
     print(f"OK: {count} historical files; B80 CAL and parity match; {n} source-held-out scenes. No weights or data required.")
 
 
