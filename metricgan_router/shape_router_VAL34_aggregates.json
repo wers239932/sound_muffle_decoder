@@ -1,0 +1,716 @@
+{
+  "kind": "First and only VAL34 view in this MetricGAN family project after router, experts, base and confidence rules were frozen. Physical room transfer remains unverified.",
+  "state_hash": "45ce9a63da19bd0f55277150f5f97c470c14c3f3fc5164bd939d1c696e071f9b",
+  "originals": 34,
+  "views": 170,
+  "source_counts": {
+    "scenes": 34,
+    "noisy": 17,
+    "clean": 17,
+    "speakers": 18,
+    "physical": 14,
+    "creators": 13
+  },
+  "scores": {
+    "native": {
+      "all": {
+        "R": {
+          "median": 0.45594796000694077,
+          "crossed_cluster_95pct": [
+            0.24936698327193318,
+            0.720988789297959
+          ]
+        },
+        "R1": 0.530391727069369,
+        "R2": 0.2156521697827597,
+        "dSI": {
+          "median": 4.346350624586924,
+          "crossed_cluster_95pct": [
+            2.3191998424552294,
+            6.208715299550936
+          ]
+        },
+        "dSI1": 4.702514340001333,
+        "dSI2": 1.8338832615887337,
+        "d1": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "d2": {
+          "median": 0.230429073996272,
+          "crossed_cluster_95pct": [
+            0.0706788872638539,
+            0.42109012249515426
+          ]
+        },
+        "ceiling": 0.530391727069369,
+        "n": 34,
+        "speakers": 18,
+        "creators": 13,
+        "choose_identity": 0,
+        "choose_v1": 30,
+        "choose_v2": 4,
+        "severe_harm": 0,
+        "severe_harm_v1": 0,
+        "severe_harm_v2": 4,
+        "improve_vs_Y": 34,
+        "conditional_shape_median": 0.45594796000694077
+      },
+      "real_noise": {
+        "R": {
+          "median": 0.2805071486640458,
+          "crossed_cluster_95pct": [
+            0.17911934767931714,
+            0.7205758418404197
+          ]
+        },
+        "R1": 0.29558533363041883,
+        "R2": 0.2101018650450862,
+        "dSI": {
+          "median": 2.4436945703118957,
+          "crossed_cluster_95pct": [
+            1.8116865349385454,
+            6.177907113076104
+          ]
+        },
+        "dSI1": 2.657110859136047,
+        "dSI2": 1.856079988238922,
+        "d1": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "d2": {
+          "median": 0.11391479591497722,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.4199130898760445
+          ]
+        },
+        "ceiling": 0.29558533363041883,
+        "n": 17,
+        "speakers": 11,
+        "creators": 13,
+        "choose_identity": 0,
+        "choose_v1": 14,
+        "choose_v2": 3,
+        "severe_harm": 0,
+        "severe_harm_v1": 0,
+        "severe_harm_v2": 0,
+        "improve_vs_Y": 17,
+        "conditional_shape_median": 0.2805071486640458
+      },
+      "clean": {
+        "R": {
+          "median": 0.7194752652325037,
+          "crossed_cluster_95pct": [
+            0.49657291557817573,
+            0.8164255621224553
+          ]
+        },
+        "R1": 0.720988789297959,
+        "R2": 0.23173300402364327,
+        "dSI": {
+          "median": 6.019363593776442,
+          "crossed_cluster_95pct": [
+            3.7946987995577808,
+            7.586163142328338
+          ]
+        },
+        "dSI1": 6.208715299550936,
+        "dSI2": 1.58627184180154,
+        "d1": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "d2": {
+          "median": 0.3518534841501859,
+          "crossed_cluster_95pct": [
+            0.20182020860246075,
+            1.0953424739078548
+          ]
+        },
+        "ceiling": 0.720988789297959,
+        "n": 17,
+        "speakers": 11,
+        "creators": 0,
+        "choose_identity": 0,
+        "choose_v1": 16,
+        "choose_v2": 1,
+        "severe_harm": 0,
+        "severe_harm_v1": 0,
+        "severe_harm_v2": 4,
+        "improve_vs_Y": 17,
+        "conditional_shape_median": 0.7194752652325037
+      }
+    },
+    "quiet": {
+      "all": {
+        "R": {
+          "median": 0.01414975432171034,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.18562493742747732
+          ]
+        },
+        "R1": -0.5184815740952331,
+        "R2": 0.15307111095283837,
+        "dSI": {
+          "median": 0.08974903567717574,
+          "crossed_cluster_95pct": [
+            0.0,
+            1.3794234902993092
+          ]
+        },
+        "dSI1": -3.718453217279527,
+        "dSI2": 1.2344153325889056,
+        "d1": {
+          "median": 0.5843511138914947,
+          "crossed_cluster_95pct": [
+            0.47753847450789555,
+            1.0275198102582175
+          ]
+        },
+        "d2": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "ceiling": 0.15307111095283837,
+        "n": 34,
+        "speakers": 18,
+        "creators": 13,
+        "choose_identity": 12,
+        "choose_v1": 0,
+        "choose_v2": 22,
+        "severe_harm": 3,
+        "severe_harm_v1": 31,
+        "severe_harm_v2": 4,
+        "improve_vs_Y": 17,
+        "conditional_shape_median": 0.15307111095283837
+      },
+      "real_noise": {
+        "R": {
+          "median": 0.18562493742747732,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.3104139537808165
+          ]
+        },
+        "R1": -0.4269532936421505,
+        "R2": 0.20631323377532162,
+        "dSI": {
+          "median": 1.3794234902993092,
+          "crossed_cluster_95pct": [
+            0.0,
+            2.600176301297324
+          ]
+        },
+        "dSI1": -3.1475414108490587,
+        "dSI2": 1.5910331494795988,
+        "d1": {
+          "median": 0.5835405668887631,
+          "crossed_cluster_95pct": [
+            0.3617911375374021,
+            0.9456033380379764
+          ]
+        },
+        "d2": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            -0.22441072053595404,
+            0.0
+          ]
+        },
+        "ceiling": 0.20631323377532162,
+        "n": 17,
+        "speakers": 11,
+        "creators": 13,
+        "choose_identity": 4,
+        "choose_v1": 0,
+        "choose_v2": 13,
+        "severe_harm": 0,
+        "severe_harm_v1": 16,
+        "severe_harm_v2": 0,
+        "improve_vs_Y": 12,
+        "conditional_shape_median": 0.20111885131113416
+      },
+      "clean": {
+        "R": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.02829950864342068
+          ]
+        },
+        "R1": -0.801405622367029,
+        "R2": 0.02829950864342068,
+        "dSI": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.17949807135435147
+          ]
+        },
+        "dSI1": -5.2387536557608545,
+        "dSI2": 0.17949807135435147,
+        "d1": {
+          "median": 0.5851616608942265,
+          "crossed_cluster_95pct": [
+            0.3132756648904669,
+            1.1873532701856089
+          ]
+        },
+        "d2": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "ceiling": 0.02829950864342068,
+        "n": 17,
+        "speakers": 11,
+        "creators": 0,
+        "choose_identity": 8,
+        "choose_v1": 0,
+        "choose_v2": 9,
+        "severe_harm": 3,
+        "severe_harm_v1": 15,
+        "severe_harm_v2": 4,
+        "improve_vs_Y": 5,
+        "conditional_shape_median": 0.02829950864342068
+      }
+    },
+    "midlow": {
+      "all": {
+        "R": {
+          "median": 0.19021006690409414,
+          "crossed_cluster_95pct": [
+            0.13880804817949122,
+            0.22641962683108507
+          ]
+        },
+        "R1": -0.047711974584343286,
+        "R2": 0.19394159892033708,
+        "dSI": {
+          "median": 1.6485763792170094,
+          "crossed_cluster_95pct": [
+            1.0458904514742784,
+            2.9707005207863624
+          ]
+        },
+        "dSI1": -0.6214855101858456,
+        "dSI2": 1.95805665583242,
+        "d1": {
+          "median": 0.20513484328508919,
+          "crossed_cluster_95pct": [
+            0.020568711647986238,
+            0.3434756554731574
+          ]
+        },
+        "d2": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "ceiling": 0.2054598697443672,
+        "n": 34,
+        "speakers": 18,
+        "creators": 13,
+        "choose_identity": 6,
+        "choose_v1": 7,
+        "choose_v2": 21,
+        "severe_harm": 1,
+        "severe_harm_v1": 15,
+        "severe_harm_v2": 1,
+        "improve_vs_Y": 27,
+        "conditional_shape_median": 0.2054598697443672
+      },
+      "real_noise": {
+        "R": {
+          "median": 0.19617664920237088,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.3098006977592541
+          ]
+        },
+        "R1": -0.10524046157113487,
+        "R2": 0.20684629974204682,
+        "dSI": {
+          "median": 1.7751280647569545,
+          "crossed_cluster_95pct": [
+            0.0,
+            3.5666566668762423
+          ]
+        },
+        "dSI1": -1.2736292205529742,
+        "dSI2": 2.3222345487796856,
+        "d1": {
+          "median": 0.291911277854918,
+          "crossed_cluster_95pct": [
+            -0.0026309093549395984,
+            0.5283655585910262
+          ]
+        },
+        "d2": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            -0.1594027201997592,
+            0.0
+          ]
+        },
+        "ceiling": 0.20684629974204682,
+        "n": 17,
+        "speakers": 11,
+        "creators": 13,
+        "choose_identity": 4,
+        "choose_v1": 1,
+        "choose_v2": 12,
+        "severe_harm": 1,
+        "severe_harm_v1": 9,
+        "severe_harm_v2": 1,
+        "improve_vs_Y": 12,
+        "conditional_shape_median": 0.20684629974204682
+      },
+      "clean": {
+        "R": {
+          "median": 0.17400421243169995,
+          "crossed_cluster_95pct": [
+            0.1388119217293431,
+            0.21030901385792367
+          ]
+        },
+        "R1": 0.02370924542333952,
+        "R2": 0.17400421243169995,
+        "dSI": {
+          "median": 1.3844334752745442,
+          "crossed_cluster_95pct": [
+            1.0549277447334608,
+            2.967678806335725
+          ]
+        },
+        "dSI1": 0.8387879157073019,
+        "dSI2": 1.4058475520788805,
+        "d1": {
+          "median": 0.13799630854621392,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.23962678172488627
+          ]
+        },
+        "d2": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "ceiling": 0.1830007704649813,
+        "n": 17,
+        "speakers": 11,
+        "creators": 0,
+        "choose_identity": 2,
+        "choose_v1": 6,
+        "choose_v2": 9,
+        "severe_harm": 0,
+        "severe_harm_v1": 6,
+        "severe_harm_v2": 0,
+        "improve_vs_Y": 15,
+        "conditional_shape_median": 0.1830007704649813
+      }
+    },
+    "normal": {
+      "all": {
+        "R": {
+          "median": 0.4003406375462892,
+          "crossed_cluster_95pct": [
+            0.276476071902483,
+            0.7266146169125249
+          ]
+        },
+        "R1": 0.42672988684099744,
+        "R2": 0.2289970293776683,
+        "dSI": {
+          "median": 4.456400938055948,
+          "crossed_cluster_95pct": [
+            2.4286721153908695,
+            5.935251510845131
+          ]
+        },
+        "dSI1": 4.514357436944705,
+        "dSI2": 1.850180731390813,
+        "d1": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "d2": {
+          "median": 0.15723899367241922,
+          "crossed_cluster_95pct": [
+            0.0302627521753307,
+            0.4107608892608209
+          ]
+        },
+        "ceiling": 0.42672988684099744,
+        "n": 34,
+        "speakers": 18,
+        "creators": 13,
+        "choose_identity": 2,
+        "choose_v1": 29,
+        "choose_v2": 3,
+        "severe_harm": 0,
+        "severe_harm_v1": 0,
+        "severe_harm_v2": 5,
+        "improve_vs_Y": 32,
+        "conditional_shape_median": 0.41647773459246634
+      },
+      "real_noise": {
+        "R": {
+          "median": 0.32084068512221575,
+          "crossed_cluster_95pct": [
+            0.13538865170350256,
+            0.6604893610708484
+          ]
+        },
+        "R1": 0.3272652614689582,
+        "R2": 0.22947402114393267,
+        "dSI": {
+          "median": 2.8573139383925117,
+          "crossed_cluster_95pct": [
+            0.936403503856158,
+            5.686316000006084
+          ]
+        },
+        "dSI1": 2.9126811627061198,
+        "dSI2": 2.0617937958577333,
+        "d1": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            -0.04864040638940226,
+            0.0
+          ]
+        },
+        "d2": {
+          "median": 0.047956034291079086,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.3293846738455143
+          ]
+        },
+        "ceiling": 0.3272652614689582,
+        "n": 17,
+        "speakers": 11,
+        "creators": 13,
+        "choose_identity": 2,
+        "choose_v1": 13,
+        "choose_v2": 2,
+        "severe_harm": 0,
+        "severe_harm_v1": 0,
+        "severe_harm_v2": 0,
+        "improve_vs_Y": 15,
+        "conditional_shape_median": 0.3272652614689582
+      },
+      "clean": {
+        "R": {
+          "median": 0.6530241468601332,
+          "crossed_cluster_95pct": [
+            0.42120815825080893,
+            0.7377089071501911
+          ]
+        },
+        "R1": 0.6799741927966363,
+        "R2": 0.20888788111845935,
+        "dSI": {
+          "median": 5.025873201691787,
+          "crossed_cluster_95pct": [
+            3.404459868974953,
+            6.294880968142437
+          ]
+        },
+        "dSI1": 5.551157282111406,
+        "dSI2": 1.7299095186321,
+        "d1": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "d2": {
+          "median": 0.3806649882211577,
+          "crossed_cluster_95pct": [
+            0.15720885823590014,
+            0.9866554943540053
+          ]
+        },
+        "ceiling": 0.6799741927966363,
+        "n": 17,
+        "speakers": 11,
+        "creators": 0,
+        "choose_identity": 0,
+        "choose_v1": 16,
+        "choose_v2": 1,
+        "severe_harm": 0,
+        "severe_harm_v1": 0,
+        "severe_harm_v2": 5,
+        "improve_vs_Y": 17,
+        "conditional_shape_median": 0.6530241468601332
+      }
+    },
+    "channel": {
+      "all": {
+        "R": {
+          "median": 0.15568314116955007,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.303937726162407
+          ]
+        },
+        "R1": 0.1662033323264246,
+        "R2": 0.13976813336441163,
+        "dSI": {
+          "median": 1.4503688833078192,
+          "crossed_cluster_95pct": [
+            0.0,
+            2.683591410168911
+          ]
+        },
+        "dSI1": 1.4454371389360683,
+        "dSI2": 1.1528134814670072,
+        "d1": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.09835502487203285
+          ]
+        },
+        "d2": {
+          "median": 0.01938803996238886,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.13544200957249597
+          ]
+        },
+        "ceiling": 0.23443903230528862,
+        "n": 34,
+        "speakers": 18,
+        "creators": 13,
+        "choose_identity": 12,
+        "choose_v1": 15,
+        "choose_v2": 7,
+        "severe_harm": 1,
+        "severe_harm_v1": 8,
+        "severe_harm_v2": 6,
+        "improve_vs_Y": 20,
+        "conditional_shape_median": 0.2786789054529107
+      },
+      "real_noise": {
+        "R": {
+          "median": 0.13761529801517203,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.4961077217820429
+          ]
+        },
+        "R1": 0.16659977731768216,
+        "R2": 0.13761529801517203,
+        "dSI": {
+          "median": 1.0052908161977587,
+          "crossed_cluster_95pct": [
+            0.0,
+            4.051561271938393
+          ]
+        },
+        "dSI1": 1.484266635968852,
+        "dSI2": 0.8435943543666777,
+        "d1": {
+          "median": 0.002538055843715581,
+          "crossed_cluster_95pct": [
+            -0.09766194215078583,
+            0.2468737097720679
+          ]
+        },
+        "d2": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            -0.07508641264581362,
+            0.4186764601920412
+          ]
+        },
+        "ceiling": 0.22723032251163855,
+        "n": 17,
+        "speakers": 11,
+        "creators": 13,
+        "choose_identity": 7,
+        "choose_v1": 5,
+        "choose_v2": 5,
+        "severe_harm": 0,
+        "severe_harm_v1": 4,
+        "severe_harm_v2": 3,
+        "improve_vs_Y": 10,
+        "conditional_shape_median": 0.24753391342117653
+      },
+      "clean": {
+        "R": {
+          "median": 0.1869284142043729,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.3822469349323552
+          ]
+        },
+        "R1": 0.16580688733516702,
+        "R2": 0.14476650502141797,
+        "dSI": {
+          "median": 1.7887293670390765,
+          "crossed_cluster_95pct": [
+            0.0,
+            2.701005763531351
+          ]
+        },
+        "dSI1": 1.4066076419032845,
+        "dSI2": 1.2082419492163279,
+        "d1": {
+          "median": 0.0,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.0517681049152946
+          ]
+        },
+        "d2": {
+          "median": 0.04852519020116408,
+          "crossed_cluster_95pct": [
+            0.0,
+            0.1865218091416887
+          ]
+        },
+        "ceiling": 0.29283914448971526,
+        "n": 17,
+        "speakers": 11,
+        "creators": 0,
+        "choose_identity": 5,
+        "choose_v1": 10,
+        "choose_v2": 2,
+        "severe_harm": 1,
+        "severe_harm_v1": 4,
+        "severe_harm_v2": 3,
+        "improve_vs_Y": 10,
+        "conditional_shape_median": 0.36865541811245367
+      }
+    }
+  }
+}

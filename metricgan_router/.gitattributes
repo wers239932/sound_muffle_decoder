@@ -1,0 +1,6 @@
+# Match checksums of scientific artifacts across Windows/Linux.
+metricgan_core.py -text
+metricgan_shape_core.py -text
+shape_router_core.py -text
+shape_router_pre.md -text
+shape_v2_pre.md -text

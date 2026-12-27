@@ -68,3 +68,22 @@ metricgan/*
 !metricgan/snapshot_sha256.json
 !metricgan/train_metricgan.py
 !metricgan/train_metricgan_grouped.py
+
+# Source-only MetricGAN router, no local model or calibration outputs.
+!/metricgan_router/
+metricgan_router/*
+!metricgan_router/.gitattributes
+!metricgan_router/ROUTER_RECIPE.md
+!metricgan_router/SHAPE_ROUTER_RU.md
+!metricgan_router/metricgan_core.py
+!metricgan_router/metricgan_shape_core.py
+!metricgan_router/requirements_metricgan.txt
+!metricgan_router/restore_metricgan_routed.py
+!metricgan_router/shape_router_OOF_aggregates.json
+!metricgan_router/shape_router_VAL34_aggregates.json
+!metricgan_router/shape_router_core.py
+!metricgan_router/shape_router_pre.md
+!metricgan_router/shape_v2_pre.md
+!metricgan_router/snapshot_sha256.json
+!metricgan_router/train_metricgan_router.py
+!metricgan_router/train_metricgan_shape.py

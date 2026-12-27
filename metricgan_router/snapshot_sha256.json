@@ -1,0 +1,22 @@
+{
+  "files": {
+    ".gitattributes": "f8aa5def6d26fc10112c2203582437259b2f97257dff81fa72912c68c1150e79",
+    "metricgan_core.py": "e99b5a2d53c45d14301e3f536b7d2f6702179862626ec680849ad472e0194517",
+    "metricgan_shape_core.py": "eb125fb9183e704aa6d6964dc8d4582693ff0180f290cd86dcdccafbc29822f7",
+    "requirements_metricgan.txt": "a2d48b2f9db6fe621f8188718ec49fef2fc6235501b93ade18411a35e0e6a0fe",
+    "restore_metricgan_routed.py": "a748350673f21b4ab364564322766211c418bf1c45818c1cf4f7bef7fc59dce6",
+    "ROUTER_RECIPE.md": "1f91ae327a76df01c7b904dfc00742c1b804c7dee1613c8367eebf5e3f73d733",
+    "shape_router_core.py": "828f86f3d6f2f1876ba74c64dabebc9e87616e2ae8c45792cae2007ea8aa340a",
+    "shape_router_OOF_aggregates.json": "6a7156af1359160cf5c6424ecc25ee53d9304312c6fc435f8469135872b07e66",
+    "shape_router_pre.md": "eb6b56b08ce09f797953d5b5f94286f6b8f79a7c33b995fb3759895da3228b31",
+    "SHAPE_ROUTER_RU.md": "148f8ad34cb166a11765e69543ccba4fc8122d10a6f10fd9c77b65a0ae5e37be",
+    "shape_router_VAL34_aggregates.json": "69549118792677fa910ff11a0b30ed283c31c7c099207970d54bb5fb8bd67949",
+    "shape_v2_pre.md": "3c1f69152ebdb045f5f8aa1028f2f425030d2617020dceee793c97390539e6c7",
+    "train_metricgan_router.py": "74d2e02b6cd6ab7e9654e2f8730edb7ec1a0a156f1e2be90c08abcfd6d7e2821",
+    "train_metricgan_shape.py": "326b9fa8bf7fdc4c6d1ac2f8029c8f1130b3b43d3bb5ea1345c31fa743cccb6a"
+  },
+  "local_unshipped_frozen_router_sha256": "45ce9a63da19bd0f55277150f5f97c470c14c3f3fc5164bd939d1c696e071f9b",
+  "shipped_learned_parameters": false,
+  "shipped_audio": false,
+  "shipped_source_ids": false
+}

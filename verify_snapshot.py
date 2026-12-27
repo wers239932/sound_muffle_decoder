@@ -69,6 +69,15 @@ def main() -> None:
         if name.endswith(".py"):
             compile((neural / name).read_bytes(), name, "exec", dont_inherit=True)
     print("OK: MetricGAN/NSNet2 source-only snapshot verified.")
+    routed = ROOT / "metricgan_router"
+    manifest = json.loads((routed / "snapshot_sha256.json").read_bytes())
+    require(not any(manifest[k] for k in ("shipped_learned_parameters", "shipped_audio", "shipped_source_ids")), "Unexpected router release content")
+    for name, expected in manifest["files"].items():
+        require(Path(name).name == name, "Invalid router snapshot filename")
+        require(digest(routed / name) == expected, f"Router snapshot digest differs: {name}")
+        if name.endswith(".py"):
+            compile((routed / name).read_bytes(), name, "exec", dont_inherit=True)
+    print("OK: independent source-only MetricGAN router snapshot verified.")
     print(f"OK: {count} historical files; B80 CAL and parity match; {n} source-held-out scenes. No weights or data required.")
 
 
