@@ -179,3 +179,16 @@ metricgan_b105/*
 !metricgan_b105/CAPACITY_REPORT_RU.md
 !metricgan_b105/capacity_core.py
 !metricgan_b105/snapshot_sha256.json
+
+# Final prospective capacity snapshot; no fitted refusal thresholds or training states.
+!/metricgan_b106/
+metricgan_b106/*
+!metricgan_b106/.gitattributes
+!metricgan_b106/B106_FINAL_PRE.md
+!metricgan_b106/B106_REPORT_RU.md
+!metricgan_b106/B106_STEWARD_PUBLIC_AGGREGATES.json
+!metricgan_b106/B106_TEST_AGGREGATES.json
+!metricgan_b106/FULL_REFUSAL_CAL_AGGREGATES.json
+!metricgan_b106/FULL_TRAIN_CAL_AGGREGATES.json
+!metricgan_b106/full_refusal_core.py
+!metricgan_b106/snapshot_sha256.json

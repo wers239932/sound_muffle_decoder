@@ -1,0 +1,41 @@
+{
+  "eligible_counts": {
+    "noise": {
+      "clips": 8,
+      "groups": 8
+    },
+    "speech": {
+      "clips": 12,
+      "groups": 6
+    }
+  },
+  "held": 4,
+  "historical_plus_all_reserved_exclusion_counts": {
+    "noise_creators": 403,
+    "physical_noise_sources": 548,
+    "readers": 391
+  },
+  "source_audio_download_bytes": 9260518,
+  "source_license_links": {
+    "noise": "https://github.com/karolpiczak/ESC-50/blob/master/LICENSE",
+    "speech": "https://www.openslr.org/12/"
+  },
+  "source_mixed_real_not_physical_together": true,
+  "summary": {
+    "clean": 12,
+    "levels": {
+      "medium": 20,
+      "normal": 20,
+      "quiet": 20
+    },
+    "noisy": 48,
+    "physical_noise_creators": 8,
+    "readers": 6,
+    "rms_range": [
+      -45.714687639501804,
+      -16.117657150529343
+    ],
+    "scenes": 60
+  },
+  "zero_overlap_history_and_all_B93_B99_B102_reserved": true
+}

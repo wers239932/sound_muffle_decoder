@@ -1,0 +1,34 @@
+{
+  ".gitattributes": {
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "size": 8
+  },
+  "B106_FINAL_PRE.md": {
+    "sha256": "2b4f93e9d5c7c32e8cd88319bfc8756287829df3a7741b465eed9a33b9c3d36a",
+    "size": 5677
+  },
+  "B106_REPORT_RU.md": {
+    "sha256": "54e88ebb5056378851e420f153706ebb8b76186e6fdce2b48d6c6593b17d1738",
+    "size": 6944
+  },
+  "B106_STEWARD_PUBLIC_AGGREGATES.json": {
+    "sha256": "c0612aa33e478da1a6b1b64a9687ae9be8369149a376dd264ab883b0cfcd704e",
+    "size": 930
+  },
+  "B106_TEST_AGGREGATES.json": {
+    "sha256": "e5d633124a29126e690fc84f992ad0185320eb6a0361a8acd5472d6abc6d5a22",
+    "size": 270732
+  },
+  "FULL_REFUSAL_CAL_AGGREGATES.json": {
+    "sha256": "96a33dca760544e3d101baf8b37118fc4711ee3ce042ca21a4ab8ef04e132520",
+    "size": 10529
+  },
+  "FULL_TRAIN_CAL_AGGREGATES.json": {
+    "sha256": "782f4ca459da5506d3fcab7113504dde86d1bbad643a63675a924bcde2557bb6",
+    "size": 5768
+  },
+  "full_refusal_core.py": {
+    "sha256": "28072aa95ad0d63d7c0f17af8116ce05f724ce1a2b635c917c28008fa0ceff3c",
+    "size": 1501
+  }
+}
