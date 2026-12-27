@@ -1,0 +1,476 @@
+{
+  "kind": "Zero-shot five obtainable prespecified scripted distant-mic AMI meetings, 40 nonoverlapping 4-second windows, 20 people in five non-overlapping teams. No clean/noise stems. Seven other prespecified groups unavailable (HTTP 503, no replacements). No model/level/lag tuning, no external audio/ID persisted here.",
+  "public_checkpoint_sha256": "147bfb866bac8264603546e035bf283370e716ed2f4b7412d308d2bcee88304f",
+  "frozen_estimator_sha256": "67f697096fea45158cdce28bebf21c3cee36527ba9b73abb5f5885a90d35886f",
+  "calibration_sha256": "1a1f608209b8f4620e385b6a70c76456731003e3ff3ae8b6a0785849b00e6931",
+  "pre_sha256": "0e49541dc81d719eac241d39dcecf547af504bc76d237a942e68cfd49dab63e6",
+  "code_sha256": "f05578f02a17b252cd30cf9bdd432aac0e5acd7e304234c9b3ed030079b569ba",
+  "near_silent_at_most_one_PCM16_LSB_RMS": 0,
+  "zero_RMS": 0,
+  "results": {
+    "native_FLOAT": {
+      "overall": {
+        "R": 0.042817729850415265,
+        "Rshape": -0.13468042196490138,
+        "RMS0": 51.89316958157846,
+        "RMS": 49.80072129706916,
+        "SI0": 0.24978295733394518,
+        "SI": -0.8785451865057905,
+        "delta_SI": -1.30682780815087,
+        "gain_SDR0": 3.137095045829637,
+        "gain_SDR": 2.5932957909515544,
+        "SDR": -33.934041618244436,
+        "R_oracle_scalar": 0.9998092170742481,
+        "R_trained_scalar": 0.7059771431092365,
+        "delta_over_oracle_dB": -38.201610633310615,
+        "logspec0": 20.5127025636342,
+        "logspec": 17.654484074674127,
+        "spec0": 55.43779859103606,
+        "spec": 52.9140057164219,
+        "cos": 0.23278921681047404,
+        "correction_norm": 0.3231579271157604,
+        "reference_wave_RMS": 0.0029248016515720007,
+        "observation_wave_RMS": 0.18287260552005336,
+        "estimated_wave_RMS": 0.16935808913375072,
+        "scorer_only_best_gain": 0.012019574947353881,
+        "n_windows": 40,
+        "beats_Y": 23.0,
+        "positive_shape": 5.0,
+        "beats_oracle_scalar": 0.0
+      },
+      "rooms_anonymous": {
+        "room_1": {
+          "n_meetings": 3,
+          "R": -0.04351083452608451,
+          "Rshape": -0.18656314818299402,
+          "RMS0": 56.71291597003432,
+          "RMS": 61.12999909857467,
+          "SI0": 0.4456182234971084,
+          "SI": -0.8785451865057905,
+          "delta_SI": -1.4003122898878522,
+          "gain_SDR0": 3.2394813036779198,
+          "gain_SDR": 2.5932957909515544,
+          "SDR": -35.725050106282666,
+          "R_oracle_scalar": 0.9998510156869573,
+          "R_trained_scalar": 0.7059771431092365,
+          "delta_over_oracle_dB": -39.09837929353736,
+          "logspec0": 21.143689841767554,
+          "logspec": 17.970231219043097,
+          "spec0": 60.80611422321893,
+          "spec": 64.1903841867387,
+          "cos": 0.11457202077949961,
+          "correction_norm": 0.31811493381534894,
+          "reference_wave_RMS": 0.0026957683517548165,
+          "observation_wave_RMS": 0.18984215543166935,
+          "estimated_wave_RMS": 0.1774735572021348,
+          "scorer_only_best_gain": 0.012019574947353881,
+          "n_windows": 24,
+          "beats_Y": 10.0,
+          "positive_shape": 0.0,
+          "beats_oracle_scalar": 0.0
+        },
+        "room_2": {
+          "n_meetings": 1,
+          "R": 0.3577705740762541,
+          "Rshape": 0.006944753480952193,
+          "RMS0": 6.946925204992189,
+          "RMS": 4.944368970171162,
+          "SI0": -0.1243123257350947,
+          "SI": 0.6238841416227329,
+          "delta_SI": 0.060781288267866995,
+          "gain_SDR0": 2.9484874721099184,
+          "gain_SDR": 3.333741682550632,
+          "SDR": -13.857399848083652,
+          "R_oracle_scalar": 0.9891775648321762,
+          "R_trained_scalar": 0.7396337532818927,
+          "delta_over_oracle_dB": -17.004953871202105,
+          "logspec0": 11.811897470528198,
+          "logspec": 11.08089545883293,
+          "spec0": 7.00095024425736,
+          "spec": 5.172337489735888,
+          "cos": 0.5876733787578293,
+          "correction_norm": 0.661164015776725,
+          "reference_wave_RMS": 0.01339505145640011,
+          "observation_wave_RMS": 0.10679768107805991,
+          "estimated_wave_RMS": 0.07178324711409279,
+          "scorer_only_best_gain": 0.09106019992369409,
+          "n_windows": 8,
+          "beats_Y": 6.0,
+          "positive_shape": 4.0,
+          "beats_oracle_scalar": 0.0
+        },
+        "room_3": {
+          "n_meetings": 1,
+          "R": 0.22401954069615732,
+          "Rshape": -0.11365140969330023,
+          "RMS0": 117.82177427520179,
+          "RMS": 103.33037553564199,
+          "SI0": -0.7072947972812573,
+          "SI": -2.063171485265697,
+          "delta_SI": -0.8346021678441858,
+          "gain_SDR0": 2.705460424356363,
+          "gain_SDR": 2.1366893392314212,
+          "SDR": -40.223972846149636,
+          "R_oracle_scalar": 0.9999610168320012,
+          "R_trained_scalar": 0.7030279267937264,
+          "delta_over_oracle_dB": -43.00945231653215,
+          "logspec0": 25.20253871843199,
+          "logspec": 20.497767308194064,
+          "spec0": 131.30928102105415,
+          "spec": 113.18035740101874,
+          "cos": 0.5451878267183423,
+          "correction_norm": 0.2790404118999422,
+          "reference_wave_RMS": 0.002232763399564816,
+          "observation_wave_RMS": 0.23743602972847547,
+          "estimated_wave_RMS": 0.21337191073311113,
+          "scorer_only_best_gain": 0.005842701771519973,
+          "n_windows": 8,
+          "beats_Y": 7.0,
+          "positive_shape": 1.0,
+          "beats_oracle_scalar": 0.0
+        }
+      },
+      "equal_session_median_of_medians": {
+        "R": 0.030798802409204795,
+        "Rshape": -0.11617114599778666,
+        "RMS": 61.859327050744184,
+        "delta_SI": -1.122868566519151,
+        "delta_over_oracle_dB": -39.09837929353736
+      },
+      "meeting_block_bootstrap": {
+        "R": {
+          "median": 0.042817729850415265,
+          "95pct_descriptive": [
+            -0.04525082001243286,
+            0.20065024289307765
+          ],
+          "n_replicates": 3125
+        },
+        "Rshape": {
+          "median": -0.13468042196490138,
+          "95pct_descriptive": [
+            -0.19510327999453603,
+            -0.09231374831800632
+          ],
+          "n_replicates": 3125
+        },
+        "delta_SI": {
+          "median": -1.30682780815087,
+          "95pct_descriptive": [
+            -1.4630139171190464,
+            -0.7113254984359465
+          ],
+          "n_replicates": 3125
+        },
+        "delta_over_oracle_dB": {
+          "median": -38.201610633310615,
+          "95pct_descriptive": [
+            -41.375887986356965,
+            -20.35553829509919
+          ],
+          "n_replicates": 3125
+        },
+        "RMS": {
+          "median": 49.80072129706916,
+          "95pct_descriptive": [
+            7.406970126268284,
+            86.51190269447252
+          ],
+          "n_replicates": 3125
+        }
+      },
+      "room_stratified_meeting_bootstrap": {
+        "R": {
+          "median": 0.042817729850415265,
+          "95pct_descriptive": [
+            -0.00035005966685136905,
+            0.1102859259169409
+          ],
+          "n_replicates": 27
+        },
+        "Rshape": {
+          "median": -0.13468042196490138,
+          "95pct_descriptive": [
+            -0.18155569850905687,
+            -0.11477375188898278
+          ],
+          "n_replicates": 27
+        },
+        "delta_SI": {
+          "median": -1.30682780815087,
+          "95pct_descriptive": [
+            -1.417167996161528,
+            -1.0581739436438018
+          ],
+          "n_replicates": 27
+        }
+      },
+      "leave_one_entire_meeting_out_range": {
+        "R": [
+          0.00495201432692477,
+          0.10802532777842172
+        ],
+        "Rshape": [
+          -0.15104826213938594,
+          -0.11617114599778666
+        ],
+        "delta_SI": [
+          -1.3453135817364836,
+          -1.0350973134676758
+        ]
+      },
+      "CAL81_empirical_coverage": {
+        "all": {
+          "n": 40,
+          "RMS_upper90_observed_coverage": 0.0,
+          "Rshape_lower10_observed_coverage": 0.05,
+          "R_lower10_observed_coverage": 0.35
+        },
+        "low_mismatch": {
+          "n": 1,
+          "RMS_upper90_observed_coverage": 0.0,
+          "Rshape_lower10_observed_coverage": 1.0,
+          "R_lower10_observed_coverage": 1.0
+        },
+        "high_mismatch": {
+          "n": 39,
+          "RMS_upper90_observed_coverage": 0.0,
+          "Rshape_lower10_observed_coverage": 0.05128205128205128,
+          "R_lower10_observed_coverage": 0.3333333333333333
+        }
+      }
+    },
+    "common_PCM16": {
+      "overall": {
+        "R": 0.042670311398571026,
+        "Rshape": -0.13468557365007772,
+        "RMS0": 51.89329115345605,
+        "RMS": 49.804215709124875,
+        "SI0": 0.24978590809396184,
+        "SI": -0.878586451285486,
+        "delta_SI": -1.306802597518342,
+        "gain_SDR0": 3.1370933756557884,
+        "gain_SDR": 2.5932763252595183,
+        "SDR": -33.93467368081302,
+        "R_oracle_scalar": 0.9998092175369739,
+        "R_trained_scalar": 0.7059771345432333,
+        "delta_over_oracle_dB": -38.20179630455678,
+        "logspec0": 20.50999263048236,
+        "logspec": 17.656908986270842,
+        "spec0": 55.437991215830614,
+        "spec": 52.914541080219124,
+        "cos": 0.23256446259232183,
+        "correction_norm": 0.32315784374690015,
+        "reference_wave_RMS": 0.0029248016515720007,
+        "observation_wave_RMS": 0.18287280783416043,
+        "estimated_wave_RMS": 0.16936004759011647,
+        "scorer_only_best_gain": 0.012019557468683956,
+        "n_windows": 40,
+        "beats_Y": 23.0,
+        "positive_shape": 5.0,
+        "beats_oracle_scalar": 0.0
+      },
+      "rooms_anonymous": {
+        "room_1": {
+          "n_meetings": 3,
+          "R": -0.0432879034564595,
+          "Rshape": -0.18656845116791265,
+          "RMS0": 56.71300142651549,
+          "RMS": 61.13097825098868,
+          "SI0": 0.4456199430210255,
+          "SI": -0.878586451285486,
+          "delta_SI": -1.4003519416321704,
+          "gain_SDR0": 3.2394791602521043,
+          "gain_SDR": 2.5932763252595183,
+          "SDR": -35.72518925125107,
+          "R_oracle_scalar": 0.999851016083561,
+          "R_trained_scalar": 0.7059771345432333,
+          "delta_over_oracle_dB": -39.0984418321618,
+          "logspec0": 21.139839533598604,
+          "logspec": 17.972672718089175,
+          "spec0": 60.806246580941675,
+          "spec": 64.19148854653024,
+          "cos": 0.11458705629124166,
+          "correction_norm": 0.31811975334188014,
+          "reference_wave_RMS": 0.0026957683517548165,
+          "observation_wave_RMS": 0.1898423568265662,
+          "estimated_wave_RMS": 0.17747426581183495,
+          "scorer_only_best_gain": 0.012019557468683956,
+          "n_windows": 24,
+          "beats_Y": 10.0,
+          "positive_shape": 0.0,
+          "beats_oracle_scalar": 0.0
+        },
+        "room_2": {
+          "n_meetings": 1,
+          "R": 0.35775672399881614,
+          "Rshape": 0.006948526783694231,
+          "RMS0": 6.946928367296314,
+          "RMS": 4.944447104894792,
+          "SI0": -0.12431244940187951,
+          "SI": 0.6239030284427275,
+          "delta_SI": 0.06080471578297697,
+          "gain_SDR0": 2.9484959559875863,
+          "gain_SDR": 3.333753345420212,
+          "SDR": -13.857543932611843,
+          "R_oracle_scalar": 0.9891775698476764,
+          "R_trained_scalar": 0.7396245875490239,
+          "delta_over_oracle_dB": -17.005096447943156,
+          "logspec0": 11.807589051480647,
+          "logspec": 11.080396770683464,
+          "spec0": 7.000947130219798,
+          "spec": 5.172434217689949,
+          "cos": 0.5876827562436346,
+          "correction_norm": 0.6611635528107549,
+          "reference_wave_RMS": 0.01339505145640011,
+          "observation_wave_RMS": 0.10679772303887919,
+          "estimated_wave_RMS": 0.07178229698720856,
+          "scorer_only_best_gain": 0.09106014207780888,
+          "n_windows": 8,
+          "beats_Y": 6.0,
+          "positive_shape": 4.0,
+          "beats_oracle_scalar": 0.0
+        },
+        "room_3": {
+          "n_meetings": 1,
+          "R": 0.22398676268784418,
+          "Rshape": -0.11361858122972457,
+          "RMS0": 117.8219172019891,
+          "RMS": 103.33253668313702,
+          "SI0": -0.7072972766339001,
+          "SI": -2.063096971962877,
+          "delta_SI": -0.8343843005913226,
+          "gain_SDR0": 2.705455478651213,
+          "gain_SDR": 2.136723829200475,
+          "SDR": -40.224153944834974,
+          "R_oracle_scalar": 0.9999610169132334,
+          "R_trained_scalar": 0.7030096022996762,
+          "delta_over_oracle_dB": -43.00963255381485,
+          "logspec0": 25.19533126981734,
+          "logspec": 20.494154616064495,
+          "spec0": 131.30947952755304,
+          "spec": 113.18275912526657,
+          "cos": 0.5451379217093176,
+          "correction_norm": 0.2790362143934385,
+          "reference_wave_RMS": 0.002232763399564816,
+          "observation_wave_RMS": 0.23743634474491004,
+          "estimated_wave_RMS": 0.2133848510153208,
+          "scorer_only_best_gain": 0.005842693829476074,
+          "n_windows": 8,
+          "beats_Y": 7.0,
+          "positive_shape": 1.0,
+          "beats_oracle_scalar": 0.0
+        }
+      },
+      "equal_session_median_of_medians": {
+        "R": 0.0308072450243575,
+        "Rshape": -0.11617285896518448,
+        "RMS": 61.8531650489776,
+        "delta_SI": -1.1231065258397082,
+        "delta_over_oracle_dB": -39.0984418321618
+      },
+      "meeting_block_bootstrap": {
+        "R": {
+          "median": 0.042670311398571026,
+          "95pct_descriptive": [
+            -0.045250814752010204,
+            0.20062057301360392
+          ],
+          "n_replicates": 3125
+        },
+        "Rshape": {
+          "median": -0.13468557365007772,
+          "95pct_descriptive": [
+            -0.19500615784534947,
+            -0.09243450349709637
+          ],
+          "n_replicates": 3125
+        },
+        "delta_SI": {
+          "median": -1.306802597518342,
+          "95pct_descriptive": [
+            -1.4618492517666057,
+            -0.7111133505282732
+          ],
+          "n_replicates": 3125
+        },
+        "delta_over_oracle_dB": {
+          "median": -38.20179630455678,
+          "95pct_descriptive": [
+            -41.37604869997896,
+            -20.355563899733408
+          ],
+          "n_replicates": 3125
+        },
+        "RMS": {
+          "median": 49.804215709124875,
+          "95pct_descriptive": [
+            7.406984474033893,
+            86.51352176789419
+          ],
+          "n_replicates": 3125
+        }
+      },
+      "room_stratified_meeting_bootstrap": {
+        "R": {
+          "median": 0.042670311398571026,
+          "95pct_descriptive": [
+            -0.00019202802862941515,
+            0.1102902706046205
+          ],
+          "n_replicates": 27
+        },
+        "Rshape": {
+          "median": -0.13468557365007772,
+          "95pct_descriptive": [
+            -0.18152407878834587,
+            -0.11477717389209523
+          ],
+          "n_replicates": 27
+        },
+        "delta_SI": {
+          "median": -1.306802597518342,
+          "95pct_descriptive": [
+            -1.4169410676003549,
+            -1.058411036174989
+          ],
+          "n_replicates": 27
+        }
+      },
+      "leave_one_entire_meeting_out_range": {
+        "R": [
+          0.004934129597684855,
+          0.10801651892908193
+        ],
+        "Rshape": [
+          -0.15103739539283467,
+          -0.11617285896518448
+        ],
+        "delta_SI": [
+          -1.3453870276815643,
+          -1.0357654988719671
+        ]
+      },
+      "CAL81_empirical_coverage": {
+        "all": {
+          "n": 40,
+          "RMS_upper90_observed_coverage": 0.0,
+          "Rshape_lower10_observed_coverage": 0.05,
+          "R_lower10_observed_coverage": 0.35
+        },
+        "low_mismatch": {
+          "n": 1,
+          "RMS_upper90_observed_coverage": 0.0,
+          "Rshape_lower10_observed_coverage": 1.0,
+          "R_lower10_observed_coverage": 1.0
+        },
+        "high_mismatch": {
+          "n": 39,
+          "RMS_upper90_observed_coverage": 0.0,
+          "Rshape_lower10_observed_coverage": 0.05128205128205128,
+          "R_lower10_observed_coverage": 0.3333333333333333
+        }
+      }
+    }
+  }
+}

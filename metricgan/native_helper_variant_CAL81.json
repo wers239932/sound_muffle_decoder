@@ -1,0 +1,380 @@
+{
+  "kind": "Supplement on independent B68 CAL81, not a second OPEN_DEV: change only documented postmask resynthesis normalize_wavs flag via a new hparams binding. Packaged infer API exposes no direct toggle; same weights, masks, exact standard helper; no extra dry path; decoder never receives flag.",
+  "pre_sha256": "e4d247811fc974b1c5397c6fc2c8800b4dc556fbd8d822611cd2e470ae7bf45c",
+  "impl_sha256": "f114805c7b6cacb579be5f3cf0d2f479f1789bd089f8ef56644296eac729ee76",
+  "estimator_sha256": "67f697096fea45158cdce28bebf21c3cee36527ba9b73abb5f5885a90d35886f",
+  "official_nonnormalized_4FIT_max_relative_RMS": 2.5489193741713042e-08,
+  "blind_predictions_across_flags_median_relative_gap": 1.059369564785653e-07,
+  "scores": {
+    "published_default_peak_normalization": {
+      "all": {
+        "R": {
+          "median": 0.6225165724315577,
+          "crossed_cluster_95pct": [
+            0.44264899136419256,
+            0.6981507432221615
+          ]
+        },
+        "Rshape": {
+          "median": 0.4168036773803113,
+          "crossed_cluster_95pct": [
+            0.33969628264824825,
+            0.542442308772916
+          ]
+        },
+        "delta_SI": {
+          "median": 3.5229595572164127,
+          "crossed_cluster_95pct": [
+            2.9035926573954445,
+            4.708430080256772
+          ]
+        },
+        "delta_gain_SDR": 2.3418522315203694,
+        "RMS0": 0.8221624764999171,
+        "RMS": {
+          "median": 0.5038630030791599,
+          "crossed_cluster_95pct": [
+            0.4035386952695873,
+            0.5921665578166619
+          ]
+        },
+        "SDR": 5.9537505843609715,
+        "gain_SDR0": 4.2980615136503735,
+        "gain_SDR": 6.961907609264843,
+        "SI0": 2.4042666930560683,
+        "SI": 5.927226250272481,
+        "R_oracle_scalar": 0.40258124813391905,
+        "R_trained_scalar": 0.37302112938900056,
+        "delta_over_oracle_dB": {
+          "median": 1.4785157634255652,
+          "crossed_cluster_95pct": [
+            1.0552252399168789,
+            2.0513244364451184
+          ]
+        },
+        "logspec0": 10.111764578898223,
+        "logspec": 8.801276896253944,
+        "spec0": 0.8202157607215436,
+        "spec": 0.5141714564434583,
+        "cos": 0.8134216576056803,
+        "correction_norm": 0.8386651124164168,
+        "n": 81,
+        "speakers": 32,
+        "physical": 32,
+        "creators": 21,
+        "beats_oracle_scalar": 70,
+        "beats_Y": 78,
+        "positive_shape": 80,
+        "macro_speaker_median_of_group_medians_Rshape": 0.4376762104442463,
+        "macro_physical_noise_median_of_group_medians_Rshape": 0.3571652176629054
+      },
+      "real_noise": {
+        "R": {
+          "median": 0.5305826140851496,
+          "crossed_cluster_95pct": [
+            0.35950201839055906,
+            0.7240569120214662
+          ]
+        },
+        "Rshape": {
+          "median": 0.3593642666049925,
+          "crossed_cluster_95pct": [
+            0.2776628166360764,
+            0.47535871496779925
+          ]
+        },
+        "delta_SI": {
+          "median": 3.375654066100465,
+          "crossed_cluster_95pct": [
+            2.6457283315878355,
+            4.217848699112625
+          ]
+        },
+        "delta_gain_SDR": 1.9340148772545618,
+        "RMS0": 0.8876097861894349,
+        "RMS": {
+          "median": 0.5851400999379381,
+          "crossed_cluster_95pct": [
+            0.48894258454460976,
+            0.6783762442936889
+          ]
+        },
+        "SDR": 4.654836470184281,
+        "gain_SDR0": 3.1154427488967498,
+        "gain_SDR": 5.267542610690047,
+        "SI0": 0.2044253927195266,
+        "SI": 3.5328906007214083,
+        "R_oracle_scalar": 0.310392418519749,
+        "R_trained_scalar": 0.29625108402696787,
+        "delta_over_oracle_dB": {
+          "median": 1.3194502314579923,
+          "crossed_cluster_95pct": [
+            0.7969502039763161,
+            2.0513244364451184
+          ]
+        },
+        "logspec0": 15.332774392239688,
+        "logspec": 13.654129996714087,
+        "spec0": 0.8811528302999961,
+        "spec": 0.5865011236271992,
+        "cos": 0.7642826180681705,
+        "correction_norm": 0.7011327011435505,
+        "n": 46,
+        "speakers": 23,
+        "physical": 32,
+        "creators": 21,
+        "beats_oracle_scalar": 43,
+        "beats_Y": 46,
+        "positive_shape": 46,
+        "macro_speaker_median_of_group_medians_Rshape": 0.37235090726219805,
+        "macro_physical_noise_median_of_group_medians_Rshape": 0.3571652176629054
+      },
+      "clean": {
+        "R": {
+          "median": 0.6682316057723874,
+          "crossed_cluster_95pct": [
+            0.5901861529601654,
+            0.7587354516133885
+          ]
+        },
+        "Rshape": {
+          "median": 0.6761290329737328,
+          "crossed_cluster_95pct": [
+            0.3901747831846606,
+            0.7642599915287542
+          ]
+        },
+        "delta_SI": {
+          "median": 5.607578795024107,
+          "crossed_cluster_95pct": [
+            2.492015810237544,
+            6.414352533660587
+          ]
+        },
+        "delta_gain_SDR": 4.896279819849468,
+        "RMS0": 0.6994590953965525,
+        "RMS": {
+          "median": 0.35764585239968283,
+          "crossed_cluster_95pct": [
+            0.31483573654048386,
+            0.46362909446563433
+          ]
+        },
+        "SDR": 8.930936141616545,
+        "gain_SDR0": 7.177254897374523,
+        "gain_SDR": 11.983384846130834,
+        "SI0": 6.401672219098591,
+        "SI": 12.777440421037412,
+        "R_oracle_scalar": 0.48372701585947486,
+        "R_trained_scalar": 0.4142286595527893,
+        "delta_over_oracle_dB": {
+          "median": 1.6369222166045674,
+          "crossed_cluster_95pct": [
+            0.5508400473356159,
+            2.362627226850682
+          ]
+        },
+        "logspec0": 7.076095425691517,
+        "logspec": 5.855233990729488,
+        "spec0": 0.7411037451911172,
+        "spec": 0.3614693764591017,
+        "cos": 0.8538660492149089,
+        "correction_norm": 1.0321908859993756,
+        "n": 35,
+        "speakers": 22,
+        "physical": 0,
+        "creators": 0,
+        "beats_oracle_scalar": 27,
+        "beats_Y": 32,
+        "positive_shape": 34,
+        "macro_speaker_median_of_group_medians_Rshape": 0.5909272770695295,
+        "macro_physical_noise_median_of_group_medians_Rshape": null
+      }
+    },
+    "upstream_helper_normalize_wavs_false": {
+      "all": {
+        "R": {
+          "median": 0.35305775731934064,
+          "crossed_cluster_95pct": [
+            0.2566156082907688,
+            0.43184035126652576
+          ]
+        },
+        "Rshape": {
+          "median": 0.41680368739868434,
+          "crossed_cluster_95pct": [
+            0.33969629262320034,
+            0.5424422972935954
+          ]
+        },
+        "delta_SI": {
+          "median": 3.5229596030584576,
+          "crossed_cluster_95pct": [
+            2.90359275116076,
+            4.708430235755406
+          ]
+        },
+        "delta_gain_SDR": 2.3418523061251646,
+        "RMS0": 0.6137849613104291,
+        "RMS": {
+          "median": 0.5038630019115061,
+          "crossed_cluster_95pct": [
+            0.4035386950745085,
+            0.592166550805534
+          ]
+        },
+        "SDR": 5.953750604489681,
+        "gain_SDR0": 4.298061515131328,
+        "gain_SDR": 6.961907686460122,
+        "SI0": 2.40426668960517,
+        "SI": 5.927226292663628,
+        "R_oracle_scalar": 0.04427282772019281,
+        "R_trained_scalar": 0.0015364842343515983,
+        "delta_over_oracle_dB": {
+          "median": 1.4785158084847558,
+          "crossed_cluster_95pct": [
+            1.0552252632706292,
+            2.051324408744388
+          ]
+        },
+        "logspec0": 12.244064987420943,
+        "logspec": 8.801276668621789,
+        "spec0": 0.6204016710185408,
+        "spec": 0.5141714550764079,
+        "cos": 0.6411467143299877,
+        "correction_norm": 0.7062848292638013,
+        "n": 81,
+        "speakers": 32,
+        "physical": 32,
+        "creators": 21,
+        "beats_oracle_scalar": 70,
+        "beats_Y": 73,
+        "positive_shape": 80,
+        "macro_speaker_median_of_group_medians_Rshape": 0.43767619828822246,
+        "macro_physical_noise_median_of_group_medians_Rshape": 0.35716521911641874
+      },
+      "real_noise": {
+        "R": {
+          "median": 0.3125586507021596,
+          "crossed_cluster_95pct": [
+            0.21662976666121758,
+            0.4414943020825789
+          ]
+        },
+        "Rshape": {
+          "median": 0.35936427409850996,
+          "crossed_cluster_95pct": [
+            0.27766281253772407,
+            0.4753586817598875
+          ]
+        },
+        "delta_SI": {
+          "median": 3.375654099138987,
+          "crossed_cluster_95pct": [
+            2.6457281871949148,
+            4.21784875791581
+          ]
+        },
+        "delta_gain_SDR": 1.934014928252561,
+        "RMS0": 0.7054129887285432,
+        "RMS": {
+          "median": 0.585140099661684,
+          "crossed_cluster_95pct": [
+            0.4889425861904351,
+            0.6783762431320548
+          ]
+        },
+        "SDR": 4.654836474342212,
+        "gain_SDR0": 3.115442747214723,
+        "gain_SDR": 5.267542629808928,
+        "SI0": 0.2044253893830027,
+        "SI": 3.532890676784347,
+        "R_oracle_scalar": 0.029293192364370446,
+        "R_trained_scalar": 0.0032555504193282903,
+        "delta_over_oracle_dB": {
+          "median": 1.3194502879418668,
+          "crossed_cluster_95pct": [
+            0.7969502236064154,
+            2.051324408744388
+          ]
+        },
+        "logspec0": 18.45036764996027,
+        "logspec": 13.65413001307947,
+        "spec0": 0.7107976462913266,
+        "spec": 0.5865011233747253,
+        "cos": 0.5993965847316467,
+        "correction_norm": 0.5214487407752475,
+        "n": 46,
+        "speakers": 23,
+        "physical": 32,
+        "creators": 21,
+        "beats_oracle_scalar": 43,
+        "beats_Y": 44,
+        "positive_shape": 46,
+        "macro_speaker_median_of_group_medians_Rshape": 0.372350913926074,
+        "macro_physical_noise_median_of_group_medians_Rshape": 0.35716521911641874
+      },
+      "clean": {
+        "R": {
+          "median": 0.4047174978415996,
+          "crossed_cluster_95pct": [
+            0.2269995512071633,
+            0.5481837932921041
+          ]
+        },
+        "Rshape": {
+          "median": 0.6761290497427346,
+          "crossed_cluster_95pct": [
+            0.3901747799115919,
+            0.7642599931381728
+          ]
+        },
+        "delta_SI": {
+          "median": 5.607581290587053,
+          "crossed_cluster_95pct": [
+            2.49201579809416,
+            6.414352564432258
+          ]
+        },
+        "delta_gain_SDR": 4.896280044713253,
+        "RMS0": 0.4591127375994996,
+        "RMS": {
+          "median": 0.3576458502435988,
+          "crossed_cluster_95pct": [
+            0.31483573605715653,
+            0.46362909420780624
+          ]
+        },
+        "SDR": 8.93093619397982,
+        "gain_SDR0": 7.1772548983279,
+        "gain_SDR": 11.983384821777056,
+        "SI0": 6.401672216359268,
+        "SI": 12.777440518489287,
+        "R_oracle_scalar": 0.11601347785070004,
+        "R_trained_scalar": -0.018249686407475263,
+        "delta_over_oracle_dB": {
+          "median": 1.6369222663087157,
+          "crossed_cluster_95pct": [
+            0.5508402587890524,
+            2.3626272890523836
+          ]
+        },
+        "logspec0": 7.488879880882756,
+        "logspec": 5.855233913075658,
+        "spec0": 0.455261854634088,
+        "spec": 0.36146937406200763,
+        "cos": 0.6822645629333812,
+        "correction_norm": 0.9899484522022293,
+        "n": 35,
+        "speakers": 22,
+        "physical": 0,
+        "creators": 0,
+        "beats_oracle_scalar": 27,
+        "beats_Y": 29,
+        "positive_shape": 34,
+        "macro_speaker_median_of_group_medians_Rshape": 0.590927285953776,
+        "macro_physical_noise_median_of_group_medians_Rshape": null
+      }
+    }
+  }
+}

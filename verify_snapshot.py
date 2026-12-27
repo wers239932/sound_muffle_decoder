@@ -60,6 +60,15 @@ def main() -> None:
         require(public_cal[key] == cal[key], f"Portable calibration differs: {key}")
     for path in [ROOT / "verify_snapshot.py", *(ROOT / "studies").glob("*.py"), *mod.glob("*.py")]:
         compile(path.read_bytes(), path.name, "exec", dont_inherit=True)
+    neural = ROOT / "metricgan"
+    release = json.loads((neural / "snapshot_sha256.json").read_bytes())
+    require(not any(release[k] for k in ("v2_numerical_state_included", "learned_checkpoints_included", "any_raw_audio_or_donor_ids_included")), "Unexpected release content declaration")
+    for name, expected in release["public_files_sha256"].items():
+        require(Path(name).name == name, "Invalid neural release filename")
+        require(digest(neural / name) == expected, f"Neural snapshot digest differs: {name}")
+        if name.endswith(".py"):
+            compile((neural / name).read_bytes(), name, "exec", dont_inherit=True)
+    print("OK: MetricGAN/NSNet2 source-only snapshot verified.")
     print(f"OK: {count} historical files; B80 CAL and parity match; {n} source-held-out scenes. No weights or data required.")
 
 

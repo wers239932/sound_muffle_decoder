@@ -1,0 +1,11 @@
+# CPython 3.11. Install matching CPU PyTorch/torchaudio builds for your platform first.
+torch==2.7.0
+torchaudio==2.7.0
+speechbrain==1.0.3
+hyperpyyaml==1.2.2
+numpy==2.2.6
+scipy==1.15.3
+soundfile==0.13.1
+sentencepiece==0.2.1
+ruamel.yaml==0.18.10
+

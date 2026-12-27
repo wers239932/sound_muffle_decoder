@@ -1,0 +1,1414 @@
+{
+  "method": "Strict grouped 4-fold B73; 128 crossing training rows never counted as OOF. Prior pilot-OOF donor groups excluded from every fold FIT and CAL. No adjustment based on reported OOF scores.",
+  "sha": {
+    "expanded_pre.md": "18202c7b156150c7ca69699ede97294140d2839cceb64b330600e9357c9cb5aa",
+    "expanded_cv.py": "270ee6051b4890d3985203550bbe2d76ef78af072b4b5207a3f1b33d9589b347",
+    "metricgan_core.py": "e99b5a2d53c45d14301e3f536b7d2f6702179862626ec680849ad472e0194517",
+    "restore_metricgan.py": "7cbf243faad8694740f8f407239c03d3b38042877673a5b87a6312ae8177aff5"
+  },
+  "scores": {
+    "all": {
+      "R": {
+        "median": 0.6012793799645332,
+        "crossed_cluster_95pct": [
+          0.5416628190206452,
+          0.6531760708256139
+        ]
+      },
+      "Rshape": {
+        "median": 0.4410480045552461,
+        "crossed_cluster_95pct": [
+          0.3873462588090662,
+          0.5001112971550861
+        ]
+      },
+      "delta_SI": {
+        "median": 3.869281407988264,
+        "crossed_cluster_95pct": [
+          3.339181713044846,
+          4.300354399013255
+        ]
+      },
+      "delta_gain_SDR": 2.526256783629199,
+      "RMS0": 0.8044377047980183,
+      "RMS": {
+        "median": 0.47290090766836695,
+        "crossed_cluster_95pct": [
+          0.41522050171249497,
+          0.5344712617707263
+        ]
+      },
+      "SDR": 6.504609857905887,
+      "gain_SDR0": 4.601768020091082,
+      "gain_SDR": 7.4115245548129645,
+      "SI0": 2.886027902873912,
+      "SI": 6.808915780776024,
+      "R_oracle_scalar": 0.37666956495961784,
+      "R_trained_scalar": 0.32277042375307463,
+      "delta_over_oracle_dB": {
+        "median": 1.5464849568736077,
+        "crossed_cluster_95pct": [
+          1.298414712085246,
+          1.8239255929894966
+        ]
+      },
+      "logspec0": 10.66493387421881,
+      "logspec": 8.955392728710859,
+      "spec0": 0.8058375382164098,
+      "spec": 0.47815697844322913,
+      "cos": 0.7977025424446107,
+      "correction_norm": 0.8007178531908098,
+      "n": 544,
+      "speakers": 225,
+      "physical": 119,
+      "creators": 98,
+      "beats_oracle_scalar": 473,
+      "beats_Y": 524,
+      "positive_shape": 536,
+      "macro_speaker_median_of_group_medians_Rshape": 0.43218982760402214,
+      "macro_physical_noise_median_of_group_medians_Rshape": 0.3258192879305204
+    },
+    "real_noise": {
+      "R": {
+        "median": 0.4951281539288508,
+        "crossed_cluster_95pct": [
+          0.3944526847011143,
+          0.5962953967074163
+        ]
+      },
+      "Rshape": {
+        "median": 0.30780472364779005,
+        "crossed_cluster_95pct": [
+          0.25785400790210716,
+          0.3505434929998362
+        ]
+      },
+      "delta_SI": {
+        "median": 3.026890578311935,
+        "crossed_cluster_95pct": [
+          2.636569269352714,
+          3.497020813698464
+        ]
+      },
+      "delta_gain_SDR": 1.597714019670944,
+      "RMS0": 0.897856659800837,
+      "RMS": {
+        "median": 0.6378329761658406,
+        "crossed_cluster_95pct": [
+          0.5926687924602524,
+          0.6944876616240232
+        ]
+      },
+      "SDR": 3.905860837991865,
+      "gain_SDR0": 2.806667625316504,
+      "gain_SDR": 4.397377285433107,
+      "SI0": -0.24672096197575438,
+      "SI": 2.5380547960815423,
+      "R_oracle_scalar": 0.2971325146850036,
+      "R_trained_scalar": 0.27678974988516086,
+      "delta_over_oracle_dB": {
+        "median": 1.0027181251937558,
+        "crossed_cluster_95pct": [
+          0.7608251251654776,
+          1.361952660387574
+        ]
+      },
+      "logspec0": 14.891809397457433,
+      "logspec": 12.782924201504883,
+      "spec0": 0.8936974700855655,
+      "spec": 0.6445841811103188,
+      "cos": 0.7126560885894528,
+      "correction_norm": 0.6708867164434908,
+      "n": 276,
+      "speakers": 192,
+      "physical": 119,
+      "creators": 98,
+      "beats_oracle_scalar": 235,
+      "beats_Y": 271,
+      "positive_shape": 271,
+      "macro_speaker_median_of_group_medians_Rshape": 0.2984649722452722,
+      "macro_physical_noise_median_of_group_medians_Rshape": 0.3258192879305204
+    },
+    "clean": {
+      "R": {
+        "median": 0.7232947537442485,
+        "crossed_cluster_95pct": [
+          0.6658466562956067,
+          0.7818403663822895
+        ]
+      },
+      "Rshape": {
+        "median": 0.656282261632835,
+        "crossed_cluster_95pct": [
+          0.6071542000012475,
+          0.6989824831225264
+        ]
+      },
+      "delta_SI": {
+        "median": 5.4313072103294315,
+        "crossed_cluster_95pct": [
+          4.724170729462612,
+          5.930571334499144
+        ]
+      },
+      "delta_gain_SDR": 4.637981802664614,
+      "RMS0": 0.6718543133808494,
+      "RMS": {
+        "median": 0.3167911014037408,
+        "crossed_cluster_95pct": [
+          0.2841540419231959,
+          0.3462518536917967
+        ]
+      },
+      "SDR": 9.9845443222918,
+      "gain_SDR0": 7.340482133970191,
+      "gain_SDR": 12.52513434210002,
+      "SI0": 6.534088884869249,
+      "SI": 12.421110140352912,
+      "R_oracle_scalar": 0.45200738778676747,
+      "R_trained_scalar": 0.39745891640030356,
+      "delta_over_oracle_dB": {
+        "median": 2.5104948049101985,
+        "crossed_cluster_95pct": [
+          2.077221048658595,
+          3.006353821881563
+        ]
+      },
+      "logspec0": 7.185814735939413,
+      "logspec": 5.7548859617657655,
+      "spec0": 0.6728212861293541,
+      "spec": 0.31592857823259746,
+      "cos": 0.8699909108761179,
+      "correction_norm": 0.9676759106335713,
+      "n": 268,
+      "speakers": 160,
+      "physical": 0,
+      "creators": 0,
+      "beats_oracle_scalar": 238,
+      "beats_Y": 253,
+      "positive_shape": 265,
+      "macro_speaker_median_of_group_medians_Rshape": 0.6234685009637659,
+      "macro_physical_noise_median_of_group_medians_Rshape": null
+    }
+  },
+  "all_groups_not_in_pilot": {
+    "all": {
+      "R": {
+        "median": 0.6599904011189923,
+        "crossed_cluster_95pct": [
+          0.5814217417816114,
+          0.7342128940562148
+        ]
+      },
+      "Rshape": {
+        "median": 0.5618521422148274,
+        "crossed_cluster_95pct": [
+          0.46598043435658515,
+          0.6145193385938672
+        ]
+      },
+      "delta_SI": {
+        "median": 4.408550377887037,
+        "crossed_cluster_95pct": [
+          3.9441583719718505,
+          5.02512082832242
+        ]
+      },
+      "delta_gain_SDR": 3.5837930734028376,
+      "RMS0": 0.7304799425810521,
+      "RMS": {
+        "median": 0.37281897785685764,
+        "crossed_cluster_95pct": [
+          0.32737249792303663,
+          0.44466355918829514
+        ]
+      },
+      "SDR": 8.570039771386094,
+      "gain_SDR0": 5.923686116773592,
+      "gain_SDR": 9.825615922144124,
+      "SI0": 4.79976147619515,
+      "SI": 9.44651829181819,
+      "R_oracle_scalar": 0.3905115580599027,
+      "R_trained_scalar": 0.34960347554336435,
+      "delta_over_oracle_dB": {
+        "median": 1.8906035585583751,
+        "crossed_cluster_95pct": [
+          1.5778537122964078,
+          2.4453271117080755
+        ]
+      },
+      "logspec0": 8.82184593289566,
+      "logspec": 7.3122364163848275,
+      "spec0": 0.72870706444403,
+      "spec": 0.37965796654254963,
+      "cos": 0.8272485709646575,
+      "correction_norm": 0.9029108084970205,
+      "n": 221,
+      "speakers": 127,
+      "physical": 43,
+      "creators": 38,
+      "beats_oracle_scalar": 192,
+      "beats_Y": 209,
+      "positive_shape": 218,
+      "macro_speaker_median_of_group_medians_Rshape": 0.5428095050500148,
+      "macro_physical_noise_median_of_group_medians_Rshape": 0.33137000673058903
+    },
+    "real_noise": {
+      "R": {
+        "median": 0.4834676216863327,
+        "crossed_cluster_95pct": [
+          0.2849020525552732,
+          0.611592181137445
+        ]
+      },
+      "Rshape": {
+        "median": 0.3277493511837293,
+        "crossed_cluster_95pct": [
+          0.21850259985662768,
+          0.440526156762024
+        ]
+      },
+      "delta_SI": {
+        "median": 3.074157874613813,
+        "crossed_cluster_95pct": [
+          2.2742405369026395,
+          3.9912853046142427
+        ]
+      },
+      "delta_gain_SDR": 1.72475068963313,
+      "RMS0": 0.8653319704930111,
+      "RMS": {
+        "median": 0.6346044090686177,
+        "crossed_cluster_95pct": [
+          0.5021211818587081,
+          0.7551047183621041
+        ]
+      },
+      "SDR": 3.949950798348185,
+      "gain_SDR0": 3.287937556870044,
+      "gain_SDR": 4.460682917512532,
+      "SI0": 0.6827782741111472,
+      "SI": 2.953379809858243,
+      "R_oracle_scalar": 0.2609910079095364,
+      "R_trained_scalar": 0.22644092998515347,
+      "delta_over_oracle_dB": {
+        "median": 0.9424224663196992,
+        "crossed_cluster_95pct": [
+          0.48853277700078346,
+          1.7862044026240773
+        ]
+      },
+      "logspec0": 15.32536538180877,
+      "logspec": 13.260560386876577,
+      "spec0": 0.8674116560759624,
+      "spec": 0.6396381192866956,
+      "cos": 0.6968328913705848,
+      "correction_norm": 0.6972501718494042,
+      "n": 60,
+      "speakers": 56,
+      "physical": 43,
+      "creators": 38,
+      "beats_oracle_scalar": 49,
+      "beats_Y": 58,
+      "positive_shape": 59,
+      "macro_speaker_median_of_group_medians_Rshape": 0.32217203861520693,
+      "macro_physical_noise_median_of_group_medians_Rshape": 0.33137000673058903
+    },
+    "clean": {
+      "R": {
+        "median": 0.7455214715198831,
+        "crossed_cluster_95pct": [
+          0.6693848359336023,
+          0.8253774873433437
+        ]
+      },
+      "Rshape": {
+        "median": 0.6524263198333518,
+        "crossed_cluster_95pct": [
+          0.5906968291121857,
+          0.6851901508940919
+        ]
+      },
+      "delta_SI": {
+        "median": 5.29950360100726,
+        "crossed_cluster_95pct": [
+          4.568113498629868,
+          5.871147219036688
+        ]
+      },
+      "delta_gain_SDR": 4.589531176985291,
+      "RMS0": 0.6799791230599272,
+      "RMS": {
+        "median": 0.3138097995857027,
+        "crossed_cluster_95pct": [
+          0.2811263460428755,
+          0.34543806161025997
+        ]
+      },
+      "SDR": 10.066669969631505,
+      "gain_SDR0": 7.7222351017699955,
+      "gain_SDR": 12.584494336492764,
+      "SI0": 6.976623252936877,
+      "SI": 12.357117856168074,
+      "R_oracle_scalar": 0.48657222502362574,
+      "R_trained_scalar": 0.44952318388271106,
+      "delta_over_oracle_dB": {
+        "median": 2.534789480520129,
+        "crossed_cluster_95pct": [
+          1.9700016537540321,
+          3.207678475121069
+        ]
+      },
+      "logspec0": 7.510539402205822,
+      "logspec": 6.0185604813642115,
+      "spec0": 0.6819346272343059,
+      "spec": 0.31259450824860474,
+      "cos": 0.8812517585147492,
+      "correction_norm": 0.9633958326051001,
+      "n": 161,
+      "speakers": 103,
+      "physical": 0,
+      "creators": 0,
+      "beats_oracle_scalar": 143,
+      "beats_Y": 151,
+      "positive_shape": 159,
+      "macro_speaker_median_of_group_medians_Rshape": 0.6388760222479616,
+      "macro_physical_noise_median_of_group_medians_Rshape": null
+    }
+  },
+  "no_groups_in_pilotOOF": {
+    "all": {
+      "R": {
+        "median": 0.5935448412734895,
+        "crossed_cluster_95pct": [
+          0.528095082369908,
+          0.6493613596987644
+        ]
+      },
+      "Rshape": {
+        "median": 0.4466820695905371,
+        "crossed_cluster_95pct": [
+          0.3939666052990389,
+          0.5157041018936324
+        ]
+      },
+      "delta_SI": {
+        "median": 3.9209875528696925,
+        "crossed_cluster_95pct": [
+          3.435687487827346,
+          4.301650234975706
+        ]
+      },
+      "delta_gain_SDR": 2.570254323256379,
+      "RMS0": 0.7813320157230834,
+      "RMS": {
+        "median": 0.4615608195076302,
+        "crossed_cluster_95pct": [
+          0.4012862336631411,
+          0.5303495992398931
+        ]
+      },
+      "SDR": 6.715421493366881,
+      "gain_SDR0": 4.77679150173792,
+      "gain_SDR": 7.658160816375606,
+      "SI0": 3.098588347535033,
+      "SI": 6.981428660558395,
+      "R_oracle_scalar": 0.3555188143436342,
+      "R_trained_scalar": 0.31428618982407236,
+      "delta_over_oracle_dB": {
+        "median": 1.5764535846758037,
+        "crossed_cluster_95pct": [
+          1.3045964652622395,
+          1.8906035585583751
+        ]
+      },
+      "logspec0": 10.431895319786507,
+      "logspec": 8.609950445857399,
+      "spec0": 0.7813046766694303,
+      "spec": 0.4637279048414542,
+      "cos": 0.7906494952728738,
+      "correction_norm": 0.8017931862000991,
+      "n": 446,
+      "speakers": 196,
+      "physical": 96,
+      "creators": 78,
+      "beats_oracle_scalar": 391,
+      "beats_Y": 430,
+      "positive_shape": 441,
+      "macro_speaker_median_of_group_medians_Rshape": 0.4393154862979016,
+      "macro_physical_noise_median_of_group_medians_Rshape": 0.32145392847947507
+    },
+    "real_noise": {
+      "R": {
+        "median": 0.4688995698045231,
+        "crossed_cluster_95pct": [
+          0.36074860414326404,
+          0.5801929402226034
+        ]
+      },
+      "Rshape": {
+        "median": 0.30807555458667424,
+        "crossed_cluster_95pct": [
+          0.2578461445734963,
+          0.35911651805215705
+        ]
+      },
+      "delta_SI": {
+        "median": 2.923605291248414,
+        "crossed_cluster_95pct": [
+          2.540791789636658,
+          3.4367709927152177
+        ]
+      },
+      "delta_gain_SDR": 1.5994132567548487,
+      "RMS0": 0.8852850766919176,
+      "RMS": {
+        "median": 0.6379735568659731,
+        "crossed_cluster_95pct": [
+          0.5765082553422709,
+          0.6906739874421459
+        ]
+      },
+      "SDR": 3.903946436397728,
+      "gain_SDR0": 2.919017130976057,
+      "gain_SDR": 4.405890035392075,
+      "SI0": 0.037715866718637185,
+      "SI": 2.5936277841324955,
+      "R_oracle_scalar": 0.28323591949033744,
+      "R_trained_scalar": 0.26062231399521363,
+      "delta_over_oracle_dB": {
+        "median": 0.9391465367684186,
+        "crossed_cluster_95pct": [
+          0.7022126891575011,
+          1.3724186966587402
+        ]
+      },
+      "logspec0": 14.84072599677551,
+      "logspec": 12.704795129268803,
+      "spec0": 0.880209422635113,
+      "spec": 0.638386179796359,
+      "cos": 0.6981504129153254,
+      "correction_norm": 0.6681214921137858,
+      "n": 215,
+      "speakers": 161,
+      "physical": 96,
+      "creators": 78,
+      "beats_oracle_scalar": 186,
+      "beats_Y": 211,
+      "positive_shape": 213,
+      "macro_speaker_median_of_group_medians_Rshape": 0.2996311212426931,
+      "macro_physical_noise_median_of_group_medians_Rshape": 0.32145392847947507
+    },
+    "clean": {
+      "R": {
+        "median": 0.7257174994465001,
+        "crossed_cluster_95pct": [
+          0.6599904011189923,
+          0.7818403663822895
+        ]
+      },
+      "Rshape": {
+        "median": 0.6560206697567953,
+        "crossed_cluster_95pct": [
+          0.5987005409221018,
+          0.7026786161455568
+        ]
+      },
+      "delta_SI": {
+        "median": 5.43343032307426,
+        "crossed_cluster_95pct": [
+          4.5887775928471,
+          5.930571334499144
+        ]
+      },
+      "delta_gain_SDR": 4.634676534488778,
+      "RMS0": 0.6719167553171378,
+      "RMS": {
+        "median": 0.3138097995857027,
+        "crossed_cluster_95pct": [
+          0.28108887485206474,
+          0.34619873988010424
+        ]
+      },
+      "SDR": 10.066669969631505,
+      "gain_SDR0": 7.665451025300369,
+      "gain_SDR": 12.751074632953408,
+      "SI0": 6.856189701862388,
+      "SI": 12.649176626593075,
+      "R_oracle_scalar": 0.4689302459271665,
+      "R_trained_scalar": 0.4064097380605435,
+      "delta_over_oracle_dB": {
+        "median": 2.466727756625195,
+        "crossed_cluster_95pct": [
+          2.0316781354903446,
+          2.9799436593670388
+        ]
+      },
+      "logspec0": 7.138123364366856,
+      "logspec": 5.757649460243406,
+      "spec0": 0.6747426838450483,
+      "spec": 0.31281535838818963,
+      "cos": 0.8680944131892293,
+      "correction_norm": 0.960176844486857,
+      "n": 231,
+      "speakers": 140,
+      "physical": 0,
+      "creators": 0,
+      "beats_oracle_scalar": 205,
+      "beats_Y": 219,
+      "positive_shape": 228,
+      "macro_speaker_median_of_group_medians_Rshape": 0.6377111960022019,
+      "macro_physical_noise_median_of_group_medians_Rshape": null
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "fit": {
+        "scenes": 290,
+        "noisy": 152,
+        "clean": 138,
+        "speakers": 117,
+        "physical": 61,
+        "creators": 46
+      },
+      "cal": {
+        "scenes": 141,
+        "noisy": 73,
+        "clean": 68,
+        "speakers": 60,
+        "physical": 30,
+        "creators": 28
+      },
+      "oo": {
+        "scenes": 132,
+        "noisy": 70,
+        "clean": 62,
+        "speakers": 48,
+        "physical": 30,
+        "creators": 26
+      },
+      "scores": {
+        "all": {
+          "R": {
+            "median": 0.6629185287072995,
+            "crossed_cluster_95pct": [
+              0.5551997220091272,
+              0.772626973859184
+            ]
+          },
+          "Rshape": {
+            "median": 0.5059991615784791,
+            "crossed_cluster_95pct": [
+              0.33443707664036404,
+              0.5796173726953098
+            ]
+          },
+          "delta_SI": {
+            "median": 4.361117030680427,
+            "crossed_cluster_95pct": [
+              3.24214178096738,
+              4.898152709155666
+            ]
+          },
+          "delta_gain_SDR": 3.0632080848065737,
+          "RMS0": 0.8420287139968454,
+          "RMS": {
+            "median": 0.46068655859707597,
+            "crossed_cluster_95pct": [
+              0.37164418779865743,
+              0.5529426227789566
+            ]
+          },
+          "SDR": 6.731901406951383,
+          "gain_SDR0": 4.72307484518511,
+          "gain_SDR": 7.986772261705827,
+          "SI0": 2.939029200776913,
+          "SI": 7.234821425407256,
+          "R_oracle_scalar": 0.4415724293225397,
+          "R_trained_scalar": 0.40991129650507324,
+          "delta_over_oracle_dB": {
+            "median": 1.5676857679840759,
+            "crossed_cluster_95pct": [
+              1.0970917463050847,
+              2.5804018166934677
+            ]
+          },
+          "logspec0": 10.66493387421881,
+          "logspec": 9.282996220544696,
+          "spec0": 0.8381921589470372,
+          "spec": 0.45566686277127044,
+          "cos": 0.8381538849026988,
+          "correction_norm": 0.8409514659449255,
+          "n": 132,
+          "speakers": 48,
+          "physical": 30,
+          "creators": 26,
+          "beats_oracle_scalar": 114,
+          "beats_Y": 127,
+          "positive_shape": 129,
+          "macro_speaker_median_of_group_medians_Rshape": 0.49159730813645686,
+          "macro_physical_noise_median_of_group_medians_Rshape": 0.34410716039291045
+        },
+        "real_noise": {
+          "R": {
+            "median": 0.5981440171668895,
+            "crossed_cluster_95pct": [
+              0.39105787926321306,
+              0.7349231414469227
+            ]
+          },
+          "Rshape": {
+            "median": 0.32301733476203237,
+            "crossed_cluster_95pct": [
+              0.231285601869458,
+              0.4712619321330732
+            ]
+          },
+          "delta_SI": {
+            "median": 3.268921715221281,
+            "crossed_cluster_95pct": [
+              2.6029382640548864,
+              4.370505103596126
+            ]
+          },
+          "delta_gain_SDR": 1.694261715246264,
+          "RMS0": 0.9444463262186651,
+          "RMS": {
+            "median": 0.621866387702003,
+            "crossed_cluster_95pct": [
+              0.5068119015499518,
+              0.7617224687981711
+            ]
+          },
+          "SDR": 4.12610769196829,
+          "gain_SDR0": 2.770523481323332,
+          "gain_SDR": 4.631697056994378,
+          "SI0": -0.4935920959533926,
+          "SI": 2.79829730089421,
+          "R_oracle_scalar": 0.4076927814684401,
+          "R_trained_scalar": 0.3983820980326317,
+          "delta_over_oracle_dB": {
+            "median": 1.1802401300638188,
+            "crossed_cluster_95pct": [
+              0.46200316217929455,
+              1.754745176124775
+            ]
+          },
+          "logspec0": 15.639354035298734,
+          "logspec": 13.836769443406585,
+          "spec0": 0.9450960896861904,
+          "spec": 0.6416214591573022,
+          "cos": 0.7747919976438108,
+          "correction_norm": 0.7295984273292027,
+          "n": 70,
+          "speakers": 40,
+          "physical": 30,
+          "creators": 26,
+          "beats_oracle_scalar": 57,
+          "beats_Y": 68,
+          "positive_shape": 67,
+          "macro_speaker_median_of_group_medians_Rshape": 0.3514746699890452,
+          "macro_physical_noise_median_of_group_medians_Rshape": 0.34410716039291045
+        },
+        "clean": {
+          "R": {
+            "median": 0.7809395819325589,
+            "crossed_cluster_95pct": [
+              0.6522642486995756,
+              0.8434182312717311
+            ]
+          },
+          "Rshape": {
+            "median": 0.6748040769769678,
+            "crossed_cluster_95pct": [
+              0.6076732999654536,
+              0.7457654221398452
+            ]
+          },
+          "delta_SI": {
+            "median": 5.433307484492997,
+            "crossed_cluster_95pct": [
+              4.867101020633829,
+              6.719209550213991
+            ]
+          },
+          "delta_gain_SDR": 4.8785589208472215,
+          "RMS0": 0.6341018574466173,
+          "RMS": {
+            "median": 0.3212329039336775,
+            "crossed_cluster_95pct": [
+              0.2809380648505972,
+              0.3636644449930247
+            ]
+          },
+          "SDR": 9.863604269004009,
+          "gain_SDR0": 7.223324561280966,
+          "gain_SDR": 11.813098041834362,
+          "SI0": 6.310441491107312,
+          "SI": 11.52490370608778,
+          "R_oracle_scalar": 0.4969836382281358,
+          "R_trained_scalar": 0.42339451638656606,
+          "delta_over_oracle_dB": {
+            "median": 2.9348859783992522,
+            "crossed_cluster_95pct": [
+              1.5278700608785964,
+              3.9627681392013967
+            ]
+          },
+          "logspec0": 6.857451001248698,
+          "logspec": 5.566726204078905,
+          "spec0": 0.6250250965869932,
+          "spec": 0.320472574128433,
+          "cos": 0.9049795544926014,
+          "correction_norm": 1.0083863270152942,
+          "n": 62,
+          "speakers": 34,
+          "physical": 0,
+          "creators": 0,
+          "beats_oracle_scalar": 57,
+          "beats_Y": 59,
+          "positive_shape": 62,
+          "macro_speaker_median_of_group_medians_Rshape": 0.6308608882196249,
+          "macro_physical_noise_median_of_group_medians_Rshape": null
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "fit": {
+        "scenes": 181,
+        "noisy": 84,
+        "clean": 97,
+        "speakers": 76,
+        "physical": 39,
+        "creators": 30
+      },
+      "cal": {
+        "scenes": 133,
+        "noisy": 67,
+        "clean": 66,
+        "speakers": 63,
+        "physical": 28,
+        "creators": 21
+      },
+      "oo": {
+        "scenes": 141,
+        "noisy": 73,
+        "clean": 68,
+        "speakers": 60,
+        "physical": 30,
+        "creators": 28
+      },
+      "scores": {
+        "all": {
+          "R": {
+            "median": 0.5527153391100987,
+            "crossed_cluster_95pct": [
+              0.45578173311110676,
+              0.6655327426235217
+            ]
+          },
+          "Rshape": {
+            "median": 0.3987084875782808,
+            "crossed_cluster_95pct": [
+              0.3320925990833693,
+              0.5450201426171037
+            ]
+          },
+          "delta_SI": {
+            "median": 3.867570571862754,
+            "crossed_cluster_95pct": [
+              3.0777467028987484,
+              4.415047988555841
+            ]
+          },
+          "delta_gain_SDR": 2.209149264296176,
+          "RMS0": 0.8064940347246313,
+          "RMS": {
+            "median": 0.4983769662886432,
+            "crossed_cluster_95pct": [
+              0.39127908574545855,
+              0.6357030207194447
+            ]
+          },
+          "SDR": 6.048840757351034,
+          "gain_SDR0": 4.09503915719217,
+          "gain_SDR": 6.893705646121582,
+          "SI0": 2.358371787611891,
+          "SI": 6.14420171323474,
+          "R_oracle_scalar": 0.3432072076732844,
+          "R_trained_scalar": 0.30061548620962875,
+          "delta_over_oracle_dB": {
+            "median": 1.5397175533218568,
+            "crossed_cluster_95pct": [
+              0.9624826436089715,
+              1.8906035585583751
+            ]
+          },
+          "logspec0": 11.665835291814105,
+          "logspec": 9.960920239636428,
+          "spec0": 0.8003449452621995,
+          "spec": 0.4991551482203436,
+          "cos": 0.762180014158925,
+          "correction_norm": 0.8022932900819474,
+          "n": 141,
+          "speakers": 60,
+          "physical": 30,
+          "creators": 28,
+          "beats_oracle_scalar": 123,
+          "beats_Y": 136,
+          "positive_shape": 138,
+          "macro_speaker_median_of_group_medians_Rshape": 0.4101787719737709,
+          "macro_physical_noise_median_of_group_medians_Rshape": 0.3063460467414305
+        },
+        "real_noise": {
+          "R": {
+            "median": 0.4233056580898005,
+            "crossed_cluster_95pct": [
+              0.2660323734946609,
+              0.5686239825395161
+            ]
+          },
+          "Rshape": {
+            "median": 0.3008390317369486,
+            "crossed_cluster_95pct": [
+              0.2023524200268364,
+              0.37209049692513285
+            ]
+          },
+          "delta_SI": {
+            "median": 2.923605291248414,
+            "crossed_cluster_95pct": [
+              2.3197577702613947,
+              3.870992244113774
+            ]
+          },
+          "delta_gain_SDR": 1.5542282485467793,
+          "RMS0": 0.8758129029794085,
+          "RMS": {
+            "median": 0.6760461404554023,
+            "crossed_cluster_95pct": [
+              0.6082416927467792,
+              0.7541322094462249
+            ]
+          },
+          "SDR": 3.400473245033013,
+          "gain_SDR0": 2.4609464228033113,
+          "gain_SDR": 3.975028017631375,
+          "SI0": -1.1705851047728235,
+          "SI": 1.8231103953659606,
+          "R_oracle_scalar": 0.2161012272876781,
+          "R_trained_scalar": 0.21558479606815018,
+          "delta_over_oracle_dB": {
+            "median": 0.9056905530061004,
+            "crossed_cluster_95pct": [
+              0.5161772398045787,
+              1.4898116505248833
+            ]
+          },
+          "logspec0": 15.95427355704293,
+          "logspec": 14.10890420472375,
+          "spec0": 0.8716378865245479,
+          "spec": 0.6875071388083542,
+          "cos": 0.6664982451478642,
+          "correction_norm": 0.6748315987950866,
+          "n": 73,
+          "speakers": 55,
+          "physical": 30,
+          "creators": 28,
+          "beats_oracle_scalar": 63,
+          "beats_Y": 72,
+          "positive_shape": 72,
+          "macro_speaker_median_of_group_medians_Rshape": 0.2996311212426931,
+          "macro_physical_noise_median_of_group_medians_Rshape": 0.3063460467414305
+        },
+        "clean": {
+          "R": {
+            "median": 0.7456747111236627,
+            "crossed_cluster_95pct": [
+              0.5883993219827804,
+              0.8647049721427511
+            ]
+          },
+          "Rshape": {
+            "median": 0.6542234947950736,
+            "crossed_cluster_95pct": [
+              0.5659082054493126,
+              0.692214042385956
+            ]
+          },
+          "delta_SI": {
+            "median": 5.4313072103294315,
+            "crossed_cluster_95pct": [
+              4.465462462466083,
+              5.930571334499144
+            ]
+          },
+          "delta_gain_SDR": 4.612103855737034,
+          "RMS0": 0.6844776028295669,
+          "RMS": {
+            "median": 0.30947863824655647,
+            "crossed_cluster_95pct": [
+              0.23982528499700034,
+              0.37281897785685764
+            ]
+          },
+          "SDR": 10.189619175161672,
+          "gain_SDR0": 7.315787906703813,
+          "gain_SDR": 11.57279252229416,
+          "SI0": 6.596194043895553,
+          "SI": 11.459507737755356,
+          "R_oracle_scalar": 0.47696585936132857,
+          "R_trained_scalar": 0.44970691131445156,
+          "delta_over_oracle_dB": {
+            "median": 2.695207287198396,
+            "crossed_cluster_95pct": [
+              1.8906035585583751,
+              3.6676862899394056
+            ]
+          },
+          "logspec0": 7.5800287668920445,
+          "logspec": 6.092947065670826,
+          "spec0": 0.6809429788929167,
+          "spec": 0.30702770513070243,
+          "cos": 0.8809892039215854,
+          "correction_norm": 0.9952877877918234,
+          "n": 68,
+          "speakers": 42,
+          "physical": 0,
+          "creators": 0,
+          "beats_oracle_scalar": 60,
+          "beats_Y": 64,
+          "positive_shape": 66,
+          "macro_speaker_median_of_group_medians_Rshape": 0.6240256950181847,
+          "macro_physical_noise_median_of_group_medians_Rshape": null
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "fit": {
+        "scenes": 182,
+        "noisy": 89,
+        "clean": 93,
+        "speakers": 81,
+        "physical": 39,
+        "creators": 36
+      },
+      "cal": {
+        "scenes": 138,
+        "noisy": 66,
+        "clean": 72,
+        "speakers": 54,
+        "physical": 31,
+        "creators": 23
+      },
+      "oo": {
+        "scenes": 133,
+        "noisy": 67,
+        "clean": 66,
+        "speakers": 63,
+        "physical": 28,
+        "creators": 21
+      },
+      "scores": {
+        "all": {
+          "R": {
+            "median": 0.6117544799267997,
+            "crossed_cluster_95pct": [
+              0.47591966983923484,
+              0.7200479622952016
+            ]
+          },
+          "Rshape": {
+            "median": 0.4217934497151037,
+            "crossed_cluster_95pct": [
+              0.32728685461805906,
+              0.5298892264861672
+            ]
+          },
+          "delta_SI": {
+            "median": 3.865774094022277,
+            "crossed_cluster_95pct": [
+              3.05382908235247,
+              4.489481819299695
+            ]
+          },
+          "delta_gain_SDR": 2.37916992678381,
+          "RMS0": 0.8003384798671547,
+          "RMS": {
+            "median": 0.4523637747663191,
+            "crossed_cluster_95pct": [
+              0.3720369812947272,
+              0.5724007985860854
+            ]
+          },
+          "SDR": 6.890243612022783,
+          "gain_SDR0": 4.948497950513373,
+          "gain_SDR": 7.643813774689971,
+          "SI0": 3.359566659053021,
+          "SI": 6.858521585139263,
+          "R_oracle_scalar": 0.37721183352392285,
+          "R_trained_scalar": 0.33548725892760356,
+          "delta_over_oracle_dB": {
+            "median": 1.5943987857787798,
+            "crossed_cluster_95pct": [
+              1.0289534776218794,
+              2.101510375245422
+            ]
+          },
+          "logspec0": 10.119828267627238,
+          "logspec": 8.528512075317469,
+          "spec0": 0.8107800076122258,
+          "spec": 0.4492124184811093,
+          "cos": 0.8057607714227695,
+          "correction_norm": 0.763521175890325,
+          "n": 133,
+          "speakers": 63,
+          "physical": 28,
+          "creators": 21,
+          "beats_oracle_scalar": 116,
+          "beats_Y": 128,
+          "positive_shape": 133,
+          "macro_speaker_median_of_group_medians_Rshape": 0.39623444669329844,
+          "macro_physical_noise_median_of_group_medians_Rshape": 0.31921586736681296
+        },
+        "real_noise": {
+          "R": {
+            "median": 0.5404621890225123,
+            "crossed_cluster_95pct": [
+              0.3503367412537764,
+              0.6962957087763262
+            ]
+          },
+          "Rshape": {
+            "median": 0.30753389270890585,
+            "crossed_cluster_95pct": [
+              0.2152511917116513,
+              0.3907389916383085
+            ]
+          },
+          "delta_SI": {
+            "median": 3.0995487735431215,
+            "crossed_cluster_95pct": [
+              2.1516353743733174,
+              4.076005093011649
+            ]
+          },
+          "delta_gain_SDR": 1.5960147825870394,
+          "RMS0": 0.9101707590600538,
+          "RMS": {
+            "median": 0.6205291437720554,
+            "crossed_cluster_95pct": [
+              0.4983655168204913,
+              0.6900143619998702
+            ]
+          },
+          "SDR": 4.144756332228251,
+          "gain_SDR0": 3.0291466074048623,
+          "gain_SDR": 4.431293151519174,
+          "SI0": 0.037715866718637185,
+          "SI": 2.4946536087738487,
+          "R_oracle_scalar": 0.3508143875902453,
+          "R_trained_scalar": 0.33105988218337534,
+          "delta_over_oracle_dB": {
+            "median": 1.1914753546279095,
+            "crossed_cluster_95pct": [
+              0.6209470484997359,
+              2.0216565983376253
+            ]
+          },
+          "logspec0": 14.049818886863491,
+          "logspec": 12.46444110373124,
+          "spec0": 0.9095021764211643,
+          "spec": 0.6315936084994237,
+          "cos": 0.7691434604250367,
+          "correction_norm": 0.6556700558128382,
+          "n": 67,
+          "speakers": 49,
+          "physical": 28,
+          "creators": 21,
+          "beats_oracle_scalar": 60,
+          "beats_Y": 66,
+          "positive_shape": 67,
+          "macro_speaker_median_of_group_medians_Rshape": 0.2972988232478513,
+          "macro_physical_noise_median_of_group_medians_Rshape": 0.31921586736681296
+        },
+        "clean": {
+          "R": {
+            "median": 0.7117674874172872,
+            "crossed_cluster_95pct": [
+              0.56579165573828,
+              0.8255469991503439
+            ]
+          },
+          "Rshape": {
+            "median": 0.6668109381908311,
+            "crossed_cluster_95pct": [
+              0.507887722768197,
+              0.7406798492473825
+            ]
+          },
+          "delta_SI": {
+            "median": 5.491412343434259,
+            "crossed_cluster_95pct": [
+              3.921315369061674,
+              6.789717264228871
+            ]
+          },
+          "delta_gain_SDR": 4.773234531098753,
+          "RMS0": 0.6835985449748492,
+          "RMS": {
+            "median": 0.3276242857135093,
+            "crossed_cluster_95pct": [
+              0.2810690025761746,
+              0.37062482533012914
+            ]
+          },
+          "SDR": 9.692486301896034,
+          "gain_SDR0": 7.6621197704824,
+          "gain_SDR": 12.741731485175617,
+          "SI0": 6.943511180221642,
+          "SI": 12.774203735432696,
+          "R_oracle_scalar": 0.44890317599229274,
+          "R_trained_scalar": 0.3426767100966036,
+          "delta_over_oracle_dB": {
+            "median": 2.1324426277113435,
+            "crossed_cluster_95pct": [
+              1.5778537122964078,
+              2.5638444832954264
+            ]
+          },
+          "logspec0": 6.646781822346725,
+          "logspec": 5.391529985250581,
+          "spec0": 0.6843739114027994,
+          "spec": 0.32595142959170376,
+          "cos": 0.8628313216125887,
+          "correction_norm": 0.9408252420336748,
+          "n": 66,
+          "speakers": 43,
+          "physical": 0,
+          "creators": 0,
+          "beats_oracle_scalar": 56,
+          "beats_Y": 62,
+          "positive_shape": 66,
+          "macro_speaker_median_of_group_medians_Rshape": 0.6185480620023179,
+          "macro_physical_noise_median_of_group_medians_Rshape": null
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "fit": {
+        "scenes": 299,
+        "noisy": 165,
+        "clean": 134,
+        "speakers": 123,
+        "physical": 61,
+        "creators": 51
+      },
+      "cal": {
+        "scenes": 34,
+        "noisy": 9,
+        "clean": 25,
+        "speakers": 19,
+        "physical": 7,
+        "creators": 6
+      },
+      "oo": {
+        "scenes": 138,
+        "noisy": 66,
+        "clean": 72,
+        "speakers": 54,
+        "physical": 31,
+        "creators": 23
+      },
+      "scores": {
+        "all": {
+          "R": {
+            "median": 0.5979993165151585,
+            "crossed_cluster_95pct": [
+              0.45938147909423743,
+              0.6761658400060586
+            ]
+          },
+          "Rshape": {
+            "median": 0.4560640844657828,
+            "crossed_cluster_95pct": [
+              0.33669586962721,
+              0.5790381091893267
+            ]
+          },
+          "delta_SI": {
+            "median": 3.6026097395051946,
+            "crossed_cluster_95pct": [
+              2.891232804532039,
+              4.583461125221694
+            ]
+          },
+          "delta_gain_SDR": 2.644614711656467,
+          "RMS0": 0.7732307095675828,
+          "RMS": {
+            "median": 0.4727162072343246,
+            "crossed_cluster_95pct": [
+              0.3760245880507368,
+              0.5526097090615331
+            ]
+          },
+          "SDR": 6.508140838636985,
+          "gain_SDR0": 4.506519977404302,
+          "gain_SDR": 7.319142310046331,
+          "SI0": 2.754402483982424,
+          "SI": 6.945620729595287,
+          "R_oracle_scalar": 0.33945729141376757,
+          "R_trained_scalar": 0.2776244216753168,
+          "delta_over_oracle_dB": {
+            "median": 1.4704575989684612,
+            "crossed_cluster_95pct": [
+              0.8768418517873489,
+              2.3144377434921246
+            ]
+          },
+          "logspec0": 9.9875412620558,
+          "logspec": 8.186660167169372,
+          "spec0": 0.771336945169179,
+          "spec": 0.4857167202281705,
+          "cos": 0.7849123952067893,
+          "correction_norm": 0.7439351653284201,
+          "n": 138,
+          "speakers": 54,
+          "physical": 31,
+          "creators": 23,
+          "beats_oracle_scalar": 120,
+          "beats_Y": 133,
+          "positive_shape": 136,
+          "macro_speaker_median_of_group_medians_Rshape": 0.4658488509643421,
+          "macro_physical_noise_median_of_group_medians_Rshape": 0.33669586962721
+        },
+        "real_noise": {
+          "R": {
+            "median": 0.46414052444938025,
+            "crossed_cluster_95pct": [
+              0.2918836443220919,
+              0.6302400333729774
+            ]
+          },
+          "Rshape": {
+            "median": 0.3045445718985954,
+            "crossed_cluster_95pct": [
+              0.22197278039249047,
+              0.4611541161065714
+            ]
+          },
+          "delta_SI": {
+            "median": 2.7069252881861976,
+            "crossed_cluster_95pct": [
+              2.30554893012204,
+              3.6038527024879015
+            ]
+          },
+          "delta_gain_SDR": 1.5773138042622734,
+          "RMS0": 0.8704028103365089,
+          "RMS": {
+            "median": 0.603860941911798,
+            "crossed_cluster_95pct": [
+              0.4860889191427966,
+              0.7542507139767545
+            ]
+          },
+          "SDR": 4.3815134967263845,
+          "gain_SDR0": 3.1566980093380477,
+          "gain_SDR": 4.860042901009496,
+          "SI0": 0.5617625937123387,
+          "SI": 3.329798568248628,
+          "R_oracle_scalar": 0.2798672510993881,
+          "R_trained_scalar": 0.2519771885336114,
+          "delta_over_oracle_dB": {
+            "median": 0.8409260018849496,
+            "crossed_cluster_95pct": [
+              0.27690655966869926,
+              1.8181319069928126
+            ]
+          },
+          "logspec0": 13.779579779256373,
+          "logspec": 11.433767809041413,
+          "spec0": 0.8691705131174967,
+          "spec": 0.6115273925868743,
+          "cos": 0.6937643390962107,
+          "correction_norm": 0.6565206032543027,
+          "n": 66,
+          "speakers": 48,
+          "physical": 31,
+          "creators": 23,
+          "beats_oracle_scalar": 55,
+          "beats_Y": 65,
+          "positive_shape": 65,
+          "macro_speaker_median_of_group_medians_Rshape": 0.27721668319519444,
+          "macro_physical_noise_median_of_group_medians_Rshape": 0.33669586962721
+        },
+        "clean": {
+          "R": {
+            "median": 0.6896912887741938,
+            "crossed_cluster_95pct": [
+              0.5945190496431039,
+              0.7898251057579098
+            ]
+          },
+          "Rshape": {
+            "median": 0.6205869470355977,
+            "crossed_cluster_95pct": [
+              0.5464187195080364,
+              0.7385964432091655
+            ]
+          },
+          "delta_SI": {
+            "median": 5.145484087853395,
+            "crossed_cluster_95pct": [
+              4.189099691900414,
+              6.742277445209937
+            ]
+          },
+          "delta_gain_SDR": 4.208908994030839,
+          "RMS0": 0.6496430768313859,
+          "RMS": {
+            "median": 0.3018670066056387,
+            "crossed_cluster_95pct": [
+              0.25423019162964355,
+              0.40315901470091553
+            ]
+          },
+          "SDR": 10.40476542761613,
+          "gain_SDR0": 7.406106771715699,
+          "gain_SDR": 13.24026533809752,
+          "SI0": 6.534293870392591,
+          "SI": 13.029270325008163,
+          "R_oracle_scalar": 0.41370243837614434,
+          "R_trained_scalar": 0.3316442213044206,
+          "delta_over_oracle_dB": {
+            "median": 2.5104948049101985,
+            "crossed_cluster_95pct": [
+              1.76661788920004,
+              3.7622709484107197
+            ]
+          },
+          "logspec0": 7.565217696572615,
+          "logspec": 6.303584170646452,
+          "spec0": 0.6518007003819399,
+          "spec": 0.3010731962717563,
+          "cos": 0.841157335173467,
+          "correction_norm": 0.910666906595645,
+          "n": 72,
+          "speakers": 41,
+          "physical": 0,
+          "creators": 0,
+          "beats_oracle_scalar": 65,
+          "beats_Y": 68,
+          "positive_shape": 71,
+          "macro_speaker_median_of_group_medians_Rshape": 0.6240912477362435,
+          "macro_physical_noise_median_of_group_medians_Rshape": null
+        }
+      }
+    }
+  ]
+}

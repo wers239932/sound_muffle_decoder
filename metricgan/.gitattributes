@@ -1,0 +1,11 @@
+# Preserve exact bytes of externally frozen scientific artifacts across Windows/Linux.
+# Put this file in the public directory holding these names, before first git add.
+metricgan_core.py -text
+metricgan_full_estimator.json -text
+metricgan_calibration.json -text
+expanded_pre.md -text
+expanded_cv.py -text
+external_AMI_pre.md -text
+
+metricgan_shape_core.py -text
+shape_v2_pre.md -text

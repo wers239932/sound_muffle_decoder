@@ -1,0 +1,33 @@
+{
+  "public_files_sha256": {
+    ".gitattributes": "f11800bd51090ebe7b69168d4651f8e1ee604024e191f8795c385eb896570eb0",
+    "EXPANDED_RU.md": "bc545a22505671c5a6f5dea55201da79d186a33831850a72495e5fd16a40ab32",
+    "GROUPED_RECIPE.md": "8b75dfdd7dae381a3f54b2948a218fcddbdf60ba24a89c0e672642f8fdd0889c",
+    "NSNET2_PILOT_RU.md": "846347696b1d86c5009bace3a5a4d9b327dbed1dcee800d9e2b1b62f699ab5f0",
+    "SHAPE_V2_RU.md": "a53726987dfc1a08d6ccbeb023cfd33f646f90958f53009a8f234b47e54cc763",
+    "STANDALONE.md": "0a8a3ce71fa4048d977b9b851fa06395a68f30a81e6201578736fd3a5fbf2772",
+    "evaluate_metricgan.py": "2753492e7f8689536489afb64331e308a980ee2d88bfc037c0922393d0c0ae25",
+    "expanded_oof_aggregates.json": "39f5143cd0522d92770c8e1f69cbbef0348f60f0ac11a3cd8ab2acf2d011cff5",
+    "expanded_open_dev_aggregates.json": "6d9607bee07b9cbd1b348819a49659729d1b4884834d4215ee4384b3b4f2d213",
+    "expanded_pre.md": "18202c7b156150c7ca69699ede97294140d2839cceb64b330600e9357c9cb5aa",
+    "external_AMI_aggregates.json": "78fe3cc44cacf5906c2117a13c9ed8bb3cb89c82d8927f15f20fa12d573c3b80",
+    "external_AMI_pre.md": "0e49541dc81d719eac241d39dcecf547af504bc76d237a942e68cfd49dab63e6",
+    "helper_variant_pre.md": "e4d247811fc974b1c5397c6fc2c8800b4dc556fbd8d822611cd2e470ae7bf45c",
+    "metricgan_core.py": "e99b5a2d53c45d14301e3f536b7d2f6702179862626ec680849ad472e0194517",
+    "native_helper_variant_CAL81.json": "2623f73583c21ada96dd8e7d2668fac33320dbf4f20fbc68911d3dbbaf63d0c4",
+    "native_parity_aggregate.json": "8d5620928ebc79d5fd8f8039f3be6cc119b93980df0805b371a6bdf830af92c7",
+    "requirements_metricgan.txt": "a2d48b2f9db6fe621f8188718ec49fef2fc6235501b93ade18411a35e0e6a0fe",
+    "restore_metricgan.py": "7cbf243faad8694740f8f407239c03d3b38042877673a5b87a6312ae8177aff5",
+    "shape_v2_oof_aggregates.json": "743c8502c099376906f0d8936528380ab1253f21c66114316d2b7f667384d817",
+    "shape_v2_pre.md": "3c1f69152ebdb045f5f8aa1028f2f425030d2617020dceee793c97390539e6c7",
+    "train_metricgan.py": "b78c7c85520c016a7c26ff7c8e541f69ae4530baa3a9ddcdb8b2df3d04bbe793",
+    "train_metricgan_grouped.py": "5fbff49ed1189e949a6f9ffd85a4ca8cded52eb0114f8f7c4891b679546c5f7f"
+  },
+  "full_v1_provenance_file_sha256": "67f697096fea45158cdce28bebf21c3cee36527ba9b73abb5f5885a90d35886f",
+  "v1_tensor_state_sha256": "4b201193e2ac4d46269868a25d190e7b987204f3fa6102c1f76c39b7f1976375",
+  "v2_numerical_state_included": false,
+  "learned_checkpoints_included": false,
+  "any_raw_audio_or_donor_ids_included": false,
+  "source_snapshot_sha256": "2961467dbcfdc846bfb84ab990173ce52d2b9292a37bd7eb9c1e95c0cbee7a62",
+  "release_changes": "Include high-level NSNet2 negative pilot without local-only run commands. Updated owner snapshot already corrected ESC-10 attribution, restricted CLI to V1 and removed private manifest identifier. Frozen core and preregistered protocols are byte-identical."
+}

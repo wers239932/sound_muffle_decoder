@@ -12,3 +12,6 @@ evidence/*.json whitespace=trailing-space,space-before-tab,cr-at-eol
 portable_whole_nr/calibration.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 # The frozen B78 source includes an original trailing space; its SHA is verified.
 studies/b78_continuous_eval.py whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Snapshot manifest verifies byte identity, including pre-existing line endings.
+metricgan/* -text -whitespace

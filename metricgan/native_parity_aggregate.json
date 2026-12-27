@@ -1,0 +1,51 @@
+{
+  "cases": 4,
+  "strict_native_parity_all": true,
+  "max_relative_RMS_vs_official": 0.0,
+  "scope": "Four real authorized FIT clips with unequal lengths; true mask is a diagnostic only. No source rows exposed.",
+  "checkpoint_sha256": "147bfb866bac8264603546e035bf283370e716ed2f4b7412d308d2bcee88304f",
+  "default_float": {
+    "true_log_mask_only": {
+      "gain_normalized_fraction": [
+        0.34969389112010507,
+        0.7391145940430992
+      ],
+      "fraction_removed_error_corrected": [
+        0.3940891580542608,
+        0.8812587064650155
+      ]
+    },
+    "true_log_mask_plus_true_prepeak": {
+      "gain_normalized_fraction": [
+        0.37895490272247134,
+        0.7404792589749987
+      ],
+      "fraction_removed_error_corrected": [
+        0.46892238229600325,
+        0.9585877249446486
+      ]
+    }
+  },
+  "external_pcm16": {
+    "true_log_mask_only": {
+      "gain_normalized_fraction": [
+        0.34975319511830394,
+        0.739118786528959
+      ],
+      "fraction_removed_error_corrected": [
+        0.39384207946051475,
+        0.8812616529643027
+      ]
+    },
+    "true_log_mask_plus_true_prepeak": {
+      "gain_normalized_fraction": [
+        0.3787696932653798,
+        0.7404698850763463
+      ],
+      "fraction_removed_error_corrected": [
+        0.46878200101966216,
+        0.9585862353604155
+      ]
+    }
+  }
+}
