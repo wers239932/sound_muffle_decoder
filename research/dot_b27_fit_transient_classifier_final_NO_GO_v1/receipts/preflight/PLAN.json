@@ -1,0 +1,87 @@
+{
+  "B13_index_sha256": "284d9e2465517aeffd3f11c999e75eea2203b3b34f03a2ad02ccffff5ed2adc7",
+  "B13_pre_ready_sha256": "04c6f0f60be6a6214fd205de4f6ec241aada6d3d297935336e76a0164bbd6b11",
+  "B13_role_sha256": "33cc8638d8060d43f270e0154525fccba249450baa1126311f4bf42d562d73c6",
+  "B17_B_checkpoint_sha256": "73a602b80dcd682f1eafacf33c3cd399a417963192de051db125771d06ad7e62",
+  "B17_B_receipt_sha256": "af630d1bb14092dd2d5a614cab9389b3e6da23865bcce1b1b27c4a3770ebd06a",
+  "B17_B_state_sha256": "bbf6595860e2142b9a638513c6c4283f0c5c957ce8c0b19f0898e510774b697b",
+  "B17_bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "B17_manifest_sha256": "35b1dad00d686cd3f149687ed42cd42be5db14c0dcbb4aec5a07b1a5d83b3c53",
+  "B17_recipe_sha256": "f450051e25e54b34d793b7fae217956a80af14503699d199b5c0e37910045cc4",
+  "B25b_source_only_helpers": {
+    "core": "bc640b559cb1d98f70fc834f8c202339dfc558d6ca6f456264479d7c51b945d8",
+    "prep": "948669e82ec7840f3a2c6b8a5032f2f49f63651a45e7e2b13d48e8aa98187568"
+  },
+  "FIT_rows": 962,
+  "arrays": {
+    "NEW_SLOTS1000.npy": "49fb6dfc593ac647ef4cc5eda9c3fc948aa29cf5c1fc1aa825af588b27ca83a4",
+    "OLD_SLOTS1000.npy": "8d4419f969582be69787100e99d622075af2d80eb6ebac4c4ff687ea7de273f3",
+    "ORDER1000.npy": "4c407d6c729c1b712e2570ed593d0ea95194841be66e6675773d44397e6d77bc"
+  },
+  "canonical_train_meta_sha256": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+  "canonical_train_sha256": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+  "exposure_plan": {
+    "batch": 24,
+    "designated_by_family": {
+      "impact": 2000,
+      "repeat": 2000
+    },
+    "new_designated": 4000,
+    "old_unchanged_augmented": 17352,
+    "old_unchanged_original": 2648,
+    "old_unchanged_total": 20000,
+    "steps": 1000
+  },
+  "future_train": {
+    "ETA": 3e-05,
+    "LR": 0.0003,
+    "WD": 0.0002,
+    "batch24": true,
+    "clip": 2.0,
+    "fine_mask": -100,
+    "new_coarse_only_four_slots": true,
+    "no_early_DEV": true,
+    "pair_cap_seconds": 900,
+    "params": 493214,
+    "steps": 1000,
+    "warm_start": "exact B17-B both"
+  },
+  "metadata_slots_sha256": "c33c9117564d5886f0588d4cd1eed1e293174bf206555990a0009ddff5bba7e6",
+  "namespace": "B27_FIT_CONTACT_V1",
+  "optimizer_updates": 0,
+  "physical": {
+    "N_RMS_min": 1e-06,
+    "N_support_ratio": 0.2,
+    "SNR_tolerance": 0.1,
+    "S_active_RMS_min": 1e-05,
+    "S_activity_min": 0.2,
+    "S_target_active_RMS": 0.06,
+    "crest": [
+      2,
+      20
+    ],
+    "g_min": 0.25,
+    "global_FS_cap": 8,
+    "minimum_FIT_FS_per_family": 24,
+    "noisy_dose_min": 0.85,
+    "peak_limit": 0.90001,
+    "per_cell_min": 0.75,
+    "triangle": 3.59
+  },
+  "production_pass": false,
+  "raw_waveform_read": false,
+  "recipe_sha256": "5c2cc3964b90ad68c1f366b5e048422160a0d8af1b1f58f1b14c980a205e6eef",
+  "runtime": {
+    "numpy": "2.2.6",
+    "python": "3.11.9"
+  },
+  "schema": "B27_FIT_contact_v1",
+  "seed": 195127,
+  "state": "PLAN_LOCKED",
+  "tools": {
+    "PREREG_RU.md": "e659f312035f368e9b9e032607f48611a5f55979f7857684dba5d48fa77fef93",
+    "b27_core.py": "02986ccb814f6c0080a7d323837f772b7deacdf8254022d53334f78bf8a004f8",
+    "b27_prep.py": "0fca78d6c3236b317eb8346851870f678c44f1a29733cdb3df2a5260aa5d852a",
+    "b27_recipe.py": "9331be67849e00dded0b817ab3597a132bdbe864523d3ef2e89a1faa577357ae"
+  }
+}

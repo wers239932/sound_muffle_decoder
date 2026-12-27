@@ -1,0 +1,20 @@
+AST 3/3 PASS
+test_bn_affine_gradient (__main__.Tests.test_bn_affine_gradient) ... ok
+test_bn_hash_mutation (__main__.Tests.test_bn_hash_mutation) ... ok
+test_bn_leaf_only_and_reset (__main__.Tests.test_bn_leaf_only_and_reset) ... ok
+test_both_gates (__main__.Tests.test_both_gates) ... ok
+test_fixed_initial_safety (__main__.Tests.test_fixed_initial_safety) ... ok
+test_marks (__main__.Tests.test_marks) ... ok
+test_no_parent_optimizer_or_recovery_step (__main__.Tests.test_no_parent_optimizer_or_recovery_step) ... ok
+test_strict_immutable_reference_clean (__main__.Tests.test_strict_immutable_reference_clean) ... ok
+test_timing_only_choices (__main__.Tests.test_timing_only_choices) ... ok
+test_unsafe_nonbn_or_frozen_affine (__main__.Tests.test_unsafe_nonbn_or_frozen_affine) ... ok
+test_virtual_order_exact (__main__.Tests.test_virtual_order_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.043s
+
+OK
+
+Receipt: exact observed AST/unittest console results. First interpreter path attempt did not start Python; second invocation used the already validated G5 Python 3.11 path, CUDA_VISIBLE_DEVICES=-1, four thread vars=1, -X utf8 -B. Pure NumPy/mock only. Python unittest reported OK. Post-test shell WriteAllText of TEST.log was denied by read-only terminal sandbox, wrapper returned exit1 after test output; no rerun. This file records that observed console output using managed source-file edit. No model, Torch, real data, optimizer, or GPU.
+

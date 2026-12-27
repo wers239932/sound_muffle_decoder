@@ -1,0 +1,17 @@
+{
+  "console_sha256": "400edc2f1476fa03c1d26607d6a26059ef3ada920334b0296adc143f05a71f6a",
+  "elapsed_s": 7.046999999998661,
+  "file_sha256": {
+    "FROZEN_ROSTER_PRIVATE.json": "95751220352339771cc962194d70aebbddf1be9786151fde9d5553fbd5dc8652",
+    "PHYSICAL_FIT_AGGREGATE.json": "df7ca30c9511524d694991cf238318a31fcaeb1240ba0b2c5b9d26a6f2a4fd87",
+    "PHYSICAL_FIT_PRIVATE.json": "cb46f40c8eb62ae2302d102a223b80343754c4624c9f3c4f0d6c684a7296c498",
+    "PROC_PREQUAL_PRIVATE.json": "c217c9f46e0f56e3055a730e3250cf615210174e8b0875c4f522b43c1d9105f3"
+  },
+  "min_ram_gib": 7.182708740234375,
+  "no_retry": true,
+  "optimizer_updates": 0,
+  "reason": null,
+  "receipt_sha256": "aae73e9d47feeb725815e5c4584f145ee67b2deb195709ff3aef087d96ed5a89",
+  "returncode": 0,
+  "state": "ROSTER_READY"
+}

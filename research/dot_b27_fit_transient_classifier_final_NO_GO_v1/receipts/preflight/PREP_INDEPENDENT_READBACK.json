@@ -1,0 +1,77 @@
+{
+  "D_feature_repeat_checks": 3,
+  "FIT_role_rows_verified": 962,
+  "actual_future_exposure": {
+    "accepted_new_exposures_by_family_SNR": {
+      "impact:12": 667,
+      "impact:20": 666,
+      "impact:6": 667,
+      "repeat:12": 667,
+      "repeat:20": 666,
+      "repeat:6": 667
+    },
+    "counts": {
+      "new_valid": 4000,
+      "unchanged_old_aug": 17352,
+      "unchanged_old_orig": 2648
+    }
+  },
+  "all_designated_match_family": true,
+  "all_features_finite": true,
+  "all_physical_roster_proc_descriptor_joins_exact": true,
+  "cells": {
+    "impact:12": 64,
+    "impact:20": 64,
+    "impact:6": 64,
+    "repeat:12": 64,
+    "repeat:20": 64,
+    "repeat:6": 64
+  },
+  "donor_speakers": 239,
+  "elapsed_seconds": 0.23400000000401633,
+  "exact_FIT_D_replay_receipt_rows": 32,
+  "feature_collisions": 0,
+  "feature_row_digest_pairs_verified": 384,
+  "files": {
+    "NEW_FEATURES_A.npy": "519d6db5381b01619792433d064b18a63182ac40a1f021d8749bd6a6659795eb",
+    "NEW_FEATURES_B.npy": "24bbca8b0f94255eb20bd3cffd0d1494e3d3f9cf3f60319496f4f144ea347dd4",
+    "NEW_PRIVATE_ROWS.json": "e6b9a1981241f2b7c28684b3d7208b02d6a83b7099f9aabf4d54591039370926",
+    "NEW_VALID.npy": "d8356cc944bda69f1517e113ac8478e085552c99b67deecbc20d1ac26db8794e"
+  },
+  "four_designated_per_batch": true,
+  "mask_valid": 384,
+  "max_FIT_FS_slots": 5,
+  "max_peak": 0.9000000953674316,
+  "max_target_SNR_error_db": 1.3629103143841803e-06,
+  "max_triangle": 3.5342280934546833,
+  "min_common_gain": 0.28921407599559246,
+  "min_ram_gib": 7.6828460693359375,
+  "no_CAL_DEV_DIAG_wave_index": true,
+  "no_raw_waveform_or_source_render_or_D_or_model_read": true,
+  "optimizer_updates": 0,
+  "original_B17_valid_sha256": "2fe7a9846aaefce0503737849771407a1d4a6db355efa5691c98775462edb912",
+  "plan_sha256": "763ba9d3de59e5ba5b82b33a289595a20804e8980e5092e7ea571f9cbd496828",
+  "prep_ready_sha256": "2efc63e3f5ea8618bb4feb29c7d755cee3cbf3dbbcc8ed9effb1dd5bb365f5fe",
+  "procedural_bitwise_rows": 384,
+  "real_FIT_FS_groups": {
+    "impact": 41,
+    "repeat": 63
+  },
+  "real_FIT_creator_groups": {
+    "impact": 34,
+    "repeat": 52
+  },
+  "roster_ready_sha256": "aae73e9d47feeb725815e5c4584f145ee67b2deb195709ff3aef087d96ed5a89",
+  "schema": "B27_stored_feature_full_readback_v1",
+  "shape": [
+    384,
+    3,
+    64,
+    101
+  ],
+  "state": "PASS_PREP_READY",
+  "synthetic_groups": {
+    "impact": 96,
+    "repeat": 96
+  }
+}

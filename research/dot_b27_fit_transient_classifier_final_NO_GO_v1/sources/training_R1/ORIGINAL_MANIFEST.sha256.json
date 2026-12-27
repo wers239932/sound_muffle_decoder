@@ -1,0 +1,48 @@
+{
+  "schema": "B27_warm_continuation_guard_R1",
+  "immutable_R0_manifest_sha256": "7d15b51d527725036a7e97758a3c293bb0334545f5c107f7852026ec120d2dab",
+  "guard_only": true,
+  "science_prereg_unchanged": true,
+  "optimizer_updates": 0,
+  "actual_feature_or_wave_read": false,
+  "actual_model_read": false,
+  "ast_passed": 3,
+  "mock_tests_passed": 7,
+  "files": [
+    {
+      "path": "b27_eval.py",
+      "sha256": "6b2032af12f5a39201d025f51a3dbf9c0d8bb927e49c57dc03603f248f750324",
+      "bytes": 9766
+    },
+    {
+      "path": "b27_train.py",
+      "sha256": "27c180096a79bf880a5238a2012f2e8fa4d90705ff9c57e70b53f65f8896d62d",
+      "bytes": 21279
+    },
+    {
+      "path": "PREREG_TRAIN_RU.md",
+      "sha256": "109e75b1b39e6f5306a5d51f947c36f37192000657b5d02df00f067d99aa3303",
+      "bytes": 5768
+    },
+    {
+      "path": "R1_GUARD_NOTE.md",
+      "sha256": "4bcdce3cf41b5a9b9f07c8fc1828646b36b35402e015859023f2b639d0c3f551",
+      "bytes": 798
+    },
+    {
+      "path": "README_RU.md",
+      "sha256": "59bcd81353a45ef9702d601671999ab1e796277c2fd10c14d5ebe326be4d5de7",
+      "bytes": 1799
+    },
+    {
+      "path": "test_train_eval.py",
+      "sha256": "38f7e3fcd18d8c3e89fb36e7442607f5f50ded5b91d8b9c656128b936d47ed86",
+      "bytes": 6241
+    },
+    {
+      "path": "UNIT_TEST_R1.log",
+      "sha256": "c82358e93914f71f1526f944ea8f9fa0cf3e9cec7d698fa54780b2013a20ee98",
+      "bytes": 872
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "dry_sha256": "63193c1601ffa571af6ddb73d4bc4783df321d2d66e4df626bbce7b9870af896",
+  "hard_pair_cap_s": 900,
+  "manifest_sha256": "db0e8fbf7d5817fce9db9cc0a085b641e87a503f297431e0a09fa4d11c8bd1d3",
+  "marks": [
+    250,
+    500,
+    1000
+  ],
+  "no_retry": true,
+  "prep_sha256": "2efc63e3f5ea8618bb4feb29c7d755cee3cbf3dbbcc8ed9effb1dd5bb365f5fe",
+  "recipe_sha256": "b3a6df18ba8caabb1246e381c892b9de3d53d4ead5cf95e6039bfea94fb45dc1",
+  "stage": "MATCHED_R1_A1000_B1000",
+  "state": "STARTED",
+  "utc_epoch": 1798371929.8129447
+}

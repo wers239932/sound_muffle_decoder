@@ -1,0 +1,50 @@
+{
+  "actual_paired_dose": {
+    "append_clean": 882,
+    "append_noisy": 3534,
+    "fallback": 0,
+    "procedural_interventions": 3534,
+    "total": 19200
+  },
+  "arms": {
+    "A": {
+      "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+      "bn_affine_grad": {
+        "l2": 0.33413233216764404,
+        "nonzero_elements": 924,
+        "tensors": 24
+      },
+      "bytes": 4026495,
+      "checkpoint_sha256": "83c5f38ee78c385cbff2b3e627a9aa3dc31f81a8fd354f48a316ea79a0bd0a4e",
+      "clean_worst20_dbfs": -34.73816656976476,
+      "noisy_median_SDR": 2.972503113445287,
+      "optimizer_state_count": 77,
+      "receipt_sha256": "8599be25ef418bc6141392c3bb2260c8d667693823640686cfa940e23b72a735",
+      "state_sha256": "ff1ac54e84aa0c45d75af6788aded94300b174f3ed76020cb8d1f69b4e7580df"
+    },
+    "B": {
+      "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+      "bn_affine_grad": {
+        "l2": 0.28028687667729824,
+        "nonzero_elements": 924,
+        "tensors": 24
+      },
+      "bytes": 4026495,
+      "checkpoint_sha256": "0e29162caa5e3724d3ddf7b2b31738b7d01ea371aed44394cc881f542ea6b265",
+      "clean_worst20_dbfs": -28.952420006122146,
+      "noisy_median_SDR": 2.909884771561834,
+      "optimizer_state_count": 77,
+      "receipt_sha256": "a886942a0dc87d896d109599e3f16bca9cb204b44075180461fc1a47076e486c",
+      "state_sha256": "9242820f3a32395f05481b5383a16b11c475aad3fe0a1d9a5f4c43ad8217ec6e"
+    }
+  },
+  "common_complete_sha256": "da8707aecc6f5168dac61a9309ee54bea551305f4dd62a94c1675e9a508906f3",
+  "console_sha256": "8a83f8ceb14f285b3c478707d75ba97ca2776662a342816e697ea256d38a1c7a",
+  "original_elapsed_s": 630.3223004341125,
+  "pair_elapsed_s": 487.4689999999973,
+  "plan_sha256": "a65a5bba0f555aeba40531abcaa4d920b833722a91793060a333f182a0a8643d",
+  "safety_sha256": "1bb06b83d9af0923e31b2626dc1b65f93a4a68d677c8c2dc929a2201f54cd381",
+  "segment_seconds": 225.04699999999866,
+  "state": "COMMON_SEGMENT_VERIFIED",
+  "step": 2400
+}

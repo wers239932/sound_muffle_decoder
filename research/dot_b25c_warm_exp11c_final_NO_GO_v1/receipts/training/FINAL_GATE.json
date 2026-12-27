@@ -1,0 +1,10 @@
+{
+  "against_immutable_exp11c_pass": false,
+  "combined_development_pass": false,
+  "eval_complete_sha256": "20a81d3cff899a1a610b5c0bbd23ff23e6042e29f371a25303f9ce523ff01769",
+  "exp11c_clean_p95_and_worst_nonworse": false,
+  "exp11c_weak_minus_clean_p95_and_worst_nonworse": true,
+  "matched_A_B_pass": false,
+  "production_pass": false,
+  "state": "NO_GO"
+}

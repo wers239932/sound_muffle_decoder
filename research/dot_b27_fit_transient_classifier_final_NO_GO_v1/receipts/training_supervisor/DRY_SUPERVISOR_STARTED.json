@@ -1,0 +1,11 @@
+{
+  "manifest_sha256": "db0e8fbf7d5817fce9db9cc0a085b641e87a503f297431e0a09fa4d11c8bd1d3",
+  "no_retry": true,
+  "prep_sha256": "2efc63e3f5ea8618bb4feb29c7d755cee3cbf3dbbcc8ed9effb1dd5bb365f5fe",
+  "stage": "B27_R1_WARM_CUDA_DRY_ONLY",
+  "state": "STARTED",
+  "transitive_B25b_manifest_sha256": "640d3ba228852ad881078194e4cafe2860bedfd08882ecd7493049b81aa91175",
+  "transitive_B25b_recipe_sha256": "5ead58c969ebdd88600e2f9bca88fa5dc3f4c075f35d9b44e6575fe0adc3e6f8",
+  "utc_epoch": 1798371820.6043012,
+  "wall_cap_seconds": 180
+}

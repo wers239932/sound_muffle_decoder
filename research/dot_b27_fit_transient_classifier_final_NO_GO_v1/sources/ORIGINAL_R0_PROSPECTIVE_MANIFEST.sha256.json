@@ -1,0 +1,85 @@
+{
+  "schema": "B27_exact_warm_FIT_continuation_code_v1",
+  "optimizer_updates": 0,
+  "first_mock_error_preserved": "860053fa9fab130aa6849137cdb886cdce168a64470e9c542981dc9e2ad7926f",
+  "code_only": true,
+  "ast_passed": 3,
+  "approved_prep_sha256": "2efc63e3f5ea8618bb4feb29c7d755cee3cbf3dbbcc8ed9effb1dd5bb365f5fe",
+  "actual_feature_or_wave_read": false,
+  "actual_model_read": false,
+  "files": [
+    {
+      "path": "b27_train.py",
+      "sha256": "d7f8519d34e523d3f9e6262a09f390de6035554b73377ad667278b4b8d5d71b6",
+      "bytes": 21043
+    },
+    {
+      "path": "b27_eval.py",
+      "sha256": "a00d64a99f18e4173f1e1fff57f2e1b009729fdd7d4eb16c63036abab6132668",
+      "bytes": 9257
+    },
+    {
+      "path": "PREREG_TRAIN_RU.md",
+      "sha256": "109e75b1b39e6f5306a5d51f947c36f37192000657b5d02df00f067d99aa3303",
+      "bytes": 5768
+    },
+    {
+      "path": "README_RU.md",
+      "sha256": "6cdc43eeaa6e1a81a6094aa897dd2d96cd6951b23c9a4806b146f94651f3267d",
+      "bytes": 1793
+    },
+    {
+      "path": "test_train_eval.py",
+      "sha256": "04cc9de9b22fcaf1b27422ba09a555fe0d9e850ef2bcfbff00dba041fb2fbd02",
+      "bytes": 3884
+    },
+    {
+      "path": "UNIT_TEST_FINAL.log",
+      "sha256": "fda41e34bd350dc43eb84a2c229dca94c2e2f67c6ca17873c2e11f6ee39d152b",
+      "bytes": 623
+    },
+    {
+      "path": "UNIT_TEST_LOCKED.log",
+      "sha256": "6128823d6e2e12916c2e47af9732ad5d48fb17a0a303eb4b4e95ba30444a143e",
+      "bytes": 6479
+    },
+    {
+      "path": "prelock_mock_v0_failed/MANIFEST.sha256.json",
+      "sha256": "860053fa9fab130aa6849137cdb886cdce168a64470e9c542981dc9e2ad7926f",
+      "bytes": 1193
+    },
+    {
+      "path": "prelock_mock_v0_failed/b27_train.py",
+      "sha256": "72b16988bfd53200862ae33cada1e0b42e16e6dcd215607624d581df947cf19e",
+      "bytes": 21031
+    },
+    {
+      "path": "prelock_mock_v0_failed/b27_eval.py",
+      "sha256": "a00d64a99f18e4173f1e1fff57f2e1b009729fdd7d4eb16c63036abab6132668",
+      "bytes": 9257
+    },
+    {
+      "path": "prelock_mock_v0_failed/PREREG_TRAIN_RU.md",
+      "sha256": "109e75b1b39e6f5306a5d51f947c36f37192000657b5d02df00f067d99aa3303",
+      "bytes": 5768
+    },
+    {
+      "path": "prelock_mock_v0_failed/README_RU.md",
+      "sha256": "6cdc43eeaa6e1a81a6094aa897dd2d96cd6951b23c9a4806b146f94651f3267d",
+      "bytes": 1793
+    },
+    {
+      "path": "prelock_mock_v0_failed/test_train_eval.py",
+      "sha256": "04cc9de9b22fcaf1b27422ba09a555fe0d9e850ef2bcfbff00dba041fb2fbd02",
+      "bytes": 3884
+    },
+    {
+      "path": "prelock_mock_v0_failed/UNIT_TEST_LOCKED.log",
+      "sha256": "6128823d6e2e12916c2e47af9732ad5d48fb17a0a303eb4b4e95ba30444a143e",
+      "bytes": 6479
+    }
+  ],
+  "independent_readback_sha256": "6b2defbe55c3469743f55d1bbe7824f5d62452305a723149b611955449d6a821",
+  "prelock_change": "only missing import collections, no protocol/data changes",
+  "mock_tests_passed": 5
+}

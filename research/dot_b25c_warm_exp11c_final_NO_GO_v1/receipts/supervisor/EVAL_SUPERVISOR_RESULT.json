@@ -1,0 +1,15 @@
+{
+  "aggregate_sha256": "32caadcdc8f10c602bc3ecf431ea7ae03afa0ece47555dcec540eee1f8fbaf4a",
+  "complete_sha256": "20a81d3cff899a1a610b5c0bbd23ff23e6042e29f371a25303f9ce523ff01769",
+  "console_sha256": "9ff561fb993fddf09ba223edd6b29832554a4ad406475885f68e7870ab9419b7",
+  "elapsed_s": 21.56199999999808,
+  "gate_sha256": "53da47268c2d910ccbbef84bea21689d1deb0eb72a7ba0b43598c3b9dac73e1c",
+  "min_ram_gib": 6.707225799560547,
+  "no_retry": true,
+  "peak_gpu_c": 53,
+  "peak_gpu_mib": 421,
+  "returncode": 2,
+  "state": "FINAL_RECEIPT_COMPLETE",
+  "stop_reason": null,
+  "stop_sha256": null
+}

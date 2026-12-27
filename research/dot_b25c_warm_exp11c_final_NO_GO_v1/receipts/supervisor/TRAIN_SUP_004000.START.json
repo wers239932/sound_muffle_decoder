@@ -1,0 +1,8 @@
+{
+  "no_retry": true,
+  "plan_sha256": "a65a5bba0f555aeba40531abcaa4d920b833722a91793060a333f182a0a8643d",
+  "previous_common_step": 2400,
+  "remaining_train_s": 1769.4435443878174,
+  "state": "STARTED",
+  "step": 4000
+}

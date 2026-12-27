@@ -1,0 +1,123 @@
+{
+  "CAL_DEV_wave_index_reads": 0,
+  "D_feature_repeat_checks": 3,
+  "D_feature_seconds": 22.375,
+  "FIT_only_rows": 962,
+  "actual_future_exposure": {
+    "accepted_new_exposures_by_family_SNR": {
+      "impact:12": 667,
+      "impact:20": 666,
+      "impact:6": 667,
+      "repeat:12": 667,
+      "repeat:20": 666,
+      "repeat:6": 667
+    },
+    "counts": {
+      "new_valid": 4000,
+      "unchanged_old_aug": 17352,
+      "unchanged_old_orig": 2648
+    }
+  },
+  "dose": {
+    "accepted": 384,
+    "by_cell": {
+      "impact:12": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "impact:20": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "impact:6": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:12": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:20": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:6": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      }
+    },
+    "by_family": {
+      "impact": {
+        "accepted": 192,
+        "planned": 192,
+        "real_FIT_FS_groups": 41,
+        "real_FIT_creator_groups": 34,
+        "synthetic_groups": 96
+      },
+      "repeat": {
+        "accepted": 192,
+        "planned": 192,
+        "real_FIT_FS_groups": 63,
+        "real_FIT_creator_groups": 52,
+        "synthetic_groups": 96
+      }
+    },
+    "invalid": 0,
+    "passed": true,
+    "planned": 384,
+    "rate": 1.0,
+    "reasons": {}
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "numpy": "2.2.6",
+    "python": "3.11.9",
+    "scipy": "1.15.3",
+    "stock_source": {
+      "src/audio_utils.py": "e7b7476bd18a0c4cdd2c69c6e7a76813dab04f2c754c137af739f9eb8f02384b",
+      "src/denoisers.py": "b14de53b0a51a10fd146174a471d10e166aed4aea81264354d21075e0e33317b"
+    },
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "feature_collision_rows": 0,
+  "feature_replay_max": 7.748603820800781e-07,
+  "files": {
+    "NEW_FEATURES_A.npy": "519d6db5381b01619792433d064b18a63182ac40a1f021d8749bd6a6659795eb",
+    "NEW_FEATURES_B.npy": "24bbca8b0f94255eb20bd3cffd0d1494e3d3f9cf3f60319496f4f144ea347dd4",
+    "NEW_PRIVATE_ROWS.json": "e6b9a1981241f2b7c28684b3d7208b02d6a83b7099f9aabf4d54591039370926",
+    "NEW_VALID.npy": "d8356cc944bda69f1517e113ac8478e085552c99b67deecbc20d1ac26db8794e"
+  },
+  "independent_real_source_claim": false,
+  "optimizer_updates": 0,
+  "physical_pool_sha256": "cb46f40c8eb62ae2302d102a223b80343754c4624c9f3c4f0d6c684a7296c498",
+  "plan_ready_sha256": "7bebf8055674308ce2fbcbd3030f1b0a7b30ee9dbba60cd993e2435cd46a0e46",
+  "plan_sha256": "763ba9d3de59e5ba5b82b33a289595a20804e8980e5092e7ea571f9cbd496828",
+  "prequal_seconds": 5.703000000001339,
+  "proc_repeat_rows": 384,
+  "procedural_prequal_sha256": "c217c9f46e0f56e3055a730e3250cf615210174e8b0875c4f522b43c1d9105f3",
+  "production_pass": false,
+  "raw_components_or_wave_files_stored": false,
+  "replay_max_abs": 1.7881393432617188e-07,
+  "replay_max_relative": 9.033019330355386e-08,
+  "replay_sha256": "217101236d93f38b1446277addcd3adaf4f654b594f53f6d653c4927ba4b040f",
+  "roster_ready_sha256": "aae73e9d47feeb725815e5c4584f145ee67b2deb195709ff3aef087d96ed5a89",
+  "roster_sha256": "95751220352339771cc962194d70aebbddf1be9786151fde9d5553fbd5dc8652",
+  "shape": [
+    384,
+    3,
+    64,
+    101
+  ],
+  "state": "PREP_READY"
+}

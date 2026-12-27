@@ -1,0 +1,13 @@
+{
+  "CUDA_hidden": true,
+  "external_cap_s": 300,
+  "manifest_sha256": "68b883e1f2cbeb58228a54260d6867e3907fcc0a9bb08e58ce20ba60367661d5",
+  "no_CAL_DEV_DIAG_wave": true,
+  "no_retry": true,
+  "optimizer_updates": 0,
+  "plan_ready_sha256": "7bebf8055674308ce2fbcbd3030f1b0a7b30ee9dbba60cd993e2435cd46a0e46",
+  "stage": "FIT962_PHYSICAL_PREQUAL_ONLY",
+  "state": "STARTED",
+  "transitive_B25b_manifest_sha256": "640d3ba228852ad881078194e4cafe2860bedfd08882ecd7493049b81aa91175",
+  "transitive_B25b_recipe_sha256": "5ead58c969ebdd88600e2f9bca88fa5dc3f4c075f35d9b44e6575fe0adc3e6f8"
+}

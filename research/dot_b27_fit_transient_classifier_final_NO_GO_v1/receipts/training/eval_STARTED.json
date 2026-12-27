@@ -1,0 +1,11 @@
+{
+  "no_retry": true,
+  "stage": "eval",
+  "state": "STARTED",
+  "tools": {
+    "PREREG_TRAIN_RU.md": "109e75b1b39e6f5306a5d51f947c36f37192000657b5d02df00f067d99aa3303",
+    "b27_eval.py": "6b2032af12f5a39201d025f51a3dbf9c0d8bb927e49c57dc03603f248f750324",
+    "b27_train.py": "27c180096a79bf880a5238a2012f2e8fa4d90705ff9c57e70b53f65f8896d62d"
+  },
+  "utc_epoch": 1798372109.6829038
+}

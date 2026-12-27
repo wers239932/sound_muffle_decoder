@@ -1,0 +1,36 @@
+{
+  "actual_paired_dose": {
+    "append_clean": 55,
+    "append_noisy": 221,
+    "fallback": 0,
+    "procedural_interventions": 221,
+    "total": 1200
+  },
+  "arms": {
+    "A": {
+      "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+      "checkpoint_sha256": "570341fe1a62fa425a676c2c3f9f2ed3fb8d5391a3d81225c6b56659206e0681",
+      "clean_cases": 20,
+      "clean_worst20_dbfs": -37.18224367655877,
+      "noisy_cases": 40,
+      "noisy_median_SDR": 1.3764089379205213,
+      "passed": true,
+      "state_sha256": "074e1053353ffb5d978799aaee96d6b75954831f9aacc4b0f59e2a20f4d255e8"
+    },
+    "B": {
+      "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+      "checkpoint_sha256": "5e7aa71ae46496f183ba0ebe37fe00ab50ff115e75ba74bfce90f9692431343e",
+      "clean_cases": 20,
+      "clean_worst20_dbfs": -40.40726382936264,
+      "noisy_cases": 40,
+      "noisy_median_SDR": 1.4306632801993828,
+      "passed": true,
+      "state_sha256": "85bdce46cfee598d2be8ab7bfd1f4d69fc1eac27a603c46cf4b5dc71d88094ad"
+    }
+  },
+  "passed": true,
+  "production_pass": false,
+  "scope": "fixed original TRAIN60 only catastrophic safety",
+  "segment_total_wall_seconds": 38.84300000000076,
+  "step": 150
+}

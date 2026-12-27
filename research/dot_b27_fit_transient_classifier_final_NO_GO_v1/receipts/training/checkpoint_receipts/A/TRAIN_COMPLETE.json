@@ -1,0 +1,16 @@
+{
+  "actual_counts": {
+    "new_valid": 4000,
+    "unchanged_old_aug": 17352,
+    "unchanged_old_orig": 2648
+  },
+  "approved_dry_sha256": "63193c1601ffa571af6ddb73d4bc4783df321d2d66e4df626bbce7b9870af896",
+  "arm": "A",
+  "checkpoint_sha256": "5eda49e94a4ad4538cf15c71c4b90034cce286f09131c575096158f4a0e229c5",
+  "cumulative_pair_seconds": 52.062000000005355,
+  "elapsed_seconds": 52.062000000005355,
+  "receipt_sha256": "01c08938b09db2e7f5a4a13d15ac2ff87ab7602cc2323fd0592c608778be63a6",
+  "recipe_sha256": "b3a6df18ba8caabb1246e381c892b9de3d53d4ead5cf95e6039bfea94fb45dc1",
+  "state": "TRAIN_COMPLETE",
+  "steps": 1000
+}

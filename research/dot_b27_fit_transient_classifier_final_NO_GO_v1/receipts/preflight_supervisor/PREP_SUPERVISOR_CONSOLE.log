@@ -1,0 +1,5 @@
+B27 new FIT features 96 /384 96
+B27 new FIT features 192 /384 192
+B27 new FIT features 288 /384 288
+B27 new FIT features 384 /384 384
+B27 PREP_READY 384 {'counts': Counter({'unchanged_old_aug': 17352, 'new_valid': 4000, 'unchanged_old_orig': 2648}), 'accepted_new_exposures_by_family_SNR': Counter({'repeat:6': 667, 'repeat:12': 667, 'impact:6': 667, 'impact:12': 667, 'impact:20': 666, 'repeat:20': 666})}

@@ -1,0 +1,17 @@
+{
+  "console_sha256": "1d796bbb83847e69440dba9f4db7c07b8b04b046a6953addcb1ade8ac591d16b",
+  "elapsed_s": 23.140999999995984,
+  "file_sha256": {
+    "NEW_FEATURES_A.npy": "519d6db5381b01619792433d064b18a63182ac40a1f021d8749bd6a6659795eb",
+    "NEW_FEATURES_B.npy": "24bbca8b0f94255eb20bd3cffd0d1494e3d3f9cf3f60319496f4f144ea347dd4",
+    "NEW_PRIVATE_ROWS.json": "e6b9a1981241f2b7c28684b3d7208b02d6a83b7099f9aabf4d54591039370926",
+    "NEW_VALID.npy": "d8356cc944bda69f1517e113ac8478e085552c99b67deecbc20d1ac26db8794e"
+  },
+  "min_ram_gib": 7.3817138671875,
+  "no_retry": true,
+  "optimizer_updates": 0,
+  "reason": null,
+  "receipt_sha256": "2efc63e3f5ea8618bb4feb29c7d755cee3cbf3dbbcc8ed9effb1dd5bb365f5fe",
+  "returncode": 0,
+  "state": "PREP_READY"
+}

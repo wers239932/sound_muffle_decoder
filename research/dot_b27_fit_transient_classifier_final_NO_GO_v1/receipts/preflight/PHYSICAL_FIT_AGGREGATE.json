@@ -1,0 +1,23 @@
+{
+  "S_eligible_rows": 959,
+  "S_eligible_speakers": 240,
+  "by_family": {
+    "impact": {
+      "FIT_FS_groups": 50,
+      "FIT_creator_groups": 40,
+      "FIT_rows": 196,
+      "eligible_FS_groups": 41,
+      "eligible_creators": 34,
+      "eligible_rows": 154
+    },
+    "repeat": {
+      "FIT_FS_groups": 65,
+      "FIT_creator_groups": 54,
+      "FIT_rows": 248,
+      "eligible_FS_groups": 63,
+      "eligible_creators": 52,
+      "eligible_rows": 238
+    }
+  },
+  "passed": true
+}

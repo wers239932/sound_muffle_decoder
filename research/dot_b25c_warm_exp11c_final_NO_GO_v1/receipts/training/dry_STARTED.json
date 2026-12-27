@@ -1,0 +1,13 @@
+{
+  "no_retry": true,
+  "stage": "dry",
+  "state": "STARTED",
+  "tools": {
+    "PREREG_RU.md": "38e8b802e145b287fb696d0961240d4193ccf1bc250228d9fcf7e8b4c8960c2a",
+    "TEST.log": "ff1c12f651af1860869e82efd2dc9c314f3560c9ce795056436bea3f96c7bdb6",
+    "b25c_eval.py": "ed3cc97b9c02b60612164642dad6f235293de7e73227cb4e924e004c3d4b8e58",
+    "b25c_train.py": "edd51984e69f8f39149a1b67a672b5606644bd93fbac83606aa46e43f4bcfcfb",
+    "test_b25c.py": "94fa7967eec6fd7973edcaaf404a60797a0d3694fb5655ca9b9e1956d1e8052e"
+  },
+  "utc_epoch": 1798370606.8450627
+}

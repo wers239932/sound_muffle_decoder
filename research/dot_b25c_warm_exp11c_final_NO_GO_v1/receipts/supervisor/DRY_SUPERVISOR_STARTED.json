@@ -1,0 +1,12 @@
+{
+  "available_pair_seconds": 2700,
+  "base_sha256": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56",
+  "manifest_sha256": "2cda63998029bd74e9c6d3188425c0a6e7a267c2888fca0ddd458ae3ad500cca",
+  "no_retry": true,
+  "prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "stage": "WARM_BASE_TRAIN60_THEN_CUDA_DRY_ONLY",
+  "state": "STARTED",
+  "utc": "2026-12-27T11:23:26Z",
+  "utc_epoch": 1798370606.3052933,
+  "wall_cap_seconds": 180
+}

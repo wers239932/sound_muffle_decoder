@@ -1,0 +1,53 @@
+{
+  "accepted_clean": 96,
+  "accepted_noisy": 384,
+  "accepted_total": 480,
+  "actual_donor_speakers": 307,
+  "actual_max_real_FS_slots": 4,
+  "actual_real_source_groups": {
+    "impact": 58,
+    "repeat": 93
+  },
+  "actual_synthetic_source_groups": {
+    "impact": 96,
+    "repeat": 96
+  },
+  "canonical_train_sha256_unchanged": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+  "cells": {
+    "clean:None": 96,
+    "impact:12": 64,
+    "impact:20": 64,
+    "impact:6": 64,
+    "repeat:12": 64,
+    "repeat:20": 64,
+    "repeat:6": 64
+  },
+  "elapsed_seconds": 4.985000000000582,
+  "fallback_rows": 0,
+  "files": {
+    "APPEND_A.npy": "5ad23069f4f2349b157985ac1a87397bb87d53ab0542a88a999c700da08f56fc",
+    "APPEND_B.npy": "f0c4aba737000f2a4bde5c83d97dc91d280281aa1007b7703426c2a95963d19c",
+    "APPEND_PRIVATE_ROWS.json": "82ecb97acd2007de28333d659024b110681ed812c83eea3d972d96631966a7a3",
+    "APPEND_VALID.npy": "6fdd03fb6be265efe86eb5f00a5d9b597b322665e16ebe3910c6b682e6d8949c"
+  },
+  "frozen_roster_and_physical_descriptor_joins": 480,
+  "frozen_roster_sha256": "db8bd4586ddf87338c76674544ea1dd0a4680b5ae3a97079632fd6e6028adc5d",
+  "full_paired_row_digest_checks": 480,
+  "max_accepted_N_target_RMS_receipt_error": 0.0,
+  "max_accepted_peak_recorded": 0.9000000953674316,
+  "max_accepted_target_snr_error_db": 8.997741796079595e-07,
+  "max_recorded_triangle": 3.5547537657171877,
+  "min_accepted_common_gain_recorded": 0.2592186989807042,
+  "min_ram_gib": 7.276119232177734,
+  "no_D_rerender_or_source_generation": true,
+  "no_diag_group_use": true,
+  "no_val_or_diag_waveforms": true,
+  "optimizer_updates": 0,
+  "physical_pool_sha256": "d7179a68c6e527e8c85ee43de959defe094a291c4115039c6729da7eb97135bc",
+  "prep_ready_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "procedural_prequal_sha256": "89a92bd041f2a1ba791b1fe4b1fa933b5c8967ce171a2737238c35a9cd5e39f7",
+  "procedural_train_variant_receipt_joins": 384,
+  "schema": "B25b_stored_bank_independent_readback_v1",
+  "shared_S_exact_rows": 480,
+  "state": "PASS_PREP_READY"
+}

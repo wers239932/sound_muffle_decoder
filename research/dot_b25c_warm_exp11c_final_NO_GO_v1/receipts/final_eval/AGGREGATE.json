@@ -1,0 +1,4068 @@
+{
+  "actual_dose": {
+    "append_clean": 1466,
+    "append_noisy": 5913,
+    "fallback": 0,
+    "procedural_interventions": 5913,
+    "total": 32000
+  },
+  "data": {
+    "append_files": {
+      "APPEND_A.npy": "5ad23069f4f2349b157985ac1a87397bb87d53ab0542a88a999c700da08f56fc",
+      "APPEND_B.npy": "f0c4aba737000f2a4bde5c83d97dc91d280281aa1007b7703426c2a95963d19c",
+      "APPEND_PRIVATE_ROWS.json": "82ecb97acd2007de28333d659024b110681ed812c83eea3d972d96631966a7a3",
+      "APPEND_VALID.npy": "6fdd03fb6be265efe86eb5f00a5d9b597b322665e16ebe3910c6b682e6d8949c"
+    },
+    "canonical_train_sha256": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+    "dose": {
+      "by_cell": {
+        "impact:12": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "impact:20": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "impact:6": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "repeat:12": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "repeat:20": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "repeat:6": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        }
+      },
+      "by_family": {
+        "impact": {
+          "accepted": 192,
+          "planned": 192,
+          "real_source_groups": 58,
+          "synthetic_source_groups": 96
+        },
+        "repeat": {
+          "accepted": 192,
+          "planned": 192,
+          "real_source_groups": 93,
+          "synthetic_source_groups": 96
+        }
+      },
+      "clean_accepted": 96,
+      "clean_planned": 96,
+      "fallback_total": 0,
+      "noisy_accepted": 384,
+      "noisy_planned": 384,
+      "noisy_rate": 1.0,
+      "passed": true,
+      "reasons": {}
+    },
+    "frozen_roster_sha256": "db8bd4586ddf87338c76674544ea1dd0a4680b5ae3a97079632fd6e6028adc5d",
+    "original_unchanged": true,
+    "physical_pool_sha256": "d7179a68c6e527e8c85ee43de959defe094a291c4115039c6729da7eb97135bc",
+    "prep_plan_sha256": "f3a9b22fab138aa737ab97a6d7a3a9b63c3522f4637936f9afa512650949d5db",
+    "prep_ready_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+    "procedural_prequal_sha256": "89a92bd041f2a1ba791b1fe4b1fa933b5c8967ce171a2737238c35a9cd5e39f7",
+    "roster_ready_sha256": "4ffc0ad04c7b43717b1efd551cb34823a20718f688411d6c07beba35fd459cb5",
+    "virtual_order_sha256": "af309bce73696c0a199a8525ddd03061d7869c13b118614a7144ab3e5f5c2592"
+  },
+  "final_steps": 4000,
+  "gate": {
+    "against_immutable_exp11c_pass": false,
+    "combined_development_pass": false,
+    "exp11c_clean_p95_and_worst_nonworse": false,
+    "exp11c_weak_minus_clean_p95_and_worst_nonworse": true,
+    "matched_A_B_pass": false,
+    "production_pass": false
+  },
+  "model_identities": {
+    "A": {
+      "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+      "architecture": {
+        "adaptation": "exp11c_warm_frozen_BN_running_only",
+        "add_scale": 0.05,
+        "arm": "A",
+        "base_ch": 14,
+        "base_sha256": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56",
+        "base_tensor_sha256": "9fb770152dececb50a44ee753f8de20752e50cb41c320bd33700661864c16822",
+        "dropout": 0.05,
+        "encoder_strides": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forward_MAC_2s_analytic": 518959616,
+        "kind": "stock_single_gru",
+        "n_dp_blocks": 2,
+        "parameters": 171043,
+        "target_input_samples": 32000,
+        "target_output_samples": 16000
+      },
+      "checkpoint_sha256": "325987a8b22cb71d3c6789b3d260b2bb1bbe8da8453d6c3b12a487fb39d6231b",
+      "state_sha256": "05170ff12b7c07c04d0bde9b2ad071e01118776300b10fc15cfd864f02e4ec42"
+    },
+    "B": {
+      "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+      "architecture": {
+        "adaptation": "exp11c_warm_frozen_BN_running_only",
+        "add_scale": 0.05,
+        "arm": "A",
+        "base_ch": 14,
+        "base_sha256": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56",
+        "base_tensor_sha256": "9fb770152dececb50a44ee753f8de20752e50cb41c320bd33700661864c16822",
+        "dropout": 0.05,
+        "encoder_strides": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forward_MAC_2s_analytic": 518959616,
+        "kind": "stock_single_gru",
+        "n_dp_blocks": 2,
+        "parameters": 171043,
+        "target_input_samples": 32000,
+        "target_output_samples": 16000
+      },
+      "checkpoint_sha256": "108989f2bf26c563ffc1d23c164f8781b903e725f4f57114b79b3b4f9bd672f6",
+      "state_sha256": "e5babc34ce3447afa590a99aa7c6f95a1b362afb7d15faea4898ecf89a396473"
+    },
+    "exp11c": {
+      "architecture": {
+        "add_scale": 0.05,
+        "arm": "A",
+        "base_ch": 14,
+        "dropout": 0.05,
+        "encoder_strides": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forward_MAC_2s_analytic": 518959616,
+        "kind": "stock_single_gru",
+        "n_dp_blocks": 2,
+        "parameters": 171043,
+        "target_input_samples": 32000,
+        "target_output_samples": 16000
+      },
+      "checkpoint_sha256": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56",
+      "state_sha256": "9fb770152dececb50a44ee753f8de20752e50cb41c320bd33700661864c16822"
+    },
+    "old_C1": {
+      "architecture": {
+        "add_scale": 0.05,
+        "arm": "A",
+        "base_ch": 14,
+        "dropout": 0.05,
+        "encoder_strides": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forward_MAC_2s_analytic": 518959616,
+        "kind": "stock_single_gru",
+        "n_dp_blocks": 2,
+        "parameters": 171043,
+        "target_input_samples": 32000,
+        "target_output_samples": 16000
+      },
+      "checkpoint_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+      "state_sha256": "eabcc9ca68eff518260a4849d7ca033f35ac8cf50f1919427713c0d725fcf28f"
+    }
+  },
+  "observed_E_diagnostic_only": {
+    "E_energy_denominator_floor": 1e-12,
+    "eligibility_or_gate_changed": false,
+    "includes_zero_E_and_collision_rows": true,
+    "per_SNR": {
+      "12": {
+        "model_alignment": {
+          "A": {
+            "rows": 24,
+            "source_equal_E_normalized_diff_wave_error": 0.6821902840529369,
+            "source_equal_abs_gdiff_minus_g_E": 0.7178095153374291
+          },
+          "B": {
+            "rows": 24,
+            "source_equal_E_normalized_diff_wave_error": 0.2999990239478141,
+            "source_equal_abs_gdiff_minus_g_E": 0.2073781153701549
+          },
+          "exp11c": {
+            "rows": 24,
+            "source_equal_E_normalized_diff_wave_error": 1.0033986680237301,
+            "source_equal_abs_gdiff_minus_g_E": 0.917606567291663
+          },
+          "old_C1": {
+            "rows": 24,
+            "source_equal_E_normalized_diff_wave_error": 0.9066353873682621,
+            "source_equal_abs_gdiff_minus_g_E": 0.896072766058268
+          }
+        },
+        "observed_input_effect": {
+          "E_energy_below_floor": 0,
+          "exact_input_collisions": 0,
+          "exact_zero_E": 0,
+          "median_E_target_RMS": 0.014626063196635225,
+          "rows": 24,
+          "source_equal_E_to_N_SDR": 23.085162622691147,
+          "source_equal_g_E": 0.9483279944407531,
+          "source_groups": 24
+        },
+        "paired_B_minus_A": {
+          "E_normalized_diff_wave_error": {
+            "ci95": [
+              -0.5077032863573461,
+              -0.25359393579178974
+            ],
+            "groups": 24,
+            "mean": -0.3821912601051228,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "abs_gdiff_minus_g_E": {
+            "ci95": [
+              -0.58841289288772,
+              -0.43204616176376226
+            ],
+            "groups": 24,
+            "mean": -0.5104313999672742,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "20": {
+        "model_alignment": {
+          "A": {
+            "rows": 24,
+            "source_equal_E_normalized_diff_wave_error": 0.7473690412771706,
+            "source_equal_abs_gdiff_minus_g_E": 0.7137866442842214
+          },
+          "B": {
+            "rows": 24,
+            "source_equal_E_normalized_diff_wave_error": 0.5312836590196393,
+            "source_equal_abs_gdiff_minus_g_E": 0.4132621101974441
+          },
+          "exp11c": {
+            "rows": 24,
+            "source_equal_E_normalized_diff_wave_error": 1.0772990605328108,
+            "source_equal_abs_gdiff_minus_g_E": 0.839266857929145
+          },
+          "old_C1": {
+            "rows": 24,
+            "source_equal_E_normalized_diff_wave_error": 0.8944102772171378,
+            "source_equal_abs_gdiff_minus_g_E": 0.837181420815175
+          }
+        },
+        "observed_input_effect": {
+          "E_energy_below_floor": 0,
+          "exact_input_collisions": 0,
+          "exact_zero_E": 0,
+          "median_E_target_RMS": 0.005641278458667005,
+          "rows": 24,
+          "source_equal_E_to_N_SDR": 18.08976110940203,
+          "source_equal_g_E": 0.8950888976875099,
+          "source_groups": 24
+        },
+        "paired_B_minus_A": {
+          "E_normalized_diff_wave_error": {
+            "ci95": [
+              -0.32182397470280577,
+              -0.10289173975687074
+            ],
+            "groups": 24,
+            "mean": -0.2160853822575314,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "abs_gdiff_minus_g_E": {
+            "ci95": [
+              -0.3742507666859384,
+              -0.23020820245221582
+            ],
+            "groups": 24,
+            "mean": -0.3005245340867775,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      }
+    },
+    "scope": "incremental processed D effect E = D(S+N)-D(S), may include changed foreground; physical N remains independent target; no oracle input",
+    "source_selection_changed": false
+  },
+  "ordinary_A_vs_immutable_exp11c_descriptive": {
+    "groups": {
+      "clean": {
+        "arms": {
+          "A": {
+            "groups": 8,
+            "maximum_worst20": -24.06679806074979,
+            "median_absolute_rms": -65.36017518097393,
+            "median_p95_20": -61.105503598593025,
+            "p95_case_worst20": -38.99464082841983,
+            "rows": 40
+          },
+          "B": {
+            "groups": 8,
+            "maximum_worst20": -28.545218136267163,
+            "median_absolute_rms": -65.71803703346981,
+            "median_p95_20": -60.0500959213925,
+            "p95_case_worst20": -33.448246897133394,
+            "rows": 40
+          }
+        },
+        "paired_B_minus_A": {
+          "p95_20_dbfs": {
+            "ci95": [
+              -3.9739813675563145,
+              2.4040595219123584
+            ],
+            "groups": 8,
+            "mean": -0.6094642574875146,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "rms_dbfs": {
+            "ci95": [
+              -4.34375298905783,
+              2.0306602718380335
+            ],
+            "groups": 8,
+            "mean": -1.040127077386691,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "worst20_dbfs": {
+            "ci95": [
+              -2.7130713891326272,
+              5.050896675539619
+            ],
+            "groups": 8,
+            "mean": 1.3941689498158847,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "impact": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999891419705,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 0.43688174041139777,
+            "median_gain_error": 0.8725066557526588,
+            "median_garbage_projection": 76.88395082950592,
+            "median_inactive_output_dbfs": -59.99165910019461,
+            "median_noise_projection": 20.224563032388687,
+            "median_signed_gain": 0.12749334424734116,
+            "median_signed_projection_cross": -0.0035909919639461195,
+            "median_signed_speech_gain": 0.005715332226827741,
+            "median_speech_projection": 1.5473101288080215,
+            "rows": 40
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000213917698,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 1.4627697493346592,
+            "median_gain_error": 0.719344288110733,
+            "median_garbage_projection": 62.08995580673218,
+            "median_inactive_output_dbfs": -57.20318607059713,
+            "median_noise_projection": 34.2631995677948,
+            "median_signed_gain": 0.28065571188926697,
+            "median_signed_projection_cross": -0.004815711362138618,
+            "median_signed_speech_gain": 0.009011877700686455,
+            "median_speech_projection": 0.8430063258856535,
+            "rows": 40
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -18.17347654255859,
+              -3.283638380990747
+            ],
+            "groups": 19,
+            "mean": -9.710580647776004,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              2.743112995981631,
+              19.68910113060765
+            ],
+            "groups": 19,
+            "mean": 9.98588249275232,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -1.9246963157353383,
+              1.4214130040347333
+            ],
+            "groups": 19,
+            "mean": -0.27805603049560695,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -0.5187324903001912,
+              8.157162008896398
+            ],
+            "groups": 19,
+            "mean": 3.2640736093939173,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.06321144196411121,
+              0.17777129527354468
+            ],
+            "groups": 19,
+            "mean": 0.046480237703419115,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.18919978304949933,
+              0.027245606669008236
+            ],
+            "groups": 19,
+            "mean": -0.07271647066176101,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -3.4086980204272916,
+              5.6376790194941755
+            ],
+            "groups": 13,
+            "mean": 1.4560459038218536,
+            "rows": 27,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.014988307717937377,
+              0.024222754375269363
+            ],
+            "groups": 19,
+            "mean": 0.0027791733834816343,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              0.3779245842099789,
+              2.8987322838572243
+            ],
+            "groups": 19,
+            "mean": 1.5068219139291106,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.03420049240986516,
+              0.017466441560745328
+            ],
+            "groups": 19,
+            "mean": -0.006518103436693517,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "nature": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999768852396,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.13546195804804817,
+            "median_gain_error": 0.9087806846946478,
+            "median_garbage_projection": 90.76089859008789,
+            "median_inactive_output_dbfs": -46.89576160924361,
+            "median_noise_projection": 3.7657219916582108,
+            "median_signed_gain": 0.09121931530535221,
+            "median_signed_projection_cross": 0.0009444846635975699,
+            "median_signed_speech_gain": 0.007191868964582682,
+            "median_speech_projection": 0.5064687458798289,
+            "rows": 20
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.0000007086853,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.6700614925307291,
+            "median_gain_error": 0.8803070820868015,
+            "median_garbage_projection": 79.22187745571136,
+            "median_inactive_output_dbfs": -50.266194460622884,
+            "median_noise_projection": 20.466209203004837,
+            "median_signed_gain": 0.11969291791319847,
+            "median_signed_projection_cross": 0.001461247470556537,
+            "median_signed_speech_gain": 0.004161034885328263,
+            "median_speech_projection": 0.07010653789620847,
+            "rows": 20
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -13.894311116387447,
+              -0.01665789633989468
+            ],
+            "groups": 15,
+            "mean": -6.567753156026204,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              0.32497999062904165,
+              14.40247825496802
+            ],
+            "groups": 15,
+            "mean": 6.5750232286053585,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.9404679326311856,
+              1.2484354998165752
+            ],
+            "groups": 15,
+            "mean": -0.006080205732562005,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -3.5902151919211707,
+              7.869617027750755
+            ],
+            "groups": 15,
+            "mean": 1.9644306673432175,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.13403169547254948,
+              0.08840629036328508
+            ],
+            "groups": 15,
+            "mean": -0.020059655720332456,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.09576621477208998,
+              0.05699821387133039
+            ],
+            "groups": 15,
+            "mean": -0.011682980642379132,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -7.615091703967029,
+              6.578921637998906
+            ],
+            "groups": 9,
+            "mean": -0.5863799964094186,
+            "rows": 12,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.023160641759206888,
+              0.024298013783599512
+            ],
+            "groups": 15,
+            "mean": -0.0011845631760491943,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -0.2673437530025783,
+              1.2833512729400884
+            ],
+            "groups": 15,
+            "mean": 0.3765062529676102,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.010738541139033058,
+              0.0024091372468683404
+            ],
+            "groups": 15,
+            "mean": -0.00406457843968787,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "repeat": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000061421142,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 0.04539833829400264,
+            "median_gain_error": 0.9826159831136465,
+            "median_garbage_projection": 91.59943461418152,
+            "median_inactive_output_dbfs": -53.89240119109708,
+            "median_noise_projection": 5.103335529565811,
+            "median_signed_gain": 0.017384016886353493,
+            "median_signed_projection_cross": -0.0005280045976036251,
+            "median_signed_speech_gain": 0.004342063097283244,
+            "median_speech_projection": 0.8770596701651812,
+            "rows": 60
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.0000000097616,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 2.954634693095222,
+            "median_gain_error": 0.6426628828048706,
+            "median_garbage_projection": 37.81437128782272,
+            "median_inactive_output_dbfs": -48.54006851747509,
+            "median_noise_projection": 62.19097673892975,
+            "median_signed_gain": 0.3573371171951294,
+            "median_signed_projection_cross": -0.002131320971923321,
+            "median_signed_speech_gain": 0.008287793258205056,
+            "median_speech_projection": 0.27638040482997894,
+            "rows": 60
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -36.74277993844589,
+              -14.116419977004025
+            ],
+            "groups": 30,
+            "mean": -25.251814409935225,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              17.18711133707807,
+              39.42949924227117
+            ],
+            "groups": 30,
+            "mean": 28.360102324783362,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -6.76999818277616,
+              -0.8813193514775003
+            ],
+            "groups": 30,
+            "mean": -3.1533232350702747,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              7.83009475856543,
+              17.39005277044831
+            ],
+            "groups": 30,
+            "mean": 12.56613145136866,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              0.11863635117753105,
+              0.36459998212919786
+            ],
+            "groups": 30,
+            "mean": 0.23956670235726457,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.3572899665332142,
+              -0.12365184506410802
+            ],
+            "groups": 30,
+            "mean": -0.23901154270900507,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -0.13964191880215387,
+              7.405560718784132
+            ],
+            "groups": 28,
+            "mean": 3.915152151431657,
+            "rows": 55,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.01981143123005503,
+              0.14089635318024818
+            ],
+            "groups": 30,
+            "mean": 0.04503365017789114,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              1.2631230302522862,
+              4.082147363927513
+            ],
+            "groups": 30,
+            "mean": 2.656373592228202,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.04529378512778183,
+              0.026444456510996722
+            ],
+            "groups": 30,
+            "mean": -0.005087690539742954,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "texture": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000076750808,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 2.9747032386873076,
+            "median_gain_error": 0.6194149851799011,
+            "median_garbage_projection": 46.84318006038666,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 52.90418565273285,
+            "median_signed_gain": 0.3805850148200989,
+            "median_signed_projection_cross": -0.04638109588495937,
+            "median_signed_speech_gain": 0.04573845025151968,
+            "median_speech_projection": 1.9475102424621582,
+            "rows": 10
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999625914448,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 2.255414283957034,
+            "median_gain_error": 0.6722599118947983,
+            "median_garbage_projection": 52.045467495918274,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 44.29498016834259,
+            "median_signed_gain": 0.3277400881052017,
+            "median_signed_projection_cross": 0.008370215673115296,
+            "median_signed_speech_gain": 0.02373291179537773,
+            "median_speech_projection": 1.7707115970551968,
+            "rows": 10
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -4.221504217102415,
+              18.823836993958267
+            ],
+            "groups": 7,
+            "mean": 5.8073871192477995,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -19.047238686609834,
+              5.3506184191930855
+            ],
+            "groups": 7,
+            "mean": -5.28153067543393,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -1.9793412146100309,
+              0.19456126059854537
+            ],
+            "groups": 7,
+            "mean": -0.6114999926856919,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -11.790063341143874,
+              -1.0850823631501594
+            ],
+            "groups": 7,
+            "mean": -5.674295711413182,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.3076940793544054,
+              -0.013342965090470046
+            ],
+            "groups": 7,
+            "mean": -0.15647926509735127,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              0.012581997054318592,
+              0.297196291120989
+            ],
+            "groups": 7,
+            "mean": 0.15647926509735127,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": null,
+            "groups": 0,
+            "mean": null,
+            "rows": 0
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              0.0036928908142629005,
+              0.20061212543373433
+            ],
+            "groups": 7,
+            "mean": 0.08563996776500131,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -2.3785514505156766,
+              0.16608426156136538
+            ],
+            "groups": 7,
+            "mean": -1.0756392220393494,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.07558133377899053,
+              -0.0016414587783704824
+            ],
+            "groups": 7,
+            "mean": -0.03622390557332741,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "tonal": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999798136784,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 2.5255808256064434,
+            "median_gain_error": 0.6314520686864853,
+            "median_garbage_projection": 37.83917427062988,
+            "median_inactive_output_dbfs": -36.65554158592649,
+            "median_noise_projection": 52.66923904418945,
+            "median_signed_gain": 0.3685479313135147,
+            "median_signed_projection_cross": -0.004259910579521175,
+            "median_signed_speech_gain": 0.02872517704963684,
+            "median_speech_projection": 1.1030212044715881,
+            "rows": 30
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000166788378,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 2.8744988152282103,
+            "median_gain_error": 0.6491395682096481,
+            "median_garbage_projection": 39.80430066585541,
+            "median_inactive_output_dbfs": -40.85689611868702,
+            "median_noise_projection": 56.81066811084747,
+            "median_signed_gain": 0.35086043179035187,
+            "median_signed_projection_cross": -0.006603212638853767,
+            "median_signed_speech_gain": 0.040683943778276443,
+            "median_speech_projection": 1.0759788565337658,
+            "rows": 30
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -12.440261249896139,
+              3.158982569817452
+            ],
+            "groups": 20,
+            "mean": -3.9525622501969337,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -2.424610421992839,
+              13.976291653700173
+            ],
+            "groups": 20,
+            "mean": 5.020827067395051,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -2.590608108951784,
+              0.16469734508255826
+            ],
+            "groups": 20,
+            "mean": -1.1430684441516328,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -0.7800924377524402,
+              7.052058430388538
+            ],
+            "groups": 20,
+            "mean": 2.295563240332144,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.07937148710766148,
+              0.13538242717147408
+            ],
+            "groups": 20,
+            "mean": 0.017998998218293615,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.16678973325770738,
+              0.019720602895443636
+            ],
+            "groups": 20,
+            "mean": -0.06563405876707597,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -4.2879655913163965,
+              18.074023700021804
+            ],
+            "groups": 5,
+            "mean": 5.247183413099231,
+            "rows": 5,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.0360369520645788,
+              0.2463265431253325
+            ],
+            "groups": 20,
+            "mean": 0.07481254077544598,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -0.036823401955364925,
+              2.134064208256657
+            ],
+            "groups": 20,
+            "mean": 1.0047594523220302,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.05390074013279446,
+              0.0033558709489686085
+            ],
+            "groups": 20,
+            "mean": -0.021599576240563086,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      }
+    },
+    "ordinary_gate": {
+      "all_family_floor_pass": false,
+      "clean_p95_delta_db": 5.546393931286438,
+      "clean_worst_delta_db": -4.4784200755173735,
+      "passed": false,
+      "primary_noisy_SDR": {
+        "ci95": [
+          0.8070958885833165,
+          2.0550407184211137
+        ],
+        "groups": 91,
+        "mean": 1.390484971628335,
+        "rows": 160,
+        "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+      }
+    }
+  },
+  "ordinary_B_vs_immutable_exp11c": {
+    "groups": {
+      "clean": {
+        "arms": {
+          "A": {
+            "groups": 8,
+            "maximum_worst20": -24.06679806074979,
+            "median_absolute_rms": -65.36017518097393,
+            "median_p95_20": -61.105503598593025,
+            "p95_case_worst20": -38.99464082841983,
+            "rows": 40
+          },
+          "B": {
+            "groups": 8,
+            "maximum_worst20": -30.65590819632569,
+            "median_absolute_rms": -65.46171454750962,
+            "median_p95_20": -59.73028035596985,
+            "p95_case_worst20": -37.06957136093475,
+            "rows": 40
+          }
+        },
+        "paired_B_minus_A": {
+          "p95_20_dbfs": {
+            "ci95": [
+              -4.869550954565856,
+              1.8101666945838233
+            ],
+            "groups": 8,
+            "mean": -1.6196811456709952,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "rms_dbfs": {
+            "ci95": [
+              -6.207921539984275,
+              0.7862582773387278
+            ],
+            "groups": 8,
+            "mean": -2.7346740850634186,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "worst20_dbfs": {
+            "ci95": [
+              -4.04938099413012,
+              3.5555657707210324
+            ],
+            "groups": 8,
+            "mean": -0.12636547695315625,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "impact": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999891419705,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 0.43688174041139777,
+            "median_gain_error": 0.8725066557526588,
+            "median_garbage_projection": 76.88395082950592,
+            "median_inactive_output_dbfs": -59.99165910019461,
+            "median_noise_projection": 20.224563032388687,
+            "median_signed_gain": 0.12749334424734116,
+            "median_signed_projection_cross": -0.0035909919639461195,
+            "median_signed_speech_gain": 0.005715332226827741,
+            "median_speech_projection": 1.5473101288080215,
+            "rows": 40
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999948501704,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 1.2174958028176097,
+            "median_gain_error": 0.7474502399563789,
+            "median_garbage_projection": 68.18568110466003,
+            "median_inactive_output_dbfs": -57.08924807286779,
+            "median_noise_projection": 30.18239736557007,
+            "median_signed_gain": 0.25254976004362106,
+            "median_signed_projection_cross": -0.0003172023946408785,
+            "median_signed_speech_gain": 0.008185296086594462,
+            "median_speech_projection": 0.8271794067695737,
+            "rows": 40
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -16.598662053937453,
+              -1.2700657193598024
+            ],
+            "groups": 19,
+            "mean": -7.664399618903795,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              0.9541696025765288,
+              18.125090782465243
+            ],
+            "groups": 19,
+            "mean": 8.129682303733079,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -2.0200273125077444,
+              1.1428902403064984
+            ],
+            "groups": 19,
+            "mean": -0.4669066995599779,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -1.8280270160384169,
+              6.944610351237457
+            ],
+            "groups": 19,
+            "mean": 2.1078494424787304,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.07272163949439123,
+              0.1659598674011424
+            ],
+            "groups": 19,
+            "mean": 0.032033807410156,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.18310599103314687,
+              0.040866394704330296
+            ],
+            "groups": 19,
+            "mean": -0.0582700403684979,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -3.990335276916508,
+              6.201581050103081
+            ],
+            "groups": 13,
+            "mean": 1.1725302626256087,
+            "rows": 27,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.01798088962421634,
+              0.022807871194871366
+            ],
+            "groups": 19,
+            "mean": 0.001630200317342397,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              0.3002646703586302,
+              2.980297603303274
+            ],
+            "groups": 19,
+            "mean": 1.456230591938989,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.03258177702450937,
+              0.01588089883985479
+            ],
+            "groups": 19,
+            "mean": -0.005606021024268876,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "nature": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999768852396,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.13546195804804817,
+            "median_gain_error": 0.9087806846946478,
+            "median_garbage_projection": 90.76089859008789,
+            "median_inactive_output_dbfs": -46.89576160924361,
+            "median_noise_projection": 3.7657219916582108,
+            "median_signed_gain": 0.09121931530535221,
+            "median_signed_projection_cross": 0.0009444846635975699,
+            "median_signed_speech_gain": 0.007191868964582682,
+            "median_speech_projection": 0.5064687458798289,
+            "rows": 20
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000489225565,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.6406651159827477,
+            "median_gain_error": 0.8579145073890686,
+            "median_garbage_projection": 80.65888583660126,
+            "median_inactive_output_dbfs": -52.01831570283939,
+            "median_noise_projection": 18.21771189570427,
+            "median_signed_gain": 0.1420854926109314,
+            "median_signed_projection_cross": 0.0005242676150093413,
+            "median_signed_speech_gain": 0.003389190649613738,
+            "median_speech_projection": 0.12802854180335999,
+            "rows": 20
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -16.06157118309703,
+              0.11282110628154257
+            ],
+            "groups": 15,
+            "mean": -7.563127138548427,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -0.16685009625098243,
+              17.64019257143051
+            ],
+            "groups": 15,
+            "mean": 7.498691257806058,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.8842962987910172,
+              1.428468828090521
+            ],
+            "groups": 15,
+            "mean": 0.07523675283373955,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -5.789967479202018,
+              6.500162868507398
+            ],
+            "groups": 15,
+            "mean": 0.5329676677084701,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.11587780763459807,
+              0.09853304152609961
+            ],
+            "groups": 15,
+            "mean": -0.008938769927691383,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.10803415429214105,
+              0.039169118807427974
+            ],
+            "groups": 15,
+            "mean": -0.022803866435020203,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -10.752050530598357,
+              3.205226777441814
+            ],
+            "groups": 9,
+            "mean": -3.03459765592964,
+            "rows": 12,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.03874420825370393,
+              0.011430915136060964
+            ],
+            "groups": 15,
+            "mean": -0.010793920865873162,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -0.1003367729257514,
+              1.4400293393150474
+            ],
+            "groups": 15,
+            "mean": 0.5094859594730663,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.009340865477356096,
+              0.0011117159385078841
+            ],
+            "groups": 15,
+            "mean": -0.0039086242170823324,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "repeat": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000061421142,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 0.04539833829400264,
+            "median_gain_error": 0.9826159831136465,
+            "median_garbage_projection": 91.59943461418152,
+            "median_inactive_output_dbfs": -53.89240119109708,
+            "median_noise_projection": 5.103335529565811,
+            "median_signed_gain": 0.017384016886353493,
+            "median_signed_projection_cross": -0.0005280045976036251,
+            "median_signed_speech_gain": 0.004342063097283244,
+            "median_speech_projection": 0.8770596701651812,
+            "rows": 60
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999947860087,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 2.2219815886599585,
+            "median_gain_error": 0.6966261267662048,
+            "median_garbage_projection": 50.3163605928421,
+            "median_inactive_output_dbfs": -52.92278644679094,
+            "median_noise_projection": 48.8302156329155,
+            "median_signed_gain": 0.30337387323379517,
+            "median_signed_projection_cross": -0.00134086343264188,
+            "median_signed_speech_gain": 0.008246587123721838,
+            "median_speech_projection": 0.2879256848245859,
+            "rows": 60
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -32.974157718821274,
+              -11.81751332572766
+            ],
+            "groups": 30,
+            "mean": -22.05114015662629,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              14.863620630424318,
+              36.008487234605674
+            ],
+            "groups": 30,
+            "mean": 25.118004786792095,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -6.789600780863901,
+              -0.7725956990425898
+            ],
+            "groups": 30,
+            "mean": -3.115378233927863,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              7.028111109199442,
+              16.243774559178895
+            ],
+            "groups": 30,
+            "mean": 11.507542185468687,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              0.09453076278826211,
+              0.311948703075616
+            ],
+            "groups": 30,
+            "mean": 0.20062184518208395,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.30763620781330936,
+              -0.10072489870845235
+            ],
+            "groups": 30,
+            "mean": -0.20062184518208395,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -1.9568254257335882,
+              5.784461699129264
+            ],
+            "groups": 28,
+            "mean": 2.1866157895028366,
+            "rows": 55,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.006938572218464263,
+              0.13448204667688543
+            ],
+            "groups": 30,
+            "mean": 0.04851288168423882,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              1.0862325930313061,
+              3.704737614040068
+            ],
+            "groups": 30,
+            "mean": 2.3572801485389276,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.04273006686085016,
+              0.021385972820006517
+            ],
+            "groups": 30,
+            "mean": -0.005151627458884225,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "texture": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000076750808,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 2.9747032386873076,
+            "median_gain_error": 0.6194149851799011,
+            "median_garbage_projection": 46.84318006038666,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 52.90418565273285,
+            "median_signed_gain": 0.3805850148200989,
+            "median_signed_projection_cross": -0.04638109588495937,
+            "median_signed_speech_gain": 0.04573845025151968,
+            "median_speech_projection": 1.9475102424621582,
+            "rows": 10
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999587478143,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 2.477659681725405,
+            "median_gain_error": 0.6244853734970093,
+            "median_garbage_projection": 51.152344048023224,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 45.2104851603508,
+            "median_signed_gain": 0.3755146265029907,
+            "median_signed_projection_cross": 0.00012191076693223151,
+            "median_signed_speech_gain": 0.01997776422649622,
+            "median_speech_projection": 1.299528032541275,
+            "rows": 10
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -4.97062321574915,
+              22.146634251943656
+            ],
+            "groups": 7,
+            "mean": 7.698936050846463,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -21.904161785330093,
+              5.879884106772287
+            ],
+            "groups": 7,
+            "mean": -7.163898221084049,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -1.6395701013061625,
+              0.23487694081528115
+            ],
+            "groups": 7,
+            "mean": -0.6016418334703693,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -12.394761742865251,
+              -0.6610719441282142
+            ],
+            "groups": 7,
+            "mean": -6.374567208583722,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.3215695815426963,
+              0.02685234646002449
+            ],
+            "groups": 7,
+            "mean": -0.14357070296648006,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.028196112208423163,
+              0.30749264968603485
+            ],
+            "groups": 7,
+            "mean": 0.14357070296648006,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": null,
+            "groups": 0,
+            "mean": null,
+            "rows": 0
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              0.008861416883965242,
+              0.13913769532732836
+            ],
+            "groups": 7,
+            "mean": 0.0665969285033597,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -2.3871711600765915,
+              0.04051445438730658
+            ],
+            "groups": 7,
+            "mean": -1.1490337005755098,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.07366145277516938,
+              0.0003868051517721461
+            ],
+            "groups": 7,
+            "mean": -0.03032377095015753,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "tonal": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999798136784,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 2.5255808256064434,
+            "median_gain_error": 0.6314520686864853,
+            "median_garbage_projection": 37.83917427062988,
+            "median_inactive_output_dbfs": -36.65554158592649,
+            "median_noise_projection": 52.66923904418945,
+            "median_signed_gain": 0.3685479313135147,
+            "median_signed_projection_cross": -0.004259910579521175,
+            "median_signed_speech_gain": 0.02872517704963684,
+            "median_speech_projection": 1.1030212044715881,
+            "rows": 30
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000074133202,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 3.1043819882151604,
+            "median_gain_error": 0.6262907087802887,
+            "median_garbage_projection": 39.25105929374695,
+            "median_inactive_output_dbfs": -40.56440641258395,
+            "median_noise_projection": 58.77764821052551,
+            "median_signed_gain": 0.3737092912197113,
+            "median_signed_projection_cross": -0.005680637892950872,
+            "median_signed_speech_gain": 0.03493629954755306,
+            "median_speech_projection": 1.1051401030272245,
+            "rows": 30
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -17.06984879635274,
+              1.8225413773519288
+            ],
+            "groups": 20,
+            "mean": -6.74505477771163,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -0.6181064378470181,
+              18.809875283390273
+            ],
+            "groups": 20,
+            "mean": 7.925581224262716,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -2.6264802323970358,
+              -0.0768244155748266
+            ],
+            "groups": 20,
+            "mean": -1.2618908899286416,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -0.683451139192599,
+              7.820794042513174
+            ],
+            "groups": 20,
+            "mean": 2.7002241929634456,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.05139950304136922,
+              0.19480236647315902
+            ],
+            "groups": 20,
+            "mean": 0.06221523220689658,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.21572426221784552,
+              -0.010502656031167184
+            ],
+            "groups": 20,
+            "mean": -0.10485479767473105,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -3.8048778700075836,
+              18.292308224165886
+            ],
+            "groups": 5,
+            "mean": 5.085526400695402,
+            "rows": 5,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.030131512890888536,
+              0.255763245788808
+            ],
+            "groups": 20,
+            "mean": 0.08136639874789948,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              0.14203453213967054,
+              2.766112387486583
+            ],
+            "groups": 20,
+            "mean": 1.3613569023757104,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.04954821324420966,
+              0.00450950194716521
+            ],
+            "groups": 20,
+            "mean": -0.01829341061699476,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      }
+    },
+    "ordinary_gate": {
+      "all_family_floor_pass": false,
+      "clean_p95_delta_db": 1.9250694674850806,
+      "clean_worst_delta_db": -6.5891101355759005,
+      "passed": false,
+      "primary_noisy_SDR": {
+        "ci95": [
+          0.7967712871749172,
+          2.03904103047519
+        ],
+        "groups": 91,
+        "mean": 1.375966782841651,
+        "rows": 160,
+        "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+      }
+    }
+  },
+  "ordinary_B_vs_old_C1_descriptive": {
+    "groups": {
+      "clean": {
+        "arms": {
+          "A": {
+            "groups": 8,
+            "maximum_worst20": -32.553794482694826,
+            "median_absolute_rms": -62.58590314321479,
+            "median_p95_20": -57.6249209077215,
+            "p95_case_worst20": -34.4738633212664,
+            "rows": 40
+          },
+          "B": {
+            "groups": 8,
+            "maximum_worst20": -30.65590819632569,
+            "median_absolute_rms": -65.46171454750962,
+            "median_p95_20": -59.73028035596985,
+            "p95_case_worst20": -37.06957136093475,
+            "rows": 40
+          }
+        },
+        "paired_B_minus_A": {
+          "p95_20_dbfs": {
+            "ci95": [
+              -4.601139852206873,
+              0.2831514793972516
+            ],
+            "groups": 8,
+            "mean": -2.3596200183730107,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "rms_dbfs": {
+            "ci95": [
+              -5.640410631632458,
+              -0.8906409974421531
+            ],
+            "groups": 8,
+            "mean": -3.512913576213103,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "worst20_dbfs": {
+            "ci95": [
+              -6.687155009655088,
+              0.11014658590234355
+            ],
+            "groups": 8,
+            "mean": -3.182345870782729,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "impact": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.0000021859453,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 0.9305059195388179,
+            "median_gain_error": 0.8531079962849617,
+            "median_garbage_projection": 68.81765425205231,
+            "median_inactive_output_dbfs": -57.650778202795664,
+            "median_noise_projection": 29.969200491905212,
+            "median_signed_gain": 0.1468920037150383,
+            "median_signed_projection_cross": -5.770538637930075e-05,
+            "median_signed_speech_gain": 0.0066904358100146055,
+            "median_speech_projection": 0.5726420320570469,
+            "rows": 40
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999948501704,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 1.2174958028176097,
+            "median_gain_error": 0.7474502399563789,
+            "median_garbage_projection": 68.18568110466003,
+            "median_inactive_output_dbfs": -57.08924807286779,
+            "median_noise_projection": 30.18239736557007,
+            "median_signed_gain": 0.25254976004362106,
+            "median_signed_projection_cross": -0.0003172023946408785,
+            "median_signed_speech_gain": 0.008185296086594462,
+            "median_speech_projection": 0.8271794067695737,
+            "rows": 40
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -10.148513949590553,
+              6.327804543829538
+            ],
+            "groups": 19,
+            "mean": -2.206090883466235,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -6.449603532418494,
+              9.405868768277404
+            ],
+            "groups": 19,
+            "mean": 1.5691326349042354,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.5157943029174038,
+              2.118777888135439
+            ],
+            "groups": 19,
+            "mean": 0.6491808847777378,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -1.9288169175385521,
+              3.8129209356530978
+            ],
+            "groups": 19,
+            "mean": 1.138576600319308,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.048678558375737466,
+              0.16860558192643924
+            ],
+            "groups": 19,
+            "mean": 0.06061108098835112,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.1683985044378093,
+              0.045357546206653325
+            ],
+            "groups": 19,
+            "mean": -0.06079945676253389,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -2.518881857909141,
+              4.627965641995889
+            ],
+            "groups": 13,
+            "mean": 1.044020647609028,
+            "rows": 27,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.03983410640698774,
+              0.012356073800021067
+            ],
+            "groups": 19,
+            "mean": -0.012248104459732507,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -0.7914008788939167,
+              1.1137616799019157
+            ],
+            "groups": 19,
+            "mean": 0.2223937201236747,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              0.008700350852897127,
+              0.03622004228983522
+            ],
+            "groups": 19,
+            "mean": 0.02141111619047271,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "nature": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000070531505,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.20030280391800298,
+            "median_gain_error": 0.9738462939858437,
+            "median_garbage_projection": 90.39212763309479,
+            "median_inactive_output_dbfs": -58.43039877936641,
+            "median_noise_projection": 8.010982908308506,
+            "median_signed_gain": 0.02615370601415634,
+            "median_signed_projection_cross": 0.0009084189071345429,
+            "median_signed_speech_gain": 4.9185953685082495e-05,
+            "median_speech_projection": 0.08992841467261314,
+            "rows": 20
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000489225565,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.6406651159827477,
+            "median_gain_error": 0.8579145073890686,
+            "median_garbage_projection": 80.65888583660126,
+            "median_inactive_output_dbfs": -52.01831570283939,
+            "median_noise_projection": 18.21771189570427,
+            "median_signed_gain": 0.1420854926109314,
+            "median_signed_projection_cross": 0.0005242676150093413,
+            "median_signed_speech_gain": 0.003389190649613738,
+            "median_speech_projection": 0.12802854180335999,
+            "rows": 20
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -16.48159828637209,
+              -1.446875800275143
+            ],
+            "groups": 15,
+            "mean": -8.864243336849743,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              0.39713331121674855,
+              16.82576555618924
+            ],
+            "groups": 15,
+            "mean": 8.090337423072924,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.4933122671147359,
+              2.496480021585006
+            ],
+            "groups": 15,
+            "mean": 0.8084587139841164,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              0.2242151384333258,
+              10.444449315094504
+            ],
+            "groups": 15,
+            "mean": 5.123492628573137,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              0.03968433204284035,
+              0.17043855064005267
+            ],
+            "groups": 15,
+            "mean": 0.10212733961234335,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.17329746940798943,
+              -0.042754109461651195
+            ],
+            "groups": 15,
+            "mean": -0.10212733961234335,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -1.7560242536035986,
+              8.918459395199129
+            ],
+            "groups": 9,
+            "mean": 3.3260336893739098,
+            "rows": 12,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.08386426937326644,
+              -0.0013033290896618728
+            ],
+            "groups": 15,
+            "mean": -0.03455413359899732,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -0.7883625271339785,
+              1.3799872671897393
+            ],
+            "groups": 15,
+            "mean": 0.4055672868870345,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.00010916793005448097,
+              0.010422567721155927
+            ],
+            "groups": 15,
+            "mean": 0.005202054199551438,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "repeat": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000186467616,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 1.3381289886155172,
+            "median_gain_error": 0.8047167807817459,
+            "median_garbage_projection": 58.264511823654175,
+            "median_inactive_output_dbfs": -56.91883758683423,
+            "median_noise_projection": 40.40694087743759,
+            "median_signed_gain": 0.1952832192182541,
+            "median_signed_projection_cross": -0.003986235499683147,
+            "median_signed_speech_gain": 0.003634585067629814,
+            "median_speech_projection": 0.18012747750617564,
+            "rows": 60
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999947860087,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 2.2219815886599585,
+            "median_gain_error": 0.6966261267662048,
+            "median_garbage_projection": 50.3163605928421,
+            "median_inactive_output_dbfs": -52.92278644679094,
+            "median_noise_projection": 48.8302156329155,
+            "median_signed_gain": 0.30337387323379517,
+            "median_signed_projection_cross": -0.00134086343264188,
+            "median_signed_speech_gain": 0.008246587123721838,
+            "median_speech_projection": 0.2879256848245859,
+            "rows": 60
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -12.804926551605524,
+              4.347730933618728
+            ],
+            "groups": 30,
+            "mean": -4.069333664503776,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -5.585281179735467,
+              12.62164759677396
+            ],
+            "groups": 30,
+            "mean": 3.312183804369447,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.5881184106780906,
+              2.9404051827335134
+            ],
+            "groups": 30,
+            "mean": 0.8477497229370985,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -0.10636624220184324,
+              6.100378451540337
+            ],
+            "groups": 30,
+            "mean": 2.807123562360104,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.048628331188431434,
+              0.1270691530288766
+            ],
+            "groups": 30,
+            "mean": 0.04241108540075301,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.12213562702918433,
+              0.040920344359337224
+            ],
+            "groups": 30,
+            "mean": -0.0428283278482882,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              2.4683730919999514,
+              7.497938466635663
+            ],
+            "groups": 28,
+            "mean": 4.907703896496819,
+            "rows": 55,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.33586572305519713,
+              0.047499820050133056
+            ],
+            "groups": 30,
+            "mean": -0.09060612206543972,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -1.0621575761146773,
+              0.8049132944192667
+            ],
+            "groups": 30,
+            "mean": -0.08991281933942277,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              0.0017484774340102566,
+              0.0347917238242456
+            ],
+            "groups": 30,
+            "mean": 0.016098909574357095,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "texture": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999937466993,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 0.1478240173636441,
+            "median_gain_error": 0.9814941445365548,
+            "median_garbage_projection": 84.32392477989197,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 15.535906329751015,
+            "median_signed_gain": 0.018505855463445187,
+            "median_signed_projection_cross": 0.00393985156971997,
+            "median_signed_speech_gain": 0.0030585716012865305,
+            "median_speech_projection": 1.2399211525917053,
+            "rows": 10
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999587478143,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 2.477659681725405,
+            "median_gain_error": 0.6244853734970093,
+            "median_garbage_projection": 51.152344048023224,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 45.2104851603508,
+            "median_signed_gain": 0.3755146265029907,
+            "median_signed_projection_cross": 0.00012191076693223151,
+            "median_signed_speech_gain": 0.01997776422649622,
+            "median_speech_projection": 1.299528032541275,
+            "rows": 10
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -37.890987300447065,
+              0.41705908431183486
+            ],
+            "groups": 7,
+            "mean": -17.985313740514574,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              0.3245711326599121,
+              37.73421257601249
+            ],
+            "groups": 7,
+            "mean": 18.569265864789486,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -2.4768874529140055,
+              0.910217421365121
+            ],
+            "groups": 7,
+            "mean": -0.5383040048833382,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              5.934141828396674,
+              15.84814552815384
+            ],
+            "groups": 7,
+            "mean": 11.340422606274249,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              0.04176538938689711,
+              0.45207943075469564
+            ],
+            "groups": 7,
+            "mean": 0.23976791658926574,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.44887072096878133,
+              -0.05259531252252487
+            ],
+            "groups": 7,
+            "mean": -0.23976791658926574,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": null,
+            "groups": 0,
+            "mean": null,
+            "rows": 0
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.14690479195903328,
+              0.04227602360072459
+            ],
+            "groups": 7,
+            "mean": -0.045653210882537855,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              0.012023633410492016,
+              2.517002833171292
+            ],
+            "groups": 7,
+            "mean": 1.2950890842370468,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.10494510258958187,
+              0.07401427848976926
+            ],
+            "groups": 7,
+            "mean": -0.0016856343714780858,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "tonal": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999712379957,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 0.9797150990851184,
+            "median_gain_error": 0.8685104176402092,
+            "median_garbage_projection": 70.07553279399872,
+            "median_inactive_output_dbfs": -56.426805436421354,
+            "median_noise_projection": 25.843995809555054,
+            "median_signed_gain": 0.1314895823597908,
+            "median_signed_projection_cross": -0.0014308570629973133,
+            "median_signed_speech_gain": 0.0132182277739048,
+            "median_speech_projection": 0.9033207315951586,
+            "rows": 30
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000074133202,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 3.1043819882151604,
+            "median_gain_error": 0.6262907087802887,
+            "median_garbage_projection": 39.25105929374695,
+            "median_inactive_output_dbfs": -40.56440641258395,
+            "median_noise_projection": 58.77764821052551,
+            "median_signed_gain": 0.3737092912197113,
+            "median_signed_projection_cross": -0.005680637892950872,
+            "median_signed_speech_gain": 0.03493629954755306,
+            "median_speech_projection": 1.1051401030272245,
+            "rows": 30
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -32.70295425504446,
+              -18.411715592257682
+            ],
+            "groups": 20,
+            "mean": -25.3450027666986,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              18.75539374227325,
+              33.334041015089795
+            ],
+            "groups": 20,
+            "mean": 25.70878950258096,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -1.9938164001564378,
+              0.7122028872618853
+            ],
+            "groups": 20,
+            "mean": -0.3757792348938694,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              5.440604700871376,
+              11.23856247251625
+            ],
+            "groups": 20,
+            "mean": 8.259163938221949,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              0.20553696572237337,
+              0.44031726274367733
+            ],
+            "groups": 20,
+            "mean": 0.32077837638401735,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.41646609286544845,
+              -0.199569575455195
+            ],
+            "groups": 20,
+            "mean": -0.30802069954418887,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              1.2728208874112739,
+              16.74068347279832
+            ],
+            "groups": 5,
+            "mean": 8.488568136828622,
+            "rows": 5,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.030730199686385556,
+              0.0667561504606964
+            ],
+            "groups": 20,
+            "mean": 0.011996154856450014,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              1.7184910575814942,
+              3.8342592427993925
+            ],
+            "groups": 20,
+            "mean": 2.6122849398736347,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              0.01105827810548514,
+              0.04296226634014147
+            ],
+            "groups": 20,
+            "mean": 0.026928468316388416,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      }
+    },
+    "ordinary_gate": {
+      "all_family_floor_pass": true,
+      "clean_p95_delta_db": -2.5957080396683523,
+      "clean_worst_delta_db": 1.8978862863691361,
+      "passed": true,
+      "primary_noisy_SDR": {
+        "ci95": [
+          0.22961124280497827,
+          1.3088026158934165
+        ],
+        "groups": 91,
+        "mean": 0.7573948109077437,
+        "rows": 160,
+        "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+      }
+    }
+  },
+  "ordinary_matched": {
+    "groups": {
+      "clean": {
+        "arms": {
+          "A": {
+            "groups": 8,
+            "maximum_worst20": -28.545218136267163,
+            "median_absolute_rms": -65.71803703346981,
+            "median_p95_20": -60.0500959213925,
+            "p95_case_worst20": -33.448246897133394,
+            "rows": 40
+          },
+          "B": {
+            "groups": 8,
+            "maximum_worst20": -30.65590819632569,
+            "median_absolute_rms": -65.46171454750962,
+            "median_p95_20": -59.73028035596985,
+            "p95_case_worst20": -37.06957136093475,
+            "rows": 40
+          },
+          "exp11c": {
+            "groups": 8,
+            "maximum_worst20": -24.06679806074979,
+            "median_absolute_rms": -65.36017518097393,
+            "median_p95_20": -61.105503598593025,
+            "p95_case_worst20": -38.99464082841983,
+            "rows": 40
+          },
+          "old_C1": {
+            "groups": 8,
+            "maximum_worst20": -32.553794482694826,
+            "median_absolute_rms": -62.58590314321479,
+            "median_p95_20": -57.6249209077215,
+            "p95_case_worst20": -34.4738633212664,
+            "rows": 40
+          }
+        },
+        "paired_B_minus_A": {
+          "p95_20_dbfs": {
+            "ci95": [
+              -3.065219646803546,
+              0.8480524085026292
+            ],
+            "groups": 8,
+            "mean": -1.0102168881834808,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "rms_dbfs": {
+            "ci95": [
+              -3.5855003990350127,
+              -0.1248269804885375
+            ],
+            "groups": 8,
+            "mean": -1.6945470076767277,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "worst20_dbfs": {
+            "ci95": [
+              -4.174697405232922,
+              0.8010451021941492
+            ],
+            "groups": 8,
+            "mean": -1.5205344267690404,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "impact": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000213917698,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 1.4627697493346592,
+            "median_gain_error": 0.719344288110733,
+            "median_garbage_projection": 62.08995580673218,
+            "median_inactive_output_dbfs": -57.20318607059713,
+            "median_noise_projection": 34.2631995677948,
+            "median_signed_gain": 0.28065571188926697,
+            "median_signed_projection_cross": -0.004815711362138618,
+            "median_signed_speech_gain": 0.009011877700686455,
+            "median_speech_projection": 0.8430063258856535,
+            "rows": 40
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999948501704,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 1.2174958028176097,
+            "median_gain_error": 0.7474502399563789,
+            "median_garbage_projection": 68.18568110466003,
+            "median_inactive_output_dbfs": -57.08924807286779,
+            "median_noise_projection": 30.18239736557007,
+            "median_signed_gain": 0.25254976004362106,
+            "median_signed_projection_cross": -0.0003172023946408785,
+            "median_signed_speech_gain": 0.008185296086594462,
+            "median_speech_projection": 0.8271794067695737,
+            "rows": 40
+          },
+          "exp11c": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999891419705,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 0.43688174041139777,
+            "median_gain_error": 0.8725066557526588,
+            "median_garbage_projection": 76.88395082950592,
+            "median_inactive_output_dbfs": -59.99165910019461,
+            "median_noise_projection": 20.224563032388687,
+            "median_signed_gain": 0.12749334424734116,
+            "median_signed_projection_cross": -0.0035909919639461195,
+            "median_signed_speech_gain": 0.005715332226827741,
+            "median_speech_projection": 1.5473101288080215,
+            "rows": 40
+          },
+          "old_C1": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.0000021859453,
+            "finite_projection_condition_median": 2.902012825012207,
+            "groups": 19,
+            "inactive_energy_rows": 27,
+            "median_SDR": 0.9305059195388179,
+            "median_gain_error": 0.8531079962849617,
+            "median_garbage_projection": 68.81765425205231,
+            "median_inactive_output_dbfs": -57.650778202795664,
+            "median_noise_projection": 29.969200491905212,
+            "median_signed_gain": 0.1468920037150383,
+            "median_signed_projection_cross": -5.770538637930075e-05,
+            "median_signed_speech_gain": 0.0066904358100146055,
+            "median_speech_projection": 0.5726420320570469,
+            "rows": 40
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              0.3264296523115614,
+              3.869618693660748
+            ],
+            "groups": 19,
+            "mean": 2.0461810288722058,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -3.6181688307000224,
+              -0.10843548834070715
+            ],
+            "groups": 19,
+            "mean": -1.8562001890192432,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.6710647437217437,
+              0.31620037645818927
+            ],
+            "groups": 19,
+            "mean": -0.18885066906437092,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -2.354418703489607,
+              -0.07818928259727906
+            ],
+            "groups": 19,
+            "mean": -1.1562241669151871,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.041953786084476426,
+              0.011079123976876293
+            ],
+            "groups": 19,
+            "mean": -0.014446430293263113,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.01348982399348435,
+              0.04180830657449468
+            ],
+            "groups": 19,
+            "mean": 0.014446430293263113,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -2.975050879263301,
+              2.762277258083477
+            ],
+            "groups": 13,
+            "mean": -0.283515641196245,
+            "rows": 27,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.011885079738867342,
+              0.009150491031764818
+            ],
+            "groups": 19,
+            "mean": -0.0011489730661392347,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -0.32167085434489967,
+              0.2385281679993356
+            ],
+            "groups": 19,
+            "mean": -0.05059132199012147,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.0050221230418215435,
+              0.00757543539092678
+            ],
+            "groups": 19,
+            "mean": 0.0009120824124246404,
+            "rows": 40,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "nature": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.0000007086853,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.6700614925307291,
+            "median_gain_error": 0.8803070820868015,
+            "median_garbage_projection": 79.22187745571136,
+            "median_inactive_output_dbfs": -50.266194460622884,
+            "median_noise_projection": 20.466209203004837,
+            "median_signed_gain": 0.11969291791319847,
+            "median_signed_projection_cross": 0.001461247470556537,
+            "median_signed_speech_gain": 0.004161034885328263,
+            "median_speech_projection": 0.07010653789620847,
+            "rows": 20
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000489225565,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.6406651159827477,
+            "median_gain_error": 0.8579145073890686,
+            "median_garbage_projection": 80.65888583660126,
+            "median_inactive_output_dbfs": -52.01831570283939,
+            "median_noise_projection": 18.21771189570427,
+            "median_signed_gain": 0.1420854926109314,
+            "median_signed_projection_cross": 0.0005242676150093413,
+            "median_signed_speech_gain": 0.003389190649613738,
+            "median_speech_projection": 0.12802854180335999,
+            "rows": 20
+          },
+          "exp11c": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999768852396,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.13546195804804817,
+            "median_gain_error": 0.9087806846946478,
+            "median_garbage_projection": 90.76089859008789,
+            "median_inactive_output_dbfs": -46.89576160924361,
+            "median_noise_projection": 3.7657219916582108,
+            "median_signed_gain": 0.09121931530535221,
+            "median_signed_projection_cross": 0.0009444846635975699,
+            "median_signed_speech_gain": 0.007191868964582682,
+            "median_speech_projection": 0.5064687458798289,
+            "rows": 20
+          },
+          "old_C1": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000070531505,
+            "finite_projection_condition_median": 1.8611393570899963,
+            "groups": 15,
+            "inactive_energy_rows": 12,
+            "median_SDR": 0.20030280391800298,
+            "median_gain_error": 0.9738462939858437,
+            "median_garbage_projection": 90.39212763309479,
+            "median_inactive_output_dbfs": -58.43039877936641,
+            "median_noise_projection": 8.010982908308506,
+            "median_signed_gain": 0.02615370601415634,
+            "median_signed_projection_cross": 0.0009084189071345429,
+            "median_signed_speech_gain": 4.9185953685082495e-05,
+            "median_speech_projection": 0.08992841467261314,
+            "rows": 20
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -5.548597306013106,
+              3.064209626987575
+            ],
+            "groups": 15,
+            "mean": -0.9953739825222228,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -3.168693493899708,
+              6.116850805074338
+            ],
+            "groups": 15,
+            "mean": 0.9236680292006996,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.20492710236976563,
+              0.37467900527311304
+            ],
+            "groups": 15,
+            "mean": 0.08131695856630157,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -3.434163557971361,
+              0.24266885746274294
+            ],
+            "groups": 15,
+            "mean": -1.431462999634747,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.0023868866681974995,
+              0.02477184969637568
+            ],
+            "groups": 15,
+            "mean": 0.011120885792641071,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.02609430120479374,
+              0.0025860259228566765
+            ],
+            "groups": 15,
+            "mean": -0.011120885792641071,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -5.952673872153964,
+              0.36092274301805205
+            ],
+            "groups": 9,
+            "mean": -2.448217659520221,
+            "rows": 12,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.025103370579060834,
+              0.0008893580658216205
+            ],
+            "groups": 15,
+            "mean": -0.009609357689823968,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              0.01392864066717342,
+              0.250918350456817
+            ],
+            "groups": 15,
+            "mean": 0.13297970650545599,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.0021835308937140025,
+              0.002359978859421972
+            ],
+            "groups": 15,
+            "mean": 0.00015595422260553782,
+            "rows": 20,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "repeat": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.0000000097616,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 2.954634693095222,
+            "median_gain_error": 0.6426628828048706,
+            "median_garbage_projection": 37.81437128782272,
+            "median_inactive_output_dbfs": -48.54006851747509,
+            "median_noise_projection": 62.19097673892975,
+            "median_signed_gain": 0.3573371171951294,
+            "median_signed_projection_cross": -0.002131320971923321,
+            "median_signed_speech_gain": 0.008287793258205056,
+            "median_speech_projection": 0.27638040482997894,
+            "rows": 60
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999947860087,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 2.2219815886599585,
+            "median_gain_error": 0.6966261267662048,
+            "median_garbage_projection": 50.3163605928421,
+            "median_inactive_output_dbfs": -52.92278644679094,
+            "median_noise_projection": 48.8302156329155,
+            "median_signed_gain": 0.30337387323379517,
+            "median_signed_projection_cross": -0.00134086343264188,
+            "median_signed_speech_gain": 0.008246587123721838,
+            "median_speech_projection": 0.2879256848245859,
+            "rows": 60
+          },
+          "exp11c": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000061421142,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 0.04539833829400264,
+            "median_gain_error": 0.9826159831136465,
+            "median_garbage_projection": 91.59943461418152,
+            "median_inactive_output_dbfs": -53.89240119109708,
+            "median_noise_projection": 5.103335529565811,
+            "median_signed_gain": 0.017384016886353493,
+            "median_signed_projection_cross": -0.0005280045976036251,
+            "median_signed_speech_gain": 0.004342063097283244,
+            "median_speech_projection": 0.8770596701651812,
+            "rows": 60
+          },
+          "old_C1": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000186467616,
+            "finite_projection_condition_median": 2.1856006383895874,
+            "groups": 30,
+            "inactive_energy_rows": 55,
+            "median_SDR": 1.3381289886155172,
+            "median_gain_error": 0.8047167807817459,
+            "median_garbage_projection": 58.264511823654175,
+            "median_inactive_output_dbfs": -56.91883758683423,
+            "median_noise_projection": 40.40694087743759,
+            "median_signed_gain": 0.1952832192182541,
+            "median_signed_projection_cross": -0.003986235499683147,
+            "median_signed_speech_gain": 0.003634585067629814,
+            "median_speech_projection": 0.18012747750617564,
+            "rows": 60
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              0.4566681533146444,
+              5.847757540299143
+            ],
+            "groups": 30,
+            "mean": 3.200674253308939,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -6.004633662281817,
+              -0.3120773551319674
+            ],
+            "groups": 30,
+            "mean": -3.242097537991261,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.3808697179881,
+              0.571709915203464
+            ],
+            "groups": 30,
+            "mean": 0.03794500114241197,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -2.2665915388129134,
+              0.16719419828116092
+            ],
+            "groups": 30,
+            "mean": -1.058589265899974,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.07396412651945136,
+              -0.005781455139743537
+            ],
+            "groups": 30,
+            "mean": -0.03894485717518061,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              0.0062722004770120205,
+              0.06995168269969226
+            ],
+            "groups": 30,
+            "mean": 0.03838969752692113,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -3.052279755470892,
+              -0.341090583094274
+            ],
+            "groups": 28,
+            "mean": -1.7285363619288208,
+            "rows": 55,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.012882985084188583,
+              0.02141441526603342
+            ],
+            "groups": 30,
+            "mean": 0.0034792315063476792,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -0.6942079404115012,
+              0.09783207759512781
+            ],
+            "groups": 30,
+            "mean": -0.2990934436892746,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.007902299208440126,
+              0.00807229566145856
+            ],
+            "groups": 30,
+            "mean": -6.393691914126967e-05,
+            "rows": 60,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "texture": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999625914448,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 2.255414283957034,
+            "median_gain_error": 0.6722599118947983,
+            "median_garbage_projection": 52.045467495918274,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 44.29498016834259,
+            "median_signed_gain": 0.3277400881052017,
+            "median_signed_projection_cross": 0.008370215673115296,
+            "median_signed_speech_gain": 0.02373291179537773,
+            "median_speech_projection": 1.7707115970551968,
+            "rows": 10
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999587478143,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 2.477659681725405,
+            "median_gain_error": 0.6244853734970093,
+            "median_garbage_projection": 51.152344048023224,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 45.2104851603508,
+            "median_signed_gain": 0.3755146265029907,
+            "median_signed_projection_cross": 0.00012191076693223151,
+            "median_signed_speech_gain": 0.01997776422649622,
+            "median_speech_projection": 1.299528032541275,
+            "rows": 10
+          },
+          "exp11c": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000076750808,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 2.9747032386873076,
+            "median_gain_error": 0.6194149851799011,
+            "median_garbage_projection": 46.84318006038666,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 52.90418565273285,
+            "median_signed_gain": 0.3805850148200989,
+            "median_signed_projection_cross": -0.04638109588495937,
+            "median_signed_speech_gain": 0.04573845025151968,
+            "median_speech_projection": 1.9475102424621582,
+            "rows": 10
+          },
+          "old_C1": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999937466993,
+            "finite_projection_condition_median": 2.241655468940735,
+            "groups": 7,
+            "inactive_energy_rows": 0,
+            "median_SDR": 0.1478240173636441,
+            "median_gain_error": 0.9814941445365548,
+            "median_garbage_projection": 84.32392477989197,
+            "median_inactive_output_dbfs": null,
+            "median_noise_projection": 15.535906329751015,
+            "median_signed_gain": 0.018505855463445187,
+            "median_signed_projection_cross": 0.00393985156971997,
+            "median_signed_speech_gain": 0.0030585716012865305,
+            "median_speech_projection": 1.2399211525917053,
+            "rows": 10
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -1.58452643347638,
+              7.10030729749373
+            ],
+            "groups": 7,
+            "mean": 1.8915489315986633,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              -6.895559153386524,
+              1.4325701764651708
+            ],
+            "groups": 7,
+            "mean": -1.882367545650119,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.5046639674609261,
+              0.48291764687746763
+            ],
+            "groups": 7,
+            "mean": 0.009858159215322562,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -3.056860966150212,
+              0.9641415278713665
+            ],
+            "groups": 7,
+            "mean": -0.7002714971705414,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              -0.026025383888433378,
+              0.046215687479291646
+            ],
+            "groups": 7,
+            "mean": 0.012908562130871272,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.04612056215604146,
+              0.02712055448265302
+            ],
+            "groups": 7,
+            "mean": -0.012908562130871272,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": null,
+            "groups": 0,
+            "mean": null,
+            "rows": 0
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.06345447587790416,
+              0.00769403361214477
+            ],
+            "groups": 7,
+            "mean": -0.019043039261641616,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              -0.4075265956011166,
+              0.2460334020845638
+            ],
+            "groups": 7,
+            "mean": -0.07339447853616023,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.006458739737137789,
+              0.022466474697570675
+            ],
+            "groups": 7,
+            "mean": 0.005900134623169877,
+            "rows": 10,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      },
+      "tonal": {
+        "arms": {
+          "A": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000166788378,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 2.8744988152282103,
+            "median_gain_error": 0.6491395682096481,
+            "median_garbage_projection": 39.80430066585541,
+            "median_inactive_output_dbfs": -40.85689611868702,
+            "median_noise_projection": 56.81066811084747,
+            "median_signed_gain": 0.35086043179035187,
+            "median_signed_projection_cross": -0.006603212638853767,
+            "median_signed_speech_gain": 0.040683943778276443,
+            "median_speech_projection": 1.0759788565337658,
+            "rows": 30
+          },
+          "B": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 100.00000074133202,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 3.1043819882151604,
+            "median_gain_error": 0.6262907087802887,
+            "median_garbage_projection": 39.25105929374695,
+            "median_inactive_output_dbfs": -40.56440641258395,
+            "median_noise_projection": 58.77764821052551,
+            "median_signed_gain": 0.3737092912197113,
+            "median_signed_projection_cross": -0.005680637892950872,
+            "median_signed_speech_gain": 0.03493629954755306,
+            "median_speech_projection": 1.1051401030272245,
+            "rows": 30
+          },
+          "exp11c": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999798136784,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 2.5255808256064434,
+            "median_gain_error": 0.6314520686864853,
+            "median_garbage_projection": 37.83917427062988,
+            "median_inactive_output_dbfs": -36.65554158592649,
+            "median_noise_projection": 52.66923904418945,
+            "median_signed_gain": 0.3685479313135147,
+            "median_signed_projection_cross": -0.004259910579521175,
+            "median_signed_speech_gain": 0.02872517704963684,
+            "median_speech_projection": 1.1030212044715881,
+            "rows": 30
+          },
+          "old_C1": {
+            "degenerate_projection_condition_rows": 0,
+            "finite_projection_balance_median": 99.99999712379957,
+            "finite_projection_condition_median": 1.8234344720840454,
+            "groups": 20,
+            "inactive_energy_rows": 5,
+            "median_SDR": 0.9797150990851184,
+            "median_gain_error": 0.8685104176402092,
+            "median_garbage_projection": 70.07553279399872,
+            "median_inactive_output_dbfs": -56.426805436421354,
+            "median_noise_projection": 25.843995809555054,
+            "median_signed_gain": 0.1314895823597908,
+            "median_signed_projection_cross": -0.0014308570629973133,
+            "median_signed_speech_gain": 0.0132182277739048,
+            "median_speech_projection": 0.9033207315951586,
+            "rows": 30
+          }
+        },
+        "paired_B_minus_A": {
+          "G": {
+            "ci95": [
+              -5.381424991413951,
+              -0.635150828553985
+            ],
+            "groups": 20,
+            "mean": -2.7924925275146957,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N": {
+            "ci95": [
+              0.71813373050342,
+              5.631680326225856
+            ],
+            "groups": 20,
+            "mean": 2.9047541568676634,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "S": {
+            "ci95": [
+              -0.39441013916551054,
+              0.18709452904021373
+            ],
+            "groups": 20,
+            "mean": -0.11882244577700855,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "active_output_dbfs": {
+            "ci95": [
+              -0.0004093751079957743,
+              0.8183099397290211
+            ],
+            "groups": 20,
+            "mean": 0.40466095263130164,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain": {
+            "ci95": [
+              0.020166091282541553,
+              0.07059101884718985
+            ],
+            "groups": 20,
+            "mean": 0.04421623398860296,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.06830325961268197,
+              -0.016648189358723677
+            ],
+            "groups": 20,
+            "mean": -0.03922073890765508,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "inactive_output_dbfs": {
+            "ci95": [
+              -1.5358318784421356,
+              0.8441289883714245
+            ],
+            "groups": 5,
+            "mean": -0.16165701240382901,
+            "rows": 5,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "projection_cross_pct": {
+            "ci95": [
+              -0.0015380544389721243,
+              0.015826568814923433
+            ],
+            "groups": 20,
+            "mean": 0.006553857972453491,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "sdr": {
+            "ci95": [
+              0.03665435489244428,
+              0.7428365847452232
+            ],
+            "groups": 20,
+            "mean": 0.3565974500536802,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "speech_gain": {
+            "ci95": [
+              -0.0019822297442245447,
+              0.009386325016234877
+            ],
+            "groups": 20,
+            "mean": 0.0033061656235683287,
+            "rows": 30,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        }
+      }
+    },
+    "ordinary_gate": {
+      "all_family_floor_pass": false,
+      "clean_p95_delta_db": -3.6213244638013578,
+      "clean_worst_delta_db": -2.110690060058527,
+      "passed": false,
+      "primary_noisy_SDR": {
+        "ci95": [
+          -0.18696611655185993,
+          0.15671198076966422
+        ],
+        "groups": 91,
+        "mean": -0.014518188786683794,
+        "rows": 160,
+        "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+      }
+    }
+  },
+  "private_files": {
+    "DIAG_COVERAGE.json": "94e78ba2b8ad982a96b8a2ea97b36b08cde7c8b732f3b345d19e35c375fa8dc6",
+    "DIAG_PRIVATE_PLAN.json": "c3401d0b5931e05bf6be16f87367895b1fbd4d0a7af231b55ce1e75664312303",
+    "DIAG_PRIVATE_PREMODEL.json": "fed7827897da9a895cfb95a013dbfd4cd55ddd1085ff8603a2e1d635f27be4bb",
+    "PRIVATE_ORDINARY_ROWS.json": "af89e8ba25b0deefaff7645357b124a3adf33be0d984344dbdc5ea2333d2ea15",
+    "PRIVATE_WEAK_ROWS.json": "4dc109ed8ad3b4009153144a8a0e3bfc70af26df12d55214bc14507ee59bb008"
+  },
+  "production_pass": false,
+  "scope": "old viewed DEV plus parameter-disjoint synthetic-contact weak diagnostic; no independent authentic event or operational claim",
+  "state": "COMPLETE",
+  "viewed_identity": {
+    "canonical_overlap": 0,
+    "viewed_FS_groups": 91,
+    "viewed_speaker_groups": 8
+  },
+  "weak_B_vs_immutable_exp11c": {
+    "no_pooling_rescue": true,
+    "passed": false,
+    "per_SNR": {
+      "12": {
+        "gain_error_improvement_A_minus_B": {
+          "ci95": [
+            0.6295793850917474,
+            0.7915973160389725
+          ],
+          "groups": 24,
+          "mean": 0.7142025231820827
+        },
+        "minus_peak20_max_delta_db": -10.574185542033383,
+        "minus_peak20_p95_delta_db": -6.877252636416756,
+        "null_abs_gain_p95_A": 0.0009117980096566014,
+        "null_abs_gain_p95_B": 0.0006874914886984658,
+        "paired_B_minus_A": {
+          "N_diff_SDR": {
+            "ci95": [
+              5.19944586289889,
+              9.058201860778594
+            ],
+            "groups": 24,
+            "mean": 7.139048736101735,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N_diff_error": {
+            "ci95": [
+              -0.8217294387117741,
+              -0.5697237986656439
+            ],
+            "groups": 24,
+            "mean": -0.695940117689425,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "foreground_minus_abs_gain": {
+            "ci95": [
+              -0.04130123749386495,
+              0.0013497109721119095
+            ],
+            "groups": 24,
+            "mean": -0.014524201302027818,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "foreground_plus_error_abs_gain": {
+            "ci95": [
+              -0.030791106462042736,
+              0.02237389302402232
+            ],
+            "groups": 24,
+            "mean": 0.00021582602673327067,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "g_diff": {
+            "ci95": [
+              0.6292920775824106,
+              0.7935702015698144
+            ],
+            "groups": 24,
+            "mean": 0.7142025231820827,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "g_minus": {
+            "ci95": [
+              -0.00019185702245208097,
+              0.0007784080367606886
+            ],
+            "groups": 24,
+            "mean": 0.0001728327450550215,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.7915973160389725,
+              -0.6295793850917474
+            ],
+            "groups": 24,
+            "mean": -0.7142025231820827,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "outside_energy": {
+            "ci95": [
+              -0.029297267996277968,
+              0.036367807681059246
+            ],
+            "groups": 24,
+            "mean": 0.007530227230646007,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        },
+        "passed": false,
+        "positive_wave_outside_foreground_noninferiority": false,
+        "source_groups": 24
+      },
+      "20": {
+        "gain_error_improvement_A_minus_B": {
+          "ci95": [
+            0.30085373413346456,
+            0.5431655633824038
+          ],
+          "groups": 24,
+          "mean": 0.426004747731701
+        },
+        "minus_peak20_max_delta_db": -10.574185542033383,
+        "minus_peak20_p95_delta_db": -6.877252636416756,
+        "null_abs_gain_p95_A": 0.002290331682024006,
+        "null_abs_gain_p95_B": 0.001726900000582687,
+        "paired_B_minus_A": {
+          "N_diff_SDR": {
+            "ci95": [
+              2.459980784824667,
+              5.5423321400734356
+            ],
+            "groups": 24,
+            "mean": 3.9434942422567225,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N_diff_error": {
+            "ci95": [
+              -0.8343449313060356,
+              -0.31809188556469364
+            ],
+            "groups": 24,
+            "mean": -0.5411727693894502,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "foreground_minus_abs_gain": {
+            "ci95": [
+              -0.04242730706089802,
+              0.0016104813827589471
+            ],
+            "groups": 24,
+            "mean": -0.014524201302027818,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "foreground_plus_error_abs_gain": {
+            "ci95": [
+              -0.04062369555461443,
+              0.005514972452577157
+            ],
+            "groups": 24,
+            "mean": -0.012314150558846354,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "g_diff": {
+            "ci95": [
+              0.3001333268705412,
+              0.5475897377880778
+            ],
+            "groups": 24,
+            "mean": 0.426004747731701,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "g_minus": {
+            "ci95": [
+              -0.00045767855861969075,
+              0.0019740035733003414
+            ],
+            "groups": 24,
+            "mean": 0.00043413623056296033,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.5431655633824038,
+              -0.30085373413346456
+            ],
+            "groups": 24,
+            "mean": -0.426004747731701,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "outside_energy": {
+            "ci95": [
+              -0.1261920583982452,
+              0.01865906433348256
+            ],
+            "groups": 24,
+            "mean": -0.03349556398116798,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        },
+        "passed": true,
+        "positive_wave_outside_foreground_noninferiority": true,
+        "source_groups": 24
+      }
+    }
+  },
+  "weak_coverage": {
+    "by_snr": {
+      "12": {
+        "accepted": 24,
+        "by_family": {
+          "impact": 12,
+          "repeat": 12
+        },
+        "passed": true,
+        "planned": 24,
+        "speaker_groups": 8
+      },
+      "20": {
+        "accepted": 24,
+        "by_family": {
+          "impact": 12,
+          "repeat": 12
+        },
+        "passed": true,
+        "planned": 24,
+        "speaker_groups": 8
+      }
+    },
+    "fixed_planned_groups": 24,
+    "minimum_each_family_per_SNR": 10,
+    "minimum_per_SNR": 20,
+    "never_replace": true,
+    "passed": true
+  },
+  "weak_matched": {
+    "no_pooling_rescue": true,
+    "passed": false,
+    "per_SNR": {
+      "12": {
+        "gain_error_improvement_A_minus_B": {
+          "ci95": [
+            0.4398172273936486,
+            0.5845755302608333
+          ],
+          "groups": 24,
+          "mean": 0.5144054712278487
+        },
+        "minus_peak20_max_delta_db": 2.422383822955595,
+        "minus_peak20_p95_delta_db": -0.7897591872031597,
+        "null_abs_gain_p95_A": 0.000918503092090243,
+        "null_abs_gain_p95_B": 0.0006874914886984658,
+        "paired_B_minus_A": {
+          "N_diff_SDR": {
+            "ci95": [
+              3.449665348559175,
+              6.266338502377183
+            ],
+            "groups": 24,
+            "mean": 4.869104599631388,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N_diff_error": {
+            "ci95": [
+              -0.49882643874709237,
+              -0.2572005745381624
+            ],
+            "groups": 24,
+            "mean": -0.38423473958751425,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "foreground_minus_abs_gain": {
+            "ci95": [
+              -0.0010111496539794286,
+              0.0019990988401103536
+            ],
+            "groups": 24,
+            "mean": 0.00030766363613893326,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "foreground_plus_error_abs_gain": {
+            "ci95": [
+              0.005493754563993641,
+              0.02281819338873552
+            ],
+            "groups": 24,
+            "mean": 0.01303046950872657,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "g_diff": {
+            "ci95": [
+              0.4438977513961315,
+              0.5881538412819247
+            ],
+            "groups": 24,
+            "mean": 0.5144054712278487,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "g_minus": {
+            "ci95": [
+              -0.0001228253403641817,
+              9.689201260639056e-05
+            ],
+            "groups": 24,
+            "mean": -6.736229368612568e-06,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.5845755302608333,
+              -0.4398172273936486
+            ],
+            "groups": 24,
+            "mean": -0.5144054712278487,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "outside_energy": {
+            "ci95": [
+              0.007182604625167751,
+              0.038011290635939415
+            ],
+            "groups": 24,
+            "mean": 0.020461468434406018,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        },
+        "passed": false,
+        "positive_wave_outside_foreground_noninferiority": false,
+        "source_groups": 24
+      },
+      "20": {
+        "gain_error_improvement_A_minus_B": {
+          "ci95": [
+            0.22783798226537497,
+            0.3720963784210266
+          ],
+          "groups": 24,
+          "mean": 0.3005245340867775
+        },
+        "minus_peak20_max_delta_db": 2.422383822955595,
+        "minus_peak20_p95_delta_db": -0.7897591872031597,
+        "null_abs_gain_p95_A": 0.0023071748256216044,
+        "null_abs_gain_p95_B": 0.001726900000582687,
+        "paired_B_minus_A": {
+          "N_diff_SDR": {
+            "ci95": [
+              1.4508009201286465,
+              3.356453861287062
+            ],
+            "groups": 24,
+            "mean": 2.363483132138943,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "N_diff_error": {
+            "ci95": [
+              -0.32075390224214645,
+              -0.14432908855270368
+            ],
+            "groups": 24,
+            "mean": -0.2305395000948005,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "foreground_minus_abs_gain": {
+            "ci95": [
+              -0.0010728647222356944,
+              0.002180655536912456
+            ],
+            "groups": 24,
+            "mean": 0.00030766363613893326,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "foreground_plus_error_abs_gain": {
+            "ci95": [
+              -0.0007580045702609055,
+              0.005937027491352669
+            ],
+            "groups": 24,
+            "mean": 0.0023386815996400173,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "g_diff": {
+            "ci95": [
+              0.23157580285363547,
+              0.3747759492714223
+            ],
+            "groups": 24,
+            "mean": 0.30052453408677754,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "g_minus": {
+            "ci95": [
+              -0.00029874167180641995,
+              0.0002314496826530924
+            ],
+            "groups": 24,
+            "mean": -1.6920646552777975e-05,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "gain_error": {
+            "ci95": [
+              -0.3720963784210266,
+              -0.22783798226537497
+            ],
+            "groups": 24,
+            "mean": -0.3005245340867775,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          },
+          "outside_energy": {
+            "ci95": [
+              -0.00912786928617568,
+              0.017587482572324262
+            ],
+            "groups": 24,
+            "mean": 0.006542494907677234,
+            "rows": 24,
+            "unit": "source/clean-speaker equal-weight mean paired row delta; 2000 cluster draws; viewed descriptive"
+          }
+        },
+        "passed": false,
+        "positive_wave_outside_foreground_noninferiority": false,
+        "source_groups": 24
+      }
+    }
+  }
+}

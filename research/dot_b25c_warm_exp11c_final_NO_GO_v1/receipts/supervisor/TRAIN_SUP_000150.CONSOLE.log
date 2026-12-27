@@ -1,0 +1,3 @@
+B25c TRAIN A 100 4.710759162902832 10.0
+B25c TRAIN B 100 3.2818901538848877 8.9
+B25c COMMON_COMPLETE 150 {'procedural_interventions': 221, 'append_noisy': 221, 'append_clean': 55, 'fallback': 0, 'total': 1200}

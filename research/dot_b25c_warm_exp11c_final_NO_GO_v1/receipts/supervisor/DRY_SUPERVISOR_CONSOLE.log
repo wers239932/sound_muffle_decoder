@@ -1,0 +1,1 @@
+B25c DRY_READY 4158fac2b296f7c9769e8ed6287f56941f7a399acf13b68dc0c12856b9fc7209 {'p90': {'A': 0.25799999999799184, 'B': 0.06250000000363798}, 'estimate_inclusive_seconds': {'1200': 1080.7500000024447, '2400': 1561.5000000048894, '4000': 2202.500000008149}, 'available_seconds': 2681.98078417778, 'recommended': 4000, 'overhead_seconds': 600.0, 'final_reserve_seconds': 300.0}

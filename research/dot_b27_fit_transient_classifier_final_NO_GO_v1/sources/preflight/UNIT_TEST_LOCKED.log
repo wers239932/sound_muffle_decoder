@@ -1,0 +1,11 @@
+test_FIT_role_prequal_and_deterministic_cap (__main__.Test.test_FIT_role_prequal_and_deterministic_cap) ... ok
+test_exact_4_new_20_old_and_fallback_schedule (__main__.Test.test_exact_4_new_20_old_and_fallback_schedule) ... ok
+test_mock_new_namespace_and_invalid_zero_features (__main__.Test.test_mock_new_namespace_and_invalid_zero_features) ... ok
+test_reject_nonFIT_before_index (__main__.Test.test_reject_nonFIT_before_index) ... ok
+test_same_invalid_fallback_no_rematch_and_source_gate (__main__.Test.test_same_invalid_fallback_no_rematch_and_source_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.317s
+
+OK
+EXIT=0

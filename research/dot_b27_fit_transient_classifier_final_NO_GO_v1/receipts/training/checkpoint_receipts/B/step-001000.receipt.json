@@ -1,0 +1,9 @@
+{
+  "arm": "B",
+  "checkpoint_sha256": "f43c8a2bd5f2dac2c2bf754176db9020dc404143fb9729b911e3b59f34d52823",
+  "history_sha256": "4dab54c9f119af22647122fdd627c08341c738c2ec4b575a21ac02fa058d061a",
+  "initial_rng_sha256": "ef95df4e582281fff9b1c123053173041a8e8a2e752b4b3b3bece3933c06ff1b",
+  "recipe_sha256": "b3a6df18ba8caabb1246e381c892b9de3d53d4ead5cf95e6039bfea94fb45dc1",
+  "state_sha256": "3cce73ac32b518d160d45ed69f13592acae19b5132882a70dc0fcb68ec4e327c",
+  "step": 1000
+}

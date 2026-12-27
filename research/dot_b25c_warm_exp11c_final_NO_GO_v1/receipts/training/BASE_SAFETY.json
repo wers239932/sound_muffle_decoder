@@ -1,0 +1,14 @@
+{
+  "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+  "base_sha256": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56",
+  "base_state_sha256": "9fb770152dececb50a44ee753f8de20752e50cb41c320bd33700661864c16822",
+  "clean_cases": 20,
+  "clean_worst20_dbfs": -24.466741913695532,
+  "noisy_cases": 40,
+  "noisy_median_SDR": 1.461470860342424,
+  "optimizer_updates": 0,
+  "passed": true,
+  "safety_indices_sha256": "19379fea15957720e7260e0e6d17ab0337851b032ad694ebe2451a9aeb2978e6",
+  "scope": "fixed original TRAIN60, no optimizer",
+  "state_sha256": "9fb770152dececb50a44ee753f8de20752e50cb41c320bd33700661864c16822"
+}

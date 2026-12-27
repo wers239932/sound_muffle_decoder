@@ -1,0 +1,550 @@
+{
+  "files": [
+    {
+      "change": "unchanged",
+      "original_bytes": 8494,
+      "original_sha256": "239d8dab872795b0e7eff2813abfbf6458c17c95c1abd62f22e00515bb5e5df6",
+      "path": "REPORT_SUMMARY.json",
+      "public_bytes": 8494,
+      "public_sha256": "239d8dab872795b0e7eff2813abfbf6458c17c95c1abd62f22e00515bb5e5df6"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 103896,
+      "original_sha256": "89580dd05b22e1075c227b3a5b1fae2bb1d0de00314cf676497b20de9f84cadb",
+      "path": "receipts/final_eval/AGGREGATE.json",
+      "public_bytes": 103896,
+      "public_sha256": "89580dd05b22e1075c227b3a5b1fae2bb1d0de00314cf676497b20de9f84cadb"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 237,
+      "original_sha256": "053260220918b51863e7e61cd1452328001e6e4249a7e839504ca8080ada72f5",
+      "path": "receipts/final_eval/COMPLETE.json",
+      "public_bytes": 237,
+      "public_sha256": "053260220918b51863e7e61cd1452328001e6e4249a7e839504ca8080ada72f5"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 488,
+      "original_sha256": "df7ca30c9511524d694991cf238318a31fcaeb1240ba0b2c5b9d26a6f2a4fd87",
+      "path": "receipts/preflight/PHYSICAL_FIT_AGGREGATE.json",
+      "public_bytes": 488,
+      "public_sha256": "df7ca30c9511524d694991cf238318a31fcaeb1240ba0b2c5b9d26a6f2a4fd87"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 3359,
+      "original_sha256": "763ba9d3de59e5ba5b82b33a289595a20804e8980e5092e7ea571f9cbd496828",
+      "path": "receipts/preflight/PLAN.json",
+      "public_bytes": 3359,
+      "public_sha256": "763ba9d3de59e5ba5b82b33a289595a20804e8980e5092e7ea571f9cbd496828"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 169,
+      "original_sha256": "7bebf8055674308ce2fbcbd3030f1b0a7b30ee9dbba60cd993e2435cd46a0e46",
+      "path": "receipts/preflight/PLAN_READY.json",
+      "public_bytes": 169,
+      "public_sha256": "7bebf8055674308ce2fbcbd3030f1b0a7b30ee9dbba60cd993e2435cd46a0e46"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 2476,
+      "original_sha256": "6b2defbe55c3469743f55d1bbe7824f5d62452305a723149b611955449d6a821",
+      "path": "receipts/preflight/PREP_INDEPENDENT_READBACK.json",
+      "public_bytes": 2476,
+      "public_sha256": "6b2defbe55c3469743f55d1bbe7824f5d62452305a723149b611955449d6a821"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 3556,
+      "original_sha256": "2efc63e3f5ea8618bb4feb29c7d755cee3cbf3dbbcc8ed9effb1dd5bb365f5fe",
+      "path": "receipts/preflight/PREP_READY.json",
+      "public_bytes": 3556,
+      "public_sha256": "2efc63e3f5ea8618bb4feb29c7d755cee3cbf3dbbcc8ed9effb1dd5bb365f5fe"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 101,
+      "original_sha256": "787068787377c0dab5334e13dde435b642d711c37ced750670da424eb2ab320c",
+      "path": "receipts/preflight/PREP_TIMING.json",
+      "public_bytes": 101,
+      "public_sha256": "787068787377c0dab5334e13dde435b642d711c37ced750670da424eb2ab320c"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 3347,
+      "original_sha256": "aae73e9d47feeb725815e5c4584f145ee67b2deb195709ff3aef087d96ed5a89",
+      "path": "receipts/preflight/ROSTER_READY.json",
+      "public_bytes": 3347,
+      "public_sha256": "aae73e9d47feeb725815e5c4584f145ee67b2deb195709ff3aef087d96ed5a89"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 493,
+      "original_sha256": "92237671049f041c99e1767d1393dc3bf0384aa3e73622feac15a1867460b37e",
+      "path": "receipts/preflight/plan_STARTED.json",
+      "public_bytes": 493,
+      "public_sha256": "92237671049f041c99e1767d1393dc3bf0384aa3e73622feac15a1867460b37e"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 493,
+      "original_sha256": "59a4f2588c7b8d747e3f039faecaa934cc297d18a24dbe8e3961365ac280fe80",
+      "path": "receipts/preflight/prep_STARTED.json",
+      "public_bytes": 493,
+      "public_sha256": "59a4f2588c7b8d747e3f039faecaa934cc297d18a24dbe8e3961365ac280fe80"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 496,
+      "original_sha256": "542b01f394bd14bee79d2290b86ac300926b255b54257d3c3fe0e6851d3eba8e",
+      "path": "receipts/preflight/prequal_STARTED.json",
+      "public_bytes": 496,
+      "public_sha256": "542b01f394bd14bee79d2290b86ac300926b255b54257d3c3fe0e6851d3eba8e"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 81,
+      "original_sha256": "a0f0c9a169c40dedf55cc3f164cc67b3d7ddcba9b311e486f40133730ff4d92e",
+      "path": "receipts/preflight_supervisor/PLAN_SUPERVISOR_CONSOLE.log",
+      "public_bytes": 81,
+      "public_sha256": "a0f0c9a169c40dedf55cc3f164cc67b3d7ddcba9b311e486f40133730ff4d92e"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 450,
+      "original_sha256": "12b39deb5e34233d8779338e4e3ac85630588e0310365db6b2cc5000060670c0",
+      "path": "receipts/preflight_supervisor/PLAN_SUPERVISOR_RESULT.json",
+      "public_bytes": 450,
+      "public_sha256": "12b39deb5e34233d8779338e4e3ac85630588e0310365db6b2cc5000060670c0"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 482,
+      "original_sha256": "0c78083bedaa58c939c9540a9224da78326d16032680e0b1ea4803cc347bb2e3",
+      "path": "receipts/preflight_supervisor/PLAN_SUPERVISOR_STARTED.json",
+      "public_bytes": 482,
+      "public_sha256": "0c78083bedaa58c939c9540a9224da78326d16032680e0b1ea4803cc347bb2e3"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 412,
+      "original_sha256": "1d796bbb83847e69440dba9f4db7c07b8b04b046a6953addcb1ade8ac591d16b",
+      "path": "receipts/preflight_supervisor/PREP_SUPERVISOR_CONSOLE.log",
+      "public_bytes": 412,
+      "public_sha256": "1d796bbb83847e69440dba9f4db7c07b8b04b046a6953addcb1ade8ac591d16b"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 770,
+      "original_sha256": "c05fadbb2466b71aee270794baa5a8bfd7f275bab0c2e89d2128dde21214b13f",
+      "path": "receipts/preflight_supervisor/PREP_SUPERVISOR_RESULT.json",
+      "public_bytes": 770,
+      "public_sha256": "c05fadbb2466b71aee270794baa5a8bfd7f275bab0c2e89d2128dde21214b13f"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 804,
+      "original_sha256": "1346ce8a8dba560591a1e0ae077ec296542dbb0095d36d3d129174f74a284d3e",
+      "path": "receipts/preflight_supervisor/PREP_SUPERVISOR_STARTED.json",
+      "public_bytes": 804,
+      "public_sha256": "1346ce8a8dba560591a1e0ae077ec296542dbb0095d36d3d129174f74a284d3e"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 471,
+      "original_sha256": "400edc2f1476fa03c1d26607d6a26059ef3ada920334b0296adc143f05a71f6a",
+      "path": "receipts/preflight_supervisor/PREQUAL_SUPERVISOR_CONSOLE.log",
+      "public_bytes": 471,
+      "public_sha256": "400edc2f1476fa03c1d26607d6a26059ef3ada920334b0296adc143f05a71f6a"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 806,
+      "original_sha256": "266ba5c9c864e4a57b656b4563c3fe8fa18e910261508b9df3cd63ba6a62cb15",
+      "path": "receipts/preflight_supervisor/PREQUAL_SUPERVISOR_RESULT.json",
+      "public_bytes": 806,
+      "public_sha256": "266ba5c9c864e4a57b656b4563c3fe8fa18e910261508b9df3cd63ba6a62cb15"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 595,
+      "original_sha256": "bc45a7fb4cb6c1b84ca8cb16317141891d26db4603389c4f7468e487bbc0fea0",
+      "path": "receipts/preflight_supervisor/PREQUAL_SUPERVISOR_STARTED.json",
+      "public_bytes": 595,
+      "public_sha256": "bc45a7fb4cb6c1b84ca8cb16317141891d26db4603389c4f7468e487bbc0fea0"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 6257,
+      "original_sha256": "63193c1601ffa571af6ddb73d4bc4783df321d2d66e4df626bbce7b9870af896",
+      "path": "receipts/training/DRY_READY.json",
+      "public_bytes": 6257,
+      "public_sha256": "63193c1601ffa571af6ddb73d4bc4783df321d2d66e4df626bbce7b9870af896"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 312,
+      "original_sha256": "23b4e50caac3b33d7a64b8addbbe094c6ee3d1cbb010efea45fc894a09706cca",
+      "path": "receipts/training/FINAL_GATE.json",
+      "public_bytes": 312,
+      "public_sha256": "23b4e50caac3b33d7a64b8addbbe094c6ee3d1cbb010efea45fc894a09706cca"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 2540,
+      "original_sha256": "b3a6df18ba8caabb1246e381c892b9de3d53d4ead5cf95e6039bfea94fb45dc1",
+      "path": "receipts/training/TRAIN_RECIPE.json",
+      "public_bytes": 2540,
+      "public_sha256": "b3a6df18ba8caabb1246e381c892b9de3d53d4ead5cf95e6039bfea94fb45dc1"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 624,
+      "original_sha256": "5a208f2776655479e2b113fb8be0dcfb7f1191488e86692ffe06ca146669ea23",
+      "path": "receipts/training/checkpoint_receipts/A/TRAIN_COMPLETE.json",
+      "public_bytes": 624,
+      "public_sha256": "5a208f2776655479e2b113fb8be0dcfb7f1191488e86692ffe06ca146669ea23"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 476,
+      "original_sha256": "20ef5ecf2f480a7cdc2385a7fa7a2e095327a3b609fb4fbe067745757f0936a8",
+      "path": "receipts/training/checkpoint_receipts/A/step-000250.receipt.json",
+      "public_bytes": 476,
+      "public_sha256": "20ef5ecf2f480a7cdc2385a7fa7a2e095327a3b609fb4fbe067745757f0936a8"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 476,
+      "original_sha256": "a6a3515ce629c66d1254cb7a64349017983d3e08d33650de0c2ade068f0ffde6",
+      "path": "receipts/training/checkpoint_receipts/A/step-000500.receipt.json",
+      "public_bytes": 476,
+      "public_sha256": "a6a3515ce629c66d1254cb7a64349017983d3e08d33650de0c2ade068f0ffde6"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 477,
+      "original_sha256": "01c08938b09db2e7f5a4a13d15ac2ff87ab7602cc2323fd0592c608778be63a6",
+      "path": "receipts/training/checkpoint_receipts/A/step-001000.receipt.json",
+      "public_bytes": 477,
+      "public_sha256": "01c08938b09db2e7f5a4a13d15ac2ff87ab7602cc2323fd0592c608778be63a6"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 613,
+      "original_sha256": "0a2301e6494dad9c91d610f029382dd30b4f525d37b57aa155b2f53f2ef992e2",
+      "path": "receipts/training/checkpoint_receipts/B/TRAIN_COMPLETE.json",
+      "public_bytes": 613,
+      "public_sha256": "0a2301e6494dad9c91d610f029382dd30b4f525d37b57aa155b2f53f2ef992e2"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 476,
+      "original_sha256": "91ea5a20eb163e70962e0332e1ba7ca0650bc366d91c2c894bedbe56011cf5e4",
+      "path": "receipts/training/checkpoint_receipts/B/step-000250.receipt.json",
+      "public_bytes": 476,
+      "public_sha256": "91ea5a20eb163e70962e0332e1ba7ca0650bc366d91c2c894bedbe56011cf5e4"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 476,
+      "original_sha256": "ab830d665d67df84fb28e713b3c9cc1eb36327c54680d6e92a6536e19acc384b",
+      "path": "receipts/training/checkpoint_receipts/B/step-000500.receipt.json",
+      "public_bytes": 476,
+      "public_sha256": "ab830d665d67df84fb28e713b3c9cc1eb36327c54680d6e92a6536e19acc384b"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 477,
+      "original_sha256": "7ba03a4d9e908f1ae17330cd58d74b858bdb07a3271cd4d8bb29434fa029d548",
+      "path": "receipts/training/checkpoint_receipts/B/step-001000.receipt.json",
+      "public_bytes": 477,
+      "public_sha256": "7ba03a4d9e908f1ae17330cd58d74b858bdb07a3271cd4d8bb29434fa029d548"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 384,
+      "original_sha256": "ab1ddd4833365b249e032d8f7c8da9fdfe84614501136979cea0bae36ba742d2",
+      "path": "receipts/training/dry_STARTED.json",
+      "public_bytes": 384,
+      "public_sha256": "ab1ddd4833365b249e032d8f7c8da9fdfe84614501136979cea0bae36ba742d2"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 385,
+      "original_sha256": "e28f1f9e442840191be907cf4ce64a7bb8ad406e521363d6ee232fe3cc1d1745",
+      "path": "receipts/training/eval_STARTED.json",
+      "public_bytes": 385,
+      "public_sha256": "e28f1f9e442840191be907cf4ce64a7bb8ad406e521363d6ee232fe3cc1d1745"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 388,
+      "original_sha256": "f801f65543a04ff4dc0bfdf97c528ca441778289cabee3f65925fde82a4a29e0",
+      "path": "receipts/training/train-A_STARTED.json",
+      "public_bytes": 388,
+      "public_sha256": "f801f65543a04ff4dc0bfdf97c528ca441778289cabee3f65925fde82a4a29e0"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 388,
+      "original_sha256": "613a43d994f3ed29a719b08dbbf7acdf280e50fe5ad2f181be19929a612aa968",
+      "path": "receipts/training/train-B_STARTED.json",
+      "public_bytes": 388,
+      "public_sha256": "613a43d994f3ed29a719b08dbbf7acdf280e50fe5ad2f181be19929a612aa968"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 98,
+      "original_sha256": "322a23171cfe95c161d0bdfe7fa365c491de1e858d918b65be0038963aa4a740",
+      "path": "receipts/training_supervisor/DRY_SUPERVISOR_CONSOLE.log",
+      "public_bytes": 98,
+      "public_sha256": "322a23171cfe95c161d0bdfe7fa365c491de1e858d918b65be0038963aa4a740"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 500,
+      "original_sha256": "431963d6c25b28f21643d0e10c06426812fb5c00e7f097042e80ffadaabf8d64",
+      "path": "receipts/training_supervisor/DRY_SUPERVISOR_RESULT.json",
+      "public_bytes": 500,
+      "public_sha256": "431963d6c25b28f21643d0e10c06426812fb5c00e7f097042e80ffadaabf8d64"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 540,
+      "original_sha256": "218b4b7b350ede329e6b875a325af56a5b82826380e5024266c1e98f97c3b571",
+      "path": "receipts/training_supervisor/DRY_SUPERVISOR_STARTED.json",
+      "public_bytes": 540,
+      "public_sha256": "218b4b7b350ede329e6b875a325af56a5b82826380e5024266c1e98f97c3b571"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 103,
+      "original_sha256": "e2382e712eb82fbebe46e11d6f7718e7ed0b708e0f808827dff3706557d8852f",
+      "path": "receipts/training_supervisor/EVAL_SUPERVISOR_CONSOLE.log",
+      "public_bytes": 103,
+      "public_sha256": "e2382e712eb82fbebe46e11d6f7718e7ed0b708e0f808827dff3706557d8852f"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 699,
+      "original_sha256": "cf6ae95eef0fba30b2e2d46ec67a8d62f686f96f1d4a700aa61bc32dbea1cd7a",
+      "path": "receipts/training_supervisor/EVAL_SUPERVISOR_RESULT.json",
+      "public_bytes": 699,
+      "public_sha256": "cf6ae95eef0fba30b2e2d46ec67a8d62f686f96f1d4a700aa61bc32dbea1cd7a"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 661,
+      "original_sha256": "7d0c1f36004e4a470b0f894fdddba051f7226a06579114b29ab7c5c69ae00743",
+      "path": "receipts/training_supervisor/EVAL_SUPERVISOR_STARTED.json",
+      "public_bytes": 661,
+      "public_sha256": "7d0c1f36004e4a470b0f894fdddba051f7226a06579114b29ab7c5c69ae00743"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 4526,
+      "original_sha256": "c78529f861f06f86b9e220427e3babc1e2771b362c53e931e022a7379f5a2a51",
+      "path": "receipts/training_supervisor/TRAIN_SUPERVISOR_RESULT.json",
+      "public_bytes": 4526,
+      "public_sha256": "c78529f861f06f86b9e220427e3babc1e2771b362c53e931e022a7379f5a2a51"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 549,
+      "original_sha256": "416724d9d30887f6d09cebddb60755aeed30634499c27f241179d36882599e85",
+      "path": "receipts/training_supervisor/TRAIN_SUPERVISOR_STARTED.json",
+      "public_bytes": 549,
+      "public_sha256": "416724d9d30887f6d09cebddb60755aeed30634499c27f241179d36882599e85"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 1965,
+      "original_sha256": "e2595bb4734ceaa422bacbd53112b74487e52bdb359328bf6c75378282730bde",
+      "path": "receipts/training_supervisor/TRAIN_SUP_A.COMPLETE.json",
+      "public_bytes": 1965,
+      "public_sha256": "e2595bb4734ceaa422bacbd53112b74487e52bdb359328bf6c75378282730bde"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 638,
+      "original_sha256": "cf8a581794a9578548ab5cde768fb0120993e2a5a561ae7666e5c401fe18fe6b",
+      "path": "receipts/training_supervisor/TRAIN_SUP_A.CONSOLE.log",
+      "public_bytes": 638,
+      "public_sha256": "cf8a581794a9578548ab5cde768fb0120993e2a5a561ae7666e5c401fe18fe6b"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 194,
+      "original_sha256": "9a14297a4924d662ad9f39f2954790e91e721890b9db06947a011eef34d1c4c9",
+      "path": "receipts/training_supervisor/TRAIN_SUP_A.START.json",
+      "public_bytes": 194,
+      "public_sha256": "9a14297a4924d662ad9f39f2954790e91e721890b9db06947a011eef34d1c4c9"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 1966,
+      "original_sha256": "348f2c1ec1149ccee3c9c519e0a4b7aaec2e0a6acbb387fbffebcec4b672172e",
+      "path": "receipts/training_supervisor/TRAIN_SUP_B.COMPLETE.json",
+      "public_bytes": 1966,
+      "public_sha256": "348f2c1ec1149ccee3c9c519e0a4b7aaec2e0a6acbb387fbffebcec4b672172e"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 638,
+      "original_sha256": "1863db556b3937de7f774a7f51afd55ac0dc3b1794f2adfea85f56c48313ae2d",
+      "path": "receipts/training_supervisor/TRAIN_SUP_B.CONSOLE.log",
+      "public_bytes": 638,
+      "public_sha256": "1863db556b3937de7f774a7f51afd55ac0dc3b1794f2adfea85f56c48313ae2d"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 194,
+      "original_sha256": "1eaa10a9bd6e1d51542bd1ca3f2e2520477fd2e143ea1fdebc7807a649eeb951",
+      "path": "receipts/training_supervisor/TRAIN_SUP_B.START.json",
+      "public_bytes": 194,
+      "public_sha256": "1eaa10a9bd6e1d51542bd1ca3f2e2520477fd2e143ea1fdebc7807a649eeb951"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 2970,
+      "original_sha256": "7d15b51d527725036a7e97758a3c293bb0334545f5c107f7852026ec120d2dab",
+      "path": "sources/ORIGINAL_R0_PROSPECTIVE_MANIFEST.sha256.json",
+      "public_bytes": 2970,
+      "public_sha256": "7d15b51d527725036a7e97758a3c293bb0334545f5c107f7852026ec120d2dab"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 1347,
+      "original_sha256": "68b883e1f2cbeb58228a54260d6867e3907fcc0a9bb08e58ce20ba60367661d5",
+      "path": "sources/preflight/ORIGINAL_MANIFEST.sha256.json",
+      "public_bytes": 1347,
+      "public_sha256": "68b883e1f2cbeb58228a54260d6867e3907fcc0a9bb08e58ce20ba60367661d5"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 8354,
+      "original_sha256": "e659f312035f368e9b9e032607f48611a5f55979f7857684dba5d48fa77fef93",
+      "path": "sources/preflight/PREREG_RU.md",
+      "public_bytes": 8354,
+      "public_sha256": "e659f312035f368e9b9e032607f48611a5f55979f7857684dba5d48fa77fef93"
+    },
+    {
+      "change": "one private path replaced",
+      "original_bytes": 1800,
+      "original_sha256": "64d00fb6453dfc1c98d5125114ff863802505be26e60204d89226bfeb7d222f6",
+      "path": "sources/preflight/README_RU.md",
+      "public_bytes": 1762,
+      "public_sha256": "0388e1a161bdab7111d7befb20b323ba9989c89f1db83e683ca1b30565e01b26"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 672,
+      "original_sha256": "1176698607859e569a555aa27544a886d710f850c0b05e68717f0cff59b0bba7",
+      "path": "sources/preflight/UNIT_TEST_LOCKED.log",
+      "public_bytes": 672,
+      "public_sha256": "1176698607859e569a555aa27544a886d710f850c0b05e68717f0cff59b0bba7"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 8316,
+      "original_sha256": "02986ccb814f6c0080a7d323837f772b7deacdf8254022d53334f78bf8a004f8",
+      "path": "sources/preflight/b27_core.py",
+      "public_bytes": 8316,
+      "public_sha256": "02986ccb814f6c0080a7d323837f772b7deacdf8254022d53334f78bf8a004f8"
+    },
+    {
+      "change": "one host literal replaced with mandatory operator B27_EXPECTED_HOST",
+      "original_bytes": 20427,
+      "original_sha256": "0fca78d6c3236b317eb8346851870f678c44f1a29733cdb3df2a5260aa5d852a",
+      "path": "sources/preflight/b27_prep.py",
+      "public_bytes": 20456,
+      "public_sha256": "b03a8552186d1df74d450663e7298ccc4aaae180addc5220ae32f572708dbefe"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 12816,
+      "original_sha256": "9331be67849e00dded0b817ab3597a132bdbe864523d3ef2e89a1faa577357ae",
+      "path": "sources/preflight/b27_recipe.py",
+      "public_bytes": 12816,
+      "public_sha256": "9331be67849e00dded0b817ab3597a132bdbe864523d3ef2e89a1faa577357ae"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 4798,
+      "original_sha256": "afc332751ad2776aee7202a8c85d665bc270024613d25a99b45cec2bcf8d7893",
+      "path": "sources/preflight/test_b27.py",
+      "public_bytes": 4798,
+      "public_sha256": "afc332751ad2776aee7202a8c85d665bc270024613d25a99b45cec2bcf8d7893"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 1461,
+      "original_sha256": "db0e8fbf7d5817fce9db9cc0a085b641e87a503f297431e0a09fa4d11c8bd1d3",
+      "path": "sources/training_R1/ORIGINAL_MANIFEST.sha256.json",
+      "public_bytes": 1461,
+      "public_sha256": "db0e8fbf7d5817fce9db9cc0a085b641e87a503f297431e0a09fa4d11c8bd1d3"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 5768,
+      "original_sha256": "109e75b1b39e6f5306a5d51f947c36f37192000657b5d02df00f067d99aa3303",
+      "path": "sources/training_R1/PREREG_TRAIN_RU.md",
+      "public_bytes": 5768,
+      "public_sha256": "109e75b1b39e6f5306a5d51f947c36f37192000657b5d02df00f067d99aa3303"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 798,
+      "original_sha256": "4bcdce3cf41b5a9b9f07c8fc1828646b36b35402e015859023f2b639d0c3f551",
+      "path": "sources/training_R1/R1_GUARD_NOTE.md",
+      "public_bytes": 798,
+      "public_sha256": "4bcdce3cf41b5a9b9f07c8fc1828646b36b35402e015859023f2b639d0c3f551"
+    },
+    {
+      "change": "one private path replaced",
+      "original_bytes": 1799,
+      "original_sha256": "59bcd81353a45ef9702d601671999ab1e796277c2fd10c14d5ebe326be4d5de7",
+      "path": "sources/training_R1/README_RU.md",
+      "public_bytes": 1761,
+      "public_sha256": "16bfb13047ff4057ca16859985acf2ec73f14110c61183b77ea38381ce76ceae"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 872,
+      "original_sha256": "c82358e93914f71f1526f944ea8f9fa0cf3e9cec7d698fa54780b2013a20ee98",
+      "path": "sources/training_R1/UNIT_TEST_R1.log",
+      "public_bytes": 872,
+      "public_sha256": "c82358e93914f71f1526f944ea8f9fa0cf3e9cec7d698fa54780b2013a20ee98"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 9766,
+      "original_sha256": "6b2032af12f5a39201d025f51a3dbf9c0d8bb927e49c57dc03603f248f750324",
+      "path": "sources/training_R1/b27_eval.py",
+      "public_bytes": 9766,
+      "public_sha256": "6b2032af12f5a39201d025f51a3dbf9c0d8bb927e49c57dc03603f248f750324"
+    },
+    {
+      "change": "one host literal replaced with mandatory operator B27_EXPECTED_HOST",
+      "original_bytes": 21279,
+      "original_sha256": "27c180096a79bf880a5238a2012f2e8fa4d90705ff9c57e70b53f65f8896d62d",
+      "path": "sources/training_R1/b27_train.py",
+      "public_bytes": 21308,
+      "public_sha256": "fcda8dbeea8eca3cee8974232275312e9c571d3de0b9359f3ad673c22645afcd"
+    },
+    {
+      "change": "unchanged",
+      "original_bytes": 6241,
+      "original_sha256": "38f7e3fcd18d8c3e89fb36e7442607f5f50ded5b91d8b9c656128b936d47ed86",
+      "path": "sources/training_R1/test_train_eval.py",
+      "public_bytes": 6241,
+      "public_sha256": "38f7e3fcd18d8c3e89fb36e7442607f5f50ded5b91d8b9c656128b936d47ed86"
+    }
+  ],
+  "note": "Only 4 machine path/host literals in two source files and two source README changed. Original prospect R0 manifest is historical (R0 no actual; initial mock import failure and final-guard static correction recorded there). R1 exact original source/prereg SHA retained. Neither bank/role/schedule manifest bodies nor private logits/public weights included. Owner two final checkpoints, all six receipt hashes, intermediate bytes remain unchanged G5.",
+  "schema": "B27_public_source_receipt_provenance"
+}

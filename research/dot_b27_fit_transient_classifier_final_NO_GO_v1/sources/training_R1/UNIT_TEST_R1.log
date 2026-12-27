@@ -1,0 +1,12 @@
+test_mismatched_pair_stops_before_prediction (__main__.GuardTests.test_mismatched_pair_stops_before_prediction) ... ok
+test_missing_or_invalid_B_stops_before_any_prediction (__main__.GuardTests.test_missing_or_invalid_B_stops_before_any_prediction) ... ok
+test_count_contract (__main__.Tests.test_count_contract) ... ok
+test_designated_mask_and_old_common_features (__main__.Tests.test_designated_mask_and_old_common_features) ... ok
+test_impact_effect_and_repeat_floor (__main__.Tests.test_impact_effect_and_repeat_floor) ... ok
+test_invalid_designated_fixed_old_feature_still_fine_mask (__main__.Tests.test_invalid_designated_fixed_old_feature_still_fine_mask) ... ok
+test_reject_nonFIT_before_feature_index (__main__.Tests.test_reject_nonFIT_before_feature_index) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.986s
+
+OK

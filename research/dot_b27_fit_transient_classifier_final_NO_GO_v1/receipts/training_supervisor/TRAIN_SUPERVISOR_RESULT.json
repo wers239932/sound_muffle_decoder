@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "A": {
+      "actual_counts": {
+        "new_valid": 4000,
+        "unchanged_old_aug": 17352,
+        "unchanged_old_orig": 2648
+      },
+      "actual_updates": 1000,
+      "arm": "A",
+      "arm_elapsed_s": 53.73399999999674,
+      "console_sha256": "cf8a581794a9578548ab5cde768fb0120993e2a5a561ae7666e5c401fe18fe6b",
+      "final_checkpoint_sha256": "5eda49e94a4ad4538cf15c71c4b90034cce286f09131c575096158f4a0e229c5",
+      "final_receipt_sha256": "01c08938b09db2e7f5a4a13d15ac2ff87ab7602cc2323fd0592c608778be63a6",
+      "marks": [
+        {
+          "bytes": 6172969,
+          "checkpoint_sha256": "53d2f470d73fba41f370872fd7ab228a52f7a61f2a2db041bb28d2edac77d4e4",
+          "history_sha256": "91ad608cda026e7e241ca5c982346c3aa2b4b837f656859f1224806120ff3fc3",
+          "receipt_sha256": "20ef5ecf2f480a7cdc2385a7fa7a2e095327a3b609fb4fbe067745757f0936a8",
+          "state_sha256": "1fd33a8d14d82f5a825f96b854697befa95997e6459fed9c17727814ac79b687",
+          "step": 250
+        },
+        {
+          "bytes": 6361513,
+          "checkpoint_sha256": "dab1c0f590975d9764e88e94610d8ce57ebe856afb6519f26736750719812733",
+          "history_sha256": "d45854e1b0aac60fb0828b3040c0af55f9dfe422746c4c8c7d2ca505319d0730",
+          "receipt_sha256": "a6a3515ce629c66d1254cb7a64349017983d3e08d33650de0c2ade068f0ffde6",
+          "state_sha256": "056105b2d98e8d0561aa9e05d0b9c5ffb6915f759d1c762a11b395d84b0f646e",
+          "step": 500
+        },
+        {
+          "bytes": 6738665,
+          "checkpoint_sha256": "5eda49e94a4ad4538cf15c71c4b90034cce286f09131c575096158f4a0e229c5",
+          "history_sha256": "65f6768265572785cf54067a05ae64afece08e8c61b17eaea968ee8e34308426",
+          "receipt_sha256": "01c08938b09db2e7f5a4a13d15ac2ff87ab7602cc2323fd0592c608778be63a6",
+          "state_sha256": "3b6b0593f9bb66ab4f24eb1c1a7599f32d5b3a4aed41c838cb6b44cd361eec02",
+          "step": 1000
+        }
+      ],
+      "pair_elapsed_s": 53.84399999999732,
+      "state": "ARM_VERIFIED",
+      "train_complete_sha256": "5a208f2776655479e2b113fb8be0dcfb7f1191488e86692ffe06ca146669ea23"
+    },
+    "B": {
+      "actual_counts": {
+        "new_valid": 4000,
+        "unchanged_old_aug": 17352,
+        "unchanged_old_orig": 2648
+      },
+      "actual_updates": 1000,
+      "arm": "B",
+      "arm_elapsed_s": 53.78199999999924,
+      "console_sha256": "1863db556b3937de7f774a7f51afd55ac0dc3b1794f2adfea85f56c48313ae2d",
+      "final_checkpoint_sha256": "f43c8a2bd5f2dac2c2bf754176db9020dc404143fb9729b911e3b59f34d52823",
+      "final_receipt_sha256": "7ba03a4d9e908f1ae17330cd58d74b858bdb07a3271cd4d8bb29434fa029d548",
+      "marks": [
+        {
+          "bytes": 6172969,
+          "checkpoint_sha256": "5c41e0643efbf6d2f08751ee167f32a8141d95cb15a384327dcf07b349d252ee",
+          "history_sha256": "88db5e5a965f6bcce8697c5b5b9242715164b2c11403faa0a22c843e42fb77da",
+          "receipt_sha256": "91ea5a20eb163e70962e0332e1ba7ca0650bc366d91c2c894bedbe56011cf5e4",
+          "state_sha256": "ef779750bca706bd8cb83c81c684f48abb00a2c2b85b18adc65c6f2d44f59111",
+          "step": 250
+        },
+        {
+          "bytes": 6361513,
+          "checkpoint_sha256": "6410e1de3362c594c8803c447c5708bc0ec4c122afc8319bfbd74c1cb87e248c",
+          "history_sha256": "2a37b5b1d18794e01df88adcc31e5d83529a6cbaf6aecbca86c7fb6c767184a5",
+          "receipt_sha256": "ab830d665d67df84fb28e713b3c9cc1eb36327c54680d6e92a6536e19acc384b",
+          "state_sha256": "a1e37958eda339d19fbb749f05031e47d7785358f6717cce231f46748ad69de7",
+          "step": 500
+        },
+        {
+          "bytes": 6738665,
+          "checkpoint_sha256": "f43c8a2bd5f2dac2c2bf754176db9020dc404143fb9729b911e3b59f34d52823",
+          "history_sha256": "4dab54c9f119af22647122fdd627c08341c738c2ec4b575a21ac02fa058d061a",
+          "receipt_sha256": "7ba03a4d9e908f1ae17330cd58d74b858bdb07a3271cd4d8bb29434fa029d548",
+          "state_sha256": "3cce73ac32b518d160d45ed69f13592acae19b5132882a70dc0fcb68ec4e327c",
+          "step": 1000
+        }
+      ],
+      "pair_elapsed_s": 107.73500000000058,
+      "state": "ARM_VERIFIED",
+      "train_complete_sha256": "0a2301e6494dad9c91d610f029382dd30b4f525d37b57aa155b2f53f2ef992e2"
+    }
+  },
+  "completed_actual_updates": 2000,
+  "elapsed_s": 107.73500000000058,
+  "min_ram_gib": 6.098590850830078,
+  "no_retry": true,
+  "peak_gpu_c": 66,
+  "peak_gpu_mib": 637,
+  "state": "COMPLETE",
+  "stop_reason": null
+}

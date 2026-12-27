@@ -1,0 +1,54 @@
+{
+  "all_new_designated_fine_mask": -100,
+  "batch": 24,
+  "clip": 2.0,
+  "data": {
+    "FIT_split_sha256": "33cc8638d8060d43f270e0154525fccba249450baa1126311f4bf42d562d73c6",
+    "actual_dose": {
+      "new_valid": 4000,
+      "unchanged_old_aug": 17352,
+      "unchanged_old_orig": 2648
+    },
+    "new_feature_files": {
+      "NEW_FEATURES_A.npy": "519d6db5381b01619792433d064b18a63182ac40a1f021d8749bd6a6659795eb",
+      "NEW_FEATURES_B.npy": "24bbca8b0f94255eb20bd3cffd0d1494e3d3f9cf3f60319496f4f144ea347dd4",
+      "NEW_PRIVATE_ROWS.json": "e6b9a1981241f2b7c28684b3d7208b02d6a83b7099f9aabf4d54591039370926",
+      "NEW_VALID.npy": "d8356cc944bda69f1517e113ac8478e085552c99b67deecbc20d1ac26db8794e"
+    },
+    "new_slots_sha256": "27af3ec729a78b69e2728d05234ab3dff2b2a2b84949fd7c975890d2b88e944e",
+    "old_aug_sha256": "748c0bff72fe086fe336b48fe3f0bfb6b56fc644b09a825dc4f809f8db788ee0",
+    "old_bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+    "old_logmel_sha256": "e6e5cff48261a62a3daea736e9b666805d904a9ac665d018ea9dc05e16c8d369",
+    "old_slots_sha256": "5fe03c94fba9a55f1d1a92a7fd27b8964a2172d0c17b7aa2c86761f72e027561",
+    "order_sha256": "93a445ee6d1b7e1688fd6cfe421210f5d03769eb6eff7d73682f1f288f3cd005",
+    "plan_ready_sha256": "7bebf8055674308ce2fbcbd3030f1b0a7b30ee9dbba60cd993e2435cd46a0e46",
+    "prep_audit_sha256": "6b2defbe55c3469743f55d1bbe7824f5d62452305a723149b611955449d6a821",
+    "prep_ready_sha256": "2efc63e3f5ea8618bb4feb29c7d755cee3cbf3dbbcc8ed9effb1dd5bb365f5fe",
+    "roster_ready_sha256": "aae73e9d47feeb725815e5c4584f145ee67b2deb195709ff3aef087d96ed5a89",
+    "warm_checkpoint_sha256": "73a602b80dcd682f1eafacf33c3cd399a417963192de051db125771d06ad7e62",
+    "warm_state_sha256": "bbf6595860e2142b9a638513c6c4283f0c5c957ce8c0b19f0898e510774b697b"
+  },
+  "eta": 3e-05,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "hard_pair_seconds": 900.0,
+  "init": "bbf6595860e2142b9a638513c6c4283f0c5c957ce8c0b19f0898e510774b697b",
+  "leaf_weight": 0.25,
+  "lr": 0.0003,
+  "marks": [
+    250,
+    500,
+    1000
+  ],
+  "parameters": 493214,
+  "production_pass": false,
+  "schema": "B27_warm_continuation_v1",
+  "seed": 45,
+  "steps": 1000,
+  "tools": {
+    "PREREG_TRAIN_RU.md": "109e75b1b39e6f5306a5d51f947c36f37192000657b5d02df00f067d99aa3303",
+    "b27_eval.py": "6b2032af12f5a39201d025f51a3dbf9c0d8bb927e49c57dc03603f248f750324",
+    "b27_train.py": "27c180096a79bf880a5238a2012f2e8fa4d90705ff9c57e70b53f65f8896d62d"
+  },
+  "torch": "2.11.0+cu130",
+  "wd": 0.0002
+}

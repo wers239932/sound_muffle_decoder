@@ -1,0 +1,118 @@
+{
+  "CAL_DEV_wave_index_reads": 0,
+  "FIT_only_rows": 962,
+  "elapsed_seconds": 5.703000000001339,
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "numpy": "2.2.6",
+    "python": "3.11.9",
+    "scipy": "1.15.3",
+    "stock_source": {
+      "src/audio_utils.py": "e7b7476bd18a0c4cdd2c69c6e7a76813dab04f2c754c137af739f9eb8f02384b",
+      "src/denoisers.py": "b14de53b0a51a10fd146174a471d10e166aed4aea81264354d21075e0e33317b"
+    },
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "feasibility": {
+    "assignment": "source/creator least-use FIT-only pre-roster; no model scores, no prior B25/B25b data",
+    "donor_FIT_speaker_groups": 239,
+    "max_real_FS_slots": 5,
+    "passed": true,
+    "pool": {
+      "S_eligible_rows": 959,
+      "S_eligible_speakers": 240,
+      "by_family": {
+        "impact": {
+          "FIT_FS_groups": 50,
+          "FIT_creator_groups": 40,
+          "FIT_rows": 196,
+          "eligible_FS_groups": 41,
+          "eligible_creators": 34,
+          "eligible_rows": 154
+        },
+        "repeat": {
+          "FIT_FS_groups": 65,
+          "FIT_creator_groups": 54,
+          "FIT_rows": 248,
+          "eligible_FS_groups": 63,
+          "eligible_creators": 52,
+          "eligible_rows": 238
+        }
+      },
+      "passed": true
+    },
+    "roster_gate": {
+      "accepted": 384,
+      "by_cell": {
+        "impact:12": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "impact:20": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "impact:6": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "repeat:12": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "repeat:20": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "repeat:6": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        }
+      },
+      "by_family": {
+        "impact": {
+          "accepted": 192,
+          "planned": 192,
+          "real_FIT_FS_groups": 41,
+          "real_FIT_creator_groups": 34,
+          "synthetic_groups": 96
+        },
+        "repeat": {
+          "accepted": 192,
+          "planned": 192,
+          "real_FIT_FS_groups": 63,
+          "real_FIT_creator_groups": 52,
+          "synthetic_groups": 96
+        }
+      },
+      "invalid": 0,
+      "passed": true,
+      "planned": 384,
+      "rate": 1.0,
+      "reasons": {}
+    },
+    "used_FIT_creator_groups": 84
+  },
+  "optimizer_updates": 0,
+  "physical_aggregate_sha256": "df7ca30c9511524d694991cf238318a31fcaeb1240ba0b2c5b9d26a6f2a4fd87",
+  "physical_pool_sha256": "cb46f40c8eb62ae2302d102a223b80343754c4624c9f3c4f0d6c684a7296c498",
+  "plan_ready_sha256": "7bebf8055674308ce2fbcbd3030f1b0a7b30ee9dbba60cd993e2435cd46a0e46",
+  "plan_sha256": "763ba9d3de59e5ba5b82b33a289595a20804e8980e5092e7ea571f9cbd496828",
+  "proc_variants": 384,
+  "procedural_prequal_sha256": "c217c9f46e0f56e3055a730e3250cf615210174e8b0875c4f522b43c1d9105f3",
+  "production_pass": false,
+  "roster_sha256": "95751220352339771cc962194d70aebbddf1be9786151fde9d5553fbd5dc8652",
+  "state": "ROSTER_READY",
+  "stock_D_calls": 0
+}

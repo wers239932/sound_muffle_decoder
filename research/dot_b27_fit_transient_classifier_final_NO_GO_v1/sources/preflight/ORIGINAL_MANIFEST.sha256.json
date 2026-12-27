@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "path": "b27_recipe.py",
+      "sha256": "9331be67849e00dded0b817ab3597a132bdbe864523d3ef2e89a1faa577357ae",
+      "bytes": 12816
+    },
+    {
+      "path": "b27_core.py",
+      "sha256": "02986ccb814f6c0080a7d323837f772b7deacdf8254022d53334f78bf8a004f8",
+      "bytes": 8316
+    },
+    {
+      "path": "b27_prep.py",
+      "sha256": "0fca78d6c3236b317eb8346851870f678c44f1a29733cdb3df2a5260aa5d852a",
+      "bytes": 20427
+    },
+    {
+      "path": "PREREG_RU.md",
+      "sha256": "e659f312035f368e9b9e032607f48611a5f55979f7857684dba5d48fa77fef93",
+      "bytes": 8354
+    },
+    {
+      "path": "README_RU.md",
+      "sha256": "64d00fb6453dfc1c98d5125114ff863802505be26e60204d89226bfeb7d222f6",
+      "bytes": 1800
+    },
+    {
+      "path": "test_b27.py",
+      "sha256": "afc332751ad2776aee7202a8c85d665bc270024613d25a99b45cec2bcf8d7893",
+      "bytes": 4798
+    },
+    {
+      "path": "UNIT_TEST_LOCKED.log",
+      "sha256": "1176698607859e569a555aa27544a886d710f850c0b05e68717f0cff59b0bba7",
+      "bytes": 672
+    }
+  ],
+  "optimizer_updates": 0,
+  "code_only": true,
+  "actual_model_read": false,
+  "actual_data_read": false,
+  "mock_tests_passed": 5,
+  "actual_TRAIN_source_generated": false,
+  "ast_passed": 4,
+  "schema": "B27_FIT_contact_feature_prep_code_v1"
+}

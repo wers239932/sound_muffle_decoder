@@ -1,0 +1,31 @@
+{
+  "schema": "B25c_warm_exp11c_frozen_BN_v1",
+  "scope": "Source/prereg/test receipt only; no actual model/cache/audio/optimizer. B25b technical bank reused only after separately approved actual stage.",
+  "base_sha256": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56",
+  "base_state_sha256": "9fb770152dececb50a44ee753f8de20752e50cb41c320bd33700661864c16822",
+  "prep_ready_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "prep_independent_readback_sha256": "b71d1cb0628fdf93f5d9a8e25101280e08b001d5b75ceb0e491454e21645c843",
+  "files": {
+    "b25c_train.py": {
+      "sha256": "edd51984e69f8f39149a1b67a672b5606644bd93fbac83606aa46e43f4bcfcfb",
+      "bytes": 25944
+    },
+    "b25c_eval.py": {
+      "sha256": "ed3cc97b9c02b60612164642dad6f235293de7e73227cb4e924e004c3d4b8e58",
+      "bytes": 6700
+    },
+    "PREREG_RU.md": {
+      "sha256": "38e8b802e145b287fb696d0961240d4193ccf1bc250228d9fcf7e8b4c8960c2a",
+      "bytes": 6330
+    },
+    "test_b25c.py": {
+      "sha256": "94fa7967eec6fd7973edcaaf404a60797a0d3694fb5655ca9b9e1956d1e8052e",
+      "bytes": 5579
+    },
+    "TEST.log": {
+      "sha256": "ff1c12f651af1860869e82efd2dc9c314f3560c9ce795056436bea3f96c7bdb6",
+      "bytes": 1504
+    }
+  }
+}
+

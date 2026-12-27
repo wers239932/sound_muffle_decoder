@@ -1,0 +1,11 @@
+{
+  "available_pair_seconds": 2700,
+  "dry_sha256": "4158fac2b296f7c9769e8ed6287f56941f7a399acf13b68dc0c12856b9fc7209",
+  "manifest_sha256": "2cda63998029bd74e9c6d3188425c0a6e7a267c2888fca0ddd458ae3ad500cca",
+  "no_retry": true,
+  "prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "prior_dry_program_start_epoch": 1798370606.8450627,
+  "remaining_s_at_lock_launch": 2628.9155230522156,
+  "stage": "LOCK_ONLY",
+  "state": "STARTED"
+}

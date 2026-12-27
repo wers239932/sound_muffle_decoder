@@ -1,0 +1,12 @@
+{
+  "aggregate_sha256": "32caadcdc8f10c602bc3ecf431ea7ae03afa0ece47555dcec540eee1f8fbaf4a",
+  "private_files": {
+    "DIAG_COVERAGE.json": "94e78ba2b8ad982a96b8a2ea97b36b08cde7c8b732f3b345d19e35c375fa8dc6",
+    "DIAG_PRIVATE_PLAN.json": "c3401d0b5931e05bf6be16f87367895b1fbd4d0a7af231b55ce1e75664312303",
+    "DIAG_PRIVATE_PREMODEL.json": "fed7827897da9a895cfb95a013dbfd4cd55ddd1085ff8603a2e1d635f27be4bb",
+    "PRIVATE_ORDINARY_ROWS.json": "af89e8ba25b0deefaff7645357b124a3adf33be0d984344dbdc5ea2333d2ea15",
+    "PRIVATE_WEAK_ROWS.json": "4dc109ed8ad3b4009153144a8a0e3bfc70af26df12d55214bc14507ee59bb008"
+  },
+  "production_pass": false,
+  "state": "COMPLETE"
+}

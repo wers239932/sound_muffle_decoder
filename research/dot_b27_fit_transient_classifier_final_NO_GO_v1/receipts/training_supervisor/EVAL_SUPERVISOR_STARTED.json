@@ -1,0 +1,12 @@
+{
+  "dry_sha256": "63193c1601ffa571af6ddb73d4bc4783df321d2d66e4df626bbce7b9870af896",
+  "external_max_seconds": 180,
+  "final_A_sha256": "5eda49e94a4ad4538cf15c71c4b90034cce286f09131c575096158f4a0e229c5",
+  "final_B_sha256": "f43c8a2bd5f2dac2c2bf754176db9020dc404143fb9729b911e3b59f34d52823",
+  "manifest_sha256": "db0e8fbf7d5817fce9db9cc0a085b641e87a503f297431e0a09fa4d11c8bd1d3",
+  "no_retry": true,
+  "prep_sha256": "2efc63e3f5ea8618bb4feb29c7d755cee3cbf3dbbcc8ed9effb1dd5bb365f5fe",
+  "recipe_sha256": "b3a6df18ba8caabb1246e381c892b9de3d53d4ead5cf95e6039bfea94fb45dc1",
+  "stage": "FINAL_ONLY_R1_BOTH_BEFORE_FIT_CAL_DEV",
+  "state": "STARTED"
+}

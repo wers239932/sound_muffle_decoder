@@ -1,0 +1,9 @@
+{
+  "calibrated_threshold_exists_B": false,
+  "eval_complete_sha256": "053260220918b51863e7e61cd1452328001e6e4249a7e839504ca8080ada72f5",
+  "historical_B17_target_met_descriptive": false,
+  "impact_mechanism_supported": false,
+  "practical_B_gain_signal": false,
+  "production_pass": false,
+  "state": "NO_GO"
+}
