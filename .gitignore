@@ -158,3 +158,24 @@ metricgan_b102/*
 !metricgan_b102/B102_STEWARD_PUBLIC_AGGREGATES.json
 !metricgan_b102/prospective_gate_core.py
 !metricgan_b102/snapshot_sha256.json
+
+# Frozen source-only metricgan_b104 snapshot; no model state or private inputs.
+!/metricgan_b104/
+metricgan_b104/*
+!metricgan_b104/.gitattributes
+!metricgan_b104/PHASE_ORACLE_AGGREGATES.json
+!metricgan_b104/PHASE_PRE.md
+!metricgan_b104/PHASE_REPORT_RU.md
+!metricgan_b104/phase_core.py
+!metricgan_b104/snapshot_sha256.json
+
+# Frozen source-only metricgan_b105 snapshot; no model state or private inputs.
+!/metricgan_b105/
+metricgan_b105/*
+!metricgan_b105/.gitattributes
+!metricgan_b105/CAPACITY_CAL_AGGREGATES.json
+!metricgan_b105/CAPACITY_OOF_AGGREGATES.json
+!metricgan_b105/CAPACITY_PRE.md
+!metricgan_b105/CAPACITY_REPORT_RU.md
+!metricgan_b105/capacity_core.py
+!metricgan_b105/snapshot_sha256.json

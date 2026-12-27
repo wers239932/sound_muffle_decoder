@@ -1,0 +1,22 @@
+{
+  ".gitattributes": {
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "size": 8
+  },
+  "PHASE_ORACLE_AGGREGATES.json": {
+    "sha256": "5c88507653ff7e999f4c3987ad081a3843a04d651975dc42339ba546c4121a32",
+    "size": 50616
+  },
+  "PHASE_PRE.md": {
+    "sha256": "4f85c1c7596b6d5bec33a06ecb3637288f023ca2067c4110646914783d8d7ae0",
+    "size": 3791
+  },
+  "PHASE_REPORT_RU.md": {
+    "sha256": "57b53c4ecf9f79caa70f65d3cf9af2b37d8355e91254275ef03d4805b91f3f5f",
+    "size": 3749
+  },
+  "phase_core.py": {
+    "sha256": "e95669a82d22692f059349f5c86b42e582618c31c6c823845229bb8ce0e9119d",
+    "size": 3484
+  }
+}

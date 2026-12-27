@@ -1,0 +1,26 @@
+{
+  ".gitattributes": {
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "size": 8
+  },
+  "CAPACITY_CAL_AGGREGATES.json": {
+    "sha256": "8a5616b2de22ae71f94aadceca859d5707f0dae73399110dfeb6b1ea578429d5",
+    "size": 5357
+  },
+  "CAPACITY_OOF_AGGREGATES.json": {
+    "sha256": "f8802be481fe77c603cbdc07d8773f98be036d6af5f3455d798bae962705b377",
+    "size": 71099
+  },
+  "CAPACITY_PRE.md": {
+    "sha256": "59b20ee7097dba3e4436415916ab0f92982f48106e46154f4c0b948badc8273b",
+    "size": 3210
+  },
+  "CAPACITY_REPORT_RU.md": {
+    "sha256": "c7c129c048cf9d3604ae688a83d8df3c161b016430510c18650c3d165e73efb6",
+    "size": 5922
+  },
+  "capacity_core.py": {
+    "sha256": "9b5372e4f81d57a38325bbb68bc27d4b560395e09f5b04c472d5b7272d8f6992",
+    "size": 1337
+  }
+}

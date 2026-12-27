@@ -31,3 +31,7 @@ metricgan_b100/* -text -whitespace
 # Preserve exact B101/B102 source/protocol/aggregate hashes.
 metricgan_b101/* -text -whitespace
 metricgan_b102/* -text -whitespace
+
+# Preserve exact B104/B105 source, protocol and aggregate hashes.
+metricgan_b104/* -text -whitespace
+metricgan_b105/* -text -whitespace
