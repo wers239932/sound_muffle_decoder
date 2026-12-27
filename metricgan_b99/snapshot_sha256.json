@@ -1,0 +1,26 @@
+{
+  ".gitattributes": {
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "size": 8
+  },
+  "B99_METRICGAN_MODERATE_RU.md": {
+    "sha256": "67800c73b7143cd13fe70f850d9ced36643f39e9c5513b9d1217c8c9aa1586fb",
+    "size": 6521
+  },
+  "LOUD_CAL_aggregates.json": {
+    "sha256": "f17cf6ac896dc74ec997efa899f9f8e7bf26ac0bb2337cf1c1ac489972262618",
+    "size": 353579
+  },
+  "LOUD_TEST_aggregates.json": {
+    "sha256": "a867abbdb559ce6906628dc284d7ef3f39f4e15a7423ed2fc40a3a5b7aeb71d3",
+    "size": 386191
+  },
+  "LOUD_TRAIN_PRE.md": {
+    "sha256": "de749cfe5190c927d978d63e1b4d62a215aacc2e7b3a9547ea2ecd4e1d2081ea",
+    "size": 2377
+  },
+  "train_metricgan_moderate.py": {
+    "sha256": "124936fb573b0db3ed30371dd0c0bf99022ebec58cd344730bb2b3304bf189af",
+    "size": 3235
+  }
+}

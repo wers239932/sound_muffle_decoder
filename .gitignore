@@ -26,6 +26,8 @@ portable_whole_nr/*
 !portable_whole_nr/PHYSICAL_AMI_AGGREGATES.json
 !portable_whole_nr/CONTINUITY_AGGREGATES.json
 !portable_whole_nr/EXPANSION_ITERATION_AGGREGATES.json
+!portable_whole_nr/ANGULAR_SHAPE_AGGREGATES.json
+!portable_whole_nr/MODERATE_AUGMENTATION_AGGREGATES.json
 **/__pycache__/
 **/.venv/
 **/.env*
@@ -104,3 +106,14 @@ metricgan_b94/*
 !metricgan_b94/metricgan_iterate.py
 !metricgan_b94/snapshot_sha256.json
 !metricgan_b94/train_metricgan_expanded.py
+
+# Source-only moderate-background MetricGAN B99; trained states stay local.
+!/metricgan_b99/
+metricgan_b99/*
+!metricgan_b99/.gitattributes
+!metricgan_b99/B99_METRICGAN_MODERATE_RU.md
+!metricgan_b99/LOUD_CAL_aggregates.json
+!metricgan_b99/LOUD_TEST_aggregates.json
+!metricgan_b99/LOUD_TRAIN_PRE.md
+!metricgan_b99/snapshot_sha256.json
+!metricgan_b99/train_metricgan_moderate.py

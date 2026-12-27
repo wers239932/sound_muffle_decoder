@@ -21,3 +21,6 @@ metricgan_router/* -text -whitespace
 
 # Preserve exact preregistered B94 source and aggregate file hashes.
 metricgan_b94/* -text -whitespace
+
+# Preserve exact B99 source and report hashes.
+metricgan_b99/* -text -whitespace
