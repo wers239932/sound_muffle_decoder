@@ -58,7 +58,12 @@
     "PHYSICAL_AMI_RESULTS.md": "857dfe60d6976718c087aaa748307df22e8f38ca95c0dc4067f5977d205519bc",
     "PHYSICAL_AMI_AGGREGATES.json": "dd39097864428915373435b6f446810d903a82097cc79cb6f9a9b5072650b101",
     "verify_native_default.py": "74441629d25005893fd81adc734dd01a13a7712764fa974735034de72fd4534a",
-    "benchmark_native_defaults.py": "8cc5d52eb1fe3c2c4043f082639439e2b99bd3d0beb97d99e52eb9a37e176f13"
+    "benchmark_native_defaults.py": "8cc5d52eb1fe3c2c4043f082639439e2b99bd3d0beb97d99e52eb9a37e176f13",
+    "restore_long_nr.py": "0692901d5a36ebdbb0fd4180838228902fd8ce3075eeecf8bb1d29b4e8b2d3a0",
+    "test_long_ola.py": "756d4d3780168afc58fbf3cb96a329d797241aed809e37692468094bbbe77ed2",
+    "benchmark_continuity.py": "2d235a4f0e448b1de0372da90dfdd0c220f1ae80f69a4a3fbae0f4ffe3bf7084",
+    "LONG_RECORDINGS.md": "23766dc0e2ba5085cd6f0d44fd45544cf254afebf933f847cf95818d27366308",
+    "CONTINUITY_AGGREGATES.json": "cd96ba8de40b4aa6173f714b68876fb41f4b1a2f7f8bebc118611d02eb679979"
   },
   "portable_private_weights": {
     "file": "noise_reduce_b80_trees.npz",
