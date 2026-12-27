@@ -1,0 +1,12 @@
+{
+  "stage": "B25b_PHYSICAL_PREQUAL_ONLY",
+  "manifest_sha256": "640d3ba228852ad881078194e4cafe2860bedfd08882ecd7493049b81aa91175",
+  "plan_ready_sha256": "a45c8eeb9dd53f2cbd35fef14380fe3601f56e8d32423fde56c6642d047e50ae",
+  "cap_seconds": 300,
+  "ram_floor_gib": 4,
+  "cpu_threads_env1": true,
+  "cuda_hidden": true,
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T10:44:51Z",
+  "no_retry": true
+}

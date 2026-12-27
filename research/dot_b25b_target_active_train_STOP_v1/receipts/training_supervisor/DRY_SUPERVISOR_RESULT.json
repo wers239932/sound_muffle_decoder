@@ -1,0 +1,12 @@
+{
+  "console_sha256": "0d14e76d9b7c184df48b7a2829b339fec01c7fd0a86ab4f5fb62393e8dcca274",
+  "elapsed_s": 17.452999999994063,
+  "min_ram_gib": 5.984203338623047,
+  "no_retry": true,
+  "peak_gpu_c": 47,
+  "peak_gpu_mib": 437,
+  "ready_sha256": "51673e80d1f6ea9721504f65049f3082ccfab8299f13dac7117bb1f2140b3026",
+  "returncode": 0,
+  "state": "COMPLETE",
+  "stop_reason": null
+}

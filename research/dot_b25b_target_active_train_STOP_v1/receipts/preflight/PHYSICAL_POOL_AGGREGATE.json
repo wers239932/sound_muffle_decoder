@@ -1,0 +1,62 @@
+{
+  "S_eligible_rows": 1591,
+  "S_eligible_speakers": 307,
+  "by_family": {
+    "clean": {
+      "N_eligible": 0,
+      "N_eligible_FS_groups": 0,
+      "N_excluded_nonclean": 0,
+      "S_eligible": 318,
+      "S_eligible_speakers": 192,
+      "real_FS_groups": 0,
+      "rows": 320
+    },
+    "impact": {
+      "N_eligible": 257,
+      "N_eligible_FS_groups": 58,
+      "N_excluded_nonclean": 63,
+      "S_eligible": 318,
+      "S_eligible_speakers": 183,
+      "real_FS_groups": 68,
+      "rows": 320
+    },
+    "nature": {
+      "N_eligible": 146,
+      "N_eligible_FS_groups": 48,
+      "N_excluded_nonclean": 14,
+      "S_eligible": 159,
+      "S_eligible_speakers": 125,
+      "real_FS_groups": 52,
+      "rows": 160
+    },
+    "repeat": {
+      "N_eligible": 456,
+      "N_eligible_FS_groups": 93,
+      "N_excluded_nonclean": 24,
+      "S_eligible": 480,
+      "S_eligible_speakers": 237,
+      "real_FS_groups": 99,
+      "rows": 480
+    },
+    "texture": {
+      "N_eligible": 80,
+      "N_eligible_FS_groups": 41,
+      "N_excluded_nonclean": 0,
+      "S_eligible": 80,
+      "S_eligible_speakers": 74,
+      "real_FS_groups": 41,
+      "rows": 80
+    },
+    "tonal": {
+      "N_eligible": 235,
+      "N_eligible_FS_groups": 91,
+      "N_excluded_nonclean": 5,
+      "S_eligible": 236,
+      "S_eligible_speakers": 163,
+      "real_FS_groups": 94,
+      "rows": 240
+    }
+  },
+  "target_active_real_N_group_min_pass": true,
+  "total_rows": 1600
+}

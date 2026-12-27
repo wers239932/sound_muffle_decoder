@@ -1,0 +1,10 @@
+{
+  "available_pair_seconds": 2700,
+  "dry_sha256": "51673e80d1f6ea9721504f65049f3082ccfab8299f13dac7117bb1f2140b3026",
+  "expected_steps": 4000,
+  "no_retry": true,
+  "prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "stage": "LOCK_ONLY",
+  "state": "STARTED",
+  "wall_cap_s": 180
+}

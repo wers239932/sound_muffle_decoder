@@ -1,0 +1,14 @@
+test_deterministic_feasible_roster_balanced_cap (__main__.Test.test_deterministic_feasible_roster_balanced_cap) ... ok
+test_frozen_invalid_same_fallback_no_D (__main__.Test.test_frozen_invalid_same_fallback_no_D) ... ok
+test_global_FS_cap_and_pool_stop (__main__.Test.test_global_FS_cap_and_pool_stop) ... ok
+test_ineligible_B_and_impossible_triangle_fixed_fallback (__main__.Test.test_ineligible_B_and_impossible_triangle_fixed_fallback) ... ok
+test_metadata_only_slots (__main__.Test.test_metadata_only_slots) ... ok
+test_mock_recipe_and_no_TRAIN_render_in_test (__main__.Test.test_mock_recipe_and_no_TRAIN_render_in_test) ... ok
+test_prequal_raw_A_target_support (__main__.Test.test_prequal_raw_A_target_support) ... ok
+test_triangle_guarantee_and_same_S (__main__.Test.test_triangle_guarantee_and_same_S) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.452s
+
+OK
+EXIT=0

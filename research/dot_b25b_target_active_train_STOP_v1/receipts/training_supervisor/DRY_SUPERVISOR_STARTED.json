@@ -1,0 +1,10 @@
+{
+  "available_pair_seconds": 2700,
+  "manifest_sha256": "5799cbabed198fc01f26725b307c0dc433138136b1e2877a5da56a9ff5133f54",
+  "no_retry": true,
+  "prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "stage": "CUDA_DRY_ONLY",
+  "state": "STARTED",
+  "utc": "2026-12-27T10:52:27Z",
+  "wall_cap_seconds": 180
+}

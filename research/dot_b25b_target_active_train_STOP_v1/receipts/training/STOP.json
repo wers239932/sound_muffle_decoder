@@ -1,0 +1,9 @@
+{
+  "arm": "B",
+  "error": "catastrophic TRAIN safety",
+  "error_type": "Stop",
+  "no_retry": true,
+  "previous_common": 300,
+  "stage": "train-pair",
+  "state": "STOP"
+}

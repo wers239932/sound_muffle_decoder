@@ -1,0 +1,295 @@
+{
+  "accepted_donor_speakers": 307,
+  "actual_max_real_FS_slots": 4,
+  "actual_optimizer_updates": {
+    "A": 600,
+    "B": 600,
+    "both": 1200
+  },
+  "bank_dose": {
+    "by_cell": {
+      "impact:12": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "impact:20": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "impact:6": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:12": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:20": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:6": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      }
+    },
+    "by_family": {
+      "impact": {
+        "accepted": 192,
+        "planned": 192,
+        "real_source_groups": 58,
+        "synthetic_source_groups": 96
+      },
+      "repeat": {
+        "accepted": 192,
+        "planned": 192,
+        "real_source_groups": 93,
+        "synthetic_source_groups": 96
+      }
+    },
+    "clean_accepted": 96,
+    "clean_planned": 96,
+    "fallback_total": 0,
+    "noisy_accepted": 384,
+    "noisy_planned": 384,
+    "noisy_rate": 1.0,
+    "passed": true,
+    "reasons": {}
+  },
+  "checkpoint_receipts": [
+    {
+      "arm": "A",
+      "bytes": 2387263,
+      "checkpoint_sha256": "709ef7fad3d8d1015c63cd50344d7fedb09acde2c82ced2eac4b234022c2a44b",
+      "receipt_sha256": "521d307defd0dfcfc00bce5d5a528d3174221dfe5a6e5973155eba38d0540b02",
+      "state_sha256": "fcc38ea04129bf59c32c86d3f18fef3a0fbe87cd84bdbe50fab4969a2578a125",
+      "status": "COMMON_COMMITTED",
+      "step": 300
+    },
+    {
+      "arm": "B",
+      "bytes": 2387327,
+      "checkpoint_sha256": "99ad46ae2ea75d954c2ca189a3739c1994e4ba19b2fdc75bd750125b19fc02e2",
+      "receipt_sha256": "527bf576f26be0c0261bbe1a2be380637a5082d375788290fba4f6ea5c4ea825",
+      "state_sha256": "435f900f45306acb7e7d6d401e50316c39250e0aa40943c658ee736ea2b07779",
+      "status": "COMMON_COMMITTED",
+      "step": 300
+    },
+    {
+      "arm": "A",
+      "bytes": 2622143,
+      "checkpoint_sha256": "e8fef85a19b0df5658da39d794ac2fd4082943d2addd1d34e8ebc4b3d0138e93",
+      "receipt_sha256": "fc38ef83aa2581eba4b9c24812e476b746f49fb2d540672647ec50c1bf747bf1",
+      "state_sha256": "1ba3b9a08aca8ce853f16542e1d5735b8070530252a3950acd1f9632ac6b0ff5",
+      "status": "ACTUAL_CHECKPOINT_STOP_UNCOMMITTED",
+      "step": 600
+    },
+    {
+      "arm": "B",
+      "bytes": 2622143,
+      "checkpoint_sha256": "c81c3391fe3629e1f2e89df1857192c58d4985c54c4588548690d993d64bd0c1",
+      "receipt_sha256": "3e9e088ddc54bb364614dfe20efbf5d23bc3e68c538104066999a9e75f07bcc6",
+      "state_sha256": "8c19be3980371d80c36e24d7aa69643f32fdd9a32099f798dcb0e06667e9933b",
+      "status": "ACTUAL_CHECKPOINT_STOP_UNCOMMITTED",
+      "step": 600
+    }
+  ],
+  "committed_common_optimizer_updates_both": 600,
+  "data_roles": {
+    "accepted_clean": 96,
+    "accepted_noisy": 384,
+    "append_rows": 480,
+    "canonical_original_train_rows": 1600,
+    "new_independent_real_sources": false,
+    "synthetic_diagnostic_wave_generated": false,
+    "val_wave_read": false
+  },
+  "dry_sha256": "51673e80d1f6ea9721504f65049f3082ccfab8299f13dac7117bb1f2140b3026",
+  "independent_real_source_claim": false,
+  "last_committed_common_step": 300,
+  "max_SNR_error_dB": 8.997741796079595e-07,
+  "max_triangle": 3.5547537657171877,
+  "min_common_gain": 0.2592186989807042,
+  "model_parameters_each": 171043,
+  "no_resume_or_retry": true,
+  "no_val_dev_diag_eval_or_final_quality_claim": true,
+  "physical_pool": {
+    "S_eligible_rows": 1591,
+    "S_eligible_speakers": 307,
+    "by_family": {
+      "clean": {
+        "N_eligible": 0,
+        "N_eligible_FS_groups": 0,
+        "N_excluded_nonclean": 0,
+        "S_eligible": 318,
+        "S_eligible_speakers": 192,
+        "real_FS_groups": 0,
+        "rows": 320
+      },
+      "impact": {
+        "N_eligible": 257,
+        "N_eligible_FS_groups": 58,
+        "N_excluded_nonclean": 63,
+        "S_eligible": 318,
+        "S_eligible_speakers": 183,
+        "real_FS_groups": 68,
+        "rows": 320
+      },
+      "nature": {
+        "N_eligible": 146,
+        "N_eligible_FS_groups": 48,
+        "N_excluded_nonclean": 14,
+        "S_eligible": 159,
+        "S_eligible_speakers": 125,
+        "real_FS_groups": 52,
+        "rows": 160
+      },
+      "repeat": {
+        "N_eligible": 456,
+        "N_eligible_FS_groups": 93,
+        "N_excluded_nonclean": 24,
+        "S_eligible": 480,
+        "S_eligible_speakers": 237,
+        "real_FS_groups": 99,
+        "rows": 480
+      },
+      "texture": {
+        "N_eligible": 80,
+        "N_eligible_FS_groups": 41,
+        "N_excluded_nonclean": 0,
+        "S_eligible": 80,
+        "S_eligible_speakers": 74,
+        "real_FS_groups": 41,
+        "rows": 80
+      },
+      "tonal": {
+        "N_eligible": 235,
+        "N_eligible_FS_groups": 91,
+        "N_excluded_nonclean": 5,
+        "S_eligible": 236,
+        "S_eligible_speakers": 163,
+        "real_FS_groups": 94,
+        "rows": 240
+      }
+    },
+    "target_active_real_N_group_min_pass": true,
+    "total_rows": 1600
+  },
+  "plan_sha256": "5ae156f021254bc97705f0c4edc087aac2bbc0ee3a92cee211dca787e4c31958",
+  "planned_steps_per_arm": 4000,
+  "planned_updates_both": 8000,
+  "preflight_plan_sha256": "f3a9b22fab138aa737ab97a6d7a3a9b63c3522f4637936f9afa512650949d5db",
+  "prep_ready_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "production_pass": false,
+  "quality_conclusion": "not_evaluated",
+  "resources": {
+    "elapsed_s": 128.84399999999732,
+    "min_ram_gib": 4.280048370361328,
+    "peak_gpu_c": 62,
+    "peak_gpu_mib": 729,
+    "setup_reserve_s": 90
+  },
+  "roster_ready_sha256": "4ffc0ad04c7b43717b1efd551cb34823a20718f688411d6c07beba35fd459cb5",
+  "safety_300_sha256": "ee0f86aff01274465bda8336a2282fb3de58c72b3011de27da44ee45d4b086ac",
+  "safety_600_sha256": "cd23c7d2f8465bbc7c0a3bf7a640c4599d64c3770e495742b7c5810b001098af",
+  "schema": "B25b_target_active_train_actual_STOP_v1",
+  "shape": [
+    480,
+    3,
+    64000
+  ],
+  "shared_S_verified_rows": 480,
+  "status": "CATASTROPHIC_TRAIN_SAFETY_STOP",
+  "stop_interpretation": {
+    "STOP_arm_field": "B",
+    "child_returncode": 0,
+    "failing_arm_from_safety": "A",
+    "reason": "B is last iterated arm, not failing arm; exact SAFETY_000600 arms A failed/B passed. Child returned zero after durable internal STOP; external supervisor detected STOP and terminated paired sequence, no COMPLETE600."
+  },
+  "stop_sha256": "75d31ced9aff8699e4883e75e26096ba4d2f93a6f47b61f20bd68bfe86bae737",
+  "stored_bank_readback_sha256": "b71d1cb0628fdf93f5d9a8e25101280e08b001d5b75ceb0e491454e21645c843",
+  "supervisor_result_sha256": "0b92a225c1851a239e920a4c3e0c7f42e9facb9b5eff090e9a32f475f2ab1ab8",
+  "timing_budget": {
+    "available_pair_seconds": 2700,
+    "estimate_with_300s_overhead": {
+      "1200": 722.2499999959837,
+      "2400": 1144.4999999919673,
+      "4000": 1707.4999999866122
+    },
+    "p90": {
+      "A": 0.21900000000096043,
+      "B": 0.06249999999636202
+    },
+    "recommended": 4000
+  },
+  "train_only_safety_300": {
+    "actual_paired_dose": {
+      "append_clean": 110,
+      "append_noisy": 440,
+      "fallback": 0,
+      "procedural_interventions": 440,
+      "total": 2400
+    },
+    "arms": {
+      "A": {
+        "checkpoint_sha256": "709ef7fad3d8d1015c63cd50344d7fedb09acde2c82ced2eac4b234022c2a44b",
+        "clean_cases": 20,
+        "clean_worst20_dbfs": -21.61641359027181,
+        "noisy_cases": 40,
+        "noisy_median_SDR": 0.8059345519730516,
+        "passed": true
+      },
+      "B": {
+        "checkpoint_sha256": "99ad46ae2ea75d954c2ca189a3739c1994e4ba19b2fdc75bd750125b19fc02e2",
+        "clean_cases": 20,
+        "clean_worst20_dbfs": -34.69575496099095,
+        "noisy_cases": 40,
+        "noisy_median_SDR": 0.16756761643393492,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "production_pass": false,
+    "scope": "fixed original TRAIN60 only catastrophic safety",
+    "segment_total_wall_seconds": 62.04699999999866,
+    "step": 300
+  },
+  "train_only_safety_600": {
+    "actual_paired_dose": {
+      "append_clean": 229,
+      "append_noisy": 887,
+      "fallback": 0,
+      "procedural_interventions": 887,
+      "total": 4800
+    },
+    "arms": {
+      "A": {
+        "checkpoint_sha256": "e8fef85a19b0df5658da39d794ac2fd4082943d2addd1d34e8ebc4b3d0138e93",
+        "clean_cases": 20,
+        "clean_worst20_dbfs": -19.331525713352455,
+        "noisy_cases": 40,
+        "noisy_median_SDR": 1.5314963890761073,
+        "passed": false
+      },
+      "B": {
+        "checkpoint_sha256": "c81c3391fe3629e1f2e89df1857192c58d4985c54c4588548690d993d64bd0c1",
+        "clean_cases": 20,
+        "clean_worst20_dbfs": -22.96856083970981,
+        "noisy_cases": 40,
+        "noisy_median_SDR": 1.0759072173565758,
+        "passed": true
+      }
+    },
+    "passed": false,
+    "production_pass": false,
+    "scope": "fixed original TRAIN60 only catastrophic safety",
+    "segment_total_wall_seconds": 62.35899999999674,
+    "step": 600
+  }
+}

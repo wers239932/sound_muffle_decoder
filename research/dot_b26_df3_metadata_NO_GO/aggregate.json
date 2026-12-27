@@ -1,0 +1,85 @@
+{
+  "actual_audio_reads": 0,
+  "actual_binary_download_bytes": 0,
+  "actual_model_inference_calls": 0,
+  "actual_optimizer_updates": 0,
+  "actual_weights_download_bytes": 0,
+  "authorized_existing_runtime_metadata": {
+    "pinned_and_original_project_data_models_directories_found": false,
+    "project_local_DF3_RNNoise_DNS_NSNet2_packages_found": false,
+    "public_decoder_weights_zip_members": 39,
+    "snapshot_only": true,
+    "standalone_enhancer_native_or_onnx_members_found": false
+  },
+  "official_release": {
+    "full_tag_commit": "978576aa8400552a4ce9730838c635aa30db5e61",
+    "linux_asset": {
+      "api_digest": null,
+      "asset_id": 123932328,
+      "content_type": "application/octet-stream",
+      "created_utc": "2023-08-31T11:42:25Z",
+      "expected_target": "Linux x86_64 musl; no downloaded bytes or ELF header verification",
+      "name": "deep-filter-0.5.6-x86_64-unknown-linux-musl",
+      "size_bytes": 36417296,
+      "state": "uploaded",
+      "updated_utc": "2023-08-31T11:42:26Z",
+      "uploader": "Rikorose"
+    },
+    "published_signature_or_checksum_asset_found": false,
+    "published_utc": "2023-08-31T18:33:46Z",
+    "publisher_binary_signature_verified": false,
+    "release_assets_list_count": 12,
+    "repo": "Rikorose/DeepFilterNet",
+    "sha256_postdownload": null,
+    "tag": "v0.5.6",
+    "windows_asset_metadata_only": {
+      "api_digest": null,
+      "asset_id": 123933533,
+      "name": "deep-filter-0.5.6-x86_64-pc-windows-msvc.exe",
+      "not_approved_for_execution": true,
+      "size_bytes": 26912256
+    }
+  },
+  "official_sources": [
+    "https://github.com/Rikorose/DeepFilterNet/releases/tag/v0.5.6",
+    "https://github.com/Rikorose/DeepFilterNet/releases/expanded_assets/v0.5.6",
+    "https://api.github.com/repos/Rikorose/DeepFilterNet/releases/tags/v0.5.6",
+    "https://github.com/Rikorose/DeepFilterNet/blob/978576aa8400552a4ce9730838c635aa30db5e61/.github/workflows/publish.yml",
+    "https://github.com/Rikorose/DeepFilterNet/blob/v0.5.6/libDF/src/tract.rs",
+    "https://github.com/Rikorose/DeepFilterNet/blob/v0.5.6/libDF/src/bin/enhance_wav.rs",
+    "https://github.com/Rikorose/DeepFilterNet/blob/v0.5.6/libDF/src/wav_utils.rs",
+    "https://github.com/Rikorose/DeepFilterNet/commit/7b14b89",
+    "https://github.com/Rikorose/DeepFilterNet/issues/697"
+  ],
+  "package_installed": false,
+  "prior_comparison": {
+    "B11": "second-pass specsub X-D(X) and median transient carrier, no pretrained neural re-enhancer tested",
+    "both_failed_registered_gate": true,
+    "second_pass_gdiff": 0.05453,
+    "second_pass_worst_clean_dbfs": -36.9,
+    "transient_worst_clean_dbfs": -11.64
+  },
+  "prior_field_validation": "metadata only, no execution or quality conclusion",
+  "production_pass": false,
+  "prospective_only": {
+    "candidate": "X - aligned_downsample(DF3(X)), no fitting",
+    "control": "attenuation limit 0 synthetic timing/transport only, resample roundtrip baseline, no score tuning",
+    "fixed_candidate_attenuation_db": 100,
+    "fixed_delay": "-D plus fixed zero tail flush and exact sample geometry; no adaptive lag",
+    "fresh_process_per_input": true,
+    "pcm16_quantization_and_saturation_guards": true,
+    "postfilter": false
+  },
+  "schema": "B26_FROZEN_NEURAL_RESIDUAL_METADATA_FEASIBILITY_V1",
+  "source_provenance": {
+    "build_workflow": "official publish.yml uses bin,tract,wav-utils,transforms,default-model for deep-filter",
+    "cli_state_reused_between_same_channel_multiple_files": true,
+    "embedded_default_model": "DF3 ONNX tar in tract.rs via include_bytes at exact tag; command runtime not verified",
+    "fixed_delay_compensation_slices_output_without_input_tail_flush": true,
+    "float32_input_supported_by_source": true,
+    "license": "MIT or Apache-2.0 project license; maintainer clarified model weights dual-licensed in commit 7b14b89 closing issue 697",
+    "pcm16_output_by_source": true
+  },
+  "status": "NOT_ATTEMPTED_SECURITY_PROVENANCE_NO_SIGNED_ARTIFACT",
+  "stop_reason": "official asset metadata has null digest and no signed checksum/signature asset discovered; agreed security gate prohibits unverified executable even in isolated cloud; do not run Windows alternative"
+}

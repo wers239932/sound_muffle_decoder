@@ -1,0 +1,37 @@
+{
+  "actual_paired_dose": {
+    "append_clean": 110,
+    "append_noisy": 440,
+    "fallback": 0,
+    "procedural_interventions": 440,
+    "total": 2400
+  },
+  "arms": {
+    "A": {
+      "bytes": 2387263,
+      "checkpoint_sha256": "709ef7fad3d8d1015c63cd50344d7fedb09acde2c82ced2eac4b234022c2a44b",
+      "clean_worst20_dbfs": -21.61641359027181,
+      "noisy_median_SDR": 0.8059345519730516,
+      "optimizer_state_count": 77,
+      "receipt_sha256": "521d307defd0dfcfc00bce5d5a528d3174221dfe5a6e5973155eba38d0540b02",
+      "state_sha256": "fcc38ea04129bf59c32c86d3f18fef3a0fbe87cd84bdbe50fab4969a2578a125"
+    },
+    "B": {
+      "bytes": 2387327,
+      "checkpoint_sha256": "99ad46ae2ea75d954c2ca189a3739c1994e4ba19b2fdc75bd750125b19fc02e2",
+      "clean_worst20_dbfs": -34.69575496099095,
+      "noisy_median_SDR": 0.16756761643393492,
+      "optimizer_state_count": 77,
+      "receipt_sha256": "527bf576f26be0c0261bbe1a2be380637a5082d375788290fba4f6ea5c4ea825",
+      "state_sha256": "435f900f45306acb7e7d6d401e50316c39250e0aa40943c658ee736ea2b07779"
+    }
+  },
+  "common_complete_sha256": "2d68a1b49c58a8d4d1f1cffc1917cf49363000a812ebcd14b561db16005c53ad",
+  "console_sha256": "057d31327633e19af2d15dc2b74198031543dd43a66696dbe21c604583acf4e2",
+  "pair_elapsed_s": 64.4539999999979,
+  "plan_sha256": "5ae156f021254bc97705f0c4edc087aac2bbc0ee3a92cee211dca787e4c31958",
+  "safety_sha256": "ee0f86aff01274465bda8336a2282fb3de58c72b3011de27da44ee45d4b086ac",
+  "segment_seconds": 64.34399999999732,
+  "state": "COMMON_SEGMENT_VERIFIED",
+  "step": 300
+}

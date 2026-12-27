@@ -1,0 +1,43 @@
+{
+  "actual_model_read": false,
+  "files": [
+    {
+      "sha256": "97423ebc23236ac11915b58a95e5238ff6451c58f45f64e3dc281cec1355f78e",
+      "bytes": 23481,
+      "path": "b25b_train.py"
+    },
+    {
+      "sha256": "248c6734a21210cd7d58ac106e5790b383805a25556db721e425d75d487e3661",
+      "bytes": 15654,
+      "path": "b25b_eval.py"
+    },
+    {
+      "sha256": "84810d0eea0cb5da93332dd08d0b97cbeef53ea188e083ac5ccd1542ea6dabb3",
+      "bytes": 7597,
+      "path": "PREREG_TRAIN_RU.md"
+    },
+    {
+      "sha256": "a47335678b32fd581230534111716c81cc3fa4346f6508a149cbc4f3cc6c5c78",
+      "bytes": 2352,
+      "path": "README_RU.md"
+    },
+    {
+      "sha256": "8d8af7ae47598432a2162654ff77f5e0a9a3d67ee24e5e8bbac2c91b19943b05",
+      "bytes": 4574,
+      "path": "test_train_eval.py"
+    },
+    {
+      "sha256": "5e2382a2e2843206da1e31d89d4f0cedb0246298f9966c87f03956bb73da2965",
+      "bytes": 544,
+      "path": "UNIT_TEST_LOCKED.log"
+    }
+  ],
+  "ast_passed": 3,
+  "optimizer_updates": 0,
+  "actual_train_or_diag_source_generated": false,
+  "code_only": true,
+  "preflight_manifest_sha256": "640d3ba228852ad881078194e4cafe2860bedfd08882ecd7493049b81aa91175",
+  "schema": "B25b_target_active_scaled_training_code_v1",
+  "mock_tests_passed": 5,
+  "actual_data_read": false
+}

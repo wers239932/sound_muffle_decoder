@@ -1,0 +1,9 @@
+test_exact_E_target_and_model_alignment (__main__.Test.test_exact_E_target_and_model_alignment) ... ok
+test_observed_source_summary_no_selection (__main__.Test.test_observed_source_summary_no_selection) ... ok
+test_original_gate_source_unchanged (__main__.Test.test_original_gate_source_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.389s
+
+OK
+EXIT=0

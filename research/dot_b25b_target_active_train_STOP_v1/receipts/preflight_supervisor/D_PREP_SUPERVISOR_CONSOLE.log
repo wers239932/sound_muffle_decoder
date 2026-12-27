@@ -1,0 +1,7 @@
+B25b stock D append 80 /480 80
+B25b stock D append 160 /480 160
+B25b stock D append 240 /480 240
+B25b stock D append 320 /480 320
+B25b stock D append 400 /480 400
+B25b stock D append 480 /480 480
+B25b PREP_READY 384 {'impact:6': {'planned': 64, 'accepted': 64, 'rate': 1.0}, 'impact:12': {'planned': 64, 'accepted': 64, 'rate': 1.0}, 'impact:20': {'planned': 64, 'accepted': 64, 'rate': 1.0}, 'repeat:6': {'planned': 64, 'accepted': 64, 'rate': 1.0}, 'repeat:12': {'planned': 64, 'accepted': 64, 'rate': 1.0}, 'repeat:20': {'planned': 64, 'accepted': 64, 'rate': 1.0}}

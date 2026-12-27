@@ -1,0 +1,17 @@
+# B25b R1 evaluator-only observed E diagnostic (pre-result)
+
+R0 trainer, evaluator, prereg, manifest and all training/quality gates unchanged byte-for-byte. R0 manifest `5799cbabed198fc01f26725b307c0dc433138136b1e2877a5da56a9ff5133f54`; trainer `97423ebc23236ac11915b58a95e5238ff6451c58f45f64e3dc281cec1355f78e`, evaluator `248c6734a21210cd7d58ac106e5790b383805a25556db721e425d75d487e3661`, original prereg `84810d0eea0cb5da93332dd08d0b97cbeef53ea188e083ac5ccd1542ea6dabb3`. No model/data/outcomes accessed in authoring. R1 is a separate approved final-only entry point, not a trainer or new architecture. Actual physical prequal/roster/prep/dry/train unaffected; exact R0 plan lock still verified by original training module.
+
+After both complete fixed final checkpoints approved, on the same already fixed technical synthetic weak-event cohort (no replacement, no new criterion), compute exact target second `E = float32(D(S+N)[16000:32000] − D(S)[16000:32000])`. Existing D outputs and true physical N already present in R0 paired evaluation, no new D calls, no new waveform sources. Serialize E target SHA, energy, RMS, signed `g_E=<E,N>/max(||N||²,1e−20)` and `E_to_physical_N_SDR=10log10((||N||²+1e−12)/(||E−N||²+1e−12))`. E is incremental *observed processed-domain effect*, may include speech processing differences; neither original N nor oracle input at inference. No E-based eligibility, filtering, selection, threshold or loss. Exact D-input collisions and zero-E rows retained. If technical coverage insufficient, show observed E summaries on the fixed accepted pre-model rows without model inference, same R0 NO_GO.
+
+Same per-arm predictions and R0 physical weak/ordinary gates. Descriptive-only extra metrics `|gdiff−g_E|`, and normalized waveform error `||Yplus−Yminus−E||²/max(||E||²,1e−12)` (explicit floor and count of near-zero/zero E); source-equal summaries and descriptive paired B−A CI using exact prior source cluster helper. All arms must join exact same pre-model E SHA/identity/energy. R0 `weak_gate`, `ordinary_gate`, donor/coverage functions remain verbatim, no adoption or eligibility change; physical N recovery remains primary. No new independent real/OOD/operational claim. Private E target SHA/rows stay G5 project-private; report only approved safe aggregate. No raw E audio export.
+
+## Actual final only, after separately authorized R0 dry/training fixed final receipts
+Use `b25b_eval_r1.py eval` in the existing native training run **instead of** invoking `b25b_train.py eval`. Both share the exact `eval_STARTED.json`; no second evaluation/retry after R0/R1 START/STOP. R1 verifies exact R0 manifest/source/prereg, root-approved R1 manifest, root-approved original PREP_READY/DRY_READY/PLAN and both final model hashes before any val or DIAG waveform.
+
+```powershell
+$code=Join-Path $root 'b25b_target_active_training_native\b25b_eval_r1.py'
+& $py -X utf8 -B $code eval --out $out --prep-run $prep --approved-prep-sha $PREP_READY_SHA --approved-dry-sha $DRY_READY_SHA --approved-plan-sha $PLAN_SHA --approved-A-sha $A_FINAL_SHA --approved-B-sha $B_FINAL_SHA --approved-eval-r1-sha $EVAL_R1_MANIFEST_SHA
+```
+
+Actual final only with root approval and resource watchdog600s. R1 receipt contains its exact manifest digest and original evaluator identity; same original quality gate, exit2 scientific NO_GO. No model/optimizer training in this revision.

@@ -1,0 +1,20 @@
+{
+  "conservative_prior_setup_reserve_s": 90,
+  "dry_sha256": "51673e80d1f6ea9721504f65049f3082ccfab8299f13dac7117bb1f2140b3026",
+  "hard_pair_cap_s": 2700,
+  "manifest_sha256": "5799cbabed198fc01f26725b307c0dc433138136b1e2877a5da56a9ff5133f54",
+  "marks": [
+    300,
+    600,
+    1200,
+    2400,
+    4000
+  ],
+  "no_retry": true,
+  "plan_sha256": "5ae156f021254bc97705f0c4edc087aac2bbc0ee3a92cee211dca787e4c31958",
+  "prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "stage": "MATCHED_4000",
+  "state": "STARTED",
+  "supervisor_remaining_cap_s": 2610,
+  "utc": "2026-12-27T10:55:14Z"
+}

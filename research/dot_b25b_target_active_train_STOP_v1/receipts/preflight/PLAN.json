@@ -1,0 +1,90 @@
+{
+  "N_support": {
+    "target_RMS_min": 1e-06,
+    "target_full_RMS_ratio_min": 0.2
+  },
+  "canonical_train_meta_sha256": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+  "canonical_train_sha256": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+  "common_g_min": 0.25,
+  "future_train": {
+    "margin": 1.25,
+    "marks": [
+      300,
+      600,
+      1200,
+      2400,
+      4000
+    ],
+    "max_pair_seconds": 2700,
+    "no_quality_selection": true,
+    "timing_only_choices": [
+      1200,
+      2400,
+      4000
+    ]
+  },
+  "heldout": {
+    "SNR_db": [
+      12,
+      20
+    ],
+    "groups": 24,
+    "never_render_before_final": true,
+    "role": "SYNTH_DIAG_ONLY"
+  },
+  "metadata_slots_sha256": "f387c13889916e4f378ebba02b6672b1666949c5d93574ca94cabdfa874fa48f",
+  "namespace": "B25B_TARGET_ACTIVE_CONTACT_V1",
+  "native_numpy": "2.2.6",
+  "native_python": "3.11.9",
+  "noisy_dose_min": 0.85,
+  "old_source_manifest": "54a0cf51fa1368662d865ebd8a2495790e209430c524a8f934959ae888f6f4cf",
+  "old_source_only_pins": {
+    "b25_prep.py": "3070992c3e872200e734cc08bd710e349bdb58161b8845eba839ebaa6890c92e",
+    "b25_recipe.py": "7c0fec81de3e9f22f916975b35056fc810f30d2329fd834950bb7a0366d8f803"
+  },
+  "optimizer_updates": 0,
+  "original_train_rows": 1600,
+  "peak_limit": 0.90001,
+  "per_FS_cap": 8,
+  "per_cell_min": 0.75,
+  "pin_file_sha256": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+  "planned_clean": 96,
+  "planned_noisy": 384,
+  "planned_per_family_SNR": 64,
+  "planned_real_family_groups_min": 24,
+  "prequal_seconds": 300.0,
+  "proc_crest": [
+    2,
+    20
+  ],
+  "proc_occupancy20": {
+    "impact": [
+      0.02,
+      0.5
+    ],
+    "repeat": [
+      0.04,
+      0.9
+    ]
+  },
+  "production_pass": false,
+  "raw_waveform_read": false,
+  "recipe_bank_sha256": "eceba0fa9134f9c7da05e593e5f43be084d649ab71fffd81005f41427b4bb1d5",
+  "schema": "B25b_conditional_target_active_v1",
+  "seed": 195103,
+  "snr_tolerance": 0.1,
+  "speech_support": {
+    "active_RMS_min": 1e-05,
+    "target_activity_min": 0.2
+  },
+  "state": "PLAN_LOCKED",
+  "tools": {
+    "PREREG_RU.md": "04c9f665c87e1186f8cb57b29b988b0d435a64bf5183e7275517e6ca932eb24b",
+    "b25b_core.py": "bc640b559cb1d98f70fc834f8c202339dfc558d6ca6f456264479d7c51b945d8",
+    "b25b_prep.py": "948669e82ec7840f3a2c6b8a5032f2f49f63651a45e7e2b13d48e8aa98187568",
+    "b25b_recipe.py": "5ead58c969ebdd88600e2f9bca88fa5dc3f4c075f35d9b44e6575fe0adc3e6f8"
+  },
+  "total_prep_compute_seconds": 600.0,
+  "train_scope": "new target-active restricted canonical TRAIN population; no B25 roster, scores or raw VAL",
+  "triangle_bound": 3.59
+}

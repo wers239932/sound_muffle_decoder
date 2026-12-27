@@ -1,0 +1,74 @@
+{
+  "returncode": 0,
+  "elapsed_s": 29.139999999999418,
+  "min_ram_gib": 6.524169921875,
+  "stop_reason": "",
+  "optimizer_updates": 0,
+  "verified_preflight_receipt": true,
+  "receipt_name": "PREP_READY.json",
+  "receipt_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "state": "PREP_READY",
+  "file_sha256": {
+    "APPEND_A.npy": "5ad23069f4f2349b157985ac1a87397bb87d53ab0542a88a999c700da08f56fc",
+    "APPEND_B.npy": "f0c4aba737000f2a4bde5c83d97dc91d280281aa1007b7703426c2a95963d19c",
+    "APPEND_PRIVATE_ROWS.json": "82ecb97acd2007de28333d659024b110681ed812c83eea3d972d96631966a7a3",
+    "APPEND_VALID.npy": "6fdd03fb6be265efe86eb5f00a5d9b597b322665e16ebe3910c6b682e6d8949c"
+  },
+  "dose": {
+    "by_cell": {
+      "impact:12": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "impact:20": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "impact:6": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:12": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:20": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:6": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      }
+    },
+    "by_family": {
+      "impact": {
+        "accepted": 192,
+        "planned": 192,
+        "real_source_groups": 58,
+        "synthetic_source_groups": 96
+      },
+      "repeat": {
+        "accepted": 192,
+        "planned": 192,
+        "real_source_groups": 93,
+        "synthetic_source_groups": 96
+      }
+    },
+    "clean_accepted": 96,
+    "clean_planned": 96,
+    "fallback_total": 0,
+    "noisy_accepted": 384,
+    "noisy_planned": 384,
+    "noisy_rate": 1.0,
+    "passed": true,
+    "reasons": {}
+  },
+  "row_count": 480
+}

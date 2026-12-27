@@ -1,0 +1,9 @@
+{
+  "console_sha256": "2ac109dbca7c4d759de11bf746576e5062674f8a7d7f91b1fff6f1af720b066d",
+  "no_retry": true,
+  "rc": 0,
+  "reason": "CHILD_RC_0",
+  "segment_elapsed": 64.25,
+  "state": "STOP",
+  "step": 600
+}

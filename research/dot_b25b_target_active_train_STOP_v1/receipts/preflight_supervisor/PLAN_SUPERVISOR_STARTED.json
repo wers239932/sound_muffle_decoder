@@ -1,0 +1,11 @@
+{
+  "stage": "B25b_PLAN_ONLY",
+  "manifest_sha256": "640d3ba228852ad881078194e4cafe2860bedfd08882ecd7493049b81aa91175",
+  "cap_seconds": 120,
+  "ram_floor_gib": 4,
+  "cpu_threads_env1": true,
+  "cuda_hidden": true,
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T10:42:49Z",
+  "no_retry": true
+}

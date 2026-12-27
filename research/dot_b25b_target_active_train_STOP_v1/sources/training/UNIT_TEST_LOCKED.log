@@ -1,0 +1,11 @@
+test_exact_history_dose (__main__.Test.test_exact_history_dose) ... ok
+test_final_only_metadata_donor_and_coverage (__main__.Test.test_final_only_metadata_donor_and_coverage) ... ok
+test_order_and_timing (__main__.Test.test_order_and_timing) ... ok
+test_sparse_batch_actual_pair_identity (__main__.Test.test_sparse_batch_actual_pair_identity) ... ok
+test_weak_signed_gain_and_guards (__main__.Test.test_weak_signed_gain_and_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.213s
+
+OK
+EXIT=0

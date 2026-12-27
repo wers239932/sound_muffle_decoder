@@ -1,0 +1,32 @@
+{
+  "actual_paired_dose": {
+    "append_clean": 229,
+    "append_noisy": 887,
+    "fallback": 0,
+    "procedural_interventions": 887,
+    "total": 4800
+  },
+  "arms": {
+    "A": {
+      "checkpoint_sha256": "e8fef85a19b0df5658da39d794ac2fd4082943d2addd1d34e8ebc4b3d0138e93",
+      "clean_cases": 20,
+      "clean_worst20_dbfs": -19.331525713352455,
+      "noisy_cases": 40,
+      "noisy_median_SDR": 1.5314963890761073,
+      "passed": false
+    },
+    "B": {
+      "checkpoint_sha256": "c81c3391fe3629e1f2e89df1857192c58d4985c54c4588548690d993d64bd0c1",
+      "clean_cases": 20,
+      "clean_worst20_dbfs": -22.96856083970981,
+      "noisy_cases": 40,
+      "noisy_median_SDR": 1.0759072173565758,
+      "passed": true
+    }
+  },
+  "passed": false,
+  "production_pass": false,
+  "scope": "fixed original TRAIN60 only catastrophic safety",
+  "segment_total_wall_seconds": 62.35899999999674,
+  "step": 600
+}

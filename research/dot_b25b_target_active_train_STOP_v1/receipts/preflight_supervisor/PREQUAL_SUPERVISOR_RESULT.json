@@ -1,0 +1,141 @@
+{
+  "returncode": 0,
+  "elapsed_s": 7.078000000001339,
+  "min_ram_gib": 6.711395263671875,
+  "stop_reason": "",
+  "optimizer_updates": 0,
+  "verified_prequal_receipt": true,
+  "receipt_name": "ROSTER_READY.json",
+  "receipt_sha256": "4ffc0ad04c7b43717b1efd551cb34823a20718f688411d6c07beba35fd459cb5",
+  "state": "ROSTER_READY",
+  "physical_pool_sha256": "d7179a68c6e527e8c85ee43de959defe094a291c4115039c6729da7eb97135bc",
+  "file_sha256": {
+    "PHYSICAL_POOL_AGGREGATE.json": "404582094fcd051e38a2e712f50ccf15b72def45ac8e51a96b2b797c310a715e",
+    "PROC_PREQUAL_PRIVATE.json": "89a92bd041f2a1ba791b1fe4b1fa933b5c8967ce171a2737238c35a9cd5e39f7",
+    "FROZEN_ROSTER_PRIVATE.json": "db8bd4586ddf87338c76674544ea1dd0a4680b5ae3a97079632fd6e6028adc5d"
+  },
+  "feasibility": {
+    "assignment": "new physically target-active source-balanced pre-roster, triangle only, no model scores/no prior B25 roster",
+    "feasible_donor_speakers": 307,
+    "max_feasible_real_FS_slots": 4,
+    "passed": true,
+    "physical_pool": {
+      "S_eligible_rows": 1591,
+      "S_eligible_speakers": 307,
+      "by_family": {
+        "clean": {
+          "N_eligible": 0,
+          "N_eligible_FS_groups": 0,
+          "N_excluded_nonclean": 0,
+          "S_eligible": 318,
+          "S_eligible_speakers": 192,
+          "real_FS_groups": 0,
+          "rows": 320
+        },
+        "impact": {
+          "N_eligible": 257,
+          "N_eligible_FS_groups": 58,
+          "N_excluded_nonclean": 63,
+          "S_eligible": 318,
+          "S_eligible_speakers": 183,
+          "real_FS_groups": 68,
+          "rows": 320
+        },
+        "nature": {
+          "N_eligible": 146,
+          "N_eligible_FS_groups": 48,
+          "N_excluded_nonclean": 14,
+          "S_eligible": 159,
+          "S_eligible_speakers": 125,
+          "real_FS_groups": 52,
+          "rows": 160
+        },
+        "repeat": {
+          "N_eligible": 456,
+          "N_eligible_FS_groups": 93,
+          "N_excluded_nonclean": 24,
+          "S_eligible": 480,
+          "S_eligible_speakers": 237,
+          "real_FS_groups": 99,
+          "rows": 480
+        },
+        "texture": {
+          "N_eligible": 80,
+          "N_eligible_FS_groups": 41,
+          "N_excluded_nonclean": 0,
+          "S_eligible": 80,
+          "S_eligible_speakers": 74,
+          "real_FS_groups": 41,
+          "rows": 80
+        },
+        "tonal": {
+          "N_eligible": 235,
+          "N_eligible_FS_groups": 91,
+          "N_excluded_nonclean": 5,
+          "S_eligible": 236,
+          "S_eligible_speakers": 163,
+          "real_FS_groups": 94,
+          "rows": 240
+        }
+      },
+      "target_active_real_N_group_min_pass": true,
+      "total_rows": 1600
+    },
+    "roster_gate": {
+      "by_cell": {
+        "impact:12": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "impact:20": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "impact:6": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "repeat:12": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "repeat:20": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        },
+        "repeat:6": {
+          "accepted": 64,
+          "planned": 64,
+          "rate": 1.0
+        }
+      },
+      "by_family": {
+        "impact": {
+          "accepted": 192,
+          "planned": 192,
+          "real_source_groups": 58,
+          "synthetic_source_groups": 96
+        },
+        "repeat": {
+          "accepted": 192,
+          "planned": 192,
+          "real_source_groups": 93,
+          "synthetic_source_groups": 96
+        }
+      },
+      "clean_accepted": 96,
+      "clean_planned": 96,
+      "fallback_total": 0,
+      "noisy_accepted": 384,
+      "noisy_planned": 384,
+      "noisy_rate": 1.0,
+      "passed": true,
+      "reasons": {}
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Восемь новых recorded source: content-safety diagnostic (G5, YAMNet)
+
+Это отдельная проверка содержимого до модели, не оценка восстановления или классификатора проекта. Заранее зафиксированы 8 технически полученных записей с явной metadata nonmusic и правами PD/CC0/CC BY. Известные source/creator пересечения исключались, но фактическая историческая экспозиция, неизвестные aliases и содержание не подтверждены независимой разметкой. Все исходники в приватном карантине; ни одного target-family score модели проекта, обучения, E6 или аудио output/transfer. Выбор исходников до любых candidate scores, без замен.
+
+Метод: существующий официальный Google MediaPipe YAMNet TFLite classification v1 Apache 2.0, точный SHA/521 class map, G5 local LiteRT CPU 1 thread. Native int16 PCM SHA parity каждого оригинала, 44.1 kHz →16 kHz, mean channel downmix, фиксированные окна 15600 отсчётов/7800 hop, точное полное последнее окно. Группы music/singing, instrument, speech, broadcast и human vocal на прежних фиксированных индексах: любой group max ≥0.10 или top3 member score ≥0.05 → precautionary HOLD; сильный приоритет ≥0.50 один раз или ≥0.25 в ≥2 окнах. Все шкалы некалиброваны; это review flags, **не доказательство речи/музыки** (ритмические удары, звон механизмов и естественные голоса могут ошибочно срабатывать).
+
+## Фактический результат
+
+- 8/8 полных источников и 657 окон, elapsed 14.531 s, min available RAM 7.625 GiB. Все технические/PCM/receipt проверки выполнены, без повторов.
+- **6 HOLD, 2 NO_FLAG, 0 READY**. Группы могут пересекаться: speech or spoken voice 5 источников, music or singing 4, instrument incl. bells 2, non-speech human vocal 1, broadcast 0. Один источник имеет strong review priority по music/spoken voice. Даже NO_FLAG не означает отсутствия музыки или речи.
+- Metadata family distribution (не human truth): repeat: 3/4 HOLD, 1/4 NO_FLAG; impact: 3/3 HOLD, 0 NO_FLAG; nature: 0/1 HOLD, 1 NO_FLAG; tonal/texture отсутствуют. Два остаточных источника не образуют полноценную многоклассовую, независимую проверку; все требуют отдельной safety/semantic/lineage review. **Не начинать модельный тест с HOLD, не ослаблять порог и не заменять по score модели.** Ничего не опубликовано из raw recordings/частных индивидуальных метаданных.

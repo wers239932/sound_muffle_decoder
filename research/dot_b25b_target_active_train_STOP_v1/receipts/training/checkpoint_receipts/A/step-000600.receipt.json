@@ -1,0 +1,46 @@
+{
+  "architecture": {
+    "add_scale": 0.05,
+    "arm": "A",
+    "base_ch": 14,
+    "dropout": 0.05,
+    "encoder_strides": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "forward_MAC_2s_analytic": 518959616,
+    "kind": "stock_single_gru",
+    "n_dp_blocks": 2,
+    "parameters": 171043,
+    "target_input_samples": 32000,
+    "target_output_samples": 16000
+  },
+  "arm": "A",
+  "checkpoint_sha256": "e8fef85a19b0df5658da39d794ac2fd4082943d2addd1d34e8ebc4b3d0138e93",
+  "elapsed_segment_seconds": 25.889999999999418,
+  "history_sha256": "79e1188ddeb40cbd72e101ff92f23312cf22425f4216f8d9d6d9adea3f7124c8",
+  "optimizer_sha256": "0424af47f165f8e87523e0fac69ac9a9bc86aced54f126ed16310fe835ec5499",
+  "optimizer_state_count": 77,
+  "plan_sha256": "5ae156f021254bc97705f0c4edc087aac2bbc0ee3a92cee211dca787e4c31958",
+  "rng_sha256": [
+    "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+    "33cdadd28595a6db3d109015964eb1a224ff7f4c6f6ada9f14d52a2aa2451bd6"
+  ],
+  "scheduler_sha256": "081fb5f612c5f175f9fdc284b97f3c832b894c485a499eebd13fe7c71338a011",
+  "state_sha256": "1ba3b9a08aca8ce853f16542e1d5735b8070530252a3950acd1f9632ac6b0ff5",
+  "step": 600
+}

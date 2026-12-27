@@ -1,0 +1,15 @@
+{
+  "stage": "B25b_D_PREP_TRAIN_ONLY",
+  "manifest_sha256": "640d3ba228852ad881078194e4cafe2860bedfd08882ecd7493049b81aa91175",
+  "plan_ready_sha256": "a45c8eeb9dd53f2cbd35fef14380fe3601f56e8d32423fde56c6642d047e50ae",
+  "roster_ready_sha256": "4ffc0ad04c7b43717b1efd551cb34823a20718f688411d6c07beba35fd459cb5",
+  "frozen_roster_sha256": "db8bd4586ddf87338c76674544ea1dd0a4680b5ae3a97079632fd6e6028adc5d",
+  "cap_seconds": 593.9060000000027,
+  "combined_compute_cap_seconds": 600,
+  "ram_floor_gib": 4,
+  "cpu_threads_env1": true,
+  "cuda_hidden": true,
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T10:47:04Z",
+  "no_retry": true
+}

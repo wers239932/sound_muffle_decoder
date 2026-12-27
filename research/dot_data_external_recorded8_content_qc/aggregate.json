@@ -1,0 +1,61 @@
+{
+  "schema": "SMD_RECORDED8_G5_CONTENT_SAFETY_AGGREGATE_V1",
+  "scope": "fixed eight technically acquired metadata-explicit nonmusic originals; local safety review only pre-candidate",
+  "plan_commitment_sha256": "ae143ca43d68ecf3f3fe5e3ad6f6807dab2e843d3844acbddff7f10b330f8cda",
+  "metadata_role_draft_commitment_sha256": "0484032c72d8180b15861560decb702c9fa02dba2498ca91298def6f9010b6e1",
+  "model_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "label_sha256": "8e1267a120c1932b7273c0d0e0c5529edbb9a35512b437b1c8982baa59047051",
+  "earlier_group_rule_sha256": "42b98e3019202462d6421073d03b154de7a002f55aa4fab5558f810651db4d00",
+  "actual_receipt_aggregate_sha256": "55e044d4e7b812b590ab7537e6f816a452655a04670ab66c41a61dea77854db8",
+  "actual_complete_sha256": "6eeef733c88d4eb72380cbbd3a813799be6c9436d106244fae922af6dc3ef2e0",
+  "supervisor_final_sha256": "a492da6991fbe8e6db4130ed872774eab58359f322adfb9ff77064647ba7ee1a",
+  "runtime_cpu_threads": 1,
+  "window_samples": 15600,
+  "hop_samples": 7800,
+  "resampled_rate": 16000,
+  "window_count": 657,
+  "elapsed_seconds": 14.531,
+  "minimum_available_ram_gib": 7.625053405761719,
+  "input_count": 8,
+  "complete_count": 8,
+  "raw_and_native_pcm_parity_count": 8,
+  "hold_count": 6,
+  "no_flag_count": 2,
+  "semantic_ready_count": 0,
+  "flags_overlap_count_by_group": {
+    "speech_or_spoken_voice": 5,
+    "music_or_singing": 4,
+    "instrument_including_bells": 2,
+    "non_speech_human_vocals": 1,
+    "broadcast": 0
+  },
+  "strong_review_priority_source_count": 1,
+  "metadata_family_result": {
+    "repeat": {
+      "count": 4,
+      "hold": 3,
+      "no_flag": 1
+    },
+    "impact": {
+      "count": 3,
+      "hold": 3,
+      "no_flag": 0
+    },
+    "nature": {
+      "count": 1,
+      "hold": 0,
+      "no_flag": 1
+    }
+  },
+  "thresholds": {
+    "group_any": 0.1,
+    "group_top3_floor": 0.05,
+    "strong_any": 0.5,
+    "strong_twice": 0.25
+  },
+  "interpretation": "uncalibrated flags, not verified music/speech presence, no-flag not proof of safety/semantics; residual two not a balanced independent panel, no candidate scores, no new calibration/replacement/training, no audio output/transfer, E6 false",
+  "candidate_model_scores": false,
+  "training": false,
+  "audio_output_or_transfer": false,
+  "E6": false
+}

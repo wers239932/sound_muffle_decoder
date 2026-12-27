@@ -1,0 +1,108 @@
+{
+  "D_prep_elapsed_seconds": 28.57800000000134,
+  "D_repeat_checks": 4,
+  "X_exact_collision_rows": 0,
+  "combined_compute_seconds": 34.67199999999866,
+  "dose": {
+    "by_cell": {
+      "impact:12": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "impact:20": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "impact:6": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:12": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:20": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      },
+      "repeat:6": {
+        "accepted": 64,
+        "planned": 64,
+        "rate": 1.0
+      }
+    },
+    "by_family": {
+      "impact": {
+        "accepted": 192,
+        "planned": 192,
+        "real_source_groups": 58,
+        "synthetic_source_groups": 96
+      },
+      "repeat": {
+        "accepted": 192,
+        "planned": 192,
+        "real_source_groups": 93,
+        "synthetic_source_groups": 96
+      }
+    },
+    "clean_accepted": 96,
+    "clean_planned": 96,
+    "fallback_total": 0,
+    "noisy_accepted": 384,
+    "noisy_planned": 384,
+    "noisy_rate": 1.0,
+    "passed": true,
+    "reasons": {}
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "numpy": "2.2.6",
+    "python": "3.11.9",
+    "scipy": "1.15.3",
+    "stock_source": {
+      "src/audio_utils.py": "e7b7476bd18a0c4cdd2c69c6e7a76813dab04f2c754c137af739f9eb8f02384b",
+      "src/denoisers.py": "b14de53b0a51a10fd146174a471d10e166aed4aea81264354d21075e0e33317b"
+    },
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "files": {
+    "APPEND_A.npy": "5ad23069f4f2349b157985ac1a87397bb87d53ab0542a88a999c700da08f56fc",
+    "APPEND_B.npy": "f0c4aba737000f2a4bde5c83d97dc91d280281aa1007b7703426c2a95963d19c",
+    "APPEND_PRIVATE_ROWS.json": "82ecb97acd2007de28333d659024b110681ed812c83eea3d972d96631966a7a3",
+    "APPEND_VALID.npy": "6fdd03fb6be265efe86eb5f00a5d9b597b322665e16ebe3910c6b682e6d8949c"
+  },
+  "frozen_roster_sha256": "db8bd4586ddf87338c76674544ea1dd0a4680b5ae3a97079632fd6e6028adc5d",
+  "independent_real_source_claim": false,
+  "optimizer_updates": 0,
+  "original_train_unchanged_sha256": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+  "physical_pool_sha256": "d7179a68c6e527e8c85ee43de959defe094a291c4115039c6729da7eb97135bc",
+  "plan_ready_sha256": "a45c8eeb9dd53f2cbd35fef14380fe3601f56e8d32423fde56c6642d047e50ae",
+  "plan_sha256": "f3a9b22fab138aa737ab97a6d7a3a9b63c3522f4637936f9afa512650949d5db",
+  "prequal_elapsed_seconds": 6.0939999999973224,
+  "private_raw_components_local_only": true,
+  "procedural_native_bitwise_repeats": 384,
+  "procedural_prequal_sha256": "89a92bd041f2a1ba791b1fe4b1fa933b5c8967ce171a2737238c35a9cd5e39f7",
+  "production_pass": false,
+  "replay_max_abs": 1.1920928955078125e-07,
+  "replay_max_rel": 9.739576574131012e-08,
+  "replay_private_sha256": "4f6e0d70b9aea33fa67fc9fff94bd6ba657e5fbaad6c48ad9983397eaedfcbda",
+  "roster_ready_sha256": "4ffc0ad04c7b43717b1efd551cb34823a20718f688411d6c07beba35fd459cb5",
+  "rows": 480,
+  "shape": [
+    480,
+    3,
+    64000
+  ],
+  "state": "PREP_READY",
+  "train_only": true
+}
