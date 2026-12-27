@@ -1,0 +1,11 @@
+{
+  "anchor_min": 0.10000000149011612,
+  "anchor_max": 1.0,
+  "anchor_median": 1.0,
+  "at_lower": 57,
+  "at_upper": 178,
+  "r0": 0.014004527609857789,
+  "fit_pairs": 96,
+  "fit_sources": 48,
+  "anchor_sha": "e310c2e1a6d272d96087ec964951725ae40448ea7ee647c374052b96d21f6f46"
+}

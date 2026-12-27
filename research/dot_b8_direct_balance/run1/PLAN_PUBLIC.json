@@ -1,0 +1,43 @@
+{
+  "kind": "public derivative, only original absolute runtime repo_path omitted",
+  "original_plan_sha256": "3ca727678ca4c56efa58cddee4cc625a8090296beabaea4e5bc28626c8517a23",
+  "plan": {
+    "schema": "B8-direct-scale-v1",
+    "tools": {
+      "b8_run.py": "9f94dea404c32c7636d917218cc5c44dcebdab2aa9c273fd84a0867647fa0eae",
+      "b8_core.py": "4f23b11ec9ceac6c9a9ccf34f785ec272dbe48eb352751fa22b2523af7e80fcf",
+      "b8_model.py": "e18862ab6be0c39694d732494a8aafaa045b6a22db37b2b5ff8a7b1a29a516ac",
+      "b1_core.py": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13",
+      "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+      "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+      "PREREG_RU.md": "9a4b48877c6adc878e4cf77d17db127779797b4e63056fb1b85264cc3f009f9e"
+    },
+    "environment": {
+      "torch": "2.6.0+cpu",
+      "numpy": "2.3.5",
+      "device": "cpu",
+      "threads": 1,
+      "deterministic": true,
+      "pinned_commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615"
+    },
+    "fit_manifest_sha256": "bde9816ddc5f1c715bb9c79c5d5cfd7d0343a7bf0c9abd28b15bc74215a4b393",
+    "anchor_sha256": "6e7dea3a4809dddc4dfa24d10e8745c0d4a3416717ae25273f2a9b8610dd6e11",
+    "anchor_report_sha256": "09c52294c8d4951a2a5cd2ad1278f0620c90c5c923220f603ebfdbdf351ff7e2",
+    "r0": 0.014004527609857789,
+    "initial": "fc96b2ab3e2f66ae79e442dd6aa51590facd03eac91e6c853ea2a73974edeeba",
+    "parameters": 1426,
+    "horizon": 96,
+    "stops": [
+      48,
+      96
+    ],
+    "seed": 45,
+    "lr": 0.001,
+    "eta": 0.0001,
+    "wd": 0.0001,
+    "clip": 2.0,
+    "only_contrast": "A per-example RMS floor .001 vs B fixed fit median Nminus RMS in waveform term; common .25 noisy+.25 clean+.35 paired event+.15 outside",
+    "scope": "fit/cal first, dev only if one arm capacity pass; synthetic-only",
+    "prior_b7_diagnosis_sha256": "2403d7b809797197b044ed52f1c9e72d4c62e47b7c6268bc625741917ac16dcc"
+  }
+}

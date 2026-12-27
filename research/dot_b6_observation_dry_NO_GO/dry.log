@@ -1,0 +1,2 @@
+DRY {"plan_sha256": "00750c0227a15de155ca9ccc177c75337169f635e9b78b40ffa3646c78affc61", "initial_parity": true, "optimizer_steps": 0, "weighted_ratio_median": 0.26327130998185044, "nonzero_batches": 8, "timing": {"A": [0.1641521180001746, 0.23299168399989867], "B": [0.17224314199984292, 0.1668406070000401]}, "worst_median_seconds": 0.19857190100003663, "horizon": 90, "estimated_training_seconds": 35.742942180006594, "elapsed_seconds": 21.906434675000128, "passed": false}
+NO_GO dry gate; no optimizer

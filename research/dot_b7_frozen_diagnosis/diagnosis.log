@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<DIAG_ROOT>/diagnose_b7.py", line 85, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<DIAG_ROOT>/diagnose_b7.py", line 42, in main
+    if not torch.equal(y,yy) or not torch.equal(z,zz):raise ValueError('carrier reconstruction parity')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: carrier reconstruction parity

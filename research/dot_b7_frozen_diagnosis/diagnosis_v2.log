@@ -1,0 +1,334 @@
+frozen init
+frozen A30
+frozen B30
+frozen A90
+frozen B90
+oracle 48
+{
+  "summary": {
+    "init": {
+      "loss_noisy": 0.5613649785518646,
+      "loss_clean": 0.44636043906211853,
+      "loss_pair": 0.04642647132277489,
+      "loss_obs": 1.0444868803024292,
+      "gplus": 0.021474694833159447,
+      "gminus": 0.0022007074439898133,
+      "gdiff": 0.018910926766693592,
+      "mask_weighted_rms": 0.10087747167695561,
+      "inverse_weighted_rms": 1.008928090795994,
+      "carrier_product_weighted_rms": 0.10174793978124408,
+      "pred_rms_noisy_median": 0.0028975223277791892,
+      "pred_rms_clean_median": 0.002951107109982539,
+      "target_rms_noisy_median": 0.014034589585129535,
+      "observation_rms_noisy_median": 0.0043941708802157625,
+      "pred_observation_rms_noisy_median": 0.0028748079529571915,
+      "clean_to_noisy_output_grad_rms_ratio": 13.93004193730444,
+      "gradients": {
+        "trunk": {
+          "norm_noisy": 0.005571255492586448,
+          "norm_clean": 0.17999645175667678,
+          "norm_pair": 0.0005980294457907966,
+          "norm_obs": 0.23499672117835074,
+          "norm_base": 0.1866497038296679,
+          "cos_clean_vs_restore": 0.955170501280404,
+          "cos_obs_vs_base": 0.9918140643840292
+        },
+        "obs": {
+          "norm_noisy": 0.2615436703508597,
+          "norm_clean": 8.739624153441131,
+          "norm_pair": 0.02807536435809995,
+          "norm_obs": 11.929646826291425,
+          "norm_base": 9.051960029001137,
+          "cos_clean_vs_restore": 0.968780775074312,
+          "cos_obs_vs_base": 0.9999298174463209
+        },
+        "inverse": {
+          "norm_noisy": 0.04517648809598626,
+          "norm_clean": 1.5325148297267401,
+          "norm_pair": 0.00528476466877088,
+          "norm_obs": 0.0,
+          "norm_base": 1.5860512591293627,
+          "cos_clean_vs_restore": 0.9685146370465244,
+          "cos_obs_vs_base": 0.0
+        },
+        "all": {
+          "norm_noisy": 0.26547546755764406,
+          "norm_clean": 8.874798414784035,
+          "norm_pair": 0.028576717927809147,
+          "norm_obs": 11.931961149823621,
+          "norm_base": 9.191756948499677,
+          "cos_clean_vs_restore": 0.9687636901300103,
+          "cos_obs_vs_base": 0.9848838266008213
+        }
+      }
+    },
+    "A30": {
+      "loss_noisy": 0.5603880286216736,
+      "loss_clean": 0.018712952733039856,
+      "loss_pair": 0.04729025810956955,
+      "loss_obs": 0.5579236149787903,
+      "gplus": 0.004198452457785606,
+      "gminus": 0.0008529270417056978,
+      "gdiff": 0.0033455253578722477,
+      "mask_weighted_rms": 0.01680237314592231,
+      "inverse_weighted_rms": 0.7443739555864168,
+      "carrier_product_weighted_rms": 0.012522994511232871,
+      "pred_rms_noisy_median": 0.0001584807847190145,
+      "pred_rms_clean_median": 0.00016193573624781753,
+      "target_rms_noisy_median": 0.014034589585129535,
+      "observation_rms_noisy_median": 0.0043941708802157625,
+      "pred_observation_rms_noisy_median": 0.00021430753146393857,
+      "clean_to_noisy_output_grad_rms_ratio": 10.674696021441406,
+      "gradients": {
+        "trunk": {
+          "norm_noisy": 0.010463235484994289,
+          "norm_clean": 0.058784415315093735,
+          "norm_pair": 0.0009311042830439432,
+          "norm_obs": 0.08069484986506857,
+          "norm_base": 0.052084436476413504,
+          "cos_clean_vs_restore": -0.7316541233443383,
+          "cos_obs_vs_base": 0.8727050070131737
+        },
+        "obs": {
+          "norm_noisy": 0.18638820697554104,
+          "norm_clean": 1.4325982969656952,
+          "norm_pair": 0.022568208253323514,
+          "norm_obs": 1.9922421959544265,
+          "norm_base": 1.3845667001795503,
+          "cos_clean_vs_restore": -0.4840435870798365,
+          "cos_obs_vs_base": 0.9629299333979853
+        },
+        "inverse": {
+          "norm_noisy": 0.0038789058678642355,
+          "norm_clean": 0.13775951406932063,
+          "norm_pair": 0.0008618448824488805,
+          "norm_obs": 0.0,
+          "norm_base": 0.13317463690248596,
+          "cos_clean_vs_restore": -0.8923749523062402,
+          "cos_obs_vs_base": 0.0
+        },
+        "all": {
+          "norm_noisy": 0.18672677766152182,
+          "norm_clean": 1.4396984230984005,
+          "norm_pair": 0.022604342726674546,
+          "norm_obs": 1.993947002435681,
+          "norm_base": 1.3931448782276545,
+          "cos_clean_vs_restore": -0.4842638362586754,
+          "cos_obs_vs_base": 0.9583452385611011
+        }
+      }
+    },
+    "B30": {
+      "loss_noisy": 0.5603804886341095,
+      "loss_clean": 0.018678980879485607,
+      "loss_pair": 0.0472901426255703,
+      "loss_obs": 0.5578260719776154,
+      "gplus": 0.004200738854706287,
+      "gminus": 0.0008461907564196736,
+      "gdiff": 0.0033545481273904443,
+      "mask_weighted_rms": 0.0168526924986748,
+      "inverse_weighted_rms": 0.7453696520132955,
+      "carrier_product_weighted_rms": 0.01257722895827615,
+      "pred_rms_noisy_median": 0.0001582980764635172,
+      "pred_rms_clean_median": 0.00016172798037873205,
+      "target_rms_noisy_median": 0.014034589585129535,
+      "observation_rms_noisy_median": 0.0043941708802157625,
+      "pred_observation_rms_noisy_median": 0.00021362102785003342,
+      "clean_to_noisy_output_grad_rms_ratio": 10.685483433972976,
+      "gradients": {
+        "trunk": {
+          "norm_noisy": 0.01045564509325194,
+          "norm_clean": 0.06223179784043717,
+          "norm_pair": 0.0009326453658137321,
+          "norm_obs": 0.08063689288871657,
+          "norm_base": 0.053920901977438686,
+          "cos_clean_vs_restore": -0.7704877324879064,
+          "cos_obs_vs_base": 0.8456538219028951
+        },
+        "obs": {
+          "norm_noisy": 0.18611894735546367,
+          "norm_clean": 1.4775412019381053,
+          "norm_pair": 0.022575384612665637,
+          "norm_obs": 2.0155725584195334,
+          "norm_base": 1.4415778853534391,
+          "cos_clean_vs_restore": -0.5105969213677493,
+          "cos_obs_vs_base": 0.9576688819583603
+        },
+        "inverse": {
+          "norm_noisy": 0.0039095482704242695,
+          "norm_clean": 0.13716325898756943,
+          "norm_pair": 0.0008615196243867853,
+          "norm_obs": 0.0,
+          "norm_base": 0.1325499663699905,
+          "cos_clean_vs_restore": -0.8915688306297207,
+          "cos_obs_vs_base": 0.0
+        },
+        "all": {
+          "norm_noisy": 0.18645834060255537,
+          "norm_clean": 1.484465846245231,
+          "norm_pair": 0.022611397235435562,
+          "norm_obs": 2.0172610591730735,
+          "norm_base": 1.4498677779954652,
+          "cos_clean_vs_restore": -0.5108301867192885,
+          "cos_obs_vs_base": 0.9532443803806485
+        }
+      }
+    },
+    "A90": {
+      "loss_noisy": 0.5607903301715851,
+      "loss_clean": 0.006950585404410958,
+      "loss_pair": 0.04737116955220699,
+      "loss_obs": 0.5495154559612274,
+      "gplus": 0.0025784543249756098,
+      "gminus": 0.000427547114668414,
+      "gdiff": 0.002205036231316626,
+      "mask_weighted_rms": 0.01536803226846791,
+      "inverse_weighted_rms": 0.5321590096278792,
+      "carrier_product_weighted_rms": 0.008217994995997166,
+      "pred_rms_noisy_median": 8.362396398481692e-05,
+      "pred_rms_clean_median": 8.273418950193614e-05,
+      "target_rms_noisy_median": 0.014034589585129535,
+      "observation_rms_noisy_median": 0.0043941708802157625,
+      "pred_observation_rms_noisy_median": 0.00017663808074657285,
+      "clean_to_noisy_output_grad_rms_ratio": 8.412866401348438,
+      "gradients": {
+        "trunk": {
+          "norm_noisy": 0.007423161765246709,
+          "norm_clean": 0.026852329569373667,
+          "norm_pair": 0.0007168784081373213,
+          "norm_obs": 0.1453079131768166,
+          "norm_base": 0.023845240826763092,
+          "cos_clean_vs_restore": -0.8535074565631574,
+          "cos_obs_vs_base": -0.16255589323742675
+        },
+        "obs": {
+          "norm_noisy": 0.1458448742331564,
+          "norm_clean": 0.4283266260438039,
+          "norm_pair": 0.017978408741562823,
+          "norm_obs": 2.918691558073982,
+          "norm_base": 0.3701049177875111,
+          "cos_clean_vs_restore": -0.7381457747793845,
+          "cos_obs_vs_base": 0.07700211031986556
+        },
+        "inverse": {
+          "norm_noisy": 0.0031597727565595233,
+          "norm_clean": 0.09315816484166714,
+          "norm_pair": 0.0006700983767498835,
+          "norm_obs": 0.0,
+          "norm_base": 0.08978865301630362,
+          "cos_clean_vs_restore": -0.7961146662297595,
+          "cos_obs_vs_base": 0.0
+        },
+        "all": {
+          "norm_noisy": 0.1460760280849061,
+          "norm_clean": 0.43860125228557256,
+          "norm_pair": 0.018004356815720265,
+          "norm_obs": 2.9223064481615717,
+          "norm_base": 0.38416485931119415,
+          "cos_clean_vs_restore": -0.7170999673266633,
+          "cos_obs_vs_base": 0.06777927566167273
+        }
+      }
+    },
+    "B90": {
+      "loss_noisy": 0.5607964098453522,
+      "loss_clean": 0.006720810430124402,
+      "loss_pair": 0.04737256467342377,
+      "loss_obs": 0.548809677362442,
+      "gplus": 0.0025504932273179293,
+      "gminus": 0.0004303049063310027,
+      "gdiff": 0.0021815778454765677,
+      "mask_weighted_rms": 0.014990713698982631,
+      "inverse_weighted_rms": 0.5296112691665036,
+      "carrier_product_weighted_rms": 0.007981508264321969,
+      "pred_rms_noisy_median": 8.187683428714676e-05,
+      "pred_rms_clean_median": 8.094847485482581e-05,
+      "target_rms_noisy_median": 0.014034589585129535,
+      "observation_rms_noisy_median": 0.0043941708802157625,
+      "pred_observation_rms_noisy_median": 0.00017283215686172943,
+      "clean_to_noisy_output_grad_rms_ratio": 8.33916158776515,
+      "gradients": {
+        "trunk": {
+          "norm_noisy": 0.007348777734293258,
+          "norm_clean": 0.027882858437152266,
+          "norm_pair": 0.0007107280768356239,
+          "norm_obs": 0.13954884869029463,
+          "norm_base": 0.023072195440218726,
+          "cos_clean_vs_restore": -0.8769084622729195,
+          "cos_obs_vs_base": -0.254874657426141
+        },
+        "obs": {
+          "norm_noisy": 0.14479603771493993,
+          "norm_clean": 0.4550800882373558,
+          "norm_pair": 0.017889768825107174,
+          "norm_obs": 2.8129727589026072,
+          "norm_base": 0.3625332094216105,
+          "cos_clean_vs_restore": -0.7925991667520738,
+          "cos_obs_vs_base": 0.0007985194124163764
+        },
+        "inverse": {
+          "norm_noisy": 0.003144744018606295,
+          "norm_clean": 0.09022608518319333,
+          "norm_pair": 0.0006643978209157539,
+          "norm_obs": 0.0,
+          "norm_base": 0.08682474995735912,
+          "cos_clean_vs_restore": -0.8120539436547743,
+          "cos_obs_vs_base": 0.0
+        },
+        "all": {
+          "norm_noisy": 0.14502456742204411,
+          "norm_clean": 0.4642866262050167,
+          "norm_pair": 0.017915624932961997,
+          "norm_obs": 2.816432116643523,
+          "norm_base": 0.3752816642401927,
+          "cos_clean_vs_restore": -0.7745154437258721,
+          "cos_obs_vs_base": -0.0027926445085211665
+        }
+      }
+    }
+  },
+  "oracle_summary": {
+    "direct_X": {
+      "gplus": 0.2215554742894642,
+      "gminus": 0.03688807996157943,
+      "gdiff": 0.18466739431290577,
+      "sdr_add": 1.5228157906429618,
+      "physical_sdr": -6.557231372293813
+    },
+    "exact_O": {
+      "gplus": 0.171675535117481,
+      "gminus": -0.01299185902324201,
+      "gdiff": 0.18466739413128422,
+      "sdr_add": 1.5228157868832122,
+      "physical_sdr": 1.583283080189334
+    },
+    "ideal_N_X_disk8": {
+      "gplus": 0.7895670232125369,
+      "gminus": -0.004583744836919829,
+      "gdiff": 0.7941507682404114,
+      "sdr_add": 7.198587490372061,
+      "physical_sdr": 10.417853995460398
+    },
+    "ideal_N_clippedO_disk4": {
+      "gplus": 0.5721019737798809,
+      "gminus": 0.0014502671912164852,
+      "gdiff": 0.5706517068712189,
+      "sdr_add": 4.827552580254864,
+      "physical_sdr": 5.5988664995186
+    },
+    "ideal_N_exactO_disk4": {
+      "gplus": 0.5861127888955779,
+      "gminus": 0.0012128713664111383,
+      "gdiff": 0.5848999176380647,
+      "sdr_add": 5.018728449470929,
+      "physical_sdr": 5.689501349060864
+    },
+    "ideal_O_disk2": {
+      "gplus": 0.1662825418409466,
+      "gminus": -0.011185875951734762,
+      "gdiff": 0.17746841790915066,
+      "sdr_add": 1.4390292178531177,
+      "physical_sdr": 1.5610392196638898
+    }
+  }
+}

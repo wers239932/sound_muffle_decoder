@@ -1,0 +1,12 @@
+{
+  "state": "COMPLETE",
+  "plan_sha256": "8f806b6e5d74206e44b6fef1888d3f4a19949a8bd0bf0d18ef08520cd6057476",
+  "gate_sha256": "791e2d0af761bd8f3e50003d1940ede9c08a7ec3a825a1341397ae2171e8c0b7",
+  "rows_sha256": "d428d7a79a22efe8aed39d032030bc646fcbefc53dc12e4cb0b143d03dd3c10b",
+  "step": 90,
+  "model_sha256": {
+    "A": "429e7d8989aa18310617d8f99bf7ab596e318c29c718a094672dd2e7b0f6a4e0",
+    "B": "a5f9b8f8c24122e7bea0b57484b371cf917cef78a70d0a87ef05b8f608298b3a"
+  },
+  "production_pass": false
+}

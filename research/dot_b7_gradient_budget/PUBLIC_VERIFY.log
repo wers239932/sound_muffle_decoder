@@ -1,0 +1,3 @@
+step 30 exact recompute continue failed 9 rows 192 clean 384
+step 90 exact recompute no_go failed 9 rows 192 clean 384
+PASS synthetic source coverage / exact gate and source-bootstrap / matched histories; no weights present, no real claim

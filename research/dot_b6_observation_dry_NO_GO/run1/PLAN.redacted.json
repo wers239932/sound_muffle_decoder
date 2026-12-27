@@ -1,0 +1,44 @@
+{
+  "schema": "B6-synthetic-observation-bottleneck-v1",
+  "tools": {
+    "b6_run.py": "b85980ea8cd549fb23f13ecc24d7ea0b87a282d888f90e2b934aa31fd68477bf",
+    "b6_core.py": "d84a93fad53a2e353fbb6d792b68fc3db1a9ebd976cbc2ec5058ffceb25555af",
+    "b6_model.py": "7847331aa3b6f0f1f30fcc7d4d5b8439ed3c64a2560f703b56b3741b7f92cbaa",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "b1_core.py": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13",
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "environment": {
+    "torch": "2.6.0+cpu",
+    "numpy": "2.3.5",
+    "device": "cpu",
+    "threads": 1,
+    "deterministic": true,
+    "pinned_commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615"
+  },
+  "data_manifest_sha256": "96087db6ee79975d0196bafe7b0981b4cd5a30613e808ad4e588dd71c4cc1253",
+  "initial": "f7c6481f31db7bf155dc3d9262b1e0da862a1b5019b42588cc9aeb9de77801fd",
+  "parameters": 680,
+  "seed": 45,
+  "arms": [
+    "A",
+    "B"
+  ],
+  "horizon": 90,
+  "stops": [
+    30,
+    60,
+    90
+  ],
+  "lr": 0.001,
+  "eta": 0.0001,
+  "wd": 0.0001,
+  "clip": 2.0,
+  "obs_weight": 0.2,
+  "pair_weight": 0.1,
+  "floor": 0.001,
+  "beta": 0.1,
+  "scope": "synthetic-only mechanism, not real transfer or production",
+  "optimizer_steps": 0,
+  "repo_path": "<REPO>"
+}

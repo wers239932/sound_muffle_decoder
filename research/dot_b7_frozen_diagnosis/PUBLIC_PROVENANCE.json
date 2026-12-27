@@ -1,0 +1,30 @@
+{
+  "scope": "publication copy only, original immutable diagnostic archive retained",
+  "original_archive_sha256": "fa15f7577b75da4e0f3b07b0bca68ae3cf273cd69a002efaa9148f06f3afcea1",
+  "original_archive_bytes": 45274,
+  "original_manifest_sha256": "378bb00a0c0774d67d9f606f6108ffd516c891f77419ebc07fb5c453e99c5366",
+  "original_plan_sha256": "8f806b6e5d74206e44b6fef1888d3f4a19949a8bd0bf0d18ef08520cd6057476",
+  "modified_files": {
+    "diagnosis.log": {
+      "original_sha256": "ad27086de3aa6903d09d4a05212dd5fe36dbee0526dc2f7d728340c0b6f5acc0",
+      "public_sha256": "81a42673f18f9b108cde436a2c5b45932197cb68ed62ff381e05cff2511a6842",
+      "original_bytes": 547,
+      "public_bytes": 467,
+      "change": "exact two occurrences of internal absolute trace root replaced with neutral <DIAG_ROOT>/ only"
+    },
+    "README_RU.md": {
+      "original_sha256": "b5873d6d41e4c5c99a65de3ca2b3ad545d697bb3a1054c59cafbe294e10a2483",
+      "public_sha256": "0d58b3e1f9b5aa596ed0d01b227aef102125fec7c88764ef293b8b40d30de70f",
+      "original_bytes": 5708,
+      "public_bytes": 6255,
+      "change": "appended public provenance note"
+    }
+  },
+  "byte_identical": {
+    "diagnose_b7.py": "10ba45a0898549f5bf22fb67800aff80980d698064104ddd3a9de26d714613f0",
+    "diagnose_b7_v2.py": "12d669c2a209a598688794de7463677d4a07d3b1537df024b34057ad62cd7834",
+    "diagnosis_v2.log": "596c9c0925bb02c933ed1e6ba87851b10614cf7eb7b0f3f6c7c5fff27c12778b",
+    "run2/DIAGNOSIS.json": "2403d7b809797197b044ed52f1c9e72d4c62e47b7c6268bc625741917ac16dcc",
+    "run2/COMPLETE.json": "35780362438c93bb4b214cb957e812780ddda96af7be8fee4999c8c10d7505a2"
+  }
+}

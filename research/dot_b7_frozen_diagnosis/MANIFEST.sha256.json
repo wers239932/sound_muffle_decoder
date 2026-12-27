@@ -1,0 +1,34 @@
+{
+  "PUBLIC_PROVENANCE.json": {
+    "sha256": "e91946395ee7a81e8d867af1cb195354df356eeb843428c0946043b31f6d5667",
+    "bytes": 1630
+  },
+  "README_RU.md": {
+    "sha256": "0d58b3e1f9b5aa596ed0d01b227aef102125fec7c88764ef293b8b40d30de70f",
+    "bytes": 6255
+  },
+  "diagnose_b7.py": {
+    "sha256": "10ba45a0898549f5bf22fb67800aff80980d698064104ddd3a9de26d714613f0",
+    "bytes": 8233
+  },
+  "diagnose_b7_v2.py": {
+    "sha256": "12d669c2a209a598688794de7463677d4a07d3b1537df024b34057ad62cd7834",
+    "bytes": 8475
+  },
+  "diagnosis.log": {
+    "sha256": "81a42673f18f9b108cde436a2c5b45932197cb68ed62ff381e05cff2511a6842",
+    "bytes": 467
+  },
+  "diagnosis_v2.log": {
+    "sha256": "596c9c0925bb02c933ed1e6ba87851b10614cf7eb7b0f3f6c7c5fff27c12778b",
+    "bytes": 12510
+  },
+  "run2/COMPLETE.json": {
+    "sha256": "35780362438c93bb4b214cb957e812780ddda96af7be8fee4999c8c10d7505a2",
+    "bytes": 224
+  },
+  "run2/DIAGNOSIS.json": {
+    "sha256": "2403d7b809797197b044ed52f1c9e72d4c62e47b7c6268bc625741917ac16dcc",
+    "bytes": 144291
+  }
+}

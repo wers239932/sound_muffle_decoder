@@ -1,0 +1,6 @@
+{
+  "state": "COMPLETE",
+  "diagnosis_sha256": "2403d7b809797197b044ed52f1c9e72d4c62e47b7c6268bc625741917ac16dcc",
+  "plan_sha256": "8f806b6e5d74206e44b6fef1888d3f4a19949a8bd0bf0d18ef08520cd6057476",
+  "optimizer_steps": 0
+}

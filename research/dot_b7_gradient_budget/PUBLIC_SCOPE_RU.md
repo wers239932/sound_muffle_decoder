@@ -1,0 +1,5 @@
+# Public review scope
+
+Это отдельная публичная копия фактического synthetic-only B7 исследования. Исходные runtime Python, DATA_MANIFEST, DRY_REPORT/READY, training logs, TRAIN_HISTORY (synthetic IDs and exact checkpoint receipts), обе полные метрики/COMPLETE/GATE перенесены побайтно. PLAN_PUBLIC — явно производная копия: единственное удалённое поле repo_path (внутренний абсолютный путь выполнения), SHA исходного PLAN сохранён. Не подменять PLAN_PUBLIC оригиналом при resume. Веса и optimizer state не включены; оригинал хранится в отдельном приватном архиве. Ни одного waveform, личного идентификатора, записи речи/музыки, пользовательского cache, E6, секрета. Все source/scene IDs принадлежат процедурным RNG. No production or real transfer claim.
+
+Для независимой проверки опубликованных чисел запустите python -B verify_public.py. Требуются NumPy/SciPy, без обучения и без torch. Скрипт сверяет exact hashes, coverage, source-cluster bootstrap и gate, matched history/receipt hashes. Для реального воспроизведения используйте README_RU на exact pinned repo и новых output paths; публичная копия не предоставляет исходные checkpoints для resume.

@@ -1,0 +1,39 @@
+{
+  "schema": "B6_public_redaction_v1",
+  "scope": "publication-only redaction; immutable prior actual NO_GO unchanged; optimizer_steps=0; no training or production",
+  "original_archive": {
+    "sha256": "510e0774772d3c0e4742f90489fe082ceeb9c39f81e1feb09e2e3535cc6f1f6d",
+    "bytes": 124651,
+    "manifest_sha256": "f3f27d596b2a80c19c3b1c3e922247703eebda22cec77e6ef04b4b61216276ae"
+  },
+  "original_actual_receipts": {
+    "plan_sha256": "00750c0227a15de155ca9ccc177c75337169f635e9b78b40ffa3646c78affc61",
+    "dry_report_sha256": "c11765dfa1888dd43918e6d878c88528549442ed3baa8a8d3ef3806c546dc28e",
+    "data_manifest_sha256": "96087db6ee79975d0196bafe7b0981b4cd5a30613e808ad4e588dd71c4cc1253",
+    "dry_log_sha256": "aad525a54b194fb934921635ca855300b9b4a87f0d179652547a43423e357b68"
+  },
+  "published_transforms": {
+    "run1/PLAN.redacted.json": {
+      "original_member": "run1/PLAN.json",
+      "original_sha256": "00750c0227a15de155ca9ccc177c75337169f635e9b78b40ffa3646c78affc61",
+      "published_sha256": "beb3f0969aecab62f2bda46886228c20419c256085f037dc469829e4963a003a",
+      "transformation": "only repo_path value replaced with <REPO>; JSON reserialized, original receipts intentionally retain raw SHA"
+    },
+    "README_RU.md": {
+      "original_sha256": "e80b6adfabe53ff263e05bee5c8bf36491ac220847aee9a8c58b1728030d6ca0",
+      "published_sha256": "8ed67ce9d12eb9c322f1f90082700c976f89b042df1d2bb132a4355a61891be7",
+      "transformation": "publication provenance/redaction explanation only"
+    }
+  },
+  "byte_exact_other_files": {
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+    "b1_core.py": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "b6_core.py": "d84a93fad53a2e353fbb6d792b68fc3db1a9ebd976cbc2ec5058ffceb25555af",
+    "b6_model.py": "7847331aa3b6f0f1f30fcc7d4d5b8439ed3c64a2560f703b56b3741b7f92cbaa",
+    "b6_run.py": "b85980ea8cd549fb23f13ecc24d7ea0b87a282d888f90e2b934aa31fd68477bf",
+    "dry.log": "aad525a54b194fb934921635ca855300b9b4a87f0d179652547a43423e357b68",
+    "run1/DRY_REPORT.json": "c11765dfa1888dd43918e6d878c88528549442ed3baa8a8d3ef3806c546dc28e",
+    "run1/DATA_MANIFEST.json": "96087db6ee79975d0196bafe7b0981b4cd5a30613e808ad4e588dd71c4cc1253"
+  }
+}
