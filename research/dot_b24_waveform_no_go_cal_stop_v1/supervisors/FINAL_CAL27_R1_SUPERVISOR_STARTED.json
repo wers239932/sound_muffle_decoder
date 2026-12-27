@@ -1,0 +1,17 @@
+{
+  "stage": "B24_R1_FINAL_CAL27",
+  "cap_seconds": 600,
+  "ram_floor_gib": 4,
+  "plan_sha256": "ea3db41bc4991fc03a7e7cb69552ce5953c4c3b89ca6a0348ef1ffd8894ee603",
+  "pair_complete_sha256": "f1eba5305b510cbf04a10c74bc48e7fb068dfbab5f536362d6b03da03f5f5560",
+  "viewed_complete_sha256": "e2157081b75ce81ebcf2514aba38430eff62cd087ba3e36337b5a461eed7481f",
+  "final_checkpoints_sha256": {
+    "A": "5deb4bc835bfe990ddb6cc92b89956f669239552b4554880352e9c050e2bc81c",
+    "B": "a58861a87afcacacffcc9ee7620b9a8d1f83bc7eaae0718e35c57ea48ccda8af"
+  },
+  "bridge_sha256": "9e9867c5759f2314467b43fe291c641b3199ff813909ee7e85abd3f441e6639a",
+  "screen_sha256": "678fefc1d5149bb1a7204a258508c947f55220ff502f7b510a7015d8f008aa52",
+  "started_utc": "2026-12-27T10:24:36Z",
+  "no_retry": true,
+  "optimizer_updates": 0
+}

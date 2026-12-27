@@ -1,0 +1,49 @@
+{
+  "schema": "SMD_EXTERNAL_RECORDED_CHALLENGE_B02_AGGREGATE_V1",
+  "original_roster_commitment_sha256": "ebf49e5cc13d5501535ccfdd58de089b9723aa64ac62177d5b185a5d8cae864a",
+  "prospective_plan_commitment_sha256": "77ea0a287f0a70b99547cc3aae42de1f8154870ae9131f56c54c88f48482703d",
+  "original_stop_unchanged_commitment_sha256": "795e56a6a86e8f517e85fa86b759578e28e2a211f2182bfb2b7dc06edb0c230b",
+  "block_complete_commitment_sha256": "ad3984c24d46e02eedb9161c619b3d2b851bb184523aafe1b42091528765e08b",
+  "private_readback_commitment_sha256": "5486c86efbe344545427ef217d93dec132f9147bf3663c89d565776cbe278b1a",
+  "scope": "distinct next four prospective sources, no prior GET, no old failure retry, no new HEAD, exact prior HEAD version and length",
+  "metadata_families": {
+    "repeat": 4
+  },
+  "metadata_licenses": {
+    "CC0": 2,
+    "Public domain": 1,
+    "CC BY 4.0": 1
+  },
+  "prior_head_approved_total_bytes": 990438,
+  "get_attempt_count": 4,
+  "technical_complete_count": 4,
+  "actual_raw_total_bytes": 990438,
+  "actual_decoded_duration_seconds": 76.26954648526078,
+  "distinct_source_ids": 4,
+  "distinct_raw_sha256": 4,
+  "distinct_decoded_pcm_sha256": 4,
+  "known_creator_groups": 4,
+  "conservative_provider_groups": 4,
+  "decoded_sample_rates_hz": {
+    "44100": 4
+  },
+  "channel_count_distribution": {
+    "1": 1,
+    "2": 3
+  },
+  "codec_distribution": {
+    "Vorbis": 4
+  },
+  "decoder_versions": {
+    "soundfile": "0.14.0",
+    "libsndfile": "1.2.2"
+  },
+  "new_head_attempt_count": 0,
+  "failed_original_asset_retry_count": 0,
+  "semantic_and_lineage_ready_count": 0,
+  "private_quarantine": true,
+  "model_access": false,
+  "E6": false,
+  "model_training_or_evaluation": false,
+  "interpretation": "Technical acquisition PASS only, semantic, creator aliases/physical republishing/historical exposure not proven independent, no model result."
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "SMD_EXTERNAL_RECORDED_CHALLENGE_B04_TECHNICAL_AGGREGATE_V1",
+  "original_roster_commitment_sha256": "ebf49e5cc13d5501535ccfdd58de089b9723aa64ac62177d5b185a5d8cae864a",
+  "prospective_plan_commitment_sha256": "5ea5c9ec878724ec7ebe65e5ca9447088716a705fb8c38d0fd8603f89f2919d4",
+  "prior_b03_stop_readback_commitment_sha256": "7cd3f32cff9116b5c12d1e53ff7d559f2dbe02370b2db40dc873249cf9dbe8f6",
+  "block_complete_commitment_sha256": "c9043bf66d9662c9be5d02f3fe473caec532116fb84b09be71a74aea3f70e042",
+  "private_readback_commitment_sha256": "cdddcdedbda27d41804636143096949d2ef36323fb43a9566dcbf0339f8806e0",
+  "frozen_block_metadata_count": 2,
+  "metadata_family": "impact",
+  "metadata_license": "CC BY 4.0",
+  "prior_head_exact_total_bytes": 601979,
+  "original_caps_total_bytes": 757269,
+  "new_head_attempt_count": 0,
+  "get_attempt_count": 2,
+  "get_technical_complete_count": 2,
+  "new_distinct_source_raw_pcm_count": 2,
+  "new_raw_bytes": 601979,
+  "new_duration_seconds": 42.55201814058957,
+  "new_codec_distribution": {
+    "Vorbis": 2
+  },
+  "new_sample_rate_distribution_hz": {
+    "44100": 2
+  },
+  "new_channels_distribution": {
+    "2": 2
+  },
+  "cumulative_technical_complete_count": 7,
+  "cumulative_distinct_source_raw_pcm_count": 7,
+  "cumulative_valid_raw_bytes": 2560707,
+  "cumulative_valid_duration_seconds": 234.63689342403626,
+  "cumulative_metadata_family_counts": {
+    "repeat": 4,
+    "impact": 3
+  },
+  "cumulative_known_creator_groups": 5,
+  "cumulative_conservative_provider_groups": 4,
+  "cumulative_actual_get_attempt_count": 9,
+  "cumulative_invalid_or_incomplete_attempt_count": 2,
+  "cumulative_untouched_original_candidates": 17,
+  "prior_failed_assets_not_retried": true,
+  "prior_stop_receipts_unchanged": true,
+  "large_mixed_site_ood_reserved_untouched": true,
+  "semantic_and_lineage_ready_count": 0,
+  "raw_audio_private_quarantine": true,
+  "model_access": false,
+  "training_or_evaluation": false,
+  "E6": false
+}

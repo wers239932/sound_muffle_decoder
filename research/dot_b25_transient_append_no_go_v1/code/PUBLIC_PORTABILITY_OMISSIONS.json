@@ -1,0 +1,7 @@
+{
+  "change": "Only host guard literal and README path made portable. Manifest pins exact historical originals (local). Initial failed mock log contains path; excluded public, initial recipe/prereg/test+manifest retained. Final mock8/8 exact. No change to actual prep or dose.",
+  "original_first_mock_log_sha256": "f4dcccf6bbcb2f2851151b6cbb1712d6f6e31d18d2b4ed40d771dd8ecec77121",
+  "original_prep_sha256": "3070992c3e872200e734cc08bd710e349bdb58161b8845eba839ebaa6890c92e",
+  "original_readme_sha256": "f8b70914d4c1bd6d3bac1b10eab2774389ccde08c7a64f8e1958b1e4ffcf31c4",
+  "portable_prep_sha256": "c99ab3ae6edce9bfe49d8f6f5bbd666d7ba96c334a26ee096cfca2e8790521df"
+}

@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "sha256": "baab5755bfb5e657c0419d0065817c5e9ecb3217a430383bb228fc3ba12444eb",
+      "bytes": 12722,
+      "path": "b25_recipe.py"
+    },
+    {
+      "sha256": "3070992c3e872200e734cc08bd710e349bdb58161b8845eba839ebaa6890c92e",
+      "bytes": 14039,
+      "path": "b25_prep.py"
+    },
+    {
+      "sha256": "2421c64a23738a08cd837f34eaa3f7a9b8ab22431d213dc5e0743c1f1b62d20b",
+      "bytes": 8457,
+      "path": "PREREG_RU.md"
+    },
+    {
+      "sha256": "f8b70914d4c1bd6d3bac1b10eab2774389ccde08c7a64f8e1958b1e4ffcf31c4",
+      "bytes": 1707,
+      "path": "README_RU.md"
+    },
+    {
+      "sha256": "bef0d7df43e150d25bf5ffde5e7992f4efa319ff4c5f7953a76af31319815dab",
+      "bytes": 6089,
+      "path": "test_b25.py"
+    },
+    {
+      "sha256": "f4dcccf6bbcb2f2851151b6cbb1712d6f6e31d18d2b4ed40d771dd8ecec77121",
+      "bytes": 2626,
+      "path": "UNIT_TEST_LOCKED.log"
+    }
+  ],
+  "actual_data_read": false,
+  "passed": 7,
+  "reason": "MOCK procedural crest rejected as registered; no actual TRAIN/DIAG waves generated",
+  "optimizer_updates": 0,
+  "failed": 1,
+  "tests": 8,
+  "schema": "B25_prelock_mock_v0_failure"
+}

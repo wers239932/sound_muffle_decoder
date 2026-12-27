@@ -1,0 +1,28 @@
+{
+  "arms": {
+    "A": {
+      "checkpoint_sha256": "5deb4bc835bfe990ddb6cc92b89956f669239552b4554880352e9c050e2bc81c",
+      "clean_cases": 20,
+      "clean_worst_sliding_dbfs": -35.889644086535036,
+      "noisy_cases": 40,
+      "noisy_median_SDR": 2.5891013264764204,
+      "nonfinite": false,
+      "passed": true
+    },
+    "B": {
+      "checkpoint_sha256": "a58861a87afcacacffcc9ee7620b9a8d1f83bc7eaae0718e35c57ea48ccda8af",
+      "clean_cases": 20,
+      "clean_worst_sliding_dbfs": -65.71115455286471,
+      "noisy_cases": 40,
+      "noisy_median_SDR": 0.0005464603282255733,
+      "nonfinite": false,
+      "passed": true
+    }
+  },
+  "elapsed_seconds": 0.4850000000005821,
+  "passed": true,
+  "production_pass": false,
+  "scope": "fixed canonical TRAIN safety only, not model selection or validation",
+  "segment_total_wall_seconds": 57.15600000000268,
+  "step": 1200
+}

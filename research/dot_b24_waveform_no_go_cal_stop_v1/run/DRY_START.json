@@ -1,0 +1,13 @@
+{
+  "canonical_meta_sha256": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+  "canonical_train_sha256": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+  "code_sha256": {
+    "data_core": "42d904dea04585c27de96fbc03fe3f00bb46d4d71933ae6cd085f3651526e954",
+    "train_core": "2cf0988eda6c9623b557edf06075caceab5c8bf262913d66e1db6aec7117df8f",
+    "trainer": "4c92dc972e294f2e309c0ebbb49429b04a90cf5e47c73c06b3d557d72f412f2f",
+    "wave_model": "2adc46d238c9319918f97511d38b176126d7028f00884257035cc99507aa000e"
+  },
+  "optimizer_updates": 0,
+  "prereg_sha256": "50517f0ef029a456c09721766fd86b45fad5d9be51ebe1faa8d0307b2d24d9c9",
+  "state": "DRY_STARTED_NO_RETRY"
+}

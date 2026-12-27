@@ -1,0 +1,12 @@
+{
+  "stage": "B25_TRAIN_PREP",
+  "manifest_sha256": "54a0cf51fa1368662d865ebd8a2495790e209430c524a8f934959ae888f6f4cf",
+  "plan_ready_sha256": "a95e354060dc342f02217b95a1107b8f37ddebdfaca30c5672385dcf678bafc3",
+  "cap_seconds": 600,
+  "ram_floor_gib": 4,
+  "cpu_threads_env1": true,
+  "cuda_hidden": true,
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T10:28:20Z",
+  "no_retry": true
+}

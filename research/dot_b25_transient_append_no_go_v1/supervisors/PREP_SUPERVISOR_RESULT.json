@@ -1,0 +1,78 @@
+{
+  "returncode": 2,
+  "elapsed_s": 23.860000000000582,
+  "min_ram_gib": 6.503177642822266,
+  "stop_reason": "",
+  "optimizer_updates": 0,
+  "verified_preflight_receipt": true,
+  "receipt_name": "PREP_NO_GO.json",
+  "receipt_sha256": "a299b5081caf59823451bb3d5e53c488e80fb1d2baff4439b4e9926d7df115a2",
+  "state": "NO_GO_INTERVENTION_DOSE",
+  "file_sha256": {
+    "APPEND_A.npy": "ade1fdffc89c30178262f3528d57fecebeee444eb3a65da7c23101617668c9d1",
+    "APPEND_B.npy": "6f700de007f2e06487e6d8e3279be198ab064dd48d9ea232a59f286123165d5d",
+    "APPEND_PRIVATE_ROWS.json": "2bf6e4d2b5628ce693d5ad0404fba0164aebf8d108e2fc47251dd4e0ae534b1f",
+    "APPEND_VALID.npy": "39ad5739fc73c04398dbd168afb7801f2295c700a6f47c0b972629a298137efc"
+  },
+  "dose": {
+    "by_cell": {
+      "impact:12": {
+        "accepted": 49,
+        "planned": 64,
+        "rate": 0.765625
+      },
+      "impact:20": {
+        "accepted": 47,
+        "planned": 64,
+        "rate": 0.734375
+      },
+      "impact:6": {
+        "accepted": 46,
+        "planned": 64,
+        "rate": 0.71875
+      },
+      "repeat:12": {
+        "accepted": 57,
+        "planned": 64,
+        "rate": 0.890625
+      },
+      "repeat:20": {
+        "accepted": 53,
+        "planned": 64,
+        "rate": 0.828125
+      },
+      "repeat:6": {
+        "accepted": 57,
+        "planned": 64,
+        "rate": 0.890625
+      }
+    },
+    "by_family": {
+      "impact": {
+        "accepted": 142,
+        "planned": 192,
+        "real_source_groups": 57,
+        "synthetic_source_groups": 89
+      },
+      "repeat": {
+        "accepted": 167,
+        "planned": 192,
+        "real_source_groups": 92,
+        "synthetic_source_groups": 95
+      }
+    },
+    "clean_accepted": 93,
+    "clean_planned": 96,
+    "fallback_total": 78,
+    "noisy_accepted": 309,
+    "noisy_planned": 384,
+    "noisy_rate": 0.8046875,
+    "passed": false,
+    "reasons": {
+      "common_gain_floor": 13,
+      "noise_target_support": 61,
+      "speech_target_activity": 4
+    }
+  },
+  "row_count": 480
+}

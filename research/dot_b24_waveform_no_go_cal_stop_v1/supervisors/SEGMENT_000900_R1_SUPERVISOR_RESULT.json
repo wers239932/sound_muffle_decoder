@@ -1,0 +1,63 @@
+{
+  "mark": 900,
+  "returncode": 0,
+  "elapsed_s": 58.51499999999942,
+  "cumulative_s_including_dry_lock": 193.9360000000015,
+  "min_ram_gib": 4.612815856933594,
+  "peak_gpu_c": 64,
+  "peak_sampled_vram_mib": 2459,
+  "stop_reason": "",
+  "checkpoints": {
+    "A": {
+      "checkpoint_sha256": "a25f3ebd564daadc5b7aed0c21bbf036594880840d4e615ea06f29c533207529",
+      "receipt_sha256": "fda78da593b4d07e56fb4beada5125d52af76a31fc8d412c1f2b038e71f67eca",
+      "state_sha256": "2e5807bf25d7cdae42ee9f0a430f01e18d0681b1459e6b6b65ac0579a4d21ecc",
+      "rng_sha256": [
+        "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+        "fb7d6a01d77d6ac80ecd608044a395abeb040e508aac27515378508fc63078eb"
+      ],
+      "optimizer_state_count": 77
+    },
+    "B": {
+      "checkpoint_sha256": "4037350d9c912a87f0b65e16fa8419624233d7376deed467ff7f9e9e509b0185",
+      "receipt_sha256": "a07d97e16d23bd26e653bf2ecdb03132901327587c109ab052dde03ef7bfd0b0",
+      "state_sha256": "0e08dcc5a7eea58de589769c3ab24ce40a9010f7909edae8c9c973b94a4db3f3",
+      "rng_sha256": [
+        "e88da30a7087cf46a51166db61d2dfd8e96d130067f42089defed4629952d333",
+        "03d13f8631f59440127e47b41404346b2ceb68f8b2a30d30b84e9ba6607987a0"
+      ],
+      "optimizer_state_count": 71
+    }
+  },
+  "verified_pass": true,
+  "safety": {
+    "arms": {
+      "A": {
+        "checkpoint_sha256": "a25f3ebd564daadc5b7aed0c21bbf036594880840d4e615ea06f29c533207529",
+        "clean_cases": 20,
+        "clean_worst_sliding_dbfs": -38.07093325643005,
+        "noisy_cases": 40,
+        "noisy_median_SDR": 1.611033470877502,
+        "nonfinite": false,
+        "passed": true
+      },
+      "B": {
+        "checkpoint_sha256": "4037350d9c912a87f0b65e16fa8419624233d7376deed467ff7f9e9e509b0185",
+        "clean_cases": 20,
+        "clean_worst_sliding_dbfs": -59.73770557540451,
+        "noisy_cases": 40,
+        "noisy_median_SDR": 0.0007356155062875511,
+        "nonfinite": false,
+        "passed": true
+      }
+    },
+    "elapsed_seconds": 0.46899999999732245,
+    "passed": true,
+    "production_pass": false,
+    "scope": "fixed canonical TRAIN safety only, not model selection or validation",
+    "segment_total_wall_seconds": 56.875,
+    "step": 900
+  },
+  "safety_sha256": "acbbfbf0a503156bf526e4073d52622c44a50307032a549cd782f1adf08c4e1c",
+  "common_complete_sha256": "7f7a6a911ef080153eb6f8151fda394f855967c6675103c99ab6a7f284de1308"
+}

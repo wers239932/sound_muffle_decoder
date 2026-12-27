@@ -1,0 +1,11 @@
+{
+  "stage": "B24_R1_DRY",
+  "manifest_sha256": "7d252e89e1d92d98d2e96c79eaa292540a3299ceb6c1cb32014701dc14208aa0",
+  "cap_seconds": 180,
+  "ram_floor_gib": 4,
+  "cpu_threads_env1": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T10:14:05Z",
+  "no_retry": true
+}

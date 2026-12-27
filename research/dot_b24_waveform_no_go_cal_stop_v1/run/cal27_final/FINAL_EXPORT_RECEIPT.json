@@ -1,0 +1,98 @@
+{
+  "exports": {
+    "B24_A_final": {
+      "architecture": {
+        "add_scale": 0.05,
+        "arm": "A",
+        "base_ch": 14,
+        "dropout": 0.05,
+        "encoder_strides": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forward_MAC_2s_analytic": 518959616,
+        "kind": "stock_single_gru",
+        "n_dp_blocks": 2,
+        "parameters": 171043,
+        "target_input_samples": 32000,
+        "target_output_samples": 16000
+      },
+      "converted_sha": "737d62883bd1b4fc26b5938aeca7ec58695958a43120e3391754cc2d543fd46a",
+      "source_final_checkpoint_sha": "5deb4bc835bfe990ddb6cc92b89956f669239552b4554880352e9c050e2bc81c",
+      "state_sha": "b165256cd1efca30dfcd6f7d3f6c8217d478167f8844bc0928232856a75bb4aa",
+      "step": 1200
+    },
+    "B24_B_final": {
+      "architecture": {
+        "arm": "B",
+        "bottleneck_expansion": 96,
+        "channels": [
+          32,
+          48,
+          64
+        ],
+        "comparison": "architecture+init+compute distinct, not one-factor or equal FLOPs",
+        "depthwise_kernel": 5,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "dropout": 0.05,
+        "forward_MAC_2s_analytic": 127200000,
+        "head_bias_initial": 0.0,
+        "head_init_std": 0.002,
+        "kind": "direct_polyphase_waveform_unet_tcn",
+        "pack_factors": [
+          8,
+          4,
+          4
+        ],
+        "parameters": 175849,
+        "raw_skip_initial": 0.0,
+        "target_input_samples": 32000,
+        "target_output_samples": 16000
+      },
+      "converted_sha": "6895398caaa719831cc4474edbd0b21dfa6d16b9de2aebaec421762726184e3e",
+      "source_final_checkpoint_sha": "a58861a87afcacacffcc9ee7620b9a8d1f83bc7eaae0718e35c57ea48ccda8af",
+      "state_sha": "57b89ab60b3f2431ac62ece9b27a2d92036cb233cb7ee8a31942f861cd72e902",
+      "step": 1200
+    }
+  },
+  "final_steps": 1200,
+  "optimizer_updates": 0,
+  "plan_sha256": "ea3db41bc4991fc03a7e7cb69552ce5953c4c3b89ca6a0348ef1ffd8894ee603",
+  "reference_runs": {
+    "C1_600": {
+      "aggregate_sha256": "2dba39359d8e44ad0e0036a21feed6a63a5555a63dec19c1f8101085d7e3fa50",
+      "checkpoint_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+      "guarded_complete_sha256": "b2bc96aba6fd310e89c25c5655f4ccd09e484c1bb59e8c79424da0c1a4fc6647",
+      "plan_sha256": "abd542967aefef9d6644503845bf42d88051f944e861dbc6abe7c692e94074aa",
+      "state_sha256": "eabcc9ca68eff518260a4849d7ca033f35ac8cf50f1919427713c0d725fcf28f"
+    },
+    "public_exp11c": {
+      "aggregate_sha256": "0a98b1d02ed58a9487a49da8aebf0cc8ae9d4e9473ee59ee9b4926e50146caab",
+      "checkpoint_sha256": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56",
+      "guarded_complete_sha256": "2558ca21024e54f7ba0f0546fa6c144be9611c310c7292ef5a1806231025ae60",
+      "plan_sha256": "e1b5f9b21919535835d18957b9333ae74b8426356b3d1c1759d342e5f4fceed4",
+      "state_sha256": "9fb770152dececb50a44ee753f8de20752e50cb41c320bd33700661864c16822"
+    }
+  }
+}

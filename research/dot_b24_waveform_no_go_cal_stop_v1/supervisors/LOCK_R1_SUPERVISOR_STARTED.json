@@ -1,0 +1,11 @@
+{
+  "stage": "B24_R1_LOCK_ONLY",
+  "manifest_sha256": "7d252e89e1d92d98d2e96c79eaa292540a3299ceb6c1cb32014701dc14208aa0",
+  "approved_dry_sha256": "312926141479b62b1a1d2dc69025c392b5a621464bd442e174d374a8b4355924",
+  "budget": 1200,
+  "cap_seconds": 180,
+  "ram_floor_gib": 4,
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T10:15:54Z",
+  "no_retry": true
+}

@@ -1,0 +1,11 @@
+{
+  "returncode": 0,
+  "elapsed_s": 13.078000000001339,
+  "min_ram_gib": 6.032047271728516,
+  "peak_gpu_c": 49,
+  "peak_sampled_vram_mib": 737,
+  "stop_reason": "",
+  "optimizer_updates": 0,
+  "dry_sha256": "312926141479b62b1a1d2dc69025c392b5a621464bd442e174d374a8b4355924",
+  "start_sha256": "1732af8b2d5cb4b7b8cce319bb659237880e4ab529d6b9fc4eb3e1b1f9f3958a"
+}

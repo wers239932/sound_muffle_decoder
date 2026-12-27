@@ -1,0 +1,82 @@
+{
+  "accepted_clean": 93,
+  "accepted_noisy": 309,
+  "accepted_total": 402,
+  "actual_real_source_groups": {
+    "impact": 57,
+    "repeat": 92
+  },
+  "actual_synthetic_source_groups": {
+    "impact": 89,
+    "repeat": 95
+  },
+  "canonical_train_sha256_unchanged": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+  "cells": {
+    "clean:None": {
+      "accepted": 93,
+      "planned": 96
+    },
+    "impact:12": {
+      "accepted": 49,
+      "planned": 64
+    },
+    "impact:20": {
+      "accepted": 47,
+      "planned": 64
+    },
+    "impact:6": {
+      "accepted": 46,
+      "planned": 64
+    },
+    "repeat:12": {
+      "accepted": 57,
+      "planned": 64
+    },
+    "repeat:20": {
+      "accepted": 53,
+      "planned": 64
+    },
+    "repeat:6": {
+      "accepted": 57,
+      "planned": 64
+    }
+  },
+  "clean_exact_rows": 96,
+  "elapsed_seconds": 4.7189999999973224,
+  "fallback_exact_canonical_rows": 78,
+  "files": {
+    "APPEND_A.npy": "ade1fdffc89c30178262f3528d57fecebeee444eb3a65da7c23101617668c9d1",
+    "APPEND_B.npy": "6f700de007f2e06487e6d8e3279be198ab064dd48d9ea232a59f286123165d5d",
+    "APPEND_PRIVATE_ROWS.json": "2bf6e4d2b5628ce693d5ad0404fba0164aebf8d108e2fc47251dd4e0ae534b1f",
+    "APPEND_VALID.npy": "39ad5739fc73c04398dbd168afb7801f2295c700a6f47c0b972629a298137efc"
+  },
+  "full_paired_row_digest_checks": 480,
+  "gain_floor_reject_mix_diagnostic_present": 0,
+  "max_accepted_N_target_RMS_receipt_error": 0.0,
+  "max_accepted_peak_recorded": 0.9000000953674316,
+  "max_accepted_target_snr_error_db": 1.4535805430426763e-06,
+  "min_accepted_common_gain_recorded": 0.26542183058320157,
+  "min_ram_gib": 7.136100769042969,
+  "no_D_rerender_or_source_generation": true,
+  "no_diag_group_use": true,
+  "no_val_or_diag_waveforms": true,
+  "noise_target_support_A_inference": "B proc_guard passes recorded stats; common_pair tests A and B, so A canonical source is failing arm, inferred from gate logic not new raw measurement",
+  "noise_target_support_B_min_target_rms": 0.17773663047548918,
+  "noise_target_support_B_min_target_to_full": 1.6114146708370574,
+  "noise_target_support_B_recorded_pass": 61,
+  "optimizer_updates": 0,
+  "prep_no_go_sha256": "a299b5081caf59823451bb3d5e53c488e80fb1d2baff4439b4e9926d7df115a2",
+  "procedural_train_variant_receipt_joins": 384,
+  "rejection_by_family_reason": {
+    "clean:common_gain_floor": 3,
+    "impact:common_gain_floor": 4,
+    "impact:noise_target_support": 43,
+    "impact:speech_target_activity": 3,
+    "repeat:common_gain_floor": 6,
+    "repeat:noise_target_support": 18,
+    "repeat:speech_target_activity": 1
+  },
+  "schema": "B25_stored_bank_readback_NO_GO_v1",
+  "shared_S_exact_rows": 480,
+  "state": "PASS_READBACK_NO_GO_NOT_READY"
+}

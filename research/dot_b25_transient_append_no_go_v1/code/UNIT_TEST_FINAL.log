@@ -1,0 +1,15 @@
+test_common_peak_scale_not_arm_specific (__main__.Test.test_common_peak_scale_not_arm_specific) ... ok
+test_dose_gate_fixed_source_and_cells (__main__.Test.test_dose_gate_fixed_source_and_cells) ... ok
+MOCK_ONLY_FIXED_SOURCE_STATS {'impact': {'counts': {'eligible': 8}, 'crest_min': 12.63925398729709, 'crest_max': 16.657088225848288}, 'repeat': {'counts': {'eligible': 8}, 'crest_min': 6.987433038691714, 'crest_max': 13.294285777830034}}
+test_mock_nonmusic_generation_exact (__main__.Test.test_mock_nonmusic_generation_exact) ... ok
+test_physical_exact_levels_and_common_speech (__main__.Test.test_physical_exact_levels_and_common_speech) ... ok
+test_reject_bad_meta (__main__.Test.test_reject_bad_meta) ... ok
+test_same_fallback_and_exact_common_clean (__main__.Test.test_same_fallback_and_exact_common_clean) ... ok
+test_slot_metadata_balance_and_scope (__main__.Test.test_slot_metadata_balance_and_scope) ... ok
+test_valid_noisy_pair_and_descriptor (__main__.Test.test_valid_noisy_pair_and_descriptor) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.200s
+
+OK
+EXIT=0

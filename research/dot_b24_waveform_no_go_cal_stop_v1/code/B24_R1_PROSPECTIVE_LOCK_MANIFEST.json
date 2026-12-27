@@ -1,0 +1,53 @@
+{
+  "actual_audio_reads": 0,
+  "actual_cache_reads": 0,
+  "actual_model_reads": 0,
+  "files": {
+    "PREREG_R1_RU.md": {
+      "sha256": "50517f0ef029a456c09721766fd86b45fad5d9be51ebe1faa8d0307b2d24d9c9",
+      "size": 9051
+    },
+    "TEST_R1_RESULTS.json": {
+      "sha256": "31d29a2947f2a61245b257253ac3abed56f5778bf03e1931a3397c24cadced2a",
+      "size": 729
+    },
+    "b24_cal27_r1.py": {
+      "sha256": "9e9867c5759f2314467b43fe291c641b3199ff813909ee7e85abd3f441e6639a",
+      "size": 19892
+    },
+    "b24_cal_screen_r1.py": {
+      "sha256": "678fefc1d5149bb1a7204a258508c947f55220ff502f7b510a7015d8f008aa52",
+      "size": 20008
+    },
+    "b24_core.py": {
+      "sha256": "42d904dea04585c27de96fbc03fe3f00bb46d4d71933ae6cd085f3651526e954",
+      "size": 4230
+    },
+    "b24_train_core_r1.py": {
+      "sha256": "2cf0988eda6c9623b557edf06075caceab5c8bf262913d66e1db6aec7117df8f",
+      "size": 10679
+    },
+    "b24_train_r1.py": {
+      "sha256": "4c92dc972e294f2e309c0ebbb49429b04a90cf5e47c73c06b3d557d72f412f2f",
+      "size": 34728
+    },
+    "b24_wave_model.py": {
+      "sha256": "2adc46d238c9319918f97511d38b176126d7028f00884257035cc99507aa000e",
+      "size": 2432
+    },
+    "test_b24_r1.py": {
+      "sha256": "4607d6d210d8ad5f3d688640905619a676b105db70d47503aeacd134c541d2b9",
+      "size": 7270
+    }
+  },
+  "not_real_stage_authorization": true,
+  "optimizer_updates": 0,
+  "original_r0_pins": {
+    "prereg": "553fe9ba8fbe51e5d954d69f0487a7237a2ca7012e004c6304faa1edce29b50e",
+    "train_core": "8b3b8a6ab22162a83bb39e4f49f91a96ebdb829af05728fa3fac8ffbda5ba265",
+    "trainer": "b35ce265e6f131c7bc432dd6e44aebef06a9553768a3881d13dc7d11217a865b"
+  },
+  "original_r0_preserved": true,
+  "schema": "B24_R1_PROSPECTIVE_LOCK_NO_ACTUAL",
+  "synthetic_tests_passed": 10
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "SMD_EXTERNAL_RECORDED_CHALLENGE_ACQUISITION_STOP_AGGREGATE_V1",
+  "source_policy": "Public Domain / CC0 / CC BY; metadata-explicit nonmusical; ordinary source-level acquisition; no bulk archives or protected music; private prospective roster",
+  "roster_commitment_sha256": "ebf49e5cc13d5501535ccfdd58de089b9723aa64ac62177d5b185a5d8cae864a",
+  "metadata_candidates": 26,
+  "source_groups_known_creator_aliases": 22,
+  "conservative_provider_groups": 17,
+  "family_metadata_candidate_counts": {
+    "repeat": 5,
+    "impact": 5,
+    "tonal": 5,
+    "nature": 6,
+    "texture": 5
+  },
+  "license_metadata_counts": {
+    "Public domain": 7,
+    "CC0": 7,
+    "CC BY 4.0": 11,
+    "CC BY 3.0": 1
+  },
+  "body_caps_total_bytes": 40972136,
+  "head_attempts": 5,
+  "head_complete": 5,
+  "head_bytes_sum": 1359078,
+  "get_attempts": 1,
+  "get_technical_complete": 0,
+  "usable_source_count": 0,
+  "usable_creator_groups": 0,
+  "usable_duration_seconds": 0,
+  "stop_reason": "HTTP200 body matched advertised exact length, but independent Ogg container structure verified final EOS page past EOF (88 complete prior pages; 2481 bytes missing). Not a validator false reject. Source vs transport fault unknown. No retries/alternate/later GET. Partial private quarantine, no PCM decode/playback/model/training/evaluation/E6.",
+  "quarantined_body_bytes": 368640,
+  "eos_file_offset": 367908,
+  "eos_payload_declared_bytes": 3169,
+  "eos_payload_remaining_bytes": 688,
+  "eos_payload_missing_bytes": 2481,
+  "stop_receipt_commitment_sha256": "795e56a6a86e8f517e85fa86b759578e28e2a211f2182bfb2b7dc06edb0c230b",
+  "not_established": [
+    "valid recordings acquired",
+    "source-independent heldout",
+    "provider-wide corruption",
+    "model quality or generalization"
+  ]
+}

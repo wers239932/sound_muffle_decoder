@@ -1,0 +1,49 @@
+{
+  "architecture": {
+    "arm": "B",
+    "bottleneck_expansion": 96,
+    "channels": [
+      32,
+      48,
+      64
+    ],
+    "comparison": "architecture+init+compute distinct, not one-factor or equal FLOPs",
+    "depthwise_kernel": 5,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "dropout": 0.05,
+    "forward_MAC_2s_analytic": 127200000,
+    "head_bias_initial": 0.0,
+    "head_init_std": 0.002,
+    "kind": "direct_polyphase_waveform_unet_tcn",
+    "pack_factors": [
+      8,
+      4,
+      4
+    ],
+    "parameters": 175849,
+    "raw_skip_initial": 0.0,
+    "target_input_samples": 32000,
+    "target_output_samples": 16000
+  },
+  "arm": "B",
+  "checkpoint_sha256": "4037350d9c912a87f0b65e16fa8419624233d7376deed467ff7f9e9e509b0185",
+  "elapsed_segment_seconds": 23.81300000000192,
+  "history_sha256": "a5dc511210c2b1ac7cbf13ff9ac8747936a9a1fd9d08107651a1ab735fd077d7",
+  "optimizer_sha256": "709c5a7f1f3abdd6bc1dcd94515c8848204ed52c3b823b6f1611c8b0a21e8a69",
+  "optimizer_state_count": 71,
+  "plan_sha256": "ea3db41bc4991fc03a7e7cb69552ce5953c4c3b89ca6a0348ef1ffd8894ee603",
+  "rng_sha256": [
+    "e88da30a7087cf46a51166db61d2dfd8e96d130067f42089defed4629952d333",
+    "03d13f8631f59440127e47b41404346b2ceb68f8b2a30d30b84e9ba6607987a0"
+  ],
+  "scheduler_sha256": "0a09a7a3ac88beb04025c3d78415d24fe49318f1f7dc77d06a4f82438e7c2cee",
+  "state_sha256": "0e08dcc5a7eea58de589769c3ab24ce40a9010f7909edae8c9c973b94a4db3f3",
+  "step": 900
+}

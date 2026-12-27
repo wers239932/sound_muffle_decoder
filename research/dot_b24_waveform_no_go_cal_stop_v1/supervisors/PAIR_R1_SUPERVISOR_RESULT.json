@@ -1,0 +1,258 @@
+{
+  "state": "ALL_COMMON_MARKS_COMPLETE",
+  "marks": [
+    {
+      "mark": 300,
+      "returncode": 0,
+      "elapsed_s": 59.03100000000268,
+      "cumulative_s_including_dry_lock": 75.65499999999884,
+      "min_ram_gib": 4.795074462890625,
+      "peak_gpu_c": 63,
+      "peak_sampled_vram_mib": 2459,
+      "stop_reason": "",
+      "checkpoints": {
+        "A": {
+          "checkpoint_sha256": "c3b370abb7ab7dd82cf7390dfe9114de4d1622080ef3f533ffa8ae3b291e3817",
+          "receipt_sha256": "7c29b77fee6bb4f3ed5f0ac3c1db798986c50541cd37159714771465c02724df",
+          "state_sha256": "d12de6eadaba69fb2ae8c28e2f3203e0d524ccd1ba000f5a6265acf4f3f69115",
+          "rng_sha256": [
+            "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+            "9a6873226a163c3ae65bd3e9492a3a8e2b4b7becf583be4424dd7f7db2613881"
+          ],
+          "optimizer_state_count": 77
+        },
+        "B": {
+          "checkpoint_sha256": "6ce8ed800f483247793f038ea585ef2423fa32a3b511628e0d1bcd03474c0357",
+          "receipt_sha256": "9eb45acbbaf1add31b7ebf382b11db27fc0371710041a109d0afd4ad46fca282",
+          "state_sha256": "8f378ab91e2dead8e2b08118743126f6a87f8613f6144094995c1fffdf74036c",
+          "rng_sha256": [
+            "e88da30a7087cf46a51166db61d2dfd8e96d130067f42089defed4629952d333",
+            "eee9e397e86a1562934b82e9119c78b650e44610ce1cdb64fba9a7bacd64fe27"
+          ],
+          "optimizer_state_count": 71
+        }
+      },
+      "verified_pass": true,
+      "safety": {
+        "arms": {
+          "A": {
+            "checkpoint_sha256": "c3b370abb7ab7dd82cf7390dfe9114de4d1622080ef3f533ffa8ae3b291e3817",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -36.31724778844047,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 0.5336981940385161,
+            "nonfinite": false,
+            "passed": true
+          },
+          "B": {
+            "checkpoint_sha256": "6ce8ed800f483247793f038ea585ef2423fa32a3b511628e0d1bcd03474c0357",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -37.05304793234316,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 0.0013883826282629417,
+            "nonfinite": false,
+            "passed": true
+          }
+        },
+        "elapsed_seconds": 0.4069999999992433,
+        "passed": true,
+        "production_pass": false,
+        "scope": "fixed canonical TRAIN safety only, not model selection or validation",
+        "segment_total_wall_seconds": 57.2190000000046,
+        "step": 300
+      },
+      "safety_sha256": "4b4c613543b6426c1b8d4a873725f98683b4cbc64d12c7409b7c49ac5311911c",
+      "common_complete_sha256": "0136645b3377de39aa4ba181c6b92cb038bccd5dc41cd5729a77cdad01a76b83"
+    },
+    {
+      "mark": 600,
+      "returncode": 0,
+      "elapsed_s": 59.437999999994645,
+      "cumulative_s_including_dry_lock": 135.24899999999616,
+      "min_ram_gib": 4.7581634521484375,
+      "peak_gpu_c": 63,
+      "peak_sampled_vram_mib": 2459,
+      "stop_reason": "",
+      "checkpoints": {
+        "A": {
+          "checkpoint_sha256": "cffa836322e2810f7ef11711fe6e659d8bce9e8b1163a808b837829ed200c0f7",
+          "receipt_sha256": "e2e737e264d35d8f7d0088e0c460f42044b3557dde45ac7b9491cddec21c6341",
+          "state_sha256": "39fa56dd3ac4ce0a4370ce3f6df10704760da38d3aaba1da235ddfec42f71b42",
+          "rng_sha256": [
+            "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+            "33cdadd28595a6db3d109015964eb1a224ff7f4c6f6ada9f14d52a2aa2451bd6"
+          ],
+          "optimizer_state_count": 77
+        },
+        "B": {
+          "checkpoint_sha256": "cc4c8fefa98910e089f90f2e7da0de123c5b5a3da9118e5218af263af4ce457c",
+          "receipt_sha256": "8313f142c91bbfe858320af73d1931cbbc63365c81ba8c0e4da63f405c53db00",
+          "state_sha256": "9e1020aade3bf3b21a09864ad6b6f1f43f409122beddf0d93de29efa1ffa0c9d",
+          "rng_sha256": [
+            "e88da30a7087cf46a51166db61d2dfd8e96d130067f42089defed4629952d333",
+            "a2a520d475288cf08847d6939aaec632b45257b6a085684dc9de2b2b50e91c04"
+          ],
+          "optimizer_state_count": 71
+        }
+      },
+      "verified_pass": true,
+      "safety": {
+        "arms": {
+          "A": {
+            "checkpoint_sha256": "cffa836322e2810f7ef11711fe6e659d8bce9e8b1163a808b837829ed200c0f7",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -36.74317060946461,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 0.8302847816978711,
+            "nonfinite": false,
+            "passed": true
+          },
+          "B": {
+            "checkpoint_sha256": "cc4c8fefa98910e089f90f2e7da0de123c5b5a3da9118e5218af263af4ce457c",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -50.20618352833022,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 0.0032069180963742363,
+            "nonfinite": false,
+            "passed": true
+          }
+        },
+        "elapsed_seconds": 0.39100000000325963,
+        "passed": true,
+        "production_pass": false,
+        "scope": "fixed canonical TRAIN safety only, not model selection or validation",
+        "segment_total_wall_seconds": 57.73500000000058,
+        "step": 600
+      },
+      "safety_sha256": "8cec1db5ab43f351275744f4e876dac5af968cd6b782b818210581a53ed33e96",
+      "common_complete_sha256": "ef34430c8c401e03d5a78929305f2f53b3729bc7caa5ce651890096a2a054b3d"
+    },
+    {
+      "mark": 900,
+      "returncode": 0,
+      "elapsed_s": 58.51499999999942,
+      "cumulative_s_including_dry_lock": 193.9360000000015,
+      "min_ram_gib": 4.612815856933594,
+      "peak_gpu_c": 64,
+      "peak_sampled_vram_mib": 2459,
+      "stop_reason": "",
+      "checkpoints": {
+        "A": {
+          "checkpoint_sha256": "a25f3ebd564daadc5b7aed0c21bbf036594880840d4e615ea06f29c533207529",
+          "receipt_sha256": "fda78da593b4d07e56fb4beada5125d52af76a31fc8d412c1f2b038e71f67eca",
+          "state_sha256": "2e5807bf25d7cdae42ee9f0a430f01e18d0681b1459e6b6b65ac0579a4d21ecc",
+          "rng_sha256": [
+            "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+            "fb7d6a01d77d6ac80ecd608044a395abeb040e508aac27515378508fc63078eb"
+          ],
+          "optimizer_state_count": 77
+        },
+        "B": {
+          "checkpoint_sha256": "4037350d9c912a87f0b65e16fa8419624233d7376deed467ff7f9e9e509b0185",
+          "receipt_sha256": "a07d97e16d23bd26e653bf2ecdb03132901327587c109ab052dde03ef7bfd0b0",
+          "state_sha256": "0e08dcc5a7eea58de589769c3ab24ce40a9010f7909edae8c9c973b94a4db3f3",
+          "rng_sha256": [
+            "e88da30a7087cf46a51166db61d2dfd8e96d130067f42089defed4629952d333",
+            "03d13f8631f59440127e47b41404346b2ceb68f8b2a30d30b84e9ba6607987a0"
+          ],
+          "optimizer_state_count": 71
+        }
+      },
+      "verified_pass": true,
+      "safety": {
+        "arms": {
+          "A": {
+            "checkpoint_sha256": "a25f3ebd564daadc5b7aed0c21bbf036594880840d4e615ea06f29c533207529",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -38.07093325643005,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 1.611033470877502,
+            "nonfinite": false,
+            "passed": true
+          },
+          "B": {
+            "checkpoint_sha256": "4037350d9c912a87f0b65e16fa8419624233d7376deed467ff7f9e9e509b0185",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -59.73770557540451,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 0.0007356155062875511,
+            "nonfinite": false,
+            "passed": true
+          }
+        },
+        "elapsed_seconds": 0.46899999999732245,
+        "passed": true,
+        "production_pass": false,
+        "scope": "fixed canonical TRAIN safety only, not model selection or validation",
+        "segment_total_wall_seconds": 56.875,
+        "step": 900
+      },
+      "safety_sha256": "acbbfbf0a503156bf526e4073d52622c44a50307032a549cd782f1adf08c4e1c",
+      "common_complete_sha256": "7f7a6a911ef080153eb6f8151fda394f855967c6675103c99ab6a7f284de1308"
+    },
+    {
+      "mark": 1200,
+      "returncode": 0,
+      "elapsed_s": 58.76499999999942,
+      "cumulative_s_including_dry_lock": 252.85800000000017,
+      "min_ram_gib": 4.719654083251953,
+      "peak_gpu_c": 64,
+      "peak_sampled_vram_mib": 2459,
+      "stop_reason": "",
+      "checkpoints": {
+        "A": {
+          "checkpoint_sha256": "5deb4bc835bfe990ddb6cc92b89956f669239552b4554880352e9c050e2bc81c",
+          "receipt_sha256": "e1d584d6e0b92cc26a82189f9104708ff524aafbb8e7c3931f2ddc02c8724b46",
+          "state_sha256": "b165256cd1efca30dfcd6f7d3f6c8217d478167f8844bc0928232856a75bb4aa",
+          "rng_sha256": [
+            "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+            "03d13f8631f59440127e47b41404346b2ceb68f8b2a30d30b84e9ba6607987a0"
+          ],
+          "optimizer_state_count": 77
+        },
+        "B": {
+          "checkpoint_sha256": "a58861a87afcacacffcc9ee7620b9a8d1f83bc7eaae0718e35c57ea48ccda8af",
+          "receipt_sha256": "7d589c69dc72bf2773b8403147f56e546e0bea0eb007fcd76b3cd3a2be901d00",
+          "state_sha256": "57b89ab60b3f2431ac62ece9b27a2d92036cb233cb7ee8a31942f861cd72e902",
+          "rng_sha256": [
+            "e88da30a7087cf46a51166db61d2dfd8e96d130067f42089defed4629952d333",
+            "43e5cedd1abdfc8be7ffd34598cedb9eb02acfd583acf2f47f979b6431493fc6"
+          ],
+          "optimizer_state_count": 71
+        }
+      },
+      "verified_pass": true,
+      "safety": {
+        "arms": {
+          "A": {
+            "checkpoint_sha256": "5deb4bc835bfe990ddb6cc92b89956f669239552b4554880352e9c050e2bc81c",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -35.889644086535036,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 2.5891013264764204,
+            "nonfinite": false,
+            "passed": true
+          },
+          "B": {
+            "checkpoint_sha256": "a58861a87afcacacffcc9ee7620b9a8d1f83bc7eaae0718e35c57ea48ccda8af",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -65.71115455286471,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 0.0005464603282255733,
+            "nonfinite": false,
+            "passed": true
+          }
+        },
+        "elapsed_seconds": 0.4850000000005821,
+        "passed": true,
+        "production_pass": false,
+        "scope": "fixed canonical TRAIN safety only, not model selection or validation",
+        "segment_total_wall_seconds": 57.15600000000268,
+        "step": 1200
+      },
+      "safety_sha256": "e75ddab52561834aeb0874caf47d3da291a6f4cb7cc9610f70820e1dbef3af36",
+      "common_complete_sha256": "f644c53a61016b16b03b46bf8c7145a76fa0c05109206d8a20c41c2fdc7209a1"
+    }
+  ],
+  "elapsed_s_including_dry_lock": 252.88999999999942
+}

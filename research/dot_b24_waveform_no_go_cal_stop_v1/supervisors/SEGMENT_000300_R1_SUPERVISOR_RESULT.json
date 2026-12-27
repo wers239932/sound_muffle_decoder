@@ -1,0 +1,63 @@
+{
+  "mark": 300,
+  "returncode": 0,
+  "elapsed_s": 59.03100000000268,
+  "cumulative_s_including_dry_lock": 75.65499999999884,
+  "min_ram_gib": 4.795074462890625,
+  "peak_gpu_c": 63,
+  "peak_sampled_vram_mib": 2459,
+  "stop_reason": "",
+  "checkpoints": {
+    "A": {
+      "checkpoint_sha256": "c3b370abb7ab7dd82cf7390dfe9114de4d1622080ef3f533ffa8ae3b291e3817",
+      "receipt_sha256": "7c29b77fee6bb4f3ed5f0ac3c1db798986c50541cd37159714771465c02724df",
+      "state_sha256": "d12de6eadaba69fb2ae8c28e2f3203e0d524ccd1ba000f5a6265acf4f3f69115",
+      "rng_sha256": [
+        "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+        "9a6873226a163c3ae65bd3e9492a3a8e2b4b7becf583be4424dd7f7db2613881"
+      ],
+      "optimizer_state_count": 77
+    },
+    "B": {
+      "checkpoint_sha256": "6ce8ed800f483247793f038ea585ef2423fa32a3b511628e0d1bcd03474c0357",
+      "receipt_sha256": "9eb45acbbaf1add31b7ebf382b11db27fc0371710041a109d0afd4ad46fca282",
+      "state_sha256": "8f378ab91e2dead8e2b08118743126f6a87f8613f6144094995c1fffdf74036c",
+      "rng_sha256": [
+        "e88da30a7087cf46a51166db61d2dfd8e96d130067f42089defed4629952d333",
+        "eee9e397e86a1562934b82e9119c78b650e44610ce1cdb64fba9a7bacd64fe27"
+      ],
+      "optimizer_state_count": 71
+    }
+  },
+  "verified_pass": true,
+  "safety": {
+    "arms": {
+      "A": {
+        "checkpoint_sha256": "c3b370abb7ab7dd82cf7390dfe9114de4d1622080ef3f533ffa8ae3b291e3817",
+        "clean_cases": 20,
+        "clean_worst_sliding_dbfs": -36.31724778844047,
+        "noisy_cases": 40,
+        "noisy_median_SDR": 0.5336981940385161,
+        "nonfinite": false,
+        "passed": true
+      },
+      "B": {
+        "checkpoint_sha256": "6ce8ed800f483247793f038ea585ef2423fa32a3b511628e0d1bcd03474c0357",
+        "clean_cases": 20,
+        "clean_worst_sliding_dbfs": -37.05304793234316,
+        "noisy_cases": 40,
+        "noisy_median_SDR": 0.0013883826282629417,
+        "nonfinite": false,
+        "passed": true
+      }
+    },
+    "elapsed_seconds": 0.4069999999992433,
+    "passed": true,
+    "production_pass": false,
+    "scope": "fixed canonical TRAIN safety only, not model selection or validation",
+    "segment_total_wall_seconds": 57.2190000000046,
+    "step": 300
+  },
+  "safety_sha256": "4b4c613543b6426c1b8d4a873725f98683b4cbc64d12c7409b7c49ac5311911c",
+  "common_complete_sha256": "0136645b3377de39aa4ba181c6b92cb038bccd5dc41cd5729a77cdad01a76b83"
+}

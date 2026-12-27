@@ -1,0 +1,7 @@
+B25 TRAIN append 80 / 480 accepted 59
+B25 TRAIN append 160 / 480 accepted 120
+B25 TRAIN append 240 / 480 accepted 186
+B25 TRAIN append 320 / 480 accepted 257
+B25 TRAIN append 400 / 480 accepted 325
+B25 TRAIN append 480 / 480 accepted 402
+B25 NO_GO_INTERVENTION_DOSE 309 {'impact:6': {'planned': 64, 'accepted': 46, 'rate': 0.71875}, 'impact:12': {'planned': 64, 'accepted': 49, 'rate': 0.765625}, 'impact:20': {'planned': 64, 'accepted': 47, 'rate': 0.734375}, 'repeat:6': {'planned': 64, 'accepted': 57, 'rate': 0.890625}, 'repeat:12': {'planned': 64, 'accepted': 57, 'rate': 0.890625}, 'repeat:20': {'planned': 64, 'accepted': 53, 'rate': 0.828125}}

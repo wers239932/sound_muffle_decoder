@@ -1,0 +1,17 @@
+{
+  "stage": "B24_R1_MATCHED_TRAIN",
+  "plan_sha256": "ea3db41bc4991fc03a7e7cb69552ce5953c4c3b89ca6a0348ef1ffd8894ee603",
+  "dry_sha256": "312926141479b62b1a1d2dc69025c392b5a621464bd442e174d374a8b4355924",
+  "budget": 1200,
+  "marks": [
+    300,
+    600,
+    900,
+    1200
+  ],
+  "hard_cumulative_seconds": 1800,
+  "elapsed_dry_lock_s": 14.843000000000757,
+  "ram_floor_gib": 4,
+  "started_utc": "2026-12-27T10:17:30Z",
+  "no_retry_abnormal": true
+}

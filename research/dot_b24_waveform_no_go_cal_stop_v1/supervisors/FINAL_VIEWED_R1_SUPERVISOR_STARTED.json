@@ -1,0 +1,17 @@
+{
+  "stage": "B24_R1_FINAL_VIEWED",
+  "cap_seconds": 600,
+  "ram_floor_gib": 4,
+  "plan_sha256": "ea3db41bc4991fc03a7e7cb69552ce5953c4c3b89ca6a0348ef1ffd8894ee603",
+  "pair_complete_sha256": "f1eba5305b510cbf04a10c74bc48e7fb068dfbab5f536362d6b03da03f5f5560",
+  "final_checkpoint_sha256": {
+    "A": "5deb4bc835bfe990ddb6cc92b89956f669239552b4554880352e9c050e2bc81c",
+    "B": "a58861a87afcacacffcc9ee7620b9a8d1f83bc7eaae0718e35c57ea48ccda8af"
+  },
+  "ref_sha256": {
+    "old_C1": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+    "exp11c": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56"
+  },
+  "started_utc": "2026-12-27T10:22:19Z",
+  "no_retry": true
+}

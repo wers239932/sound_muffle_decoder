@@ -1,0 +1,84 @@
+{
+  "D_input": [
+    0,
+    64000
+  ],
+  "SNR_tolerance_db": 0.1,
+  "append_rows": 480,
+  "cell_dose_min": 0.75,
+  "common_gain_floor": 0.25,
+  "common_peak_limit": 0.90001,
+  "data": {
+    "canonical_train_meta_sha256": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+    "canonical_train_sha256": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+    "original_train_rows": 1600,
+    "original_unchanged": true,
+    "pin_file_sha256": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42"
+  },
+  "fallback": "fixed canonical row both arms, no replacement",
+  "heldout": {
+    "SNR_db": [
+      12,
+      20
+    ],
+    "foreground": "fixed metadata-ranked old viewed DEV clean speakers/rows at final only, no val read now",
+    "groups": 24,
+    "no_semantic_real_claim": true,
+    "paired_plus_minus": true,
+    "roles": "SYNTH_DIAG_ONLY, no TRAIN use"
+  },
+  "metadata_donor_speaker_groups": 307,
+  "metadata_real_source_groups": {
+    "impact": 68,
+    "repeat": 99
+  },
+  "min_accepted_real_source_groups_each": 24,
+  "namespace": "B25_NATIVE_PROC_CONTACT_V1",
+  "native_numpy": "2.2.6",
+  "native_python": "3.11.9",
+  "noisy_dose_min": 0.85,
+  "optimizer_updates": 0,
+  "planned_cell_rows": 64,
+  "planned_clean": 96,
+  "planned_noisy": 384,
+  "prep_seconds": 600.0,
+  "private_slot_sha256": "6623d01b9b035f6df5f89f083cc936ed3fa2c1ca7125f94650f48172482c030a",
+  "procedural_crest": [
+    2,
+    20
+  ],
+  "procedural_occupancy20": {
+    "impact": [
+      0.02,
+      0.5
+    ],
+    "repeat": [
+      0.04,
+      0.9
+    ]
+  },
+  "production_pass": false,
+  "raw_waveform_read": false,
+  "recipe_bank_sha256": "a95345e4986b7e5c63fd5139f33e205095e824de6e47d282d4383ea009d5292a",
+  "schema": "B25_native_targeted_transient_v1",
+  "seed": 195083,
+  "snr_target_db": [
+    6,
+    12,
+    20
+  ],
+  "source_generator_role": "TRAIN synthetic only, no independent real sources",
+  "state": "PLAN_LOCKED",
+  "synthetic_heldout_groups": 24,
+  "target": [
+    16000,
+    32000
+  ],
+  "target_speech_active_rms": 0.06,
+  "tools": {
+    "PREREG_RU.md": "d3646779e0149a5e7cd68597b6ad1d3506859cd95e12522bbd4517d66f132918",
+    "b25_prep.py": "3070992c3e872200e734cc08bd710e349bdb58161b8845eba839ebaa6890c92e",
+    "b25_recipe.py": "7c0fec81de3e9f22f916975b35056fc810f30d2329fd834950bb7a0366d8f803"
+  },
+  "train_proc_groups": 192
+}

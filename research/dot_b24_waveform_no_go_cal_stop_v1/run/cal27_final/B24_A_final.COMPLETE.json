@@ -1,0 +1,14 @@
+{
+  "aggregate_sha256": "316d2bcd45381b6e2f54c85b4680bb4f29bdda8e431607f91fe8e1a063f49e66",
+  "complete_sha256": "7a54ff34a9accb3cab2af4a98ffec5c9448235f1ca03895802e6affd1c1ed8c7",
+  "counts": {
+    "eligible_cases": 68,
+    "eligible_speakers": 17,
+    "negative_rows": 68,
+    "pair_rows": 272
+  },
+  "export_sha256": "601687ef0bf40175710e3bb78976a7834c210e0ee134cc842c5284029dda9381",
+  "label": "B24_A_final",
+  "start_sha256": "b74ca989557e7657b796e091141cd26862d3c367fbe46bd840e3b117080ad798",
+  "state": "FINAL_CAL_CHILD_COMPLETE"
+}

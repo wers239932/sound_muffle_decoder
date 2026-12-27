@@ -1,0 +1,7 @@
+{
+  "original_CAL_console_sha256": "10cdfbdf3ed4bd974cc62c2b0576929a7bb83d9d2da4c4c5fa37eb28af5bae78",
+  "original_DRY_sha256": "312926141479b62b1a1d2dc69025c392b5a621464bd442e174d374a8b4355924",
+  "original_PLAN_sha256": "ea3db41bc4991fc03a7e7cb69552ce5953c4c3b89ca6a0348ef1ffd8894ee603",
+  "original_dry_console_sha256": "0f4df89af090e505f348e37548ea500d29710cb5b918f5f8d84a8db99dddc368",
+  "reason": "Fixed safety row indices and CAL per-source ordinal logs omitted from public. Original bytes, per-row outputs and child individual metrics owner-only. No reconstruction of failed CAL aggregate."
+}

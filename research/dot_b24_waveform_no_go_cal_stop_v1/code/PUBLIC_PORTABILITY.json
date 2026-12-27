@@ -1,0 +1,7 @@
+{
+  "change": "Only exact host and exact root/project literals mapped to mandatory explicit environment variables. Code for architecture, data, model, loss, training, CAL, guard thresholds unchanged. These are portable documentation copies, not the historical approved execution files; exact original owner-only. R0 code-only pinned in manifest, never executed.",
+  "original_cal_bridge_r1_sha256": "9e9867c5759f2314467b43fe291c641b3199ff813909ee7e85abd3f441e6639a",
+  "original_train_r1_sha256": "4c92dc972e294f2e309c0ebbb49429b04a90cf5e47c73c06b3d557d72f412f2f",
+  "portable_cal_bridge_sha256": "fb99ee30efe78375e4b1356c95dce3e069faa3e2ae952f2c650ec245f97f5d14",
+  "portable_train_sha256": "6d1403291fcd573b2d6c143a06dc3ccc0707363bd5f90b93b2decdb8c2a22a0e"
+}

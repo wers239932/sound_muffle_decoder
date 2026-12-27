@@ -1,0 +1,168 @@
+{
+  "child_complete_sha256": {
+    "A": "304a2547348fe4c3f5e1df338c140ef308ae4d4d3b14f7b790ff813983f3208c",
+    "B": "6a5425786c0dd7c50ff7e53132999f089df2e8e58447683bb4ee14ba74c4bf84"
+  },
+  "export_receipt_sha256": "601687ef0bf40175710e3bb78976a7834c210e0ee134cc842c5284029dda9381",
+  "historical_D_input_exact": true,
+  "new_A_B_D_input_exact": true,
+  "no_new_comparison_metrics": true,
+  "no_retry": true,
+  "non_numeric_differences": 0,
+  "optimizer_updates": 0,
+  "runs": {
+    "new_A": {
+      "D_input": {
+        "clean": {
+          "changed_dictionaries": 30,
+          "field_counts": {
+            "foreground.coef": 30,
+            "foreground.energy_relative_foreground": 30,
+            "foreground.projected_dbfs": 22,
+            "foreground.projected_rms": 29
+          },
+          "keys": 34,
+          "keys_exact": true,
+          "max_abs_numeric_delta": {
+            "foreground.coef": 1.3322676295501878e-15,
+            "foreground.energy_relative_foreground": 2.6645352591003757e-15,
+            "foreground.projected_dbfs": 1.4210854715202004e-14,
+            "foreground.projected_rms": 1.1102230246251565e-16
+          },
+          "nonnumeric_differences": 0
+        },
+        "rows": {
+          "changed_dictionaries": 136,
+          "field_counts": {
+            "foreground_minus.coef": 120,
+            "foreground_minus.energy_relative_foreground": 120,
+            "foreground_minus.projected_dbfs": 88,
+            "foreground_minus.projected_rms": 116,
+            "gdiff": 93,
+            "gminus": 134,
+            "gplus": 106
+          },
+          "keys": 136,
+          "keys_exact": true,
+          "max_abs_numeric_delta": {
+            "foreground_minus.coef": 1.3322676295501878e-15,
+            "foreground_minus.energy_relative_foreground": 2.6645352591003757e-15,
+            "foreground_minus.projected_dbfs": 1.4210854715202004e-14,
+            "foreground_minus.projected_rms": 1.1102230246251565e-16,
+            "gdiff": 5.551115123125783e-16,
+            "gminus": 2.220446049250313e-16,
+            "gplus": 3.3306690738754696e-16
+          },
+          "nonnumeric_differences": 0
+        }
+      },
+      "aggregate_sha256": "316d2bcd45381b6e2f54c85b4680bb4f29bdda8e431607f91fe8e1a063f49e66",
+      "complete_sha256": "7a54ff34a9accb3cab2af4a98ffec5c9448235f1ca03895802e6affd1c1ed8c7",
+      "private_rows_sha256": "55900f36b97d9914b23348fe61a22dc0f12dc92c623121d7c83d135441edc8af",
+      "source_receipts_exact": true
+    },
+    "new_B": {
+      "D_input": {
+        "clean": {
+          "changed_dictionaries": 30,
+          "field_counts": {
+            "foreground.coef": 30,
+            "foreground.energy_relative_foreground": 30,
+            "foreground.projected_dbfs": 22,
+            "foreground.projected_rms": 29
+          },
+          "keys": 34,
+          "keys_exact": true,
+          "max_abs_numeric_delta": {
+            "foreground.coef": 1.3322676295501878e-15,
+            "foreground.energy_relative_foreground": 2.6645352591003757e-15,
+            "foreground.projected_dbfs": 1.4210854715202004e-14,
+            "foreground.projected_rms": 1.1102230246251565e-16
+          },
+          "nonnumeric_differences": 0
+        },
+        "rows": {
+          "changed_dictionaries": 136,
+          "field_counts": {
+            "foreground_minus.coef": 120,
+            "foreground_minus.energy_relative_foreground": 120,
+            "foreground_minus.projected_dbfs": 88,
+            "foreground_minus.projected_rms": 116,
+            "gdiff": 93,
+            "gminus": 134,
+            "gplus": 106
+          },
+          "keys": 136,
+          "keys_exact": true,
+          "max_abs_numeric_delta": {
+            "foreground_minus.coef": 1.3322676295501878e-15,
+            "foreground_minus.energy_relative_foreground": 2.6645352591003757e-15,
+            "foreground_minus.projected_dbfs": 1.4210854715202004e-14,
+            "foreground_minus.projected_rms": 1.1102230246251565e-16,
+            "gdiff": 5.551115123125783e-16,
+            "gminus": 2.220446049250313e-16,
+            "gplus": 3.3306690738754696e-16
+          },
+          "nonnumeric_differences": 0
+        }
+      },
+      "aggregate_sha256": "13076bb6e0d057c9002bfa97ecc0318edd0caef47115ce9133b566f6ad5b46b8",
+      "complete_sha256": "47e0e6e3c15fddfc3748507b6948e266b17d7497460d53b3a55ba75da919f1e4",
+      "private_rows_sha256": "829d4b7453641b2113afe3b182fcce62e00bed907f55723887222e258a898519",
+      "source_receipts_exact": true
+    },
+    "ref_C1": {
+      "D_input": {
+        "clean": {
+          "changed_dictionaries": 0,
+          "field_counts": {},
+          "keys": 34,
+          "keys_exact": true,
+          "max_abs_numeric_delta": {},
+          "nonnumeric_differences": 0
+        },
+        "rows": {
+          "changed_dictionaries": 0,
+          "field_counts": {},
+          "keys": 136,
+          "keys_exact": true,
+          "max_abs_numeric_delta": {},
+          "nonnumeric_differences": 0
+        }
+      },
+      "aggregate_sha256": "2dba39359d8e44ad0e0036a21feed6a63a5555a63dec19c1f8101085d7e3fa50",
+      "complete_sha256": "6a1d9bb049e0338c84f08b224c34bb2714754486eb91f4f9f0cf6f76dec48ef0",
+      "private_rows_sha256": "a9749a6e53bcf2507fa6036bd0e126f1ec90db04b480e73f467aea53eac634f8",
+      "source_receipts_exact": true
+    },
+    "ref_exp11c": {
+      "D_input": {
+        "clean": {
+          "changed_dictionaries": 0,
+          "field_counts": {},
+          "keys": 34,
+          "keys_exact": true,
+          "max_abs_numeric_delta": {},
+          "nonnumeric_differences": 0
+        },
+        "rows": {
+          "changed_dictionaries": 0,
+          "field_counts": {},
+          "keys": 136,
+          "keys_exact": true,
+          "max_abs_numeric_delta": {},
+          "nonnumeric_differences": 0
+        }
+      },
+      "aggregate_sha256": "0a98b1d02ed58a9487a49da8aebf0cc8ae9d4e9473ee59ee9b4926e50146caab",
+      "complete_sha256": "ca3dea49fce2056d667cb4cf5f9c7076f36b8f5c447ff864a796f04ccb84d33f",
+      "private_rows_sha256": "5c756a42b52a0bb5438c243d1cffa0cf904e722b010f66fd5c0348d2deb76483",
+      "source_receipts_exact": true
+    }
+  },
+  "schema": "B24_CAL_STOP_METADATA_DIAGNOSTIC_V1",
+  "scope": "Read-only comparisons of already stored D_input dictionaries, no model/audio/metric scoring/rerender. Exact guard remains failed; formal CAL noninferiority and combined gate not established.",
+  "source_receipts_all_exact": true,
+  "state": "CAL_FIXED_D_BASELINE_STOP",
+  "supervisor_stop_sha256": "3ce4483f4f381cdd2bbcea8c0da50130fd42149f4c797615ff741c3c288eb28f"
+}

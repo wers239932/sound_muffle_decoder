@@ -1,0 +1,8 @@
+{
+  "checkpoint_sha256": "6895398caaa719831cc4474edbd0b21dfa6d16b9de2aebaec421762726184e3e",
+  "export_sha256": "601687ef0bf40175710e3bb78976a7834c210e0ee134cc842c5284029dda9381",
+  "label": "B24_B_final",
+  "plan_sha256": "ea3db41bc4991fc03a7e7cb69552ce5953c4c3b89ca6a0348ef1ffd8894ee603",
+  "source_final_state_sha256": "57b89ab60b3f2431ac62ece9b27a2d92036cb233cb7ee8a31942f861cd72e902",
+  "state": "FINAL_CAL_CHILD_STARTED_NO_RETRY"
+}
