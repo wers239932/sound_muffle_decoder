@@ -54,7 +54,11 @@
     "verify_one_knob.py": "67643809e70a830edd372a7e49f1a8b12b4f4a4ff2a956376a1fc6eb72001dcf",
     "ONE_KNOB_DIAGNOSTIC.md": "26a69bf6d605b70bacbb394776db836e3a3a06324e94955e787f66d2ab8f49e3",
     "ADVANCED_RESULTS.md": "9321fc72f3798e2cdb87ba9d8fad6b283b8d4359e32a528bbcc5a7d2da4cbb1b",
-    "ADVANCED_AGGREGATES.json": "b7581135b53459b6daecfdbbbd8a860c50601c269c37d056e155eca0dabc5c1b"
+    "ADVANCED_AGGREGATES.json": "b7581135b53459b6daecfdbbbd8a860c50601c269c37d056e155eca0dabc5c1b",
+    "PHYSICAL_AMI_RESULTS.md": "857dfe60d6976718c087aaa748307df22e8f38ca95c0dc4067f5977d205519bc",
+    "PHYSICAL_AMI_AGGREGATES.json": "dd39097864428915373435b6f446810d903a82097cc79cb6f9a9b5072650b101",
+    "verify_native_default.py": "74441629d25005893fd81adc734dd01a13a7712764fa974735034de72fd4534a",
+    "benchmark_native_defaults.py": "8cc5d52eb1fe3c2c4043f082639439e2b99bd3d0beb97d99e52eb9a37e176f13"
   },
   "portable_private_weights": {
     "file": "noise_reduce_b80_trees.npz",
