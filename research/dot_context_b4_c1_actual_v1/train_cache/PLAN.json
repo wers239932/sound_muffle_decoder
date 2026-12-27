@@ -1,0 +1,43 @@
+{
+  "scope": "B4 prospective C1 frozen branch/causal shared-gain feasibility only; no training or production",
+  "carrier_comparison": "fixed lambda bound; P/X absolute correction energies unequal; feasibility only, not matched-energy superiority",
+  "mode": "real_cache",
+  "profile": "full24",
+  "repo": {
+    "commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "actual_head": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "src_manifest_sha": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "tools": {
+    "b4_evidence.py": "cbe8346da7927bd57b539a2fe4e4f7dfb160f148845ea5ea5c9999253301592d",
+    "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+    "eligibility.py": "4c6e9fcf4c6085ee07a14f9e48ecfe3cc4b4d2ad69c2f81f09ae2223895a2c7c",
+    "b1_core.py": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13"
+  },
+  "model": {
+    "model_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+    "model_label": "C1_600",
+    "parameters": 171043,
+    "torch": "2.11.0+cu130",
+    "numpy": "2.2.6",
+    "device": "cuda",
+    "state_sha256": "eabcc9ca68eff518260a4849d7ca033f35ac8cf50f1919427713c0d725fcf28f"
+  },
+  "grid": [
+    8,
+    4
+  ],
+  "beta": 0.5,
+  "q_weight": 0.5,
+  "out_weight": 0.1,
+  "ridge": 0.001,
+  "synthetic_config": {
+    "max_seconds": 1800
+  },
+  "source_split_seed": 194613,
+  "bootstrap_seed": 194617,
+  "optimizer_steps": 0
+}

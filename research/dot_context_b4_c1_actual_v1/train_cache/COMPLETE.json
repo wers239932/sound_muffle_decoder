@@ -1,0 +1,14 @@
+{
+  "state": "COMPLETE",
+  "plan_sha256": "6032ec37ee1e411a65b665b13a1e7f3fc3fd1bc0a42e349f46a778471f888714",
+  "aggregate_sha256": "6614e54e929e2665fcbdd4b3f2b97b2a08080eae9a58c4433752c4275a3381f6",
+  "files": {
+    "PRIVATE_pairs.csv": {
+      "sha256": "63c210046c4030d2d62b9ec7277c870e037cc6be78845500e6c8c1840de1ba78",
+      "bytes": 906190
+    }
+  },
+  "optimizer_steps": 0,
+  "training_authorized": false,
+  "production_pass": false
+}

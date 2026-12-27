@@ -1,0 +1,3891 @@
+{
+  "scope": "B4 prospective C1 frozen branch/causal shared-gain feasibility only; no training or production",
+  "carrier_comparison": "fixed lambda bound; P/X absolute correction energies unequal; feasibility only, not matched-energy superiority",
+  "mode": "real_cache",
+  "profile": "full24",
+  "repo": {
+    "commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "actual_head": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "src_manifest_sha": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "tools": {
+    "b4_evidence.py": "cbe8346da7927bd57b539a2fe4e4f7dfb160f148845ea5ea5c9999253301592d",
+    "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+    "eligibility.py": "4c6e9fcf4c6085ee07a14f9e48ecfe3cc4b4d2ad69c2f81f09ae2223895a2c7c",
+    "b1_core.py": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13"
+  },
+  "model": {
+    "model_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+    "model_label": "C1_600",
+    "parameters": 171043,
+    "torch": "2.11.0+cu130",
+    "numpy": "2.2.6",
+    "device": "cuda",
+    "state_sha256": "eabcc9ca68eff518260a4849d7ca033f35ac8cf50f1919427713c0d725fcf28f"
+  },
+  "grid": [
+    8,
+    4
+  ],
+  "beta": 0.5,
+  "q_weight": 0.5,
+  "out_weight": 0.1,
+  "ridge": 0.001,
+  "synthetic_config": {
+    "max_seconds": 1800
+  },
+  "source_split_seed": 194613,
+  "bootstrap_seed": 194617,
+  "optimizer_steps": 0,
+  "pairs": 160,
+  "clean_rows": 0,
+  "elapsed_seconds": 23.0779999999977,
+  "decision": "WITNESS_SCREEN_ONLY",
+  "strata": [
+    {
+      "split": "continuation_fit",
+      "history": "impact",
+      "level": "energy_proxy",
+      "alpha": 0.25,
+      "summary": {
+        "raw": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.9999999991128687,
+            "gain_minus": 1.361906399981183e-09,
+            "gain_diff": 0.9999999977509623,
+            "error_gain_plus": 2.6528400698389022e-09,
+            "error_gain_diff": 3.1519945320468424e-09,
+            "event_sdr_add_db": 115.24866121599504,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.0941264272096156,
+            "output_minus_rms": 0.09297745782250699,
+            "full_SDR_plus": -11.501405537286116,
+            "full_SDR_minus": -12.40889656666505
+          },
+          "null_p95_source_max": 5.695074486999906e-09
+        },
+        "D": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.7461079932666485,
+            "gain_minus": -0.0044828545500670185,
+            "gain_diff": 0.7505908478167154,
+            "error_gain_plus": 0.25389200673335166,
+            "error_gain_diff": 0.24940915218328463,
+            "event_sdr_add_db": 11.561585437443469,
+            "outside_delta_rms": 0.00019363751864297362,
+            "output_plus_rms": 0.08464856068080262,
+            "output_minus_rms": 0.08365320432681944,
+            "full_SDR_plus": -10.710452228168284,
+            "full_SDR_minus": -11.61393617319809
+          },
+          "null_p95_source_max": 0.01923048162352504
+        },
+        "parent": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.1589395348149535,
+            "gain_minus": -0.0013153534516312398,
+            "gain_diff": 0.1602548882665847,
+            "error_gain_plus": 0.8410604651850466,
+            "error_gain_diff": 0.8397451117334154,
+            "event_sdr_add_db": 1.1373533463269574,
+            "outside_delta_rms": 0.0008254280964728779,
+            "output_plus_rms": 0.008256015025420466,
+            "output_minus_rms": 0.006785212691081062,
+            "full_SDR_plus": 0.6876610010813926,
+            "full_SDR_minus": 0.4846770703254517
+          },
+          "null_p95_source_max": 0.004256182143084931
+        },
+        "mask": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.14852006135966844,
+            "gain_minus": -0.001465360957871405,
+            "gain_diff": 0.14998542231753986,
+            "error_gain_plus": 0.8514799386403317,
+            "error_gain_diff": 0.8500145776824601,
+            "event_sdr_add_db": 1.0503845768177444,
+            "outside_delta_rms": 0.0008189930615016697,
+            "output_plus_rms": 0.008207747075765598,
+            "output_minus_rms": 0.006738617775049369,
+            "full_SDR_plus": 0.6430888462111677,
+            "full_SDR_minus": 0.44196047532374927
+          },
+          "null_p95_source_max": 0.0033616139217340427
+        },
+        "add": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.010419474138996396,
+            "gain_minus": 0.0001500085496567829,
+            "gain_diff": 0.010269465589339612,
+            "error_gain_plus": 0.9895805258610035,
+            "error_gain_diff": 0.9897305344106604,
+            "event_sdr_add_db": 0.0832534163065168,
+            "outside_delta_rms": 3.116042696742551e-05,
+            "output_plus_rms": 0.00034632804530328263,
+            "output_minus_rms": 0.00033686756571288916,
+            "full_SDR_plus": 0.04195301173770676,
+            "full_SDR_minus": 0.04137628836788285
+          },
+          "null_p95_source_max": 0.0009783297627015467
+        },
+        "oracle_P": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.19429965997831017,
+            "gain_minus": -0.0017960461057753515,
+            "gain_diff": 0.19609570608408552,
+            "error_gain_plus": 0.80570034002169,
+            "error_gain_diff": 0.8039042939159146,
+            "event_sdr_add_db": 1.213644033670677,
+            "outside_delta_rms": 0.0009122331535412443,
+            "output_plus_rms": 0.008915770959536943,
+            "output_minus_rms": 0.007070943818086942,
+            "full_SDR_plus": 0.9278962280534893,
+            "full_SDR_minus": 0.7866057767663145
+          },
+          "null_p95_source_max": 0.0058511527280391655
+        },
+        "oracle_X": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.36053081288912125,
+            "gain_minus": 0.022917004040194873,
+            "gain_diff": 0.3376138088489264,
+            "error_gain_plus": 0.6394691871108786,
+            "error_gain_diff": 0.6623861911510737,
+            "event_sdr_add_db": 2.6721208098946265,
+            "outside_delta_rms": 0.0008469354713196477,
+            "output_plus_rms": 0.0213366509181879,
+            "output_minus_rms": 0.02024741410289265,
+            "full_SDR_plus": 2.3049349040938405,
+            "full_SDR_minus": 2.068755539270952
+          },
+          "null_p95_source_max": 0.10123542647348291
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.03536012516335665,
+            "ci95": [
+              -0.06663560617418902,
+              0.006941893866885818
+            ],
+            "sources": 5
+          },
+          "event_SDR": {
+            "mean_delta": 0.07629068734371977,
+            "ci95": [
+              -0.1890334298655813,
+              0.38311449939213427
+            ],
+            "sources": 5
+          },
+          "diff_error": {
+            "mean_delta": -0.035840817817500745,
+            "ci95": [
+              -0.06688068103701979,
+              0.006096614036150849
+            ],
+            "sources": 5
+          },
+          "null_delta": 0.0015949705849542346,
+          "outside_ratio": 1.1051636810514345,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.20159127807416777,
+            "ci95": [
+              -0.323379304642716,
+              -0.0906355933096958
+            ],
+            "sources": 5
+          },
+          "event_SDR": {
+            "mean_delta": 1.534767463567669,
+            "ci95": [
+              0.7331542788745873,
+              2.336380648260751
+            ],
+            "sources": 5
+          },
+          "diff_error": {
+            "mean_delta": -0.17735892058234162,
+            "ci95": [
+              -0.2628511660076048,
+              -0.09186667515707844
+            ],
+            "sources": 5
+          },
+          "null_delta": 0.09697924433039798,
+          "outside_ratio": 1.026056024672134,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.458476776223949,
+          "ci95": [
+            0.5685126545103969,
+            2.3484408979375013
+          ],
+          "sources": 5
+        },
+        "plus_error": {
+          "mean_delta": -0.16623115291081111,
+          "ci95": [
+            -0.2834217330741858,
+            -0.052764019324003944
+          ],
+          "sources": 5
+        },
+        "distinct_advantage": false
+      }
+    },
+    {
+      "split": "continuation_fit",
+      "history": "impact",
+      "level": "energy_proxy",
+      "alpha": 0.5,
+      "summary": {
+        "raw": {
+          "count": 11,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.9999999990327139,
+            "gain_minus": -3.004676146442926e-10,
+            "gain_diff": 0.9999999993331817,
+            "error_gain_plus": 2.8388580999849644e-09,
+            "error_gain_diff": 3.5834436806769787e-09,
+            "event_sdr_add_db": 120.10703799698595,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.066496809210787,
+            "output_minus_rms": 0.06495483070398003,
+            "full_SDR_plus": -6.52475819498887,
+            "full_SDR_minus": -9.676220536417407
+          },
+          "null_p95_source_max": 4.354408315171419e-09
+        },
+        "D": {
+          "count": 11,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.8252719103363539,
+            "gain_minus": -0.0010120649438779155,
+            "gain_diff": 0.8262839752802318,
+            "error_gain_plus": 0.1747280896636461,
+            "error_gain_diff": 0.17371602471976816,
+            "event_sdr_add_db": 16.25470999776493,
+            "outside_delta_rms": 0.0004469191193054894,
+            "output_plus_rms": 0.06124345635180169,
+            "output_minus_rms": 0.06005023138010518,
+            "full_SDR_plus": -5.849563531286158,
+            "full_SDR_minus": -9.01253599385668
+          },
+          "null_p95_source_max": 0.01587151182525636
+        },
+        "parent": {
+          "count": 11,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.3932038806059889,
+            "gain_minus": 0.0018633224006363125,
+            "gain_diff": 0.39134055820535263,
+            "error_gain_plus": 0.611609163856374,
+            "error_gain_diff": 0.6134420698149192,
+            "event_sdr_add_db": 4.990557520902164,
+            "outside_delta_rms": 0.0014329967192529198,
+            "output_plus_rms": 0.012945961719292187,
+            "output_minus_rms": 0.010641893594171666,
+            "full_SDR_plus": 2.3114435952343513,
+            "full_SDR_minus": 1.7965846331108222
+          },
+          "null_p95_source_max": 0.013774307533547994
+        },
+        "mask": {
+          "count": 11,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.386697890045818,
+            "gain_minus": 0.0015622829555294584,
+            "gain_diff": 0.38513560709028855,
+            "error_gain_plus": 0.616365397640266,
+            "error_gain_diff": 0.6178780297310328,
+            "event_sdr_add_db": 4.8240252084168675,
+            "outside_delta_rms": 0.0014179572846259947,
+            "output_plus_rms": 0.012906347322214297,
+            "output_minus_rms": 0.010587709646969866,
+            "full_SDR_plus": 2.23216471644448,
+            "full_SDR_minus": 1.7091064644118033
+          },
+          "null_p95_source_max": 0.013899239629400692
+        },
+        "add": {
+          "count": 11,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.006505986603659113,
+            "gain_minus": 0.00030103948942461034,
+            "gain_diff": 0.006204947114234503,
+            "error_gain_plus": 0.9934940133963409,
+            "error_gain_diff": 0.9937950528857655,
+            "event_sdr_add_db": 0.049559312168713454,
+            "outside_delta_rms": 6.305205334329847e-05,
+            "output_plus_rms": 0.00037439165104923467,
+            "output_minus_rms": 0.00033936662692390853,
+            "full_SDR_plus": 0.07945020313490822,
+            "full_SDR_minus": 0.10443034621429144
+          },
+          "null_p95_source_max": 0.002239365520647231
+        },
+        "oracle_P": {
+          "count": 11,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.48812086090418366,
+            "gain_minus": 0.0019148390207321996,
+            "gain_diff": 0.4862060218834515,
+            "error_gain_plus": 0.5587501234104322,
+            "error_gain_diff": 0.555980753746646,
+            "event_sdr_add_db": 4.28918967337072,
+            "outside_delta_rms": 0.0018305751676839781,
+            "output_plus_rms": 0.015841095843937343,
+            "output_minus_rms": 0.012835326653842183,
+            "full_SDR_plus": 2.914827507399777,
+            "full_SDR_minus": 2.332663956858552
+          },
+          "null_p95_source_max": 0.014811520480738399
+        },
+        "oracle_X": {
+          "count": 11,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.6077456977237166,
+            "gain_minus": 0.0027658428711279997,
+            "gain_diff": 0.6049798548525886,
+            "error_gain_plus": 0.5138998478398946,
+            "error_gain_diff": 0.5106146126415165,
+            "event_sdr_add_db": 5.448253969799055,
+            "outside_delta_rms": 0.0014120068454046037,
+            "output_plus_rms": 0.022024734605071233,
+            "output_minus_rms": 0.019032056423125977,
+            "full_SDR_plus": 4.5222978350392395,
+            "full_SDR_minus": 3.774990281335243
+          },
+          "null_p95_source_max": 0.018665392654372996
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.05285904044594182,
+            "ci95": [
+              -0.11442448418910373,
+              0.009625972739646937
+            ],
+            "sources": 8
+          },
+          "event_SDR": {
+            "mean_delta": -0.7013678475314432,
+            "ci95": [
+              -2.725742877307938,
+              0.8666618283411933
+            ],
+            "sources": 8
+          },
+          "diff_error": {
+            "mean_delta": -0.05746131606827325,
+            "ci95": [
+              -0.12032048578428617,
+              0.00899438096647065
+            ],
+            "sources": 8
+          },
+          "null_delta": 0.0010372129471904051,
+          "outside_ratio": 1.2774454701043088,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.09770931601647938,
+            "ci95": [
+              -0.2348803715451316,
+              0.04564022006295349
+            ],
+            "sources": 8
+          },
+          "event_SDR": {
+            "mean_delta": 0.45769644889689065,
+            "ci95": [
+              -2.5874906059429317,
+              3.4064880502140045
+            ],
+            "sources": 8
+          },
+          "diff_error": {
+            "mean_delta": -0.10282745717340283,
+            "ci95": [
+              -0.23742843521231233,
+              0.03656681180854031
+            ],
+            "sources": 8
+          },
+          "null_delta": 0.004891085120825003,
+          "outside_ratio": 0.9853524620354616,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.159064296428334,
+          "ci95": [
+            -0.25529376547332683,
+            2.6776414211430764
+          ],
+          "sources": 8
+        },
+        "plus_error": {
+          "mean_delta": -0.044850275570537564,
+          "ci95": [
+            -0.14136039284848803,
+            0.05224581305230125
+          ],
+          "sources": 8
+        },
+        "distinct_advantage": false
+      }
+    },
+    {
+      "split": "continuation_fit",
+      "history": "impact",
+      "level": "energy_proxy",
+      "alpha": 1.0,
+      "summary": {
+        "raw": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.9999999996453042,
+            "gain_minus": 1.708164456778495e-09,
+            "gain_diff": 0.9999999979371399,
+            "error_gain_plus": 3.6438048245379663e-09,
+            "error_gain_diff": 2.978759883198734e-09,
+            "event_sdr_add_db": 129.9633534110398,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.09689178617888547,
+            "output_minus_rms": 0.09199789168663311,
+            "full_SDR_plus": -7.524662469491574,
+            "full_SDR_minus": -11.274903368895647
+          },
+          "null_p95_source_max": 7.282116592502093e-09
+        },
+        "D": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.9155074439987176,
+            "gain_minus": -0.0022960867557476183,
+            "gain_diff": 0.9178035307544651,
+            "error_gain_plus": 0.08449255600128237,
+            "error_gain_diff": 0.08219646924553484,
+            "event_sdr_add_db": 20.180398086725788,
+            "outside_delta_rms": 0.0004962445740407537,
+            "output_plus_rms": 0.0912745418304234,
+            "output_minus_rms": 0.08662266045542633,
+            "full_SDR_plus": -7.03213218952714,
+            "full_SDR_minus": -10.783377515264775
+          },
+          "null_p95_source_max": 0.00794613894290787
+        },
+        "parent": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.18272728231140356,
+            "gain_minus": -0.0013445118607814531,
+            "gain_diff": 0.184071794172185,
+            "error_gain_plus": 0.8172727176885963,
+            "error_gain_diff": 0.815928205827815,
+            "event_sdr_add_db": 1.6988270967148495,
+            "outside_delta_rms": 0.0015239772065893879,
+            "output_plus_rms": 0.008489120421703389,
+            "output_minus_rms": 0.004833775389150311,
+            "full_SDR_plus": 1.1084896825190729,
+            "full_SDR_minus": 0.9450311298327048
+          },
+          "null_p95_source_max": 0.004644177882914084
+        },
+        "mask": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.18294483265277997,
+            "gain_minus": -0.0014444364104984717,
+            "gain_diff": 0.1843892690632784,
+            "error_gain_plus": 0.8170551673472201,
+            "error_gain_diff": 0.8156107309367217,
+            "event_sdr_add_db": 1.7008130170259677,
+            "outside_delta_rms": 0.0015251016292791525,
+            "output_plus_rms": 0.00849687739985715,
+            "output_minus_rms": 0.004829349402280116,
+            "full_SDR_plus": 1.097680974743949,
+            "full_SDR_minus": 0.8951672644789586
+          },
+          "null_p95_source_max": 0.004678270020081638
+        },
+        "add": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": -0.00021754936464484718,
+            "gain_minus": 9.992482724441869e-05,
+            "gain_diff": -0.0003174741918892658,
+            "error_gain_plus": 1.0002175493646448,
+            "error_gain_diff": 1.0003174741918892,
+            "event_sdr_add_db": -0.002993662786739601,
+            "outside_delta_rms": 4.9429569775750416e-05,
+            "output_plus_rms": 0.0003637165348362877,
+            "output_minus_rms": 0.00034287123825920394,
+            "full_SDR_plus": 0.009218891803378131,
+            "full_SDR_minus": 0.044334050475239056
+          },
+          "null_p95_source_max": 0.0004331605964827006
+        },
+        "oracle_P": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.272798543717575,
+            "gain_minus": -0.0020070281581525727,
+            "gain_diff": 0.2748055718757276,
+            "error_gain_plus": 0.7272014562824249,
+            "error_gain_diff": 0.7251944281242724,
+            "event_sdr_add_db": 2.3801186039389597,
+            "outside_delta_rms": 0.0022814018845316772,
+            "output_plus_rms": 0.012586639469744369,
+            "output_minus_rms": 0.0071578396543112485,
+            "full_SDR_plus": 1.5531775667099068,
+            "full_SDR_minus": 1.3083738662559112
+          },
+          "null_p95_source_max": 0.00696352983457307
+        },
+        "oracle_X": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.46664036360531835,
+            "gain_minus": -0.0010642421453696533,
+            "gain_diff": 0.467704605750688,
+            "error_gain_plus": 0.5333596363946818,
+            "error_gain_diff": 0.532295394249312,
+            "event_sdr_add_db": 5.447921094856503,
+            "outside_delta_rms": 0.0014553893049336158,
+            "output_plus_rms": 0.02325119300920641,
+            "output_minus_rms": 0.01575551766847633,
+            "full_SDR_plus": 3.7961202571664865,
+            "full_SDR_minus": 2.978082248530852
+          },
+          "null_p95_source_max": 0.0036163114886916614
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.09007126140617151,
+            "ci95": [
+              -0.15384041563051054,
+              -0.026302107181832478
+            ],
+            "sources": 5
+          },
+          "event_SDR": {
+            "mean_delta": 0.6812915072241104,
+            "ci95": [
+              0.18135165182299784,
+              1.2544508516634219
+            ],
+            "sources": 5
+          },
+          "diff_error": {
+            "mean_delta": -0.09073377770354259,
+            "ci95": [
+              -0.1548876742019784,
+              -0.026579881205106747
+            ],
+            "sources": 5
+          },
+          "null_delta": 0.002319351951658986,
+          "outside_ratio": 1.4970052535348488,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.2839130812939148,
+            "ci95": [
+              -0.44673998369938417,
+              -0.10744465864575252
+            ],
+            "sources": 5
+          },
+          "event_SDR": {
+            "mean_delta": 3.749093998141653,
+            "ci95": [
+              1.3952411437713232,
+              6.092135701407101
+            ],
+            "sources": 5
+          },
+          "diff_error": {
+            "mean_delta": -0.2836328115785029,
+            "ci95": [
+              -0.4468588204592211,
+              -0.10686991870569414
+            ],
+            "sources": 5
+          },
+          "null_delta": -0.0010278663942224226,
+          "outside_ratio": 0.9549941420651102,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 3.0678024909175434,
+          "ci95": [
+            0.9765918261350061,
+            5.109003824476752
+          ],
+          "sources": 5
+        },
+        "plus_error": {
+          "mean_delta": -0.19384181988774327,
+          "ci95": [
+            -0.3537439704762623,
+            -0.04154524089067847
+          ],
+          "sources": 5
+        },
+        "distinct_advantage": true
+      }
+    },
+    {
+      "split": "continuation_fit",
+      "history": "repeat",
+      "level": "energy_proxy",
+      "alpha": 0.25,
+      "summary": {
+        "raw": {
+          "count": 30,
+          "sources": 20,
+          "metrics": {
+            "gain_plus": 1.0000000001190763,
+            "gain_minus": -7.154835948833043e-10,
+            "gain_diff": 1.00000000083456,
+            "error_gain_plus": 3.921482380486729e-09,
+            "error_gain_diff": 3.783153310066289e-09,
+            "event_sdr_add_db": 114.86262077766477,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.08302199975710514,
+            "output_minus_rms": 0.08276676492721508,
+            "full_SDR_plus": -8.810193410453158,
+            "full_SDR_minus": -9.14611507379826
+          },
+          "null_p95_source_max": 5.961492789002838e-09
+        },
+        "D": {
+          "count": 30,
+          "sources": 20,
+          "metrics": {
+            "gain_plus": 0.5827469052492686,
+            "gain_minus": 0.020166108108454022,
+            "gain_diff": 0.5625807971408145,
+            "error_gain_plus": 0.4546851285317353,
+            "error_gain_diff": 0.4374192028591855,
+            "event_sdr_add_db": 6.860968236016565,
+            "outside_delta_rms": 0.0004395761002100737,
+            "output_plus_rms": 0.07286443071927629,
+            "output_minus_rms": 0.07291924746126724,
+            "full_SDR_plus": -8.803570857342478,
+            "full_SDR_minus": -9.09647390655049
+          },
+          "null_p95_source_max": 0.14345122755061868
+        },
+        "parent": {
+          "count": 30,
+          "sources": 20,
+          "metrics": {
+            "gain_plus": 0.17553578656881205,
+            "gain_minus": -0.00012754062402880654,
+            "gain_diff": 0.1756633271928409,
+            "error_gain_plus": 0.8244642134311879,
+            "error_gain_diff": 0.8243366728071593,
+            "event_sdr_add_db": 1.7323907546542394,
+            "outside_delta_rms": 0.000723694084731096,
+            "output_plus_rms": 0.009517023569922005,
+            "output_minus_rms": 0.009139044342762118,
+            "full_SDR_plus": 2.4841236739462498,
+            "full_SDR_minus": 2.4496386388052405
+          },
+          "null_p95_source_max": 0.010274330460350414
+        },
+        "mask": {
+          "count": 30,
+          "sources": 20,
+          "metrics": {
+            "gain_plus": 0.16246234015538588,
+            "gain_minus": -7.948816942066086e-05,
+            "gain_diff": 0.16254182832480654,
+            "error_gain_plus": 0.8375376598446141,
+            "error_gain_diff": 0.8374581716751935,
+            "event_sdr_add_db": 1.574080095998891,
+            "outside_delta_rms": 0.0007142623890330685,
+            "output_plus_rms": 0.00945093119367811,
+            "output_minus_rms": 0.009075050455678984,
+            "full_SDR_plus": 2.4358634593485164,
+            "full_SDR_minus": 2.407250734435534
+          },
+          "null_p95_source_max": 0.010441481334372654
+        },
+        "add": {
+          "count": 30,
+          "sources": 20,
+          "metrics": {
+            "gain_plus": 0.01307344704795044,
+            "gain_minus": -4.8052499010457975e-05,
+            "gain_diff": 0.013121499546960897,
+            "error_gain_plus": 0.9869265529520496,
+            "error_gain_diff": 0.9868785004530392,
+            "event_sdr_add_db": 0.1070935382787441,
+            "outside_delta_rms": 4.368830639847597e-05,
+            "output_plus_rms": 0.0004383681352378318,
+            "output_minus_rms": 0.00042062942659930856,
+            "full_SDR_plus": 0.03669659397140972,
+            "full_SDR_minus": 0.034416502494297854
+          },
+          "null_p95_source_max": 0.002227038908706081
+        },
+        "oracle_P": {
+          "count": 30,
+          "sources": 20,
+          "metrics": {
+            "gain_plus": 0.23654669685682955,
+            "gain_minus": -0.00015524016516579436,
+            "gain_diff": 0.23670193702199538,
+            "error_gain_plus": 0.7634533031431705,
+            "error_gain_diff": 0.7632980629780046,
+            "event_sdr_add_db": 2.2937125963862663,
+            "outside_delta_rms": 0.0010158909269312104,
+            "output_plus_rms": 0.01228958224065961,
+            "output_minus_rms": 0.01172502519071544,
+            "full_SDR_plus": 2.9279326726674353,
+            "full_SDR_minus": 2.899013216878114
+          },
+          "null_p95_source_max": 0.013397866886596978
+        },
+        "oracle_X": {
+          "count": 30,
+          "sources": 20,
+          "metrics": {
+            "gain_plus": 0.33133831353819054,
+            "gain_minus": -0.0017936677153458608,
+            "gain_diff": 0.3331319812535364,
+            "error_gain_plus": 0.671695383702823,
+            "error_gain_diff": 0.6699674955390753,
+            "event_sdr_add_db": 3.312402798792676,
+            "outside_delta_rms": 0.0007557451824030667,
+            "output_plus_rms": 0.016457908806108135,
+            "output_minus_rms": 0.01596314703607287,
+            "full_SDR_plus": 3.8257759114998704,
+            "full_SDR_minus": 3.8037164566659976
+          },
+          "null_p95_source_max": 0.035858559391925955
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.06101091028801751,
+            "ci95": [
+              -0.08356489079380522,
+              -0.04002986340592339
+            ],
+            "sources": 20
+          },
+          "event_SDR": {
+            "mean_delta": 0.5613218417320266,
+            "ci95": [
+              0.36170931450566735,
+              0.7787016196194637
+            ],
+            "sources": 20
+          },
+          "diff_error": {
+            "mean_delta": -0.06103860982915451,
+            "ci95": [
+              -0.08338177305325911,
+              -0.040453000075228764
+            ],
+            "sources": 20
+          },
+          "null_delta": 0.0031235364262465638,
+          "outside_ratio": 1.4037574002123927,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.15276882972836497,
+            "ci95": [
+              -0.1969636159530047,
+              -0.10976523651347919
+            ],
+            "sources": 20
+          },
+          "event_SDR": {
+            "mean_delta": 1.5800120441384364,
+            "ci95": [
+              1.0704338059537877,
+              2.16052913662944
+            ],
+            "sources": 20
+          },
+          "diff_error": {
+            "mean_delta": -0.15436917726808375,
+            "ci95": [
+              -0.1994402432564368,
+              -0.11130857072079633
+            ],
+            "sources": 20
+          },
+          "null_delta": 0.02558422893157554,
+          "outside_ratio": 1.044288185226607,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.0186902024064104,
+          "ci95": [
+            0.5262276171986137,
+            1.5660530478724062
+          ],
+          "sources": 20
+        },
+        "plus_error": {
+          "mean_delta": -0.09175791944034746,
+          "ci95": [
+            -0.13301129896015176,
+            -0.0527864053917295
+          ],
+          "sources": 20
+        },
+        "distinct_advantage": false
+      }
+    },
+    {
+      "split": "continuation_fit",
+      "history": "repeat",
+      "level": "energy_proxy",
+      "alpha": 0.5,
+      "summary": {
+        "raw": {
+          "count": 32,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.9999999997859355,
+            "gain_minus": 1.960906224744187e-10,
+            "gain_diff": 0.9999999995898449,
+            "error_gain_plus": 2.422361784493177e-09,
+            "error_gain_diff": 2.3467480692040966e-09,
+            "event_sdr_add_db": 120.37296591121206,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.0742701155615608,
+            "output_minus_rms": 0.07321305318010624,
+            "full_SDR_plus": -5.829660482194839,
+            "full_SDR_minus": -7.34082890445614
+          },
+          "null_p95_source_max": 2.138437034393535e-09
+        },
+        "D": {
+          "count": 32,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.6585988554420258,
+            "gain_minus": 0.002622209356381236,
+            "gain_diff": 0.6559766460856445,
+            "error_gain_plus": 0.3414011445579742,
+            "error_gain_diff": 0.3440233539143555,
+            "event_sdr_add_db": 9.20770014722713,
+            "outside_delta_rms": 0.0007884452998182142,
+            "output_plus_rms": 0.061604784373950484,
+            "output_minus_rms": 0.06113467960187949,
+            "full_SDR_plus": -5.165756060668668,
+            "full_SDR_minus": -6.55049068292191
+          },
+          "null_p95_source_max": 0.035299171149965974
+        },
+        "parent": {
+          "count": 32,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.2749133943187247,
+            "gain_minus": -0.0018787753950499529,
+            "gain_diff": 0.2767921697137746,
+            "error_gain_plus": 0.7250866056812754,
+            "error_gain_diff": 0.7232078302862253,
+            "event_sdr_add_db": 3.1411317594652837,
+            "outside_delta_rms": 0.001356008419998179,
+            "output_plus_rms": 0.012621192558846004,
+            "output_minus_rms": 0.01112413598993406,
+            "full_SDR_plus": 3.3224240995234777,
+            "full_SDR_minus": 2.978887146555102
+          },
+          "null_p95_source_max": 0.018387055591746332
+        },
+        "mask": {
+          "count": 32,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.2685856544482963,
+            "gain_minus": -0.0015942417844766288,
+            "gain_diff": 0.270179896232773,
+            "error_gain_plus": 0.7314143455517036,
+            "error_gain_diff": 0.729820103767227,
+            "event_sdr_add_db": 3.0205809683105436,
+            "outside_delta_rms": 0.0013479322826603609,
+            "output_plus_rms": 0.012565291262229782,
+            "output_minus_rms": 0.011071373739578711,
+            "full_SDR_plus": 3.2640199375547065,
+            "full_SDR_minus": 2.936763713940021
+          },
+          "null_p95_source_max": 0.017047940728754547
+        },
+        "add": {
+          "count": 32,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.006327738418612697,
+            "gain_minus": -0.00028453349235636044,
+            "gain_diff": 0.006612271910969057,
+            "error_gain_plus": 0.9936722615813873,
+            "error_gain_diff": 0.9933877280890309,
+            "event_sdr_add_db": 0.052172387531115395,
+            "outside_delta_rms": 5.9379887555097656e-05,
+            "output_plus_rms": 0.00045234552519587767,
+            "output_minus_rms": 0.0004255879957400545,
+            "full_SDR_plus": 0.029663358547125027,
+            "full_SDR_minus": 0.021691780929096804
+          },
+          "null_p95_source_max": 0.0017978034197107277
+        },
+        "oracle_P": {
+          "count": 32,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.3509174003874406,
+            "gain_minus": -0.0028454893661661105,
+            "gain_diff": 0.3537628897536067,
+            "error_gain_plus": 0.6497110159336497,
+            "error_gain_diff": 0.6468601823528494,
+            "event_sdr_add_db": 3.779177794050954,
+            "outside_delta_rms": 0.0018091365488817409,
+            "output_plus_rms": 0.015364765123093743,
+            "output_minus_rms": 0.013645529845617581,
+            "full_SDR_plus": 3.8180117518651486,
+            "full_SDR_minus": 3.5364558746418084
+          },
+          "null_p95_source_max": 0.02849454718736246
+        },
+        "oracle_X": {
+          "count": 32,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.4518759085070009,
+            "gain_minus": 1.4164678805427844e-05,
+            "gain_diff": 0.4518617438281955,
+            "error_gain_plus": 0.5485734795178435,
+            "error_gain_diff": 0.5485810620187097,
+            "event_sdr_add_db": 4.990094976768133,
+            "outside_delta_rms": 0.0013606398688914235,
+            "output_plus_rms": 0.019667265163565276,
+            "output_minus_rms": 0.018107741958317904,
+            "full_SDR_plus": 4.58776165966519,
+            "full_SDR_minus": 4.283947896078693
+          },
+          "null_p95_source_max": 0.022139864989115323
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.07537558974762566,
+            "ci95": [
+              -0.09933839320923495,
+              -0.05194520247138097
+            ],
+            "sources": 25
+          },
+          "event_SDR": {
+            "mean_delta": 0.6380460345856704,
+            "ci95": [
+              0.3670237664598836,
+              0.9981831202945625
+            ],
+            "sources": 25
+          },
+          "diff_error": {
+            "mean_delta": -0.07634764793337603,
+            "ci95": [
+              -0.10027328195169954,
+              -0.05326422376809589
+            ],
+            "sources": 25
+          },
+          "null_delta": 0.010107491595616129,
+          "outside_ratio": 1.3341632118214801,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.17651312616343184,
+            "ci95": [
+              -0.2185535337202525,
+              -0.1370577209590518
+            ],
+            "sources": 25
+          },
+          "event_SDR": {
+            "mean_delta": 1.8489632173028503,
+            "ci95": [
+              1.30046912278099,
+              2.445214532590184
+            ],
+            "sources": 25
+          },
+          "diff_error": {
+            "mean_delta": -0.17462676826751572,
+            "ci95": [
+              -0.21693393468125688,
+              -0.13443668998797428
+            ],
+            "sources": 25
+          },
+          "null_delta": 0.003752809397368991,
+          "outside_ratio": 1.003415501574283,
+          "witness_pass": true
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.2109171827171799,
+          "ci95": [
+            0.7654916404085047,
+            1.7103472359748388
+          ],
+          "sources": 25
+        },
+        "plus_error": {
+          "mean_delta": -0.1011375364158062,
+          "ci95": [
+            -0.14616883142579143,
+            -0.0594329210774631
+          ],
+          "sources": 25
+        },
+        "distinct_advantage": true
+      }
+    },
+    {
+      "split": "continuation_fit",
+      "history": "repeat",
+      "level": "energy_proxy",
+      "alpha": 1.0,
+      "summary": {
+        "raw": {
+          "count": 26,
+          "sources": 19,
+          "metrics": {
+            "gain_plus": 0.9999999994300116,
+            "gain_minus": -1.295159043439501e-10,
+            "gain_diff": 0.9999999995595277,
+            "error_gain_plus": 3.3675266318168364e-09,
+            "error_gain_diff": 3.2104904699649163e-09,
+            "event_sdr_add_db": 127.94373184063977,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.07596411436231698,
+            "output_minus_rms": 0.07113312057154172,
+            "full_SDR_plus": -2.885719641123035,
+            "full_SDR_minus": -6.310302921114653
+          },
+          "null_p95_source_max": 7.924335155944052e-10
+        },
+        "D": {
+          "count": 26,
+          "sources": 19,
+          "metrics": {
+            "gain_plus": 0.8575974320998611,
+            "gain_minus": 0.00036135125800597573,
+            "gain_diff": 0.857236080841855,
+            "error_gain_plus": 0.14240256790013905,
+            "error_gain_diff": 0.14276391915814504,
+            "event_sdr_add_db": 15.688671708587584,
+            "outside_delta_rms": 0.0008326064278121406,
+            "output_plus_rms": 0.06764759258934051,
+            "output_minus_rms": 0.06327816639155832,
+            "full_SDR_plus": -2.945078655101468,
+            "full_SDR_minus": -6.124661327842075
+          },
+          "null_p95_source_max": 0.011016026412326551
+        },
+        "parent": {
+          "count": 26,
+          "sources": 19,
+          "metrics": {
+            "gain_plus": 0.4834116471112196,
+            "gain_minus": 0.00016105934186446788,
+            "gain_diff": 0.4832505877693551,
+            "error_gain_plus": 0.5176118204769729,
+            "error_gain_diff": 0.5171688302991747,
+            "event_sdr_add_db": 6.347225772527591,
+            "outside_delta_rms": 0.0022864322917126997,
+            "output_plus_rms": 0.019689033209813134,
+            "output_minus_rms": 0.013649636402190178,
+            "full_SDR_plus": 4.429637396111605,
+            "full_SDR_minus": 3.4910005056560225
+          },
+          "null_p95_source_max": 0.004830259741099534
+        },
+        "mask": {
+          "count": 26,
+          "sources": 19,
+          "metrics": {
+            "gain_plus": 0.4815465202219199,
+            "gain_minus": 0.0002737021068080348,
+            "gain_diff": 0.4812728181151117,
+            "error_gain_plus": 0.5189772486428659,
+            "error_gain_diff": 0.5187271818848883,
+            "event_sdr_add_db": 6.259937051117512,
+            "outside_delta_rms": 0.0022741912881658727,
+            "output_plus_rms": 0.019654864662503196,
+            "output_minus_rms": 0.013605450926648303,
+            "full_SDR_plus": 4.371051764516331,
+            "full_SDR_minus": 3.41923369686874
+          },
+          "null_p95_source_max": 0.003455624115110109
+        },
+        "add": {
+          "count": 26,
+          "sources": 19,
+          "metrics": {
+            "gain_plus": 0.0018651276155872705,
+            "gain_minus": -0.00011264276787316356,
+            "gain_diff": 0.0019777703834604346,
+            "error_gain_plus": 0.9981348723844129,
+            "error_gain_diff": 0.9980222296165394,
+            "event_sdr_add_db": 0.014358805045963926,
+            "outside_delta_rms": 8.620830847866646e-05,
+            "output_plus_rms": 0.0004765146013163072,
+            "output_minus_rms": 0.0004250674791643527,
+            "full_SDR_plus": 0.018941927125385463,
+            "full_SDR_minus": 0.032618818480387626
+          },
+          "null_p95_source_max": 0.00043694797071400053
+        },
+        "oracle_P": {
+          "count": 26,
+          "sources": 19,
+          "metrics": {
+            "gain_plus": 0.576173280819722,
+            "gain_minus": 0.0002487740915095491,
+            "gain_diff": 0.5759245067282124,
+            "error_gain_plus": 0.4295558530014312,
+            "error_gain_diff": 0.4296575848239666,
+            "event_sdr_add_db": 6.815989570625955,
+            "outside_delta_rms": 0.0029487376086344474,
+            "output_plus_rms": 0.023195852408323107,
+            "output_minus_rms": 0.015492118423977677,
+            "full_SDR_plus": 4.949272144660474,
+            "full_SDR_minus": 3.9989751813938215
+          },
+          "null_p95_source_max": 0.0034077649076086525
+        },
+        "oracle_X": {
+          "count": 26,
+          "sources": 19,
+          "metrics": {
+            "gain_plus": 0.6447477906635346,
+            "gain_minus": 0.0003622539640376263,
+            "gain_diff": 0.6443855366994968,
+            "error_gain_plus": 0.35599504239897056,
+            "error_gain_diff": 0.35631757712674444,
+            "event_sdr_add_db": 7.86992464911132,
+            "outside_delta_rms": 0.002310220969946015,
+            "output_plus_rms": 0.026571941165394512,
+            "output_minus_rms": 0.0189404105119918,
+            "full_SDR_plus": 5.732328583278271,
+            "full_SDR_minus": 4.446026088558855
+          },
+          "null_p95_source_max": 0.0032966313369992687
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.08805596747554174,
+            "ci95": [
+              -0.12802184763641897,
+              -0.04806464746163953
+            ],
+            "sources": 19
+          },
+          "event_SDR": {
+            "mean_delta": 0.4687637980983656,
+            "ci95": [
+              0.17614068710806086,
+              0.774766811419732
+            ],
+            "sources": 19
+          },
+          "diff_error": {
+            "mean_delta": -0.0875112454752081,
+            "ci95": [
+              -0.12795960750995408,
+              -0.046602667368210955
+            ],
+            "sources": 19
+          },
+          "null_delta": -0.0014224948334908816,
+          "outside_ratio": 1.2896675835634013,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.16161677807800232,
+            "ci95": [
+              -0.2265891651275332,
+              -0.10216814207451541
+            ],
+            "sources": 19
+          },
+          "event_SDR": {
+            "mean_delta": 1.5226988765837295,
+            "ci95": [
+              0.8292916461072798,
+              2.2920001375720735
+            ],
+            "sources": 19
+          },
+          "diff_error": {
+            "mean_delta": -0.16085125317243026,
+            "ci95": [
+              -0.22619466181903866,
+              -0.10068584526370247
+            ],
+            "sources": 19
+          },
+          "null_delta": -0.0015336284041002654,
+          "outside_ratio": 1.0104042784558014,
+          "witness_pass": true
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.0539350784853638,
+          "ci95": [
+            0.35324972434583124,
+            1.82599611252619
+          ],
+          "sources": 19
+        },
+        "plus_error": {
+          "mean_delta": -0.0735608106024606,
+          "ci95": [
+            -0.1436598592957796,
+            -0.01205768447333594
+          ],
+          "sources": 19
+        },
+        "distinct_advantage": true
+      }
+    },
+    {
+      "split": "continuation_held",
+      "history": "impact",
+      "level": "energy_proxy",
+      "alpha": 0.25,
+      "summary": {
+        "raw": {
+          "count": 7,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 1.0000000022386526,
+            "gain_minus": -3.014758678809848e-10,
+            "gain_diff": 1.0000000025401286,
+            "error_gain_plus": 7.669197910065151e-09,
+            "error_gain_diff": 4.7616186549248596e-09,
+            "event_sdr_add_db": 109.83160146956118,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.08449021261394145,
+            "output_minus_rms": 0.0843527071101415,
+            "full_SDR_plus": -14.151172425819501,
+            "full_SDR_minus": -14.557255806423607
+          },
+          "null_p95_source_max": 2.3969240159349425e-08
+        },
+        "D": {
+          "count": 7,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.555798292815088,
+            "gain_minus": 0.01438543564770108,
+            "gain_diff": 0.541412857167387,
+            "error_gain_plus": 0.4442017071849119,
+            "error_gain_diff": 0.4585871428326131,
+            "event_sdr_add_db": 7.115075774588266,
+            "outside_delta_rms": 0.00048105574848371173,
+            "output_plus_rms": 0.07761797477894568,
+            "output_minus_rms": 0.07774674359163775,
+            "full_SDR_plus": -13.822573046410842,
+            "full_SDR_minus": -14.217603211709175
+          },
+          "null_p95_source_max": 0.08279942120976468
+        },
+        "parent": {
+          "count": 7,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.09997081588081323,
+            "gain_minus": 0.0020437989161951344,
+            "gain_diff": 0.09792701696461809,
+            "error_gain_plus": 0.9000291841191868,
+            "error_gain_diff": 0.9020729830353819,
+            "event_sdr_add_db": 0.8140923895840688,
+            "outside_delta_rms": 0.0006135066831288573,
+            "output_plus_rms": 0.005342830568424796,
+            "output_minus_rms": 0.004975503184038299,
+            "full_SDR_plus": 0.8524685715713993,
+            "full_SDR_minus": 0.80823603790113
+          },
+          "null_p95_source_max": 0.02052150603883986
+        },
+        "mask": {
+          "count": 7,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.08839016499792177,
+            "gain_minus": 0.0029182769037906344,
+            "gain_diff": 0.08547188809413113,
+            "error_gain_plus": 0.9116098350020783,
+            "error_gain_diff": 0.9145281119058687,
+            "event_sdr_add_db": 0.6996950131044601,
+            "outside_delta_rms": 0.0006029399530037541,
+            "output_plus_rms": 0.005246809105149461,
+            "output_minus_rms": 0.004885850805135684,
+            "full_SDR_plus": 0.7875438238988208,
+            "full_SDR_minus": 0.7486848512244233
+          },
+          "null_p95_source_max": 0.020643992278989835
+        },
+        "add": {
+          "count": 7,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.011580651506440144,
+            "gain_minus": -0.0008744782210825669,
+            "gain_diff": 0.01245512972752271,
+            "error_gain_plus": 0.98841934849356,
+            "error_gain_diff": 0.9875448702724773,
+            "event_sdr_add_db": 0.10635543765037533,
+            "outside_delta_rms": 3.455621654377131e-05,
+            "output_plus_rms": 0.0004081994419143214,
+            "output_minus_rms": 0.0004003049554565681,
+            "full_SDR_plus": 0.05626643712125575,
+            "full_SDR_minus": 0.04981499380389302
+          },
+          "null_p95_source_max": 0.0018630840232105057
+        },
+        "oracle_P": {
+          "count": 7,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.14898689251574843,
+            "gain_minus": 0.0031447268405465404,
+            "gain_diff": 0.1458421656752019,
+            "error_gain_plus": 0.8510131074842515,
+            "error_gain_diff": 0.8541578343247981,
+            "event_sdr_add_db": 1.1770992615013989,
+            "outside_delta_rms": 0.0009052853865135467,
+            "output_plus_rms": 0.007839155922046672,
+            "output_minus_rms": 0.007284788078598359,
+            "full_SDR_plus": 1.1842647391894086,
+            "full_SDR_minus": 1.1207666004824104
+          },
+          "null_p95_source_max": 0.029345195881968534
+        },
+        "oracle_X": {
+          "count": 7,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.23521452021715222,
+            "gain_minus": -0.0034067164773153905,
+            "gain_diff": 0.23862123669446764,
+            "error_gain_plus": 0.7647854797828477,
+            "error_gain_diff": 0.7613787633055324,
+            "event_sdr_add_db": 2.2254359796296654,
+            "outside_delta_rms": 0.0006076444965102865,
+            "output_plus_rms": 0.01314545463463269,
+            "output_minus_rms": 0.012839765516607088,
+            "full_SDR_plus": 2.1148645402062733,
+            "full_SDR_minus": 2.030284943557126
+          },
+          "null_p95_source_max": 0.08300961183595088
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.049016076634935166,
+            "ci95": [
+              -0.07651576627233989,
+              -0.024404763953871055
+            ],
+            "sources": 5
+          },
+          "event_SDR": {
+            "mean_delta": 0.36300687191733017,
+            "ci95": [
+              0.15706469202435197,
+              0.6003123357766038
+            ],
+            "sources": 5
+          },
+          "diff_error": {
+            "mean_delta": -0.047915148710583846,
+            "ci95": [
+              -0.07641334016600305,
+              -0.02287993412491789
+            ],
+            "sources": 5
+          },
+          "null_delta": 0.008823689843128674,
+          "outside_ratio": 1.4755917276999018,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.135243704336339,
+            "ci95": [
+              -0.25587204039607964,
+              -0.0385979554766724
+            ],
+            "sources": 5
+          },
+          "event_SDR": {
+            "mean_delta": 1.4113435900455968,
+            "ci95": [
+              0.5820633687165564,
+              2.5520621615057935
+            ],
+            "sources": 5
+          },
+          "diff_error": {
+            "mean_delta": -0.14069421972984958,
+            "ci95": [
+              -0.24673423734841288,
+              -0.0676210369242185
+            ],
+            "sources": 5
+          },
+          "null_delta": 0.06248810579711102,
+          "outside_ratio": 0.990444787677497,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.0483367181282666,
+          "ci95": [
+            0.3357647462739426,
+            1.957904946975194
+          ],
+          "sources": 5
+        },
+        "plus_error": {
+          "mean_delta": -0.08622762770140384,
+          "ci95": [
+            -0.1820775679653222,
+            0.0017190772129629828
+          ],
+          "sources": 5
+        },
+        "distinct_advantage": false
+      }
+    },
+    {
+      "split": "continuation_held",
+      "history": "impact",
+      "level": "energy_proxy",
+      "alpha": 0.5,
+      "summary": {
+        "raw": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.9999999662379073,
+            "gain_minus": -1.215329810707981e-08,
+            "gain_diff": 0.9999999783912056,
+            "error_gain_plus": 3.398061707571287e-08,
+            "error_gain_diff": 2.220952082243599e-08,
+            "event_sdr_add_db": 113.36220497760796,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.07127185736284947,
+            "output_minus_rms": 0.07042500134218217,
+            "full_SDR_plus": -13.193706142614975,
+            "full_SDR_minus": -14.09150240555314
+          },
+          "null_p95_source_max": 4.530206511206557e-08
+        },
+        "D": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.5923404829259772,
+            "gain_minus": -0.04978212892487246,
+            "gain_diff": 0.6421226118508496,
+            "error_gain_plus": 0.4076595170740228,
+            "error_gain_diff": 0.35787738814915043,
+            "event_sdr_add_db": 8.444583554539014,
+            "outside_delta_rms": 0.00039991576818572806,
+            "output_plus_rms": 0.060625694822697106,
+            "output_minus_rms": 0.060085583833741726,
+            "full_SDR_plus": -12.220457695583125,
+            "full_SDR_minus": -13.100870982471545
+          },
+          "null_p95_source_max": 0.4001300337916407
+        },
+        "parent": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.12846271809293203,
+            "gain_minus": 0.0118517420932486,
+            "gain_diff": 0.11661097599968347,
+            "error_gain_plus": 0.871537281907068,
+            "error_gain_diff": 0.8833890240003166,
+            "event_sdr_add_db": 0.973181111339058,
+            "outside_delta_rms": 0.0010290012909158837,
+            "output_plus_rms": 0.006140320825010576,
+            "output_minus_rms": 0.005517123580127999,
+            "full_SDR_plus": 1.449868632263165,
+            "full_SDR_minus": 1.464445962047631
+          },
+          "null_p95_source_max": 0.09402436351694778
+        },
+        "mask": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.1190763992981014,
+            "gain_minus": 0.015242582790840311,
+            "gain_diff": 0.10383381650726106,
+            "error_gain_plus": 0.8809236007018987,
+            "error_gain_diff": 0.896166183492739,
+            "event_sdr_add_db": 0.8700090069580796,
+            "outside_delta_rms": 0.0010210224426307568,
+            "output_plus_rms": 0.006070528422346467,
+            "output_minus_rms": 0.005450050483605276,
+            "full_SDR_plus": 1.3238602094633845,
+            "full_SDR_minus": 1.3304619089665635
+          },
+          "null_p95_source_max": 0.08643565148560202
+        },
+        "add": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.009386318039700412,
+            "gain_minus": -0.0033908413073180286,
+            "gain_diff": 0.012777159347018441,
+            "error_gain_plus": 0.9906136819602998,
+            "error_gain_diff": 0.9872228406529814,
+            "event_sdr_add_db": 0.0928790006697063,
+            "outside_delta_rms": 3.263069295715545e-05,
+            "output_plus_rms": 0.00037813223382498383,
+            "output_minus_rms": 0.0003688975449980737,
+            "full_SDR_plus": 0.10053665539109043,
+            "full_SDR_minus": 0.10391537007793886
+          },
+          "null_p95_source_max": 0.017562697278113486
+        },
+        "oracle_P": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.14640477932084578,
+            "gain_minus": 0.0008869601543848547,
+            "gain_diff": 0.1455178191664609,
+            "error_gain_plus": 0.8535952206791542,
+            "error_gain_diff": 0.854482180833539,
+            "event_sdr_add_db": 1.168447606394542,
+            "outside_delta_rms": 0.0015083699300655134,
+            "output_plus_rms": 0.00826161451068379,
+            "output_minus_rms": 0.007291139021216251,
+            "full_SDR_plus": 2.4156413918408925,
+            "full_SDR_minus": 2.4521003724449715
+          },
+          "null_p95_source_max": 0.056002686223372726
+        },
+        "oracle_X": {
+          "count": 6,
+          "sources": 5,
+          "metrics": {
+            "gain_plus": 0.24910511471420196,
+            "gain_minus": 0.017114615117314817,
+            "gain_diff": 0.2319904995968871,
+            "error_gain_plus": 0.750894885285798,
+            "error_gain_diff": 0.7680095004031129,
+            "event_sdr_add_db": 2.050804764252462,
+            "outside_delta_rms": 0.001038858157913044,
+            "output_plus_rms": 0.012591994824951654,
+            "output_minus_rms": 0.011719116513870389,
+            "full_SDR_plus": 2.9569327296651444,
+            "full_SDR_minus": 2.96672355530052
+          },
+          "null_p95_source_max": 0.09897474412277438
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.017942061227913732,
+            "ci95": [
+              -0.07931302296050365,
+              0.04492356313886827
+            ],
+            "sources": 5
+          },
+          "event_SDR": {
+            "mean_delta": 0.19526649505548394,
+            "ci95": [
+              -0.10012034896481614,
+              0.5178989042489837
+            ],
+            "sources": 5
+          },
+          "diff_error": {
+            "mean_delta": -0.028906843166777475,
+            "ci95": [
+              -0.08118084589841768,
+              0.015391035133849495
+            ],
+            "sources": 5
+          },
+          "null_delta": -0.03802167729357505,
+          "outside_ratio": 1.4658581513760374,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.12064239662126992,
+            "ci95": [
+              -0.21512180205578968,
+              -0.03747417329566614
+            ],
+            "sources": 5
+          },
+          "event_SDR": {
+            "mean_delta": 1.0776236529134042,
+            "ci95": [
+              0.26064778694317814,
+              2.0031847897584223
+            ],
+            "sources": 5
+          },
+          "diff_error": {
+            "mean_delta": -0.11537952359720367,
+            "ci95": [
+              -0.20932959423949526,
+              -0.031159113485583426
+            ],
+            "sources": 5
+          },
+          "null_delta": 0.0049503806058266014,
+          "outside_ratio": 1.0095790618380924,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 0.8823571578579201,
+          "ci95": [
+            0.3046976653573038,
+            1.4916725866077043
+          ],
+          "sources": 5
+        },
+        "plus_error": {
+          "mean_delta": -0.10270033539335617,
+          "ci95": [
+            -0.14268363433094422,
+            -0.06271703645576814
+          ],
+          "sources": 5
+        },
+        "distinct_advantage": false
+      }
+    },
+    {
+      "split": "continuation_held",
+      "history": "impact",
+      "level": "energy_proxy",
+      "alpha": 1.0,
+      "summary": {
+        "raw": {
+          "count": 5,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 1.0000000026861993,
+            "gain_minus": -4.2670835894453884e-11,
+            "gain_diff": 1.0000000027288702,
+            "error_gain_plus": 4.917452819941381e-09,
+            "error_gain_diff": 4.879276802038923e-09,
+            "event_sdr_add_db": 129.856842409894,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.08648129519794515,
+            "output_minus_rms": 0.0785772822547482,
+            "full_SDR_plus": -1.1412403587915472,
+            "full_SDR_minus": -7.615483959261757
+          },
+          "null_p95_source_max": 1.5130770835612918e-10
+        },
+        "D": {
+          "count": 5,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.7731187282224014,
+            "gain_minus": -0.0011759289802961467,
+            "gain_diff": 0.7742946572026974,
+            "error_gain_plus": 0.22688127177759865,
+            "error_gain_diff": 0.22570534279730256,
+            "event_sdr_add_db": 15.98126688768561,
+            "outside_delta_rms": 0.002637410505377958,
+            "output_plus_rms": 0.06822119891414995,
+            "output_minus_rms": 0.06361090367815504,
+            "full_SDR_plus": -0.9375908042188859,
+            "full_SDR_minus": -7.239271291241401
+          },
+          "null_p95_source_max": 0.003844827374978153
+        },
+        "parent": {
+          "count": 5,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.4201058795686794,
+            "gain_minus": 0.00013573431137151154,
+            "gain_diff": 0.41997014525730814,
+            "error_gain_plus": 0.5798941204313205,
+            "error_gain_diff": 0.5800298547426919,
+            "event_sdr_add_db": 4.804649058083372,
+            "outside_delta_rms": 0.003580059247280496,
+            "output_plus_rms": 0.019609702839720914,
+            "output_minus_rms": 0.009944404753190118,
+            "full_SDR_plus": 4.225409121761236,
+            "full_SDR_minus": 1.094728993124955
+          },
+          "null_p95_source_max": 0.0002451469313991493
+        },
+        "mask": {
+          "count": 5,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.4182554976766884,
+            "gain_minus": 0.00010408729292331911,
+            "gain_diff": 0.418151410383765,
+            "error_gain_plus": 0.5817445023233117,
+            "error_gain_diff": 0.5818485896162349,
+            "event_sdr_add_db": 4.772464315152992,
+            "outside_delta_rms": 0.0035372958153518956,
+            "output_plus_rms": 0.019532407823908304,
+            "output_minus_rms": 0.009847610383078584,
+            "full_SDR_plus": 4.201423039489797,
+            "full_SDR_minus": 1.0588558945729365
+          },
+          "null_p95_source_max": 0.00018549371140980035
+        },
+        "add": {
+          "count": 5,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.0018503785040102532,
+            "gain_minus": 3.1647041037797526e-05,
+            "gain_diff": 0.0018187314629724547,
+            "error_gain_plus": 0.9981496214959897,
+            "error_gain_diff": 0.9981812685370275,
+            "event_sdr_add_db": 0.015259238522283393,
+            "outside_delta_rms": 0.00014302088847396188,
+            "output_plus_rms": 0.0004935926708737363,
+            "output_minus_rms": 0.000409604318977882,
+            "full_SDR_plus": 0.011557251423163958,
+            "full_SDR_minus": 0.03935811076303597
+          },
+          "null_p95_source_max": 0.0002196171398857091
+        },
+        "oracle_P": {
+          "count": 5,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.5567227104005287,
+            "gain_minus": 0.0001816853275104308,
+            "gain_diff": 0.5565410250730182,
+            "error_gain_plus": 0.4432772895994713,
+            "error_gain_diff": 0.44345897492698183,
+            "event_sdr_add_db": 6.027730930995276,
+            "outside_delta_rms": 0.005239154469075848,
+            "output_plus_rms": 0.027758487805774133,
+            "output_minus_rms": 0.014769204260263085,
+            "full_SDR_plus": 5.130026980483588,
+            "full_SDR_minus": 1.5458755064919063
+          },
+          "null_p95_source_max": 0.0002949167107227495
+        },
+        "oracle_X": {
+          "count": 5,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.6544886964485606,
+            "gain_minus": -0.00033698311910466906,
+            "gain_diff": 0.6548256795676654,
+            "error_gain_plus": 0.3455113035514394,
+            "error_gain_diff": 0.34517432043233465,
+            "event_sdr_add_db": 8.2541016780815,
+            "outside_delta_rms": 0.003409676162192104,
+            "output_plus_rms": 0.03415421406151314,
+            "output_minus_rms": 0.02291436781100838,
+            "full_SDR_plus": 6.2797671496711285,
+            "full_SDR_minus": 2.675243235886404
+          },
+          "null_p95_source_max": 0.0014622232626607318
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.13661683083184925,
+            "ci95": [
+              -0.18980960893949084,
+              -0.09218693880685636
+            ],
+            "sources": 4
+          },
+          "event_SDR": {
+            "mean_delta": 1.223081872911903,
+            "ci95": [
+              0.5023863889647797,
+              2.394471109206596
+            ],
+            "sources": 4
+          },
+          "diff_error": {
+            "mean_delta": -0.13657087981571003,
+            "ci95": [
+              -0.18980635971663523,
+              -0.09210480548500899
+            ],
+            "sources": 4
+          },
+          "null_delta": 4.9769779323600245e-05,
+          "outside_ratio": 1.4634267500057834,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.2343828168798812,
+            "ci95": [
+              -0.3210123313967834,
+              -0.0985785106991986
+            ],
+            "sources": 4
+          },
+          "event_SDR": {
+            "mean_delta": 3.4494526199981284,
+            "ci95": [
+              1.2660180037547495,
+              5.734936573529204
+            ],
+            "sources": 4
+          },
+          "diff_error": {
+            "mean_delta": -0.23485553431035724,
+            "ci95": [
+              -0.3209769141086649,
+              -0.09908960150898838
+            ],
+            "sources": 4
+          },
+          "null_delta": 0.0012170763312615825,
+          "outside_ratio": 0.9524077471014427,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 2.226370747086225,
+          "ci95": [
+            0.7870374846886007,
+            3.3170595944239767
+          ],
+          "sources": 4
+        },
+        "plus_error": {
+          "mean_delta": -0.09776598604803194,
+          "ci95": [
+            -0.19137066973680517,
+            0.030199079065877515
+          ],
+          "sources": 4
+        },
+        "distinct_advantage": true
+      }
+    },
+    {
+      "split": "continuation_held",
+      "history": "repeat",
+      "level": "energy_proxy",
+      "alpha": 0.25,
+      "summary": {
+        "raw": {
+          "count": 7,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 1.00000000038258,
+            "gain_minus": -8.046219932602563e-10,
+            "gain_diff": 1.000000001187202,
+            "error_gain_plus": 1.7523806156161115e-09,
+            "error_gain_diff": 2.1696164864692946e-09,
+            "event_sdr_add_db": 117.8668231040768,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.08614195407925598,
+            "output_minus_rms": 0.08551549946536544,
+            "full_SDR_plus": -8.105054828235204,
+            "full_SDR_minus": -10.822763540136787
+          },
+          "null_p95_source_max": 5.311709408341996e-09
+        },
+        "D": {
+          "count": 7,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.7535669713286854,
+            "gain_minus": -0.0004744844908922373,
+            "gain_diff": 0.7540414558195777,
+            "error_gain_plus": 0.2464330286713146,
+            "error_gain_diff": 0.2459585441804223,
+            "event_sdr_add_db": 12.429076533268612,
+            "outside_delta_rms": 0.0003789019176544344,
+            "output_plus_rms": 0.0793316512239263,
+            "output_minus_rms": 0.07896891092913091,
+            "full_SDR_plus": -9.990978081922538,
+            "full_SDR_minus": -12.630861245606468
+          },
+          "null_p95_source_max": 0.034405410714247686
+        },
+        "parent": {
+          "count": 7,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.3656394459304474,
+            "gain_minus": 0.00815365339258348,
+            "gain_diff": 0.3574857925378639,
+            "error_gain_plus": 0.6343605540695526,
+            "error_gain_diff": 0.6425142074621362,
+            "event_sdr_add_db": 3.9522985807318474,
+            "outside_delta_rms": 0.000742544364914665,
+            "output_plus_rms": 0.012291532508247199,
+            "output_minus_rms": 0.011506658774711449,
+            "full_SDR_plus": 2.170897497259194,
+            "full_SDR_minus": 1.5937900967600187
+          },
+          "null_p95_source_max": 0.07240134806333158
+        },
+        "mask": {
+          "count": 7,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.3553487363155465,
+            "gain_minus": 0.00825799513499565,
+            "gain_diff": 0.3470907411805508,
+            "error_gain_plus": 0.6446512636844535,
+            "error_gain_diff": 0.6529092588194493,
+            "event_sdr_add_db": 3.706273298662339,
+            "outside_delta_rms": 0.0007377723787423196,
+            "output_plus_rms": 0.012221781562545702,
+            "output_minus_rms": 0.01143979250980694,
+            "full_SDR_plus": 2.111292561497584,
+            "full_SDR_minus": 1.5476527390222286
+          },
+          "null_p95_source_max": 0.07655317928773478
+        },
+        "add": {
+          "count": 7,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.010290708370954625,
+            "gain_minus": -0.00010434104024894103,
+            "gain_diff": 0.010395049411203564,
+            "error_gain_plus": 0.9897092916290453,
+            "error_gain_diff": 0.9896049505887965,
+            "event_sdr_add_db": 0.08159927091915126,
+            "outside_delta_rms": 4.0825630558126915e-05,
+            "output_plus_rms": 0.0004928161636897436,
+            "output_minus_rms": 0.00048006248687035795,
+            "full_SDR_plus": 0.0386865015660166,
+            "full_SDR_minus": 0.03688361190847717
+          },
+          "null_p95_source_max": 0.004292931778733857
+        },
+        "oracle_P": {
+          "count": 7,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.4579607476476576,
+            "gain_minus": 0.011150555332082639,
+            "gain_diff": 0.44681019231557495,
+            "error_gain_plus": 0.5519754164949258,
+            "error_gain_diff": 0.5632059730440814,
+            "event_sdr_add_db": 3.9211426196113663,
+            "outside_delta_rms": 0.0009446742377195065,
+            "output_plus_rms": 0.013990035557627924,
+            "output_minus_rms": 0.012953947909680054,
+            "full_SDR_plus": 2.5597444022285267,
+            "full_SDR_minus": 2.3346465296034693
+          },
+          "null_p95_source_max": 0.0966359175605386
+        },
+        "oracle_X": {
+          "count": 7,
+          "sources": 4,
+          "metrics": {
+            "gain_plus": 0.45879657842808486,
+            "gain_minus": 0.011609022503463032,
+            "gain_diff": 0.4471875559246218,
+            "error_gain_plus": 0.5412034215719151,
+            "error_gain_diff": 0.5528124440753782,
+            "event_sdr_add_db": 4.870784168594023,
+            "outside_delta_rms": 0.0007519190932140127,
+            "output_plus_rms": 0.014913391878027461,
+            "output_minus_rms": 0.014154498289792218,
+            "full_SDR_plus": 2.7185642744199012,
+            "full_SDR_minus": 2.2342201148982213
+          },
+          "null_p95_source_max": 0.09597792498927989
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.0823851375746269,
+            "ci95": [
+              -0.162621929861695,
+              -0.002148345287558806
+            ],
+            "sources": 4
+          },
+          "event_SDR": {
+            "mean_delta": -0.031155961120481107,
+            "ci95": [
+              -0.5392193728609991,
+              0.44063119701018794
+            ],
+            "sources": 4
+          },
+          "diff_error": {
+            "mean_delta": -0.07930823441805472,
+            "ci95": [
+              -0.15614303692700485,
+              -0.0024734319091045953
+            ],
+            "sources": 4
+          },
+          "null_delta": 0.024234569497207023,
+          "outside_ratio": 1.2722125200264238,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.09315713249763752,
+            "ci95": [
+              -0.16560518919784795,
+              -0.028952549890451554
+            ],
+            "sources": 4
+          },
+          "event_SDR": {
+            "mean_delta": 0.918485587862175,
+            "ci95": [
+              -0.0008440666294560334,
+              1.8378152423538063
+            ],
+            "sources": 4
+          },
+          "diff_error": {
+            "mean_delta": -0.08970176338675791,
+            "ci95": [
+              -0.161046576834619,
+              -0.029014555763881775
+            ],
+            "sources": 4
+          },
+          "null_delta": 0.023576576925948306,
+          "outside_ratio": 1.0126251423380273,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 0.9496415489826562,
+          "ci95": [
+            0.3022387733510301,
+            1.7460043729850963
+          ],
+          "sources": 4
+        },
+        "plus_error": {
+          "mean_delta": -0.01077199492301062,
+          "ci95": [
+            -0.12886155858947612,
+            0.08099968604089551
+          ],
+          "sources": 4
+        },
+        "distinct_advantage": true
+      }
+    },
+    {
+      "split": "continuation_held",
+      "history": "repeat",
+      "level": "energy_proxy",
+      "alpha": 0.5,
+      "summary": {
+        "raw": {
+          "count": 11,
+          "sources": 7,
+          "metrics": {
+            "gain_plus": 0.9999999986065526,
+            "gain_minus": -4.478706149022432e-10,
+            "gain_diff": 0.9999999990544232,
+            "error_gain_plus": 2.303273571868658e-09,
+            "error_gain_diff": 2.0606869861288554e-09,
+            "event_sdr_add_db": 120.29520441969291,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.09692126681366797,
+            "output_minus_rms": 0.09575611730277109,
+            "full_SDR_plus": -6.680816536236709,
+            "full_SDR_minus": -10.080270645469508
+          },
+          "null_p95_source_max": 2.9505307020099426e-09
+        },
+        "D": {
+          "count": 11,
+          "sources": 7,
+          "metrics": {
+            "gain_plus": 0.6419609477185242,
+            "gain_minus": -0.001373516686167765,
+            "gain_diff": 0.6433344644046919,
+            "error_gain_plus": 0.3580390522814758,
+            "error_gain_diff": 0.3566655355953081,
+            "event_sdr_add_db": 9.28589488383213,
+            "outside_delta_rms": 0.000744419368159349,
+            "output_plus_rms": 0.08494792394489654,
+            "output_minus_rms": 0.08417892369910544,
+            "full_SDR_plus": -5.758426382942683,
+            "full_SDR_minus": -9.139851858418057
+          },
+          "null_p95_source_max": 0.03925721496888861
+        },
+        "parent": {
+          "count": 11,
+          "sources": 7,
+          "metrics": {
+            "gain_plus": 0.16245688798464866,
+            "gain_minus": -0.00047424784823528845,
+            "gain_diff": 0.16293113583288396,
+            "error_gain_plus": 0.8375431120153513,
+            "error_gain_diff": 0.837068864167116,
+            "event_sdr_add_db": 1.5977969449070482,
+            "outside_delta_rms": 0.001142502710936914,
+            "output_plus_rms": 0.0157578029794866,
+            "output_minus_rms": 0.013756775852548808,
+            "full_SDR_plus": 1.6327550273026914,
+            "full_SDR_minus": 0.825547402429034
+          },
+          "null_p95_source_max": 0.003074308239791984
+        },
+        "mask": {
+          "count": 11,
+          "sources": 7,
+          "metrics": {
+            "gain_plus": 0.158423920989255,
+            "gain_minus": 0.00013862162107134234,
+            "gain_diff": 0.15828529936818367,
+            "error_gain_plus": 0.841576079010745,
+            "error_gain_diff": 0.8417147006318163,
+            "event_sdr_add_db": 1.5529217973845346,
+            "outside_delta_rms": 0.0011370805893649554,
+            "output_plus_rms": 0.015741057722485234,
+            "output_minus_rms": 0.01374234332996408,
+            "full_SDR_plus": 1.6226325425343118,
+            "full_SDR_minus": 0.8074044650462725
+          },
+          "null_p95_source_max": 0.0008440684775485281
+        },
+        "add": {
+          "count": 11,
+          "sources": 7,
+          "metrics": {
+            "gain_plus": 0.004032967326246203,
+            "gain_minus": -0.0006128694621016208,
+            "gain_diff": 0.004645836788347824,
+            "error_gain_plus": 0.9959670326737539,
+            "error_gain_diff": 0.9953541632116522,
+            "event_sdr_add_db": 0.03883547891899676,
+            "outside_delta_rms": 3.84882433465296e-05,
+            "output_plus_rms": 0.000392853251525446,
+            "output_minus_rms": 0.0003751602132422849,
+            "full_SDR_plus": 0.009308028035184506,
+            "full_SDR_minus": 0.012577501595509036
+          },
+          "null_p95_source_max": 0.0029971940908902843
+        },
+        "oracle_P": {
+          "count": 11,
+          "sources": 7,
+          "metrics": {
+            "gain_plus": 0.23962504478324928,
+            "gain_minus": -0.0006986363724703745,
+            "gain_diff": 0.24032368115571964,
+            "error_gain_plus": 0.7603749552167507,
+            "error_gain_diff": 0.7596763188442803,
+            "event_sdr_add_db": 2.211289989733912,
+            "outside_delta_rms": 0.001487042305810483,
+            "output_plus_rms": 0.019810136141060808,
+            "output_minus_rms": 0.016499350538842623,
+            "full_SDR_plus": 2.0011424143044527,
+            "full_SDR_minus": 1.4365170855051352
+          },
+          "null_p95_source_max": 0.004250612515738945
+        },
+        "oracle_X": {
+          "count": 11,
+          "sources": 7,
+          "metrics": {
+            "gain_plus": 0.32816819909211015,
+            "gain_minus": -0.0016088067613801733,
+            "gain_diff": 0.3297770058534903,
+            "error_gain_plus": 0.67183180090789,
+            "error_gain_diff": 0.6702229941465097,
+            "event_sdr_add_db": 3.5358134883831736,
+            "outside_delta_rms": 0.0011110441721819222,
+            "output_plus_rms": 0.028361302045721654,
+            "output_minus_rms": 0.026586665250735,
+            "full_SDR_plus": 2.96162047443489,
+            "full_SDR_minus": 2.087988616156309
+          },
+          "null_p95_source_max": 0.008542200103725436
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.07716815679860056,
+            "ci95": [
+              -0.12557418874081538,
+              -0.03165076621064463
+            ],
+            "sources": 7
+          },
+          "event_SDR": {
+            "mean_delta": 0.6134930448268634,
+            "ci95": [
+              0.213783463603508,
+              1.1670906809966084
+            ],
+            "sources": 7
+          },
+          "diff_error": {
+            "mean_delta": -0.07739254532283565,
+            "ci95": [
+              -0.1256520421025609,
+              -0.03244379277264776
+            ],
+            "sources": 7
+          },
+          "null_delta": 0.0011763042759469606,
+          "outside_ratio": 1.3015656694512594,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.16571131110746148,
+            "ci95": [
+              -0.25170954593348366,
+              -0.088641017604159
+            ],
+            "sources": 7
+          },
+          "event_SDR": {
+            "mean_delta": 1.9380165434761254,
+            "ci95": [
+              0.7784716918571493,
+              3.426801350510154
+            ],
+            "sources": 7
+          },
+          "diff_error": {
+            "mean_delta": -0.16684587002060633,
+            "ci95": [
+              -0.2516879373448657,
+              -0.09006458028920351
+            ],
+            "sources": 7
+          },
+          "null_delta": 0.005467891863933452,
+          "outside_ratio": 0.9724652392910349,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.324523498649262,
+          "ci95": [
+            0.33425624751697935,
+            2.405498248843634
+          ],
+          "sources": 7
+        },
+        "plus_error": {
+          "mean_delta": -0.08854315430886094,
+          "ci95": [
+            -0.17084501292042295,
+            -0.010162218384076953
+          ],
+          "sources": 7
+        },
+        "distinct_advantage": true
+      }
+    },
+    {
+      "split": "continuation_held",
+      "history": "repeat",
+      "level": "energy_proxy",
+      "alpha": 1.0,
+      "summary": {
+        "raw": {
+          "count": 13,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 1.0000000000948033,
+            "gain_minus": -3.718558818825314e-11,
+            "gain_diff": 1.000000000131989,
+            "error_gain_plus": 1.5967158498164657e-09,
+            "error_gain_diff": 1.5954516735527946e-09,
+            "event_sdr_add_db": 129.53815558326238,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.10263394386228025,
+            "output_minus_rms": 0.0966054297715587,
+            "full_SDR_plus": -3.3752703175525087,
+            "full_SDR_minus": -7.966648837088966
+          },
+          "null_p95_source_max": 1.4517041437879515e-09
+        },
+        "D": {
+          "count": 13,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.8068642677688305,
+            "gain_minus": 0.004712833498085778,
+            "gain_diff": 0.8021514342707448,
+            "error_gain_plus": 0.19313573223116953,
+            "error_gain_diff": 0.1978485657292552,
+            "event_sdr_add_db": 15.738400991019468,
+            "outside_delta_rms": 0.0008037402201142133,
+            "output_plus_rms": 0.09197290934313848,
+            "output_minus_rms": 0.08661975739496997,
+            "full_SDR_plus": -2.9909833819421863,
+            "full_SDR_minus": -7.290830961472932
+          },
+          "null_p95_source_max": 0.04045657032983145
+        },
+        "parent": {
+          "count": 13,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.13629132692547574,
+            "gain_minus": -0.0015772602718643225,
+            "gain_diff": 0.13786858719734005,
+            "error_gain_plus": 0.8637086730745243,
+            "error_gain_diff": 0.86213141280266,
+            "event_sdr_add_db": 1.387702689766629,
+            "outside_delta_rms": 0.0032796089208684733,
+            "output_plus_rms": 0.014556712052183672,
+            "output_minus_rms": 0.010349750554119085,
+            "full_SDR_plus": 1.4155546186523824,
+            "full_SDR_minus": -0.5003842413463216
+          },
+          "null_p95_source_max": 0.009997070076357327
+        },
+        "mask": {
+          "count": 13,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.13566312081233362,
+            "gain_minus": -0.0014727726668397464,
+            "gain_diff": 0.13713589347917335,
+            "error_gain_plus": 0.8643368791876663,
+            "error_gain_diff": 0.8628641065208267,
+            "event_sdr_add_db": 1.369273318649511,
+            "outside_delta_rms": 0.0032759275565000146,
+            "output_plus_rms": 0.014554359725563865,
+            "output_minus_rms": 0.010343073958916999,
+            "full_SDR_plus": 1.4075600616243706,
+            "full_SDR_minus": -0.5066552727381339
+          },
+          "null_p95_source_max": 0.009967820554167822
+        },
+        "add": {
+          "count": 13,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.0006282065987338807,
+            "gain_minus": -0.00010448764025609156,
+            "gain_diff": 0.0007326942389899723,
+            "error_gain_plus": 0.999371793401266,
+            "error_gain_diff": 0.9992673057610101,
+            "event_sdr_add_db": 0.006101885636868666,
+            "outside_delta_rms": 5.241333558772143e-05,
+            "output_plus_rms": 0.00038653945446076956,
+            "output_minus_rms": 0.00035502617158917346,
+            "full_SDR_plus": 0.004014849850911498,
+            "full_SDR_minus": 0.00964302098356592
+          },
+          "null_p95_source_max": 0.000499436634436955
+        },
+        "oracle_P": {
+          "count": 13,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.182848342079335,
+            "gain_minus": -0.002149466612551689,
+            "gain_diff": 0.18499780869188673,
+            "error_gain_plus": 0.817151657920665,
+            "error_gain_diff": 0.8150021913081134,
+            "event_sdr_add_db": 1.6373938945735391,
+            "outside_delta_rms": 0.00465723710631258,
+            "output_plus_rms": 0.02045918269835046,
+            "output_minus_rms": 0.013927867205626068,
+            "full_SDR_plus": 1.7749288625533102,
+            "full_SDR_minus": 0.49708568498538186
+          },
+          "null_p95_source_max": 0.014996900290937726
+        },
+        "oracle_X": {
+          "count": 13,
+          "sources": 8,
+          "metrics": {
+            "gain_plus": 0.3874962133947685,
+            "gain_minus": 9.402149418219832e-05,
+            "gain_diff": 0.3874021919005863,
+            "error_gain_plus": 0.6125037866052315,
+            "error_gain_diff": 0.6125978080994137,
+            "event_sdr_add_db": 4.062303072905486,
+            "outside_delta_rms": 0.00330497171651862,
+            "output_plus_rms": 0.035707637079066004,
+            "output_minus_rms": 0.028518263511372745,
+            "full_SDR_plus": 3.204445777935869,
+            "full_SDR_minus": 1.329760945471892
+          },
+          "null_p95_source_max": 0.02743278159292111
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.04655701515385923,
+            "ci95": [
+              -0.0973187589842048,
+              -0.010437666493696103
+            ],
+            "sources": 8
+          },
+          "event_SDR": {
+            "mean_delta": 0.24969120480691032,
+            "ci95": [
+              -0.06834834194929487,
+              0.6960087733372824
+            ],
+            "sources": 8
+          },
+          "diff_error": {
+            "mean_delta": -0.047129221494546646,
+            "ci95": [
+              -0.0978172063583827,
+              -0.011451666916190123
+            ],
+            "sources": 8
+          },
+          "null_delta": 0.004999830214580399,
+          "outside_ratio": 1.4200586773252517,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.2512048864692927,
+            "ci95": [
+              -0.36564618527179377,
+              -0.13305500934502495
+            ],
+            "sources": 8
+          },
+          "event_SDR": {
+            "mean_delta": 2.6746003831388574,
+            "ci95": [
+              1.1104330639149254,
+              4.217627898295626
+            ],
+            "sources": 8
+          },
+          "diff_error": {
+            "mean_delta": -0.2495336047032462,
+            "ci95": [
+              -0.36145673401430994,
+              -0.1333757931028636
+            ],
+            "sources": 8
+          },
+          "null_delta": 0.017435711516563784,
+          "outside_ratio": 1.0077334817236168,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 2.424909178331947,
+          "ci95": [
+            0.9259562968029852,
+            3.9151034110523137
+          ],
+          "sources": 8
+        },
+        "plus_error": {
+          "mean_delta": -0.20464787131543344,
+          "ci95": [
+            -0.3319592136096513,
+            -0.07729564690237195
+          ],
+          "sources": 8
+        },
+        "distinct_advantage": false
+      }
+    },
+    {
+      "split": "continuation_fit",
+      "history": "pooled_repeat_impact",
+      "level": "energy_proxy",
+      "alpha": 0.25,
+      "summary": {
+        "raw": {
+          "count": 36,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.9999999999178348,
+            "gain_minus": -3.000055959104068e-10,
+            "gain_diff": 1.0000000002178404,
+            "error_gain_plus": 3.667753918357164e-09,
+            "error_gain_diff": 3.6569215544624002e-09,
+            "event_sdr_add_db": 114.93982886533084,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.08524288524760724,
+            "output_minus_rms": 0.08480890350627346,
+            "full_SDR_plus": -9.34843583581975,
+            "full_SDR_minus": -9.798671372371617
+          },
+          "null_p95_source_max": 6.291451745688009e-09
+        },
+        "D": {
+          "count": 36,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.6154191228527446,
+            "gain_minus": 0.015236315576749824,
+            "gain_diff": 0.6001828072759946,
+            "error_gain_plus": 0.41452650417205866,
+            "error_gain_diff": 0.39981719272400534,
+            "event_sdr_add_db": 7.801091676301947,
+            "outside_delta_rms": 0.0003903883838966537,
+            "output_plus_rms": 0.07522125671158154,
+            "output_minus_rms": 0.07506603883437768,
+            "full_SDR_plus": -9.18494713150764,
+            "full_SDR_minus": -9.599966359880009
+          },
+          "null_p95_source_max": 0.08882283433948968
+        },
+        "parent": {
+          "count": 36,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.17221653621804034,
+            "gain_minus": -0.0003651031895492932,
+            "gain_diff": 0.17258163940758967,
+            "error_gain_plus": 0.8277834637819597,
+            "error_gain_diff": 0.8274183605924103,
+            "event_sdr_add_db": 1.613383272988783,
+            "outside_delta_rms": 0.0007440408870794524,
+            "output_plus_rms": 0.009264821861021698,
+            "output_minus_rms": 0.008668278012425906,
+            "full_SDR_plus": 2.124831139373278,
+            "full_SDR_minus": 2.056646325109283
+          },
+          "null_p95_source_max": 0.010005584926137746
+        },
+        "mask": {
+          "count": 36,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.1596738843962424,
+            "gain_minus": -0.00035666272711080976,
+            "gain_diff": 0.16003054712335324,
+            "error_gain_plus": 0.8403261156037577,
+            "error_gain_diff": 0.8399694528766468,
+            "event_sdr_add_db": 1.4693409921626617,
+            "outside_delta_rms": 0.0007352085235267887,
+            "output_plus_rms": 0.009202294370095607,
+            "output_minus_rms": 0.008607763919553061,
+            "full_SDR_plus": 2.0773085367210467,
+            "full_SDR_minus": 2.0141926826131775
+          },
+          "null_p95_source_max": 0.009930919402931226
+        },
+        "add": {
+          "count": 36,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.01254265246615963,
+            "gain_minus": -8.440289277009848e-06,
+            "gain_diff": 0.012551092755436638,
+            "error_gain_plus": 0.9874573475338404,
+            "error_gain_diff": 0.9874489072445632,
+            "event_sdr_add_db": 0.10232551388429866,
+            "outside_delta_rms": 4.1182730512265865e-05,
+            "output_plus_rms": 0.00041996011725092195,
+            "output_minus_rms": 0.00040387705442202474,
+            "full_SDR_plus": 0.037747877524669134,
+            "full_SDR_minus": 0.03580845966901486
+          },
+          "null_p95_source_max": 0.002174047942110763
+        },
+        "oracle_P": {
+          "count": 36,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.22809728948112568,
+            "gain_minus": -0.00048340135328770573,
+            "gain_diff": 0.22858069083441343,
+            "error_gain_plus": 0.7719027105188744,
+            "error_gain_diff": 0.7714193091655867,
+            "event_sdr_add_db": 2.0776988838431483,
+            "outside_delta_rms": 0.0009951593722532172,
+            "output_plus_rms": 0.011614819984435077,
+            "output_minus_rms": 0.010794208916189742,
+            "full_SDR_plus": 2.527925383744646,
+            "full_SDR_minus": 2.4765317288557545
+          },
+          "null_p95_source_max": 0.013030679915823766
+        },
+        "oracle_X": {
+          "count": 36,
+          "sources": 25,
+          "metrics": {
+            "gain_plus": 0.33717681340837663,
+            "gain_minus": 0.003148466635762286,
+            "gain_diff": 0.33402834677261445,
+            "error_gain_plus": 0.6652501443844341,
+            "error_gain_diff": 0.6684512346614749,
+            "event_sdr_add_db": 3.1843464010130664,
+            "outside_delta_rms": 0.0007739832401863827,
+            "output_plus_rms": 0.017433657228524083,
+            "output_minus_rms": 0.016820000449436826,
+            "full_SDR_plus": 3.5216077100186642,
+            "full_SDR_minus": 3.4567242731869885
+          },
+          "null_p95_source_max": 0.05327842124862668
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.055880753263085337,
+            "ci95": [
+              -0.07436450993489042,
+              -0.03694209329676432
+            ],
+            "sources": 25
+          },
+          "event_SDR": {
+            "mean_delta": 0.4643156108543653,
+            "ci95": [
+              0.27569571208520327,
+              0.6571509455633102
+            ],
+            "sources": 25
+          },
+          "diff_error": {
+            "mean_delta": -0.05599905142682376,
+            "ci95": [
+              -0.07429470787118916,
+              -0.0372074017329953
+            ],
+            "sources": 25
+          },
+          "null_delta": 0.0030250949896860196,
+          "outside_ratio": 1.3375062977512808,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.16253331939752555,
+            "ci95": [
+              -0.20699659177407134,
+              -0.1205864029016687
+            ],
+            "sources": 25
+          },
+          "event_SDR": {
+            "mean_delta": 1.570963128024283,
+            "ci95": [
+              1.1209815984707603,
+              2.0482334913988356
+            ],
+            "sources": 25
+          },
+          "diff_error": {
+            "mean_delta": -0.15896712593093534,
+            "ci95": [
+              -0.19947711636999707,
+              -0.11950257868231329
+            ],
+            "sources": 25
+          },
+          "null_delta": 0.04327283632248893,
+          "outside_ratio": 1.0402428866839046,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.106647517169918,
+          "ci95": [
+            0.6569985432207769,
+            1.595649398322848
+          ],
+          "sources": 25
+        },
+        "plus_error": {
+          "mean_delta": -0.1066525661344402,
+          "ci95": [
+            -0.15117254451279574,
+            -0.06647303878794374
+          ],
+          "sources": 25
+        },
+        "distinct_advantage": false
+      }
+    },
+    {
+      "split": "continuation_fit",
+      "history": "pooled_repeat_impact",
+      "level": "energy_proxy",
+      "alpha": 0.5,
+      "summary": {
+        "raw": {
+          "count": 43,
+          "sources": 33,
+          "metrics": {
+            "gain_plus": 0.9999999996033365,
+            "gain_minus": 7.571286802139777e-11,
+            "gain_diff": 0.9999999995276234,
+            "error_gain_plus": 2.5233305882487616e-09,
+            "error_gain_diff": 2.6465530659247954e-09,
+            "event_sdr_add_db": 120.30849853806633,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.07238567765834292,
+            "output_minus_rms": 0.07121105985256047,
+            "full_SDR_plus": -5.998169018629756,
+            "full_SDR_minus": -7.906984451598265
+          },
+          "null_p95_source_max": 2.875952894582089e-09
+        },
+        "D": {
+          "count": 43,
+          "sources": 33,
+          "metrics": {
+            "gain_plus": 0.6990044445073175,
+            "gain_minus": 0.001741173162379017,
+            "gain_diff": 0.6972632713449386,
+            "error_gain_plus": 0.30099555549268253,
+            "error_gain_diff": 0.3027367286550616,
+            "event_sdr_add_db": 10.916066171599928,
+            "outside_delta_rms": 0.0007056510742393719,
+            "output_plus_rms": 0.061517189701914415,
+            "output_minus_rms": 0.060871783063267536,
+            "full_SDR_plus": -5.331527568697151,
+            "full_SDR_minus": -7.14735015223943
+          },
+          "null_p95_source_max": 0.034800640510738765
+        },
+        "parent": {
+          "count": 43,
+          "sources": 33,
+          "metrics": {
+            "gain_plus": 0.30358987584290986,
+            "gain_minus": -0.0009716001718532823,
+            "gain_diff": 0.3045614760147632,
+            "error_gain_plus": 0.6975769228146326,
+            "error_gain_diff": 0.6965979489598483,
+            "event_sdr_add_db": 3.5894773986014967,
+            "outside_delta_rms": 0.0013746722501205403,
+            "output_plus_rms": 0.012699924476529928,
+            "output_minus_rms": 0.011007228742476512,
+            "full_SDR_plus": 3.0773379166655075,
+            "full_SDR_minus": 2.6922683554170947
+          },
+          "null_p95_source_max": 0.020178181013543163
+        },
+        "mask": {
+          "count": 43,
+          "sources": 33,
+          "metrics": {
+            "gain_plus": 0.2972189236840591,
+            "gain_minus": -0.0008290236656872742,
+            "gain_diff": 0.29804794734974643,
+            "error_gain_plus": 0.7035236915125672,
+            "error_gain_diff": 0.7026826312736042,
+            "event_sdr_add_db": 3.4577795719726825,
+            "outside_delta_rms": 0.0013649080407126357,
+            "output_plus_rms": 0.012647971519195726,
+            "output_minus_rms": 0.010954121838340204,
+            "full_SDR_plus": 3.0138732172855605,
+            "full_SDR_minus": 2.639149835266514
+          },
+          "null_p95_source_max": 0.019719161902320818
+        },
+        "add": {
+          "count": 43,
+          "sources": 33,
+          "metrics": {
+            "gain_plus": 0.006370950099836071,
+            "gain_minus": -0.0001425764058640039,
+            "gain_diff": 0.006513526505700074,
+            "error_gain_plus": 0.9936290499001639,
+            "error_gain_diff": 0.9934864734942999,
+            "event_sdr_add_db": 0.05153891471598765,
+            "outside_delta_rms": 6.0270109564358465e-05,
+            "output_plus_rms": 0.000433447616311843,
+            "output_minus_rms": 0.0004046858457240191,
+            "full_SDR_plus": 0.04173289662901187,
+            "full_SDR_minus": 0.04174961493762884
+          },
+          "null_p95_source_max": 0.002357718319989888
+        },
+        "oracle_P": {
+          "count": 43,
+          "sources": 33,
+          "metrics": {
+            "gain_plus": 0.3841788453611965,
+            "gain_minus": -0.0016914703632816713,
+            "gain_diff": 0.3858703157244782,
+            "error_gain_plus": 0.6276598904734758,
+            "error_gain_diff": 0.6248288057210426,
+            "event_sdr_add_db": 3.902817037522412,
+            "outside_delta_rms": 0.0018143337898034954,
+            "output_plus_rms": 0.015480239237237646,
+            "output_minus_rms": 0.013449116950641726,
+            "full_SDR_plus": 3.599057995631119,
+            "full_SDR_minus": 3.2446275309367767
+          },
+          "null_p95_source_max": 0.024789920987160277
+        },
+        "oracle_X": {
+          "count": 43,
+          "sources": 33,
+          "metrics": {
+            "gain_plus": 0.4896625240746895,
+            "gain_minus": 0.0006812381799745362,
+            "gain_diff": 0.48898128589471496,
+            "error_gain_plus": 0.5401677506262195,
+            "error_gain_diff": 0.5393770742909053,
+            "event_sdr_add_db": 5.101163823563509,
+            "outside_delta_rms": 0.001373092469258255,
+            "output_plus_rms": 0.02023877290696066,
+            "output_minus_rms": 0.01833181819221077,
+            "full_SDR_plus": 4.571891641574052,
+            "full_SDR_minus": 4.160564231898463
+          },
+          "null_p95_source_max": 0.02321765599107869
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.06991703234115686,
+            "ci95": [
+              -0.0931745567613642,
+              -0.04589071971349112
+            ],
+            "sources": 33
+          },
+          "event_SDR": {
+            "mean_delta": 0.3133396389209157,
+            "ci95": [
+              -0.2911254228171097,
+              0.787563280154636
+            ],
+            "sources": 33
+          },
+          "diff_error": {
+            "mean_delta": -0.07176914323880566,
+            "ci95": [
+              -0.09509472825552324,
+              -0.047801784423033504
+            ],
+            "sources": 33
+          },
+          "null_delta": 0.004611739973617114,
+          "outside_ratio": 1.3198300828756837,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.15740917218841308,
+            "ci95": [
+              -0.20277704037542968,
+              -0.10824746639122326
+            ],
+            "sources": 33
+          },
+          "event_SDR": {
+            "mean_delta": 1.5116864249620117,
+            "ci95": [
+              0.6025819929568934,
+              2.342836210290036
+            ],
+            "sources": 33
+          },
+          "diff_error": {
+            "mean_delta": -0.1572208746689429,
+            "ci95": [
+              -0.2030636342439422,
+              -0.10866343109456711
+            ],
+            "sources": 33
+          },
+          "null_delta": 0.0030394749775355286,
+          "outside_ratio": 0.9988507945350997,
+          "witness_pass": true
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.1983467860410961,
+          "ci95": [
+            0.7250042251379414,
+            1.6937330427474673
+          ],
+          "sources": 33
+        },
+        "plus_error": {
+          "mean_delta": -0.08749213984725623,
+          "ci95": [
+            -0.12871171790797048,
+            -0.04834932305622579
+          ],
+          "sources": 33
+        },
+        "distinct_advantage": true
+      }
+    },
+    {
+      "split": "continuation_fit",
+      "history": "pooled_repeat_impact",
+      "level": "energy_proxy",
+      "alpha": 1.0,
+      "summary": {
+        "raw": {
+          "count": 32,
+          "sources": 24,
+          "metrics": {
+            "gain_plus": 0.9999999994748642,
+            "gain_minus": 2.5333417088989265e-10,
+            "gain_diff": 0.9999999992215303,
+            "error_gain_plus": 3.4250845886337386e-09,
+            "error_gain_diff": 3.1622132643886283e-09,
+            "event_sdr_add_db": 128.3644863344731,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.08032404599076876,
+            "output_minus_rms": 0.07547994788718576,
+            "full_SDR_plus": -3.852166063699814,
+            "full_SDR_minus": -7.344594681069027
+          },
+          "null_p95_source_max": 2.312697529067028e-09
+        },
+        "D": {
+          "count": 32,
+          "sources": 24,
+          "metrics": {
+            "gain_plus": 0.8696620179121228,
+            "gain_minus": -0.00019228166152602307,
+            "gain_diff": 0.8698542995736488,
+            "error_gain_plus": 0.13033798208787725,
+            "error_gain_diff": 0.13014570042635126,
+            "event_sdr_add_db": 16.624448037366374,
+            "outside_delta_rms": 0.0007625310416097684,
+            "output_plus_rms": 0.07256987368123279,
+            "output_minus_rms": 0.06814160265486416,
+            "full_SDR_plus": -3.7965481414401503,
+            "full_SDR_minus": -7.095227200221804
+          },
+          "null_p95_source_max": 0.010054617575039466
+        },
+        "parent": {
+          "count": 32,
+          "sources": 24,
+          "metrics": {
+            "gain_plus": 0.4207690711112579,
+            "gain_minus": -0.00015260132535343236,
+            "gain_diff": 0.4209216724366113,
+            "error_gain_plus": 0.5800411740627278,
+            "error_gain_diff": 0.5794103668676415,
+            "event_sdr_add_db": 5.378809381733269,
+            "outside_delta_rms": 0.0021275874823120096,
+            "output_plus_rms": 0.017355718045623605,
+            "output_minus_rms": 0.011812998691140206,
+            "full_SDR_plus": 3.737731622446495,
+            "full_SDR_minus": 2.960590219026164
+          },
+          "null_p95_source_max": 0.005219916856262894
+        },
+        "mask": {
+          "count": 32,
+          "sources": 24,
+          "metrics": {
+            "gain_plus": 0.41933783531168234,
+            "gain_minus": -8.424341763082085e-05,
+            "gain_diff": 0.4194220787293131,
+            "error_gain_plus": 0.5810768150396064,
+            "error_gain_diff": 0.5805779212706869,
+            "event_sdr_add_db": 5.310119544015107,
+            "outside_delta_rms": 0.002118130942564473,
+            "output_plus_rms": 0.017330283982785268,
+            "output_minus_rms": 0.011777096442404931,
+            "full_SDR_plus": 3.6890995166470844,
+            "full_SDR_minus": 2.8933865234542027
+          },
+          "null_p95_source_max": 0.005030554035039586
+        },
+        "add": {
+          "count": 32,
+          "sources": 24,
+          "metrics": {
+            "gain_plus": 0.0014312365780389128,
+            "gain_minus": -6.835785222366726e-05,
+            "gain_diff": 0.00149959443026258,
+            "error_gain_plus": 0.9985687634219612,
+            "error_gain_diff": 0.9985004055697374,
+            "event_sdr_add_db": 0.01074370758081736,
+            "outside_delta_rms": 7.85460712488923e-05,
+            "output_plus_rms": 0.0004530150041329698,
+            "output_minus_rms": 0.0004079432623091134,
+            "full_SDR_plus": 0.016916294766633935,
+            "full_SDR_minus": 0.035059491812648336
+          },
+          "null_p95_source_max": 0.00048604341096088215
+        },
+        "oracle_P": {
+          "count": 32,
+          "sources": 24,
+          "metrics": {
+            "gain_plus": 0.5129702105901081,
+            "gain_minus": -0.0002211847105033929,
+            "gain_diff": 0.5131913953006114,
+            "error_gain_plus": 0.49156535368497156,
+            "error_gain_diff": 0.49122776051153033,
+            "event_sdr_add_db": 5.891849785899498,
+            "outside_delta_rms": 0.0028097093327797036,
+            "output_plus_rms": 0.02098559971278587,
+            "output_minus_rms": 0.01375581034696384,
+            "full_SDR_plus": 4.241752440920773,
+            "full_SDR_minus": 3.4384332407400895
+          },
+          "null_p95_source_max": 0.005075832805738122
+        },
+        "oracle_X": {
+          "count": 32,
+          "sources": 24,
+          "metrics": {
+            "gain_plus": 0.6076420766930728,
+            "gain_minus": 6.506727457777636e-05,
+            "gain_diff": 0.607577009418495,
+            "error_gain_plus": 0.3929459994814104,
+            "error_gain_diff": 0.3929796223606126,
+            "event_sdr_add_db": 7.365340575308234,
+            "outside_delta_rms": 0.0021321310397350982,
+            "output_plus_rms": 0.025880118632855328,
+            "output_minus_rms": 0.018276891169592746,
+            "full_SDR_plus": 5.328951848671649,
+            "full_SDR_minus": 4.1402044552196875
+          },
+          "null_p95_source_max": 0.0036622623639134206
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.08847582037775627,
+            "ci95": [
+              -0.12247947517514224,
+              -0.05391065947966113
+            ],
+            "sources": 24
+          },
+          "event_SDR": {
+            "mean_delta": 0.5130404041662291,
+            "ci95": [
+              0.2596239195962448,
+              0.7752770607945649
+            ],
+            "sources": 24
+          },
+          "diff_error": {
+            "mean_delta": -0.08818260635611112,
+            "ci95": [
+              -0.12271171251903708,
+              -0.05306507841472161
+            ],
+            "sources": 24
+          },
+          "null_delta": -0.00014408405052477192,
+          "outside_ratio": 1.3206081329856505,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.1870951745813174,
+            "ci95": [
+              -0.25319927202952536,
+              -0.1250626688201677
+            ],
+            "sources": 24
+          },
+          "event_SDR": {
+            "mean_delta": 1.9865311935749634,
+            "ci95": [
+              1.182540718975405,
+              2.8484107168165513
+            ],
+            "sources": 24
+          },
+          "diff_error": {
+            "mean_delta": -0.18643074450702876,
+            "ci95": [
+              -0.25308814281943126,
+              -0.12368695869152738
+            ],
+            "sources": 24
+          },
+          "null_delta": -0.0015576544923494732,
+          "outside_ratio": 1.00213554434817,
+          "witness_pass": true
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.4734907894087346,
+          "ci95": [
+            0.6749269066146997,
+            2.3102754246913633
+          ],
+          "sources": 24
+        },
+        "plus_error": {
+          "mean_delta": -0.09861935420356115,
+          "ci95": [
+            -0.16658972630106417,
+            -0.03573396895955731
+          ],
+          "sources": 24
+        },
+        "distinct_advantage": true
+      }
+    },
+    {
+      "split": "continuation_held",
+      "history": "pooled_repeat_impact",
+      "level": "energy_proxy",
+      "alpha": 0.25,
+      "summary": {
+        "raw": {
+          "count": 14,
+          "sources": 9,
+          "metrics": {
+            "gain_plus": 1.0000000014137314,
+            "gain_minus": -5.250963680495499e-10,
+            "gain_diff": 1.000000001938828,
+            "error_gain_plus": 5.039501334754466e-09,
+            "error_gain_diff": 3.6096176911668305e-09,
+            "event_sdr_add_db": 113.40281108490144,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.08522431993185903,
+            "output_minus_rms": 0.08486950371246325,
+            "full_SDR_plus": -11.46400904911537,
+            "full_SDR_minus": -12.897481465851685
+          },
+          "null_p95_source_max": 2.3152950037741425e-08
+        },
+        "D": {
+          "count": 14,
+          "sources": 9,
+          "metrics": {
+            "gain_plus": 0.6436954832655757,
+            "gain_minus": 0.007781026697215161,
+            "gain_diff": 0.6359144565683607,
+            "error_gain_plus": 0.35630451673442426,
+            "error_gain_diff": 0.3640855434316394,
+            "event_sdr_add_db": 9.476853889557308,
+            "outside_delta_rms": 0.0004356540458929218,
+            "output_plus_rms": 0.07837960875449262,
+            "output_minus_rms": 0.07828992907496805,
+            "full_SDR_plus": -12.119641951082706,
+            "full_SDR_minus": -13.51238456010797
+          },
+          "null_p95_source_max": 0.07891217080234522
+        },
+        "parent": {
+          "count": 14,
+          "sources": 9,
+          "metrics": {
+            "gain_plus": 0.2180457625695395,
+            "gain_minus": 0.004759289794589955,
+            "gain_diff": 0.21328647277494955,
+            "error_gain_plus": 0.7819542374304604,
+            "error_gain_diff": 0.7867135272250505,
+            "event_sdr_add_db": 2.208850696760859,
+            "outside_delta_rms": 0.0006708567639225496,
+            "output_plus_rms": 0.008431142541679197,
+            "output_minus_rms": 0.007878239002115255,
+            "full_SDR_plus": 1.4384369829881969,
+            "full_SDR_minus": 1.1573711751717475
+          },
+          "null_p95_source_max": 0.057953025277852566
+        },
+        "mask": {
+          "count": 14,
+          "sources": 9,
+          "metrics": {
+            "gain_plus": 0.20703841891686606,
+            "gain_minus": 0.005291485006548418,
+            "gain_diff": 0.20174693391031762,
+            "error_gain_plus": 0.7929615810831339,
+            "error_gain_diff": 0.7982530660896823,
+            "event_sdr_add_db": 2.035952028907962,
+            "outside_delta_rms": 0.0006628654755542277,
+            "output_plus_rms": 0.008346796863992235,
+            "output_minus_rms": 0.0077987137849895765,
+            "full_SDR_plus": 1.375876596164938,
+            "full_SDR_minus": 1.10378169024567
+          },
+          "null_p95_source_max": 0.06029522897990405
+        },
+        "add": {
+          "count": 14,
+          "sources": 9,
+          "metrics": {
+            "gain_plus": 0.011007343446224359,
+            "gain_minus": -0.0005321950296009554,
+            "gain_diff": 0.011539538475825313,
+            "error_gain_plus": 0.9889926565537756,
+            "error_gain_diff": 0.9884604615241747,
+            "event_sdr_add_db": 0.09535269688094242,
+            "outside_delta_rms": 3.73426227723738e-05,
+            "output_plus_rms": 0.00044580687381450907,
+            "output_minus_rms": 0.0004357527471960303,
+            "full_SDR_plus": 0.04845313243003835,
+            "full_SDR_minus": 0.044067712961485976
+          },
+          "null_p95_source_max": 0.00424253963913172
+        },
+        "oracle_P": {
+          "count": 14,
+          "sources": 9,
+          "metrics": {
+            "gain_plus": 0.286308605907708,
+            "gain_minus": 0.006702872836784808,
+            "gain_diff": 0.27960573307092323,
+            "error_gain_plus": 0.7181074670445512,
+            "error_gain_diff": 0.7248458959778129,
+            "event_sdr_add_db": 2.396674087328051,
+            "outside_delta_rms": 0.0009227915426050845,
+            "output_plus_rms": 0.010572880204527228,
+            "output_minus_rms": 0.009804414670190225,
+            "full_SDR_plus": 1.795589033873461,
+            "full_SDR_minus": 1.660268791202881
+          },
+          "null_p95_source_max": 0.07863385449939629
+        },
+        "oracle_X": {
+          "count": 14,
+          "sources": 9,
+          "metrics": {
+            "gain_plus": 0.3345843238664556,
+            "gain_minus": 0.0032669452919194637,
+            "gain_diff": 0.3313173785745362,
+            "error_gain_plus": 0.6654156761335445,
+            "error_gain_diff": 0.6686826214254639,
+            "event_sdr_add_db": 3.4011462858360466,
+            "outside_delta_rms": 0.0006717665394897204,
+            "output_plus_rms": 0.013931204520585919,
+            "output_minus_rms": 0.013424091193578257,
+            "full_SDR_plus": 2.383175533190108,
+            "full_SDR_minus": 2.120922797486502
+          },
+          "null_p95_source_max": 0.10085478693624099
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.06384677038590927,
+            "ci95": [
+              -0.10548337171570644,
+              -0.02557905371208502
+            ],
+            "sources": 9
+          },
+          "event_SDR": {
+            "mean_delta": 0.18782339056719183,
+            "ci95": [
+              -0.10375892992156976,
+              0.44275699125279006
+            ],
+            "sources": 9
+          },
+          "diff_error": {
+            "mean_delta": -0.06186763124723756,
+            "ci95": [
+              -0.10134030792392595,
+              -0.024901818755088734
+            ],
+            "sources": 9
+          },
+          "null_delta": 0.020680829221543726,
+          "outside_ratio": 1.3755418328190558,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.11653856129691612,
+            "ci95": [
+              -0.18737323720885715,
+              -0.054554789489275564
+            ],
+            "sources": 9
+          },
+          "event_SDR": {
+            "mean_delta": 1.1922955890751874,
+            "ci95": [
+              0.5583914952911753,
+              1.9465785776751028
+            ],
+            "sources": 9
+          },
+          "diff_error": {
+            "mean_delta": -0.11803090579958662,
+            "ci95": [
+              -0.1843514900504614,
+              -0.06484833955785622
+            ],
+            "sources": 9
+          },
+          "null_delta": 0.042901761658388424,
+          "outside_ratio": 1.0013561398141853,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.0044721985079954,
+          "ci95": [
+            0.5194247764011409,
+            1.5854701821262427
+          ],
+          "sources": 9
+        },
+        "plus_error": {
+          "mean_delta": -0.05269179091100686,
+          "ci95": [
+            -0.12965850055387962,
+            0.01556726223917816
+          ],
+          "sources": 9
+        },
+        "distinct_advantage": false
+      }
+    },
+    {
+      "split": "continuation_held",
+      "history": "pooled_repeat_impact",
+      "level": "energy_proxy",
+      "alpha": 0.5,
+      "summary": {
+        "raw": {
+          "count": 17,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.9999999851196172,
+            "gain_minus": -5.3251320699762294e-09,
+            "gain_diff": 0.9999999904447492,
+            "error_gain_plus": 1.5502166698470415e-08,
+            "error_gain_diff": 1.0456034417923496e-08,
+            "event_sdr_add_db": 117.4064546521575,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.08623401287582692,
+            "output_minus_rms": 0.08520148565252571,
+            "full_SDR_plus": -9.394520538894318,
+            "full_SDR_minus": -11.75161721217102
+          },
+          "null_p95_source_max": 2.723712228735669e-08
+        },
+        "D": {
+          "count": 17,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.6212857540549629,
+            "gain_minus": -0.021543771785628052,
+            "gain_diff": 0.6428295258405908,
+            "error_gain_plus": 0.37871424594503705,
+            "error_gain_diff": 0.35717047415940906,
+            "event_sdr_add_db": 8.935348496626668,
+            "outside_delta_rms": 0.0006008762015036736,
+            "output_plus_rms": 0.07481366181064676,
+            "output_minus_rms": 0.07414003208853724,
+            "full_SDR_plus": -8.450939429876199,
+            "full_SDR_minus": -10.790276493440343
+          },
+          "null_p95_source_max": 0.30788002130920217
+        },
+        "parent": {
+          "count": 17,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.14829265052976673,
+            "gain_minus": 0.004661581294049665,
+            "gain_diff": 0.1436310692357171,
+            "error_gain_plus": 0.8517073494702333,
+            "error_gain_diff": 0.8563689307642829,
+            "event_sdr_add_db": 1.3375403475870524,
+            "outside_delta_rms": 0.0010952104525948183,
+            "output_plus_rms": 0.011750518748454923,
+            "output_minus_rms": 0.010323587405706805,
+            "full_SDR_plus": 1.5565523627028888,
+            "full_SDR_minus": 1.0917551356034494
+          },
+          "null_p95_source_max": 0.07312162421805167
+        },
+        "mask": {
+          "count": 17,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.14202912028460765,
+            "gain_minus": 0.006431938775141745,
+            "gain_diff": 0.13559718150946595,
+            "error_gain_plus": 0.8579708797153923,
+            "error_gain_diff": 0.864402818490534,
+            "event_sdr_add_db": 1.2683748013735117,
+            "outside_delta_rms": 0.001088723028225706,
+            "output_plus_rms": 0.011711670514094078,
+            "output_minus_rms": 0.010287221310647911,
+            "full_SDR_plus": 1.4981440704214257,
+            "full_SDR_minus": 1.025345066679727
+          },
+          "null_p95_source_max": 0.05971475281312015
+        },
+        "add": {
+          "count": 17,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.006263530123518789,
+            "gain_minus": -0.0017703577309417906,
+            "gain_diff": 0.00803388785446058,
+            "error_gain_plus": 0.9937364698764811,
+            "error_gain_diff": 0.9919661121455396,
+            "event_sdr_add_db": 0.0613536129817924,
+            "outside_delta_rms": 3.604759735095704e-05,
+            "output_plus_rms": 0.0003867194941502535,
+            "output_minus_rms": 0.00037255076814053027,
+            "full_SDR_plus": 0.047319956100145305,
+            "full_SDR_minus": 0.05063494679652145
+          },
+          "null_p95_source_max": 0.011744536696071181
+        },
+        "oracle_P": {
+          "count": 17,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.20078326750724781,
+            "gain_minus": -3.79711529473622e-05,
+            "gain_diff": 0.20082123866019516,
+            "error_gain_plus": 0.7992167324927523,
+            "error_gain_diff": 0.7991787613398049,
+            "event_sdr_add_db": 1.776772330009175,
+            "outside_delta_rms": 0.001495928815916746,
+            "output_plus_rms": 0.014998252128403717,
+            "output_minus_rms": 0.012662595739831637,
+            "full_SDR_plus": 2.1738503216113023,
+            "full_SDR_minus": 1.8596767883967338
+          },
+          "null_p95_source_max": 0.05409056597298837
+        },
+        "oracle_X": {
+          "count": 17,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.29522524726798166,
+            "gain_minus": 0.006192619021409405,
+            "gain_diff": 0.28903262824657233,
+            "error_gain_plus": 0.7047747527320182,
+            "error_gain_diff": 0.7109673717534277,
+            "event_sdr_add_db": 2.917059853328711,
+            "outside_delta_rms": 0.0010809666662365562,
+            "output_plus_rms": 0.021790757370400825,
+            "output_minus_rms": 0.020391853277041416,
+            "full_SDR_plus": 2.9596672474474954,
+            "full_SDR_minus": 2.454128174133064
+          },
+          "null_p95_source_max": 0.07143702054353823
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.05249061697748104,
+            "ci95": [
+              -0.09347601501147372,
+              -0.01245346010207919
+            ],
+            "sources": 12
+          },
+          "event_SDR": {
+            "mean_delta": 0.43923198242212197,
+            "ci95": [
+              0.1518896090883294,
+              0.7971546434618012
+            ],
+            "sources": 12
+          },
+          "diff_error": {
+            "mean_delta": -0.05719016942447808,
+            "ci95": [
+              -0.09469740713560172,
+              -0.022565077522778126
+            ],
+            "sources": 12
+          },
+          "null_delta": -0.0190310582450633,
+          "outside_ratio": 1.3658825227357254,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.14693259673821502,
+            "ci95": [
+              -0.2092309525857668,
+              -0.08820878269158125
+            ],
+            "sources": 12
+          },
+          "event_SDR": {
+            "mean_delta": 1.579519505741658,
+            "ci95": [
+              0.778917795740264,
+              2.5799404476226666
+            ],
+            "sources": 12
+          },
+          "diff_error": {
+            "mean_delta": -0.14540155901085525,
+            "ci95": [
+              -0.2084203469485441,
+              -0.08612924528113752
+            ],
+            "sources": 12
+          },
+          "null_delta": -0.001684603674513438,
+          "outside_ratio": 0.9869944755142583,
+          "witness_pass": true
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 1.1402875233195362,
+          "ci95": [
+            0.5294428277104707,
+            1.8337082933159474
+          ],
+          "sources": 12
+        },
+        "plus_error": {
+          "mean_delta": -0.09444197976073394,
+          "ci95": [
+            -0.14524321699447745,
+            -0.04436152574111944
+          ],
+          "sources": 12
+        },
+        "distinct_advantage": false
+      }
+    },
+    {
+      "split": "continuation_held",
+      "history": "pooled_repeat_impact",
+      "level": "energy_proxy",
+      "alpha": 1.0,
+      "summary": {
+        "raw": {
+          "count": 18,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 1.0000000009586019,
+            "gain_minus": -3.901400409032005e-11,
+            "gain_diff": 1.0000000009976162,
+            "error_gain_plus": 2.7036281731914378e-09,
+            "error_gain_diff": 2.6900600497148375e-09,
+            "event_sdr_add_db": 129.6443845254729,
+            "outside_delta_rms": 0.0,
+            "output_plus_rms": 0.09724972764083523,
+            "output_minus_rms": 0.0905960472659552,
+            "full_SDR_plus": -2.6305936646321877,
+            "full_SDR_minus": -7.84959387781323
+          },
+          "null_p95_source_max": 1.2859983998698971e-09
+        },
+        "D": {
+          "count": 18,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.7956157545866874,
+            "gain_minus": 0.0027499126719584695,
+            "gain_diff": 0.792865841914729,
+            "error_gain_plus": 0.20438424541331257,
+            "error_gain_diff": 0.20713415808527094,
+            "event_sdr_add_db": 15.81935628990818,
+            "outside_delta_rms": 0.0014149636485354616,
+            "output_plus_rms": 0.08405567253347564,
+            "output_minus_rms": 0.078950139489365,
+            "full_SDR_plus": -2.306519189367753,
+            "full_SDR_minus": -7.273644404729089
+          },
+          "null_p95_source_max": 0.03612466469482399
+        },
+        "parent": {
+          "count": 18,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.23089617780654362,
+            "gain_minus": -0.0010062620774523778,
+            "gain_diff": 0.23190243988399606,
+            "error_gain_plus": 0.7691038221934564,
+            "error_gain_diff": 0.7680975601160039,
+            "event_sdr_add_db": 2.5266848125388766,
+            "outside_delta_rms": 0.0033797590296724815,
+            "output_plus_rms": 0.016241042314696086,
+            "output_minus_rms": 0.010214635287142762,
+            "full_SDR_plus": 2.3521727863553337,
+            "full_SDR_minus": 0.03132017014410393
+          },
+          "null_p95_source_max": 0.007598483495927151
+        },
+        "mask": {
+          "count": 18,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.22986057976711857,
+            "gain_minus": -0.000947152680252058,
+            "gain_diff": 0.23080773244737054,
+            "error_gain_plus": 0.7701394202328814,
+            "error_gain_diff": 0.7691922675526294,
+            "event_sdr_add_db": 2.5036703174840045,
+            "outside_delta_rms": 0.003363050309450642,
+            "output_plus_rms": 0.01621370909167868,
+            "output_minus_rms": 0.010177919433637527,
+            "full_SDR_plus": 2.3388477209128467,
+            "full_SDR_minus": 0.015181783032222914
+          },
+          "null_p95_source_max": 0.007572883432496942
+        },
+        "add": {
+          "count": 18,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.0010355972338260049,
+            "gain_minus": -5.910941315812854e-05,
+            "gain_diff": 0.0010947066469841331,
+            "error_gain_plus": 0.998964402766174,
+            "error_gain_diff": 0.9989052933530158,
+            "event_sdr_add_db": 0.009154336598673575,
+            "outside_delta_rms": 8.261585321646826e-05,
+            "output_plus_rms": 0.00042222385993175845,
+            "output_minus_rms": 0.0003732188873854097,
+            "full_SDR_plus": 0.006528983708328985,
+            "full_SDR_minus": 0.019548050910055938
+          },
+          "null_p95_source_max": 0.0004531778444201751
+        },
+        "oracle_P": {
+          "count": 18,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.3074731315197329,
+            "gain_minus": -0.0013724159658643157,
+            "gain_diff": 0.30884554748559717,
+            "error_gain_plus": 0.6925268684802671,
+            "error_gain_diff": 0.6911544525144029,
+            "event_sdr_add_db": 3.100839573380785,
+            "outside_delta_rms": 0.004851209560567003,
+            "output_plus_rms": 0.02289228440082502,
+            "output_minus_rms": 0.014208312890505073,
+            "full_SDR_plus": 2.8932949018634027,
+            "full_SDR_minus": 0.8466822921542233
+          },
+          "null_p95_source_max": 0.011398823332052499
+        },
+        "oracle_X": {
+          "count": 18,
+          "sources": 12,
+          "metrics": {
+            "gain_plus": 0.4764937077460325,
+            "gain_minus": -4.9646710246757626e-05,
+            "gain_diff": 0.4765433544562793,
+            "error_gain_plus": 0.5235062922539674,
+            "error_gain_diff": 0.5234566455437207,
+            "event_sdr_add_db": 5.459569274630824,
+            "outside_delta_rms": 0.0033398731984097814,
+            "output_plus_rms": 0.03518982940654838,
+            "output_minus_rms": 0.026650298277917955,
+            "full_SDR_plus": 4.2295529018476214,
+            "full_SDR_minus": 1.7782550422767287
+          },
+          "null_p95_source_max": 0.021433769725190822
+        }
+      },
+      "witness_gates": {
+        "oracle_P": {
+          "plus_error": {
+            "mean_delta": -0.07657695371318923,
+            "ci95": [
+              -0.1213297511516,
+              -0.03902028304345816
+            ],
+            "sources": 12
+          },
+          "event_SDR": {
+            "mean_delta": 0.5741547608419079,
+            "ci95": [
+              0.15283150132941908,
+              1.155568131840932
+            ],
+            "sources": 12
+          },
+          "diff_error": {
+            "mean_delta": -0.07694310760160111,
+            "ci95": [
+              -0.12161391088777314,
+              -0.03968061642033781
+            ],
+            "sources": 12
+          },
+          "null_delta": 0.0038003398361253476,
+          "outside_ratio": 1.4353714326897187,
+          "witness_pass": false
+        },
+        "oracle_X": {
+          "plus_error": {
+            "mean_delta": -0.24559752993948883,
+            "ci95": [
+              -0.3314964635514332,
+              -0.15896190522050505
+            ],
+            "sources": 12
+          },
+          "event_SDR": {
+            "mean_delta": 2.932884462091948,
+            "ci95": [
+              1.6859960009601953,
+              4.217767367831504
+            ],
+            "sources": 12
+          },
+          "diff_error": {
+            "mean_delta": -0.24464091457228324,
+            "ci95": [
+              -0.3284397482558407,
+              -0.15882022090339135
+            ],
+            "sources": 12
+          },
+          "null_delta": 0.013835286229263671,
+          "outside_ratio": 0.9881986168503364,
+          "witness_pass": false
+        }
+      },
+      "evidence_carrier_vs_gain_only": {
+        "event_SDR": {
+          "mean_delta": 2.3587297012500397,
+          "ci95": [
+            1.3054950539113472,
+            3.4731569514174865
+          ],
+          "sources": 12
+        },
+        "plus_error": {
+          "mean_delta": -0.16902057622629962,
+          "ci95": [
+            -0.26657010939469017,
+            -0.07519593377231107
+          ],
+          "sources": 12
+        },
+        "distinct_advantage": false
+      }
+    }
+  ],
+  "clean_branch_diagnostics": [],
+  "primary_strata": 3,
+  "carrier_witness_all_primary": false,
+  "carrier_distinct_all_primary": false,
+  "branch_sum_max_abs": 1.7881393432617188e-07,
+  "branch_sum_max_rel": 1.1439924918477118e-07,
+  "training_authorized": false,
+  "production_pass": false
+}

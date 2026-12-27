@@ -1,0 +1,18 @@
+{
+  "state": "COMPLETE",
+  "plan_sha256": "be29c08920fd94cd350605e6885700552bdc4c23f477243809e675de1ac5b943",
+  "aggregate_sha256": "8437f1f3c08a08866de832a3ac6032d251c1f249fea68586dbb3f8cd4c7b5073",
+  "files": {
+    "PRIVATE_clean.csv": {
+      "sha256": "4a942ba8bed2ad627c45d197f04309fd1f259afebb1e901f21494adae71a0ec1",
+      "bytes": 95350
+    },
+    "PRIVATE_pairs.csv": {
+      "sha256": "2efc63dca8213e8bf0de8a62485b10ce287c7f6405d1592428af1a9152e51288",
+      "bytes": 1628435
+    }
+  },
+  "optimizer_steps": 0,
+  "training_authorized": false,
+  "production_pass": false
+}

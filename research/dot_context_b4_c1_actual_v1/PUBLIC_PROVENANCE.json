@@ -1,0 +1,26 @@
+{
+  "scope": "actual frozen C1 aggregate public record; private per-source rows omitted, their original file hashes in COMPLETE are provenance, not accessible public paths",
+  "audited_guarded_input_archive_sha256": "c0f6de57b2b495626ff4c0935f8ec5d0dcefe11831816ab1fd6affdb69d20422",
+  "audited_guarded_input_manifest_sha256": "5220414275a98a061ec00910763827e09bc40c718afca823b8afe8e109bdb547",
+  "trusted_parent_prior_public_commit": "1354e666240226e862fb795ea1a7038cecf75613",
+  "trusted_C1_600_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "corrected_B1_v2_ready_sha256": "a6bd00bc56c78f12aed9609838de440932274b86d590bf89145582f51a3f2799",
+  "corrected_B1_v2_manifest_sha256": "221b6de47e9d26a80fc47b99487d7adf837ee9141ba88b7cda7063e013aeae67",
+  "corrected_B1_v2_summary_sha256": "ae5321f50f33c3c70f7ac6fa2dfcc218e65c5e83042f84a3ac468a893ced73cd",
+  "tests_local": {
+    "test_b4_passed": 5,
+    "test_prospective_passed": 2
+  },
+  "utc": {
+    "synthetic_start": "2026-12-27T07:33:25.1944356Z",
+    "synthetic_end": "2026-12-27T07:34:32.0648190Z",
+    "train_cache_start": "2026-12-27T07:35:00.0074997Z",
+    "train_cache_end": "2026-12-27T07:35:24.9378158Z"
+  },
+  "GPU": "RTX 4060 Laptop 8188 MiB; idle 0 MiB / 0% before each block",
+  "notes": [
+    "No original project edits, no optimizer, no E6 or failed B1 heldout, no B5 authorization.",
+    "Exact known trusted C1 hash bound from prior independent B0/B2 parent receipts, not merely current read hash.",
+    "Both exact guarded combine.verify checks and aggregate replay executed locally; public archive omits private CSV, owner-private archive contains them."
+  ]
+}

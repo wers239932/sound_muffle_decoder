@@ -1,0 +1,31 @@
+{
+  "state": "COMPLETE_B4_DIAGNOSTIC",
+  "model": {
+    "model_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+    "model_label": "C1_600",
+    "parameters": 171043,
+    "torch": "2.11.0+cu130",
+    "numpy": "2.2.6",
+    "device": "cuda",
+    "state_sha256": "eabcc9ca68eff518260a4849d7ca033f35ac8cf50f1919427713c0d725fcf28f"
+  },
+  "synthetic_aggregate_sha256": "8437f1f3c08a08866de832a3ac6032d251c1f249fea68586dbb3f8cd4c7b5073",
+  "real_aggregate_sha256": "6614e54e929e2665fcbdd4b3f2b97b2a08080eae9a58c4433752c4275a3381f6",
+  "split": {
+    "fit_pairs": 111,
+    "held_pairs": 49,
+    "fit_physical_sources": 60,
+    "held_physical_sources": 25,
+    "physical_source_overlap": 0,
+    "fit_speakers": 98,
+    "held_speakers": 44,
+    "speaker_overlap": 17,
+    "parent_pretraining_not_disjoint": true
+  },
+  "carrier_witness_both": false,
+  "carrier_distinct_both": false,
+  "decision": "NO_GO_SHARED_X_WITNESS",
+  "optimizer_steps": 0,
+  "training_authorized": false,
+  "production_pass": false
+}

@@ -1,0 +1,10 @@
+test_exact_synthetic_D (__main__.Tests.test_exact_synthetic_D) ... ok
+test_gate_failure_null (__main__.Tests.test_gate_failure_null) ... ok
+test_masks (__main__.Tests.test_masks) ... ok
+test_shared_witness_cannot_fake_null (__main__.Tests.test_shared_witness_cannot_fake_null) ... ok
+test_shared_witness_positive (__main__.Tests.test_shared_witness_positive) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.743s
+
+OK

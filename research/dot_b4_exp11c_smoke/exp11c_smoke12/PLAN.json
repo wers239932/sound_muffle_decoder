@@ -1,0 +1,51 @@
+{
+  "scope": "B4 frozen branch/causal shared-gain feasibility only; no training or production",
+  "mode": "synthetic",
+  "profile": "smoke12",
+  "repo": {
+    "commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "actual_head": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "src_manifest_sha": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9"
+  },
+  "tools": {
+    "b4_evidence.py": "a04c96e2c0154f54a53b2299dc307ba850fe09102b95aa8a66092fde972e3d64",
+    "b2_phase.py": "92926caaab08508df854527a4ad4cbb15feaf146eb2cb9c146423dc6a77c2642",
+    "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "synthetic_recipe.py": "43d36d5db3269c12859ea5efa411e2a665490992656f51dea75c6fb769c38e2a",
+    "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+    "eligibility.py": "4c6e9fcf4c6085ee07a14f9e48ecfe3cc4b4d2ad69c2f81f09ae2223895a2c7c",
+    "b1_core.py": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13"
+  },
+  "model": {
+    "model_sha256": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56",
+    "model_label": "exp11c_public_smoke",
+    "parameters": 171043,
+    "torch": "2.6.0+cpu",
+    "numpy": "2.3.5",
+    "device": "cpu",
+    "state_sha256": "9fb770152dececb50a44ee753f8de20752e50cb41c320bd33700661864c16822"
+  },
+  "grid": [
+    8,
+    4
+  ],
+  "beta": 0.5,
+  "q_weight": 0.5,
+  "out_weight": 0.1,
+  "ridge": 0.001,
+  "synthetic_config": {
+    "seed": 194601,
+    "sources": 12,
+    "histories": [
+      "repeat"
+    ],
+    "alphas": [
+      1.0,
+      0.5
+    ],
+    "max_seconds": 180
+  },
+  "source_split_seed": 194613,
+  "bootstrap_seed": 194617,
+  "optimizer_steps": 0
+}
