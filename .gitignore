@@ -22,6 +22,7 @@ portable_whole_nr/*
 !portable_whole_nr/*.md
 !portable_whole_nr/requirements*.txt
 !portable_whole_nr/calibration.json
+!portable_whole_nr/ADVANCED_AGGREGATES.json
 **/__pycache__/
 **/.venv/
 **/.env*

@@ -1,0 +1,2108 @@
+{
+  "title": "Whole nonmusical mixture reconstruction from a noise-reduced recording: aggregate research appendix",
+  "privacy": "No source audio, private source IDs, case-level hashes, source locators or trained checkpoints. Not every research variant is included in the portable B80 decoder.",
+  "B81": {
+    "scope": "training-panel physics check, not held-out prediction; distinct public recorded donors",
+    "N_distinct": 40,
+    "nonzero_noises": 32,
+    "distinct_speakers": 40,
+    "native_forward_relative_RMS": {
+      "median": 1.6311835082660764e-07,
+      "max": 2.3835262652482925e-07,
+      "pass_threshold_1e_minus4": true
+    },
+    "scores": {
+      "DEFAULT_TIME_SLOPE": {
+        "observed": {
+          "median_rel_RMS": 0.5339509844779968,
+          "median_SI_SDR_dB": 10.407751560211182,
+          "median_logRMSE_dB": 11.741343021392822,
+          "fraction_better_identity": 0.0,
+          "fraction_better_oracle_scalar": 0.0
+        },
+        "oracle_scalar": {
+          "median_rel_RMS": 0.2888789474964142,
+          "median_SI_SDR_dB": 10.407751560211182,
+          "median_logRMSE_dB": 7.820594787597656,
+          "fraction_better_identity": 1.0,
+          "fraction_better_oracle_scalar": 0.0
+        },
+        "stationary_wrong_operator_oracle_strength": {
+          "median_rel_RMS": 0.5079936385154724,
+          "median_SI_SDR_dB": 14.5709810256958,
+          "median_logRMSE_dB": 2.454255223274231,
+          "fraction_better_identity": 0.45,
+          "fraction_better_oracle_scalar": 0.125
+        },
+        "NS_naive_all_hidden": {
+          "median_rel_RMS": 0.16219647228717804,
+          "median_SI_SDR_dB": 21.21860122680664,
+          "median_logRMSE_dB": 3.6317790746688843,
+          "fraction_better_identity": 0.8,
+          "fraction_better_oracle_scalar": 0.725
+        },
+        "NS_oracle_strength_only": {
+          "median_rel_RMS": 0.021267065778374672,
+          "median_SI_SDR_dB": 39.422176361083984,
+          "median_logRMSE_dB": 0.7120852172374725,
+          "fraction_better_identity": 1.0,
+          "fraction_better_oracle_scalar": 1.0
+        },
+        "NS_oracle_strength_tau_slope": {
+          "median_rel_RMS": 0.021267065778374672,
+          "median_SI_SDR_dB": 39.422176361083984,
+          "median_logRMSE_dB": 0.7120852172374725,
+          "fraction_better_identity": 1.0,
+          "fraction_better_oracle_scalar": 1.0
+        },
+        "NS_oracle_fixed_mask": {
+          "median_rel_RMS": 0.000918454461498186,
+          "median_SI_SDR_dB": 60.739131927490234,
+          "median_logRMSE_dB": 0.41822004318237305,
+          "fraction_better_identity": 1.0,
+          "fraction_better_oracle_scalar": 1.0
+        }
+      },
+      "VARY_TIME_SLOPE": {
+        "observed": {
+          "median_rel_RMS": 0.6116558015346527,
+          "median_SI_SDR_dB": 7.911845684051514,
+          "median_logRMSE_dB": 14.41615104675293,
+          "fraction_better_identity": 0.0,
+          "fraction_better_oracle_scalar": 0.0
+        },
+        "oracle_scalar": {
+          "median_rel_RMS": 0.37315894663333893,
+          "median_SI_SDR_dB": 7.911844730377197,
+          "median_logRMSE_dB": 9.931709289550781,
+          "fraction_better_identity": 1.0,
+          "fraction_better_oracle_scalar": 0.0
+        },
+        "stationary_wrong_operator_oracle_strength": {
+          "median_rel_RMS": 0.24666590243577957,
+          "median_SI_SDR_dB": 15.308874607086182,
+          "median_logRMSE_dB": 1.7729238867759705,
+          "fraction_better_identity": 0.775,
+          "fraction_better_oracle_scalar": 0.575
+        },
+        "NS_naive_all_hidden": {
+          "median_rel_RMS": 0.3283349871635437,
+          "median_SI_SDR_dB": 15.80301284790039,
+          "median_logRMSE_dB": 5.15158224105835,
+          "fraction_better_identity": 0.875,
+          "fraction_better_oracle_scalar": 0.8
+        },
+        "NS_oracle_strength_only": {
+          "median_rel_RMS": 0.1965310052037239,
+          "median_SI_SDR_dB": 21.634626388549805,
+          "median_logRMSE_dB": 2.011343002319336,
+          "fraction_better_identity": 1.0,
+          "fraction_better_oracle_scalar": 0.975
+        },
+        "NS_oracle_strength_tau_slope": {
+          "median_rel_RMS": 0.033963942900300026,
+          "median_SI_SDR_dB": 32.74078178405762,
+          "median_logRMSE_dB": 1.1921246647834778,
+          "fraction_better_identity": 1.0,
+          "fraction_better_oracle_scalar": 1.0
+        },
+        "NS_oracle_fixed_mask": {
+          "median_rel_RMS": 0.002038041828200221,
+          "median_SI_SDR_dB": 53.81584167480469,
+          "median_logRMSE_dB": 0.6199790239334106,
+          "fraction_better_identity": 1.0,
+          "fraction_better_oracle_scalar": 1.0
+        }
+      }
+    },
+    "seconds": 8.925350799996522
+  },
+  "B82": {
+    "scope": "4 source-disjoint development folds on training pool. Two correlated native variants for every eligible real scene; no external test.",
+    "strata": {
+      "all_ID": {
+        "n_observations": 1088,
+        "n_unique_scenes": 544,
+        "n_distinct_readers": 225,
+        "n_distinct_actual_mixed_source_ids": 119,
+        "n_accepted": 1082,
+        "mode": {
+          "mode_AUC": 0.6927342398356401,
+          "mode_balanced_accuracy": 0.6323529411764706,
+          "mode_Brier": 0.22116753502131037
+        },
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.5877321660518646,
+            "gain_SDR_dB": 4.616410970687866,
+            "SI_SDR_dB": 8.946420669555664,
+            "multi_spectral_logRMSE_dB": 11.836595058441162,
+            "correction_cos": null,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.43920448422431946,
+            "gain_SDR_dB": 7.146664619445801,
+            "SI_SDR_dB": 8.946419715881348,
+            "multi_spectral_logRMSE_dB": 7.888768434524536,
+            "correction_cos": 0.7889916598796844,
+            "worse_than_Y": 192,
+            "accepted_worse": 189
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.33622443675994873,
+            "gain_SDR_dB": 9.467414855957031,
+            "SI_SDR_dB": 8.946420192718506,
+            "multi_spectral_logRMSE_dB": 7.544494390487671,
+            "correction_cos": 0.7889916598796844,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "mode_only_default": {
+            "relative_RMS": 0.3120073825120926,
+            "gain_SDR_dB": 10.116703987121582,
+            "SI_SDR_dB": 15.063187599182129,
+            "multi_spectral_logRMSE_dB": 4.81811261177063,
+            "correction_cos": 0.9769838154315948,
+            "worse_than_Y": 233,
+            "accepted_worse": 227
+          },
+          "always_stationary": {
+            "relative_RMS": 0.3251597583293915,
+            "gain_SDR_dB": 9.758068084716797,
+            "SI_SDR_dB": 15.742768287658691,
+            "multi_spectral_logRMSE_dB": 3.775889039039612,
+            "correction_cos": 0.9774609506130219,
+            "worse_than_Y": 275,
+            "accepted_worse": 272
+          },
+          "always_nonstationary": {
+            "relative_RMS": 0.24812525510787964,
+            "gain_SDR_dB": 12.106606006622314,
+            "SI_SDR_dB": 17.77496910095215,
+            "multi_spectral_logRMSE_dB": 3.6844388246536255,
+            "correction_cos": 0.9806374311447144,
+            "worse_than_Y": 103,
+            "accepted_worse": 100
+          },
+          "hard_mode_and_controls": {
+            "relative_RMS": 0.2569444179534912,
+            "gain_SDR_dB": 11.803218364715576,
+            "SI_SDR_dB": 17.506876945495605,
+            "multi_spectral_logRMSE_dB": 3.589922547340393,
+            "correction_cos": 0.983521580696106,
+            "worse_than_Y": 168,
+            "accepted_worse": 165
+          },
+          "soft_joint": {
+            "relative_RMS": 0.2637602388858795,
+            "gain_SDR_dB": 11.575814723968506,
+            "SI_SDR_dB": 17.803568840026855,
+            "multi_spectral_logRMSE_dB": 3.5815939903259277,
+            "correction_cos": 0.9854968786239624,
+            "worse_than_Y": 189,
+            "accepted_worse": 187
+          },
+          "cautious_joint": {
+            "relative_RMS": 0.2521843761205673,
+            "gain_SDR_dB": 11.96563720703125,
+            "SI_SDR_dB": 18.1060733795166,
+            "multi_spectral_logRMSE_dB": 3.7148962020874023,
+            "correction_cos": 0.9854969084262848,
+            "worse_than_Y": 75,
+            "accepted_worse": 74
+          },
+          "oracle_mode_estimated_controls": {
+            "relative_RMS": 0.2357935532927513,
+            "gain_SDR_dB": 12.54936170578003,
+            "SI_SDR_dB": 18.698070526123047,
+            "multi_spectral_logRMSE_dB": 3.538299798965454,
+            "correction_cos": 0.9903788268566132,
+            "worse_than_Y": 162,
+            "accepted_worse": 160
+          },
+          "oracle_mode_and_controls": {
+            "relative_RMS": 0.03130633197724819,
+            "gain_SDR_dB": 30.087356567382812,
+            "SI_SDR_dB": 35.80178642272949,
+            "multi_spectral_logRMSE_dB": 0.948893666267395,
+            "correction_cos": 0.9997952878475189,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          }
+        }
+      },
+      "ID_stationary": {
+        "n_observations": 544,
+        "n_unique_scenes": 544,
+        "n_distinct_readers": 225,
+        "n_distinct_actual_mixed_source_ids": 119,
+        "n_accepted": 541,
+        "mode": {},
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.6516295373439789,
+            "gain_SDR_dB": 3.7199848890304565,
+            "SI_SDR_dB": 7.315300941467285,
+            "multi_spectral_logRMSE_dB": 12.117284774780273,
+            "correction_cos": null,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.5100837647914886,
+            "gain_SDR_dB": 5.847171783447266,
+            "SI_SDR_dB": 7.315299987792969,
+            "multi_spectral_logRMSE_dB": 8.185210227966309,
+            "correction_cos": 0.7635737657546997,
+            "worse_than_Y": 85,
+            "accepted_worse": 84
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.3956165015697479,
+            "gain_SDR_dB": 8.054513454437256,
+            "SI_SDR_dB": 7.315299987792969,
+            "multi_spectral_logRMSE_dB": 7.393207788467407,
+            "correction_cos": 0.7635737359523773,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "mode_only_default": {
+            "relative_RMS": 0.3741312623023987,
+            "gain_SDR_dB": 8.539533615112305,
+            "SI_SDR_dB": 14.099522590637207,
+            "multi_spectral_logRMSE_dB": 5.0455732345581055,
+            "correction_cos": 0.9723996818065643,
+            "worse_than_Y": 104,
+            "accepted_worse": 101
+          },
+          "always_stationary": {
+            "relative_RMS": 0.30808277428150177,
+            "gain_SDR_dB": 10.226653575897217,
+            "SI_SDR_dB": 16.99212074279785,
+            "multi_spectral_logRMSE_dB": 3.6846028566360474,
+            "correction_cos": 0.9862917363643646,
+            "worse_than_Y": 99,
+            "accepted_worse": 99
+          },
+          "always_nonstationary": {
+            "relative_RMS": 0.32836775481700897,
+            "gain_SDR_dB": 9.672847747802734,
+            "SI_SDR_dB": 15.080069065093994,
+            "multi_spectral_logRMSE_dB": 4.116921901702881,
+            "correction_cos": 0.9662078022956848,
+            "worse_than_Y": 40,
+            "accepted_worse": 39
+          },
+          "hard_mode_and_controls": {
+            "relative_RMS": 0.29449084401130676,
+            "gain_SDR_dB": 10.618570804595947,
+            "SI_SDR_dB": 16.622690200805664,
+            "multi_spectral_logRMSE_dB": 3.6540396213531494,
+            "correction_cos": 0.9798164069652557,
+            "worse_than_Y": 68,
+            "accepted_worse": 68
+          },
+          "soft_joint": {
+            "relative_RMS": 0.28534670174121857,
+            "gain_SDR_dB": 10.892561912536621,
+            "SI_SDR_dB": 17.460437774658203,
+            "multi_spectral_logRMSE_dB": 3.585485577583313,
+            "correction_cos": 0.984813928604126,
+            "worse_than_Y": 74,
+            "accepted_worse": 74
+          },
+          "cautious_joint": {
+            "relative_RMS": 0.29789844155311584,
+            "gain_SDR_dB": 10.51865530014038,
+            "SI_SDR_dB": 17.318254470825195,
+            "multi_spectral_logRMSE_dB": 3.943532347679138,
+            "correction_cos": 0.9848138093948364,
+            "worse_than_Y": 27,
+            "accepted_worse": 27
+          },
+          "oracle_mode_estimated_controls": {
+            "relative_RMS": 0.30808277428150177,
+            "gain_SDR_dB": 10.226653575897217,
+            "SI_SDR_dB": 16.99212074279785,
+            "multi_spectral_logRMSE_dB": 3.6846028566360474,
+            "correction_cos": 0.9862917363643646,
+            "worse_than_Y": 99,
+            "accepted_worse": 99
+          },
+          "oracle_mode_and_controls": {
+            "relative_RMS": 0.045082539319992065,
+            "gain_SDR_dB": 26.919876098632812,
+            "SI_SDR_dB": 33.038957595825195,
+            "multi_spectral_logRMSE_dB": 1.061065435409546,
+            "correction_cos": 0.9996100068092346,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          }
+        }
+      },
+      "ID_nonstationary": {
+        "n_observations": 544,
+        "n_unique_scenes": 544,
+        "n_distinct_readers": 225,
+        "n_distinct_actual_mixed_source_ids": 119,
+        "n_accepted": 541,
+        "mode": {},
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.5432983636856079,
+            "gain_SDR_dB": 5.299232721328735,
+            "SI_SDR_dB": 9.931532382965088,
+            "multi_spectral_logRMSE_dB": 11.49751091003418,
+            "correction_cos": null,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.3988814800977707,
+            "gain_SDR_dB": 7.983124017715454,
+            "SI_SDR_dB": 9.93153190612793,
+            "multi_spectral_logRMSE_dB": 7.534882068634033,
+            "correction_cos": 0.8163709342479706,
+            "worse_than_Y": 107,
+            "accepted_worse": 105
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.3036782145500183,
+            "gain_SDR_dB": 10.35172700881958,
+            "SI_SDR_dB": 9.93153190612793,
+            "multi_spectral_logRMSE_dB": 7.846206188201904,
+            "correction_cos": 0.8163709938526154,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "mode_only_default": {
+            "relative_RMS": 0.26972658932209015,
+            "gain_SDR_dB": 11.381529808044434,
+            "SI_SDR_dB": 16.318547248840332,
+            "multi_spectral_logRMSE_dB": 4.6743974685668945,
+            "correction_cos": 0.9810349345207214,
+            "worse_than_Y": 129,
+            "accepted_worse": 126
+          },
+          "always_stationary": {
+            "relative_RMS": 0.34205247461795807,
+            "gain_SDR_dB": 9.31816816329956,
+            "SI_SDR_dB": 14.838340282440186,
+            "multi_spectral_logRMSE_dB": 3.8670326471328735,
+            "correction_cos": 0.9694626033306122,
+            "worse_than_Y": 176,
+            "accepted_worse": 173
+          },
+          "always_nonstationary": {
+            "relative_RMS": 0.18467720597982407,
+            "gain_SDR_dB": 14.671733856201172,
+            "SI_SDR_dB": 20.798087120056152,
+            "multi_spectral_logRMSE_dB": 3.3842921257019043,
+            "correction_cos": 0.9933246374130249,
+            "worse_than_Y": 63,
+            "accepted_worse": 61
+          },
+          "hard_mode_and_controls": {
+            "relative_RMS": 0.2223614826798439,
+            "gain_SDR_dB": 13.058811664581299,
+            "SI_SDR_dB": 18.46628475189209,
+            "multi_spectral_logRMSE_dB": 3.5274847745895386,
+            "correction_cos": 0.9878090918064117,
+            "worse_than_Y": 100,
+            "accepted_worse": 97
+          },
+          "soft_joint": {
+            "relative_RMS": 0.23762772977352142,
+            "gain_SDR_dB": 12.482057571411133,
+            "SI_SDR_dB": 18.26318645477295,
+            "multi_spectral_logRMSE_dB": 3.569093108177185,
+            "correction_cos": 0.9860047698020935,
+            "worse_than_Y": 115,
+            "accepted_worse": 113
+          },
+          "cautious_joint": {
+            "relative_RMS": 0.21959001570940018,
+            "gain_SDR_dB": 13.16775131225586,
+            "SI_SDR_dB": 18.713905334472656,
+            "multi_spectral_logRMSE_dB": 3.48921537399292,
+            "correction_cos": 0.9860047399997711,
+            "worse_than_Y": 48,
+            "accepted_worse": 47
+          },
+          "oracle_mode_estimated_controls": {
+            "relative_RMS": 0.18467720597982407,
+            "gain_SDR_dB": 14.671733856201172,
+            "SI_SDR_dB": 20.798087120056152,
+            "multi_spectral_logRMSE_dB": 3.3842921257019043,
+            "correction_cos": 0.9933246374130249,
+            "worse_than_Y": 63,
+            "accepted_worse": 61
+          },
+          "oracle_mode_and_controls": {
+            "relative_RMS": 0.024263523519039154,
+            "gain_SDR_dB": 32.30094909667969,
+            "SI_SDR_dB": 38.60762977600098,
+            "multi_spectral_logRMSE_dB": 0.8901143670082092,
+            "correction_cos": 0.999891608953476,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          }
+        }
+      },
+      "ID_clean": {
+        "n_observations": 536,
+        "n_unique_scenes": 268,
+        "n_distinct_readers": 160,
+        "n_distinct_actual_mixed_source_ids": 0,
+        "n_accepted": 532,
+        "mode": {
+          "mode_AUC": 0.724381822232123,
+          "mode_balanced_accuracy": 0.6529850746268657,
+          "mode_Brier": 0.2138694477149437
+        },
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.5658881962299347,
+            "gain_SDR_dB": 4.945391654968262,
+            "SI_SDR_dB": 9.64799451828003,
+            "multi_spectral_logRMSE_dB": 10.708527565002441,
+            "correction_cos": null,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.42613574862480164,
+            "gain_SDR_dB": 7.409045457839966,
+            "SI_SDR_dB": 9.647993564605713,
+            "multi_spectral_logRMSE_dB": 7.510642051696777,
+            "correction_cos": 0.7993350625038147,
+            "worse_than_Y": 117,
+            "accepted_worse": 114
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.31278423964977264,
+            "gain_SDR_dB": 10.095131874084473,
+            "SI_SDR_dB": 9.64799451828003,
+            "multi_spectral_logRMSE_dB": 7.240029811859131,
+            "correction_cos": 0.7993349432945251,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "mode_only_default": {
+            "relative_RMS": 0.29257337749004364,
+            "gain_SDR_dB": 10.675305843353271,
+            "SI_SDR_dB": 15.486058712005615,
+            "multi_spectral_logRMSE_dB": 4.460216522216797,
+            "correction_cos": 0.9767443537712097,
+            "worse_than_Y": 106,
+            "accepted_worse": 102
+          },
+          "always_stationary": {
+            "relative_RMS": 0.3272581696510315,
+            "gain_SDR_dB": 9.702230453491211,
+            "SI_SDR_dB": 15.788752555847168,
+            "multi_spectral_logRMSE_dB": 3.5618200302124023,
+            "correction_cos": 0.9775249361991882,
+            "worse_than_Y": 150,
+            "accepted_worse": 147
+          },
+          "always_nonstationary": {
+            "relative_RMS": 0.24640055745840073,
+            "gain_SDR_dB": 12.167168617248535,
+            "SI_SDR_dB": 18.195441246032715,
+            "multi_spectral_logRMSE_dB": 3.601032853126526,
+            "correction_cos": 0.9821034073829651,
+            "worse_than_Y": 63,
+            "accepted_worse": 60
+          },
+          "hard_mode_and_controls": {
+            "relative_RMS": 0.23968958854675293,
+            "gain_SDR_dB": 12.407018661499023,
+            "SI_SDR_dB": 18.048789024353027,
+            "multi_spectral_logRMSE_dB": 3.4320850372314453,
+            "correction_cos": 0.984915167093277,
+            "worse_than_Y": 86,
+            "accepted_worse": 83
+          },
+          "soft_joint": {
+            "relative_RMS": 0.2620713859796524,
+            "gain_SDR_dB": 11.631668090820312,
+            "SI_SDR_dB": 18.199434280395508,
+            "multi_spectral_logRMSE_dB": 3.361322045326233,
+            "correction_cos": 0.9859218597412109,
+            "worse_than_Y": 109,
+            "accepted_worse": 107
+          },
+          "cautious_joint": {
+            "relative_RMS": 0.2456454113125801,
+            "gain_SDR_dB": 12.193828105926514,
+            "SI_SDR_dB": 18.597366333007812,
+            "multi_spectral_logRMSE_dB": 3.514838218688965,
+            "correction_cos": 0.9859219193458557,
+            "worse_than_Y": 44,
+            "accepted_worse": 43
+          },
+          "oracle_mode_estimated_controls": {
+            "relative_RMS": 0.23430517315864563,
+            "gain_SDR_dB": 12.604446411132812,
+            "SI_SDR_dB": 19.1788272857666,
+            "multi_spectral_logRMSE_dB": 3.370097041130066,
+            "correction_cos": 0.9909214675426483,
+            "worse_than_Y": 95,
+            "accepted_worse": 93
+          },
+          "oracle_mode_and_controls": {
+            "relative_RMS": 0.028250055387616158,
+            "gain_SDR_dB": 30.979619026184082,
+            "SI_SDR_dB": 36.878055572509766,
+            "multi_spectral_logRMSE_dB": 0.9667915105819702,
+            "correction_cos": 0.9998340308666229,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          }
+        }
+      },
+      "ID_actual_noise": {
+        "n_observations": 552,
+        "n_unique_scenes": 276,
+        "n_distinct_readers": 192,
+        "n_distinct_actual_mixed_source_ids": 119,
+        "n_accepted": 550,
+        "mode": {
+          "mode_AUC": 0.6742412308338585,
+          "mode_balanced_accuracy": 0.6123188405797102,
+          "mode_Brier": 0.22825408356517357
+        },
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.6037874817848206,
+            "gain_SDR_dB": 4.382318019866943,
+            "SI_SDR_dB": 8.168405532836914,
+            "multi_spectral_logRMSE_dB": 13.307553768157959,
+            "correction_cos": null,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.456403449177742,
+            "gain_SDR_dB": 6.8130223751068115,
+            "SI_SDR_dB": 8.168406963348389,
+            "multi_spectral_logRMSE_dB": 8.619034767150879,
+            "correction_cos": 0.7838880717754364,
+            "worse_than_Y": 75,
+            "accepted_worse": 75
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.36371946334838867,
+            "gain_SDR_dB": 8.784669399261475,
+            "SI_SDR_dB": 8.168406009674072,
+            "multi_spectral_logRMSE_dB": 8.318273544311523,
+            "correction_cos": 0.7838881015777588,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "mode_only_default": {
+            "relative_RMS": 0.35013945400714874,
+            "gain_SDR_dB": 9.115221977233887,
+            "SI_SDR_dB": 14.53537654876709,
+            "multi_spectral_logRMSE_dB": 5.1705851554870605,
+            "correction_cos": 0.9770426750183105,
+            "worse_than_Y": 127,
+            "accepted_worse": 125
+          },
+          "always_stationary": {
+            "relative_RMS": 0.3229329586029053,
+            "gain_SDR_dB": 9.817781925201416,
+            "SI_SDR_dB": 15.700130939483643,
+            "multi_spectral_logRMSE_dB": 4.00662088394165,
+            "correction_cos": 0.9774108529090881,
+            "worse_than_Y": 125,
+            "accepted_worse": 125
+          },
+          "always_nonstationary": {
+            "relative_RMS": 0.2496870905160904,
+            "gain_SDR_dB": 12.052144050598145,
+            "SI_SDR_dB": 17.456445693969727,
+            "multi_spectral_logRMSE_dB": 3.833528757095337,
+            "correction_cos": 0.9795353710651398,
+            "worse_than_Y": 40,
+            "accepted_worse": 40
+          },
+          "hard_mode_and_controls": {
+            "relative_RMS": 0.27252233028411865,
+            "gain_SDR_dB": 11.291961669921875,
+            "SI_SDR_dB": 17.094938278198242,
+            "multi_spectral_logRMSE_dB": 3.811157703399658,
+            "correction_cos": 0.9821937084197998,
+            "worse_than_Y": 82,
+            "accepted_worse": 82
+          },
+          "soft_joint": {
+            "relative_RMS": 0.2651517987251282,
+            "gain_SDR_dB": 11.530123710632324,
+            "SI_SDR_dB": 17.45134449005127,
+            "multi_spectral_logRMSE_dB": 3.699916362762451,
+            "correction_cos": 0.9848027229309082,
+            "worse_than_Y": 80,
+            "accepted_worse": 80
+          },
+          "cautious_joint": {
+            "relative_RMS": 0.258402019739151,
+            "gain_SDR_dB": 11.754082202911377,
+            "SI_SDR_dB": 17.822760581970215,
+            "multi_spectral_logRMSE_dB": 3.9666025638580322,
+            "correction_cos": 0.9848027229309082,
+            "worse_than_Y": 31,
+            "accepted_worse": 31
+          },
+          "oracle_mode_estimated_controls": {
+            "relative_RMS": 0.2366878166794777,
+            "gain_SDR_dB": 12.516483783721924,
+            "SI_SDR_dB": 18.441157341003418,
+            "multi_spectral_logRMSE_dB": 3.6844388246536255,
+            "correction_cos": 0.9895976185798645,
+            "worse_than_Y": 67,
+            "accepted_worse": 67
+          },
+          "oracle_mode_and_controls": {
+            "relative_RMS": 0.03578133322298527,
+            "gain_SDR_dB": 28.926965713500977,
+            "SI_SDR_dB": 34.11084175109863,
+            "multi_spectral_logRMSE_dB": 0.9264473021030426,
+            "correction_cos": 0.9997214376926422,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          }
+        }
+      },
+      "new_geometry_all": {
+        "n_observations": 139,
+        "n_unique_scenes": 139,
+        "n_distinct_readers": 107,
+        "n_distinct_actual_mixed_source_ids": 53,
+        "n_accepted": 138,
+        "mode": {
+          "mode_AUC": 0.6387163561076604,
+          "mode_balanced_accuracy": 0.6261904761904762,
+          "mode_Brier": 0.23872962250295554
+        },
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.5675187110900879,
+            "gain_SDR_dB": 4.920396327972412,
+            "SI_SDR_dB": 8.027575492858887,
+            "multi_spectral_logRMSE_dB": 13.124531745910645,
+            "correction_cos": null,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.4874235689640045,
+            "gain_SDR_dB": 6.2418694496154785,
+            "SI_SDR_dB": 8.027576446533203,
+            "multi_spectral_logRMSE_dB": 8.889819145202637,
+            "correction_cos": 0.7329378724098206,
+            "worse_than_Y": 46,
+            "accepted_worse": 45
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.36886149644851685,
+            "gain_SDR_dB": 8.66273307800293,
+            "SI_SDR_dB": 8.027576446533203,
+            "multi_spectral_logRMSE_dB": 9.241005897521973,
+            "correction_cos": 0.7329379916191101,
+            "worse_than_Y": 0,
+            "accepted_worse": 0
+          },
+          "mode_only_default": {
+            "relative_RMS": 0.35273081064224243,
+            "gain_SDR_dB": 9.051132202148438,
+            "SI_SDR_dB": 12.809207916259766,
+            "multi_spectral_logRMSE_dB": 5.239574432373047,
+            "correction_cos": 0.9400066137313843,
+            "worse_than_Y": 40,
+            "accepted_worse": 40
+          },
+          "always_stationary": {
+            "relative_RMS": 0.40720057487487793,
+            "gain_SDR_dB": 7.803832054138184,
+            "SI_SDR_dB": 13.48565673828125,
+            "multi_spectral_logRMSE_dB": 4.275224208831787,
+            "correction_cos": 0.9463769793510437,
+            "worse_than_Y": 49,
+            "accepted_worse": 48
+          },
+          "always_nonstationary": {
+            "relative_RMS": 0.32352134585380554,
+            "gain_SDR_dB": 9.80194091796875,
+            "SI_SDR_dB": 14.608158111572266,
+            "multi_spectral_logRMSE_dB": 4.046564102172852,
+            "correction_cos": 0.9427871704101562,
+            "worse_than_Y": 20,
+            "accepted_worse": 19
+          },
+          "hard_mode_and_controls": {
+            "relative_RMS": 0.3373168110847473,
+            "gain_SDR_dB": 9.439240455627441,
+            "SI_SDR_dB": 14.238804817199707,
+            "multi_spectral_logRMSE_dB": 4.012063980102539,
+            "correction_cos": 0.9487895965576172,
+            "worse_than_Y": 34,
+            "accepted_worse": 33
+          },
+          "soft_joint": {
+            "relative_RMS": 0.35927170515060425,
+            "gain_SDR_dB": 8.891539573669434,
+            "SI_SDR_dB": 14.623032569885254,
+            "multi_spectral_logRMSE_dB": 3.956799268722534,
+            "correction_cos": 0.9477564096450806,
+            "worse_than_Y": 36,
+            "accepted_worse": 35
+          },
+          "cautious_joint": {
+            "relative_RMS": 0.2914330065250397,
+            "gain_SDR_dB": 10.709224700927734,
+            "SI_SDR_dB": 14.447383880615234,
+            "multi_spectral_logRMSE_dB": 4.032529830932617,
+            "correction_cos": 0.9477564692497253,
+            "worse_than_Y": 18,
+            "accepted_worse": 18
+          },
+          "oracle_mode_estimated_controls": {
+            "relative_RMS": 0.34762296080589294,
+            "gain_SDR_dB": 9.177830696105957,
+            "SI_SDR_dB": 14.484006881713867,
+            "multi_spectral_logRMSE_dB": 4.045073509216309,
+            "correction_cos": 0.9516901969909668,
+            "worse_than_Y": 35,
+            "accepted_worse": 34
+          }
+        }
+      }
+    },
+    "paired": {
+      "soft_minus_observed_gain_SDR_dB": {
+        "median": 7.398693084716797,
+        "crossed_reader_source_95": [
+          6.391734945774078,
+          8.299839854240417
+        ]
+      },
+      "soft_minus_oracle_scalar_gain_SDR_dB": {
+        "median": 3.2752718925476074,
+        "crossed_reader_source_95": [
+          2.2730884552001953,
+          4.207075834274292
+        ]
+      },
+      "soft_minus_oracle_scalar_SI_SDR_dB": {
+        "median": 9.740334272384644,
+        "crossed_reader_source_95": [
+          9.140519589185715,
+          10.400956523418426
+        ]
+      },
+      "soft_minus_always_nonstationary_gain_SDR_dB": {
+        "median": 0.1476680040359497,
+        "crossed_reader_source_95": [
+          -0.32935142517089844,
+          0.4923146247863762
+        ]
+      }
+    }
+  },
+  "B83": {
+    "scope": "same old source-group development CV, refreshed forgotten settings; learned loss projections from FIT only; weights and rejection amount CAL only; no reopened B80.",
+    "strata": {
+      "all_ID": {
+        "n": 1088,
+        "scenes": 544,
+        "readers": 225,
+        "physical_nonzero_sources": 119,
+        "accepted": 495,
+        "accept_fraction": 0.45496323529411764,
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.5906917452812195,
+            "gain_SDR_dB": 4.572782278060913,
+            "SI_SDR_dB": 8.807746410369873,
+            "multi_spectral_logRMSE_dB": 11.913605690002441,
+            "correction_cos": null,
+            "correction_norm_ratio": 0.0,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.4340495467185974,
+            "gain_SDR_dB": 7.2492146492004395,
+            "SI_SDR_dB": 8.807746887207031,
+            "multi_spectral_logRMSE_dB": 7.901440620422363,
+            "correction_cos": 0.7994416654109955,
+            "correction_norm_ratio": 0.8328781425952911,
+            "harmed": 162,
+            "accepted_harmed": 66
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.3410107046365738,
+            "gain_SDR_dB": 9.344639778137207,
+            "SI_SDR_dB": 8.807746887207031,
+            "multi_spectral_logRMSE_dB": 7.509496450424194,
+            "correction_cos": 0.7994416654109955,
+            "correction_norm_ratio": 0.7994416952133179,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "B82_always_NS": {
+            "relative_RMS": 0.2499484196305275,
+            "gain_SDR_dB": 12.042995929718018,
+            "SI_SDR_dB": 17.62291145324707,
+            "multi_spectral_logRMSE_dB": 3.642469048500061,
+            "correction_cos": 0.9818683862686157,
+            "correction_norm_ratio": 0.9163058400154114,
+            "harmed": 103,
+            "accepted_harmed": 41
+          },
+          "B82_parametric_soft": {
+            "relative_RMS": 0.2502690628170967,
+            "gain_SDR_dB": 12.031862735748291,
+            "SI_SDR_dB": 18.041754722595215,
+            "multi_spectral_logRMSE_dB": 3.5724347829818726,
+            "correction_cos": 0.9862972497940063,
+            "correction_norm_ratio": 1.0326790809631348,
+            "harmed": 164,
+            "accepted_harmed": 66
+          },
+          "single_NS20_learned_amount": {
+            "relative_RMS": 0.24542590975761414,
+            "gain_SDR_dB": 12.201591968536377,
+            "SI_SDR_dB": 16.76088523864746,
+            "multi_spectral_logRMSE_dB": 3.9261388778686523,
+            "correction_cos": 0.9771316051483154,
+            "correction_norm_ratio": 0.81881183385849,
+            "harmed": 63,
+            "accepted_harmed": 25
+          },
+          "single_ST20_learned_amount": {
+            "relative_RMS": 0.2645019143819809,
+            "gain_SDR_dB": 11.55143928527832,
+            "SI_SDR_dB": 15.426652908325195,
+            "multi_spectral_logRMSE_dB": 4.494951248168945,
+            "correction_cos": 0.9629763662815094,
+            "correction_norm_ratio": 0.8128692507743835,
+            "harmed": 63,
+            "accepted_harmed": 25
+          },
+          "unconditional_proj_prior": {
+            "relative_RMS": 0.2583021968603134,
+            "gain_SDR_dB": 11.757438659667969,
+            "SI_SDR_dB": 16.911335945129395,
+            "multi_spectral_logRMSE_dB": 4.059105157852173,
+            "correction_cos": 0.9774289131164551,
+            "correction_norm_ratio": 0.8271627724170685,
+            "harmed": 84,
+            "accepted_harmed": 37
+          },
+          "equal_dictionary": {
+            "relative_RMS": 0.5707015097141266,
+            "gain_SDR_dB": 4.87183141708374,
+            "SI_SDR_dB": 14.35425615310669,
+            "multi_spectral_logRMSE_dB": 5.060076951980591,
+            "correction_cos": 0.9681909382343292,
+            "correction_norm_ratio": 1.7471147179603577,
+            "harmed": 492,
+            "accepted_harmed": 232
+          },
+          "direct_QP": {
+            "relative_RMS": 0.23332887887954712,
+            "gain_SDR_dB": 12.64063024520874,
+            "SI_SDR_dB": 18.033557891845703,
+            "multi_spectral_logRMSE_dB": 3.6043909788131714,
+            "correction_cos": 0.9830723702907562,
+            "correction_norm_ratio": 0.8307402431964874,
+            "harmed": 65,
+            "accepted_harmed": 26
+          },
+          "direct_global_trust": {
+            "relative_RMS": 0.2365485429763794,
+            "gain_SDR_dB": 12.52161693572998,
+            "SI_SDR_dB": 17.99961757659912,
+            "multi_spectral_logRMSE_dB": 3.614455223083496,
+            "correction_cos": 0.9830723404884338,
+            "correction_norm_ratio": 0.8237117230892181,
+            "harmed": 63,
+            "accepted_harmed": 26
+          },
+          "direct_tercile_trust": {
+            "relative_RMS": 0.23878616094589233,
+            "gain_SDR_dB": 12.439818382263184,
+            "SI_SDR_dB": 18.003793716430664,
+            "multi_spectral_logRMSE_dB": 3.590089201927185,
+            "correction_cos": 0.9830723404884338,
+            "correction_norm_ratio": 0.8082789778709412,
+            "harmed": 59,
+            "accepted_harmed": 26
+          },
+          "reject_else_cautious": {
+            "relative_RMS": 0.4603990614414215,
+            "gain_SDR_dB": 6.737311363220215,
+            "SI_SDR_dB": 12.836758136749268,
+            "multi_spectral_logRMSE_dB": 7.091578483581543,
+            "correction_cos": 0.9829208254814148,
+            "correction_norm_ratio": 0.0,
+            "harmed": 26,
+            "accepted_harmed": 26
+          },
+          "oracle_projection": {
+            "relative_RMS": 0.03463241271674633,
+            "gain_SDR_dB": 29.210346221923828,
+            "SI_SDR_dB": 29.24017333984375,
+            "multi_spectral_logRMSE_dB": 1.2993740439414978,
+            "correction_cos": 0.9976613819599152,
+            "correction_norm_ratio": 0.9970117807388306,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "oracle_single_NS20_amount": {
+            "relative_RMS": 0.11913129314780235,
+            "gain_SDR_dB": 18.479483604431152,
+            "SI_SDR_dB": 18.518239974975586,
+            "multi_spectral_logRMSE_dB": 3.0671404600143433,
+            "correction_cos": 0.9771314859390259,
+            "correction_norm_ratio": 0.9767632484436035,
+            "harmed": 0,
+            "accepted_harmed": 0
+          }
+        }
+      },
+      "ID_stationary": {
+        "n": 544,
+        "scenes": 544,
+        "readers": 225,
+        "physical_nonzero_sources": 119,
+        "accepted": 228,
+        "accept_fraction": 0.41911764705882354,
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.6395374834537506,
+            "gain_SDR_dB": 3.882680058479309,
+            "SI_SDR_dB": 7.537275552749634,
+            "multi_spectral_logRMSE_dB": 12.381102085113525,
+            "correction_cos": null,
+            "correction_norm_ratio": 0.0,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.4699156880378723,
+            "gain_SDR_dB": 6.559603691101074,
+            "SI_SDR_dB": 7.537274122238159,
+            "multi_spectral_logRMSE_dB": 8.616714477539062,
+            "correction_cos": 0.7692669034004211,
+            "correction_norm_ratio": 0.7439337968826294,
+            "harmed": 63,
+            "accepted_harmed": 26
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.38714681565761566,
+            "gain_SDR_dB": 8.242486000061035,
+            "SI_SDR_dB": 7.5372748374938965,
+            "multi_spectral_logRMSE_dB": 7.795004606246948,
+            "correction_cos": 0.7692669034004211,
+            "correction_norm_ratio": 0.7692669928073883,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "B82_always_NS": {
+            "relative_RMS": 0.29398728907108307,
+            "gain_SDR_dB": 10.633646011352539,
+            "SI_SDR_dB": 15.120062828063965,
+            "multi_spectral_logRMSE_dB": 3.973515748977661,
+            "correction_cos": 0.9643557667732239,
+            "correction_norm_ratio": 0.796328604221344,
+            "harmed": 40,
+            "accepted_harmed": 16
+          },
+          "B82_parametric_soft": {
+            "relative_RMS": 0.2681214362382889,
+            "gain_SDR_dB": 11.433369636535645,
+            "SI_SDR_dB": 17.92896270751953,
+            "multi_spectral_logRMSE_dB": 3.6880598068237305,
+            "correction_cos": 0.9844714999198914,
+            "correction_norm_ratio": 0.9294618666172028,
+            "harmed": 56,
+            "accepted_harmed": 22
+          },
+          "single_NS20_learned_amount": {
+            "relative_RMS": 0.28930631279945374,
+            "gain_SDR_dB": 10.772842407226562,
+            "SI_SDR_dB": 14.831220626831055,
+            "multi_spectral_logRMSE_dB": 4.218707084655762,
+            "correction_cos": 0.9626244902610779,
+            "correction_norm_ratio": 0.7188591361045837,
+            "harmed": 24,
+            "accepted_harmed": 12
+          },
+          "single_ST20_learned_amount": {
+            "relative_RMS": 0.2768584340810776,
+            "gain_SDR_dB": 11.154845237731934,
+            "SI_SDR_dB": 15.904648303985596,
+            "multi_spectral_logRMSE_dB": 4.32230544090271,
+            "correction_cos": 0.9719463884830475,
+            "correction_norm_ratio": 0.7294089198112488,
+            "harmed": 23,
+            "accepted_harmed": 12
+          },
+          "unconditional_proj_prior": {
+            "relative_RMS": 0.29258671402931213,
+            "gain_SDR_dB": 10.674946784973145,
+            "SI_SDR_dB": 15.797631740570068,
+            "multi_spectral_logRMSE_dB": 4.3556623458862305,
+            "correction_cos": 0.9720371961593628,
+            "correction_norm_ratio": 0.7084195911884308,
+            "harmed": 30,
+            "accepted_harmed": 13
+          },
+          "equal_dictionary": {
+            "relative_RMS": 0.5409590899944305,
+            "gain_SDR_dB": 5.336712121963501,
+            "SI_SDR_dB": 14.882606983184814,
+            "multi_spectral_logRMSE_dB": 5.277531147003174,
+            "correction_cos": 0.9743911623954773,
+            "correction_norm_ratio": 1.4345341920852661,
+            "harmed": 202,
+            "accepted_harmed": 94
+          },
+          "direct_QP": {
+            "relative_RMS": 0.2617682069540024,
+            "gain_SDR_dB": 11.641676902770996,
+            "SI_SDR_dB": 16.983421325683594,
+            "multi_spectral_logRMSE_dB": 3.8389737606048584,
+            "correction_cos": 0.979895681142807,
+            "correction_norm_ratio": 0.7409690320491791,
+            "harmed": 24,
+            "accepted_harmed": 12
+          },
+          "direct_global_trust": {
+            "relative_RMS": 0.2611851990222931,
+            "gain_SDR_dB": 11.661028861999512,
+            "SI_SDR_dB": 16.959449768066406,
+            "multi_spectral_logRMSE_dB": 3.8390146493911743,
+            "correction_cos": 0.9798956513404846,
+            "correction_norm_ratio": 0.729179173707962,
+            "harmed": 23,
+            "accepted_harmed": 12
+          },
+          "direct_tercile_trust": {
+            "relative_RMS": 0.2651269733905792,
+            "gain_SDR_dB": 11.530948162078857,
+            "SI_SDR_dB": 16.93970489501953,
+            "multi_spectral_logRMSE_dB": 3.8536319732666016,
+            "correction_cos": 0.9798955619335175,
+            "correction_norm_ratio": 0.7216358780860901,
+            "harmed": 23,
+            "accepted_harmed": 12
+          },
+          "reject_else_cautious": {
+            "relative_RMS": 0.5221030116081238,
+            "gain_SDR_dB": 5.644981145858765,
+            "SI_SDR_dB": 11.546724796295166,
+            "multi_spectral_logRMSE_dB": 7.9582672119140625,
+            "correction_cos": 0.9785644710063934,
+            "correction_norm_ratio": 0.0,
+            "harmed": 12,
+            "accepted_harmed": 12
+          },
+          "oracle_projection": {
+            "relative_RMS": 0.04293243959546089,
+            "gain_SDR_dB": 27.344290733337402,
+            "SI_SDR_dB": 27.388976097106934,
+            "multi_spectral_logRMSE_dB": 1.3691608309745789,
+            "correction_cos": 0.9971461892127991,
+            "correction_norm_ratio": 0.9963700771331787,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "oracle_single_NS20_amount": {
+            "relative_RMS": 0.1596623882651329,
+            "gain_SDR_dB": 15.935975074768066,
+            "SI_SDR_dB": 15.905835628509521,
+            "multi_spectral_logRMSE_dB": 3.9721341133117676,
+            "correction_cos": 0.9626244604587555,
+            "correction_norm_ratio": 0.9623245298862457,
+            "harmed": 0,
+            "accepted_harmed": 0
+          }
+        }
+      },
+      "ID_nonstationary": {
+        "n": 544,
+        "scenes": 544,
+        "readers": 225,
+        "physical_nonzero_sources": 119,
+        "accepted": 267,
+        "accept_fraction": 0.49080882352941174,
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.558525562286377,
+            "gain_SDR_dB": 5.059139966964722,
+            "SI_SDR_dB": 9.622533798217773,
+            "multi_spectral_logRMSE_dB": 11.567193508148193,
+            "correction_cos": null,
+            "correction_norm_ratio": 0.0,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.39542751014232635,
+            "gain_SDR_dB": 8.058663368225098,
+            "SI_SDR_dB": 9.622534275054932,
+            "multi_spectral_logRMSE_dB": 7.412122488021851,
+            "correction_cos": 0.8187483847141266,
+            "correction_norm_ratio": 0.9349507093429565,
+            "harmed": 99,
+            "accepted_harmed": 40
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.31361138820648193,
+            "gain_SDR_dB": 10.072164058685303,
+            "SI_SDR_dB": 9.62253475189209,
+            "multi_spectral_logRMSE_dB": 7.3650171756744385,
+            "correction_cos": 0.8187483847141266,
+            "correction_norm_ratio": 0.8187483549118042,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "B82_always_NS": {
+            "relative_RMS": 0.19747533649206161,
+            "gain_SDR_dB": 14.089752674102783,
+            "SI_SDR_dB": 20.51968479156494,
+            "multi_spectral_logRMSE_dB": 3.334825277328491,
+            "correction_cos": 0.9923722445964813,
+            "correction_norm_ratio": 1.024033010005951,
+            "harmed": 63,
+            "accepted_harmed": 25
+          },
+          "B82_parametric_soft": {
+            "relative_RMS": 0.22992879897356033,
+            "gain_SDR_dB": 12.768133163452148,
+            "SI_SDR_dB": 18.27091121673584,
+            "multi_spectral_logRMSE_dB": 3.4171940088272095,
+            "correction_cos": 0.987399160861969,
+            "correction_norm_ratio": 1.1251478791236877,
+            "harmed": 108,
+            "accepted_harmed": 44
+          },
+          "single_NS20_learned_amount": {
+            "relative_RMS": 0.21219495683908463,
+            "gain_SDR_dB": 13.465311527252197,
+            "SI_SDR_dB": 18.737958908081055,
+            "multi_spectral_logRMSE_dB": 3.5617467164993286,
+            "correction_cos": 0.9871223866939545,
+            "correction_norm_ratio": 0.8955003917217255,
+            "harmed": 39,
+            "accepted_harmed": 13
+          },
+          "single_ST20_learned_amount": {
+            "relative_RMS": 0.2581910789012909,
+            "gain_SDR_dB": 11.761176109313965,
+            "SI_SDR_dB": 14.99281120300293,
+            "multi_spectral_logRMSE_dB": 4.718318939208984,
+            "correction_cos": 0.9556892812252045,
+            "correction_norm_ratio": 0.8749392926692963,
+            "harmed": 40,
+            "accepted_harmed": 13
+          },
+          "unconditional_proj_prior": {
+            "relative_RMS": 0.2324831485748291,
+            "gain_SDR_dB": 12.672246932983398,
+            "SI_SDR_dB": 17.81394863128662,
+            "multi_spectral_logRMSE_dB": 3.840606689453125,
+            "correction_cos": 0.9808793663978577,
+            "correction_norm_ratio": 0.9204438328742981,
+            "harmed": 54,
+            "accepted_harmed": 24
+          },
+          "equal_dictionary": {
+            "relative_RMS": 0.6052270531654358,
+            "gain_SDR_dB": 4.361641883850098,
+            "SI_SDR_dB": 13.965556144714355,
+            "multi_spectral_logRMSE_dB": 4.684391021728516,
+            "correction_cos": 0.9628339409828186,
+            "correction_norm_ratio": 2.0032148361206055,
+            "harmed": 290,
+            "accepted_harmed": 138
+          },
+          "direct_QP": {
+            "relative_RMS": 0.20705316960811615,
+            "gain_SDR_dB": 13.678361892700195,
+            "SI_SDR_dB": 18.897639274597168,
+            "multi_spectral_logRMSE_dB": 3.313711404800415,
+            "correction_cos": 0.9857683479785919,
+            "correction_norm_ratio": 0.8995116949081421,
+            "harmed": 41,
+            "accepted_harmed": 14
+          },
+          "direct_global_trust": {
+            "relative_RMS": 0.21131384372711182,
+            "gain_SDR_dB": 13.501445293426514,
+            "SI_SDR_dB": 18.94516086578369,
+            "multi_spectral_logRMSE_dB": 3.347507119178772,
+            "correction_cos": 0.9857683479785919,
+            "correction_norm_ratio": 0.8937459290027618,
+            "harmed": 40,
+            "accepted_harmed": 14
+          },
+          "direct_tercile_trust": {
+            "relative_RMS": 0.2076273187994957,
+            "gain_SDR_dB": 13.654327869415283,
+            "SI_SDR_dB": 18.773818969726562,
+            "multi_spectral_logRMSE_dB": 3.355800151824951,
+            "correction_cos": 0.9857683479785919,
+            "correction_norm_ratio": 0.8793296217918396,
+            "harmed": 36,
+            "accepted_harmed": 14
+          },
+          "reject_else_cautious": {
+            "relative_RMS": 0.3909166604280472,
+            "gain_SDR_dB": 8.158327579498291,
+            "SI_SDR_dB": 14.336732864379883,
+            "multi_spectral_logRMSE_dB": 6.129078149795532,
+            "correction_cos": 0.9850836992263794,
+            "correction_norm_ratio": 0.0,
+            "harmed": 14,
+            "accepted_harmed": 14
+          },
+          "oracle_projection": {
+            "relative_RMS": 0.029778486117720604,
+            "gain_SDR_dB": 30.521947860717773,
+            "SI_SDR_dB": 30.53183078765869,
+            "multi_spectral_logRMSE_dB": 1.226163387298584,
+            "correction_cos": 0.9982673823833466,
+            "correction_norm_ratio": 0.9976856112480164,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "oracle_single_NS20_amount": {
+            "relative_RMS": 0.08245329186320305,
+            "gain_SDR_dB": 21.675872802734375,
+            "SI_SDR_dB": 21.895828247070312,
+            "multi_spectral_logRMSE_dB": 2.586926221847534,
+            "correction_cos": 0.9871222376823425,
+            "correction_norm_ratio": 0.9871223270893097,
+            "harmed": 0,
+            "accepted_harmed": 0
+          }
+        }
+      },
+      "ID_clean": {
+        "n": 536,
+        "scenes": 268,
+        "readers": 160,
+        "physical_nonzero_sources": 0,
+        "accepted": 262,
+        "accept_fraction": 0.48880597014925375,
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.5592082142829895,
+            "gain_SDR_dB": 5.048532724380493,
+            "SI_SDR_dB": 9.468970775604248,
+            "multi_spectral_logRMSE_dB": 10.774208068847656,
+            "correction_cos": null,
+            "correction_norm_ratio": 0.0,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.41422562301158905,
+            "gain_SDR_dB": 7.655261039733887,
+            "SI_SDR_dB": 9.468971252441406,
+            "multi_spectral_logRMSE_dB": 7.245238780975342,
+            "correction_cos": 0.799860417842865,
+            "correction_norm_ratio": 0.8678312599658966,
+            "harmed": 90,
+            "accepted_harmed": 41
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.3186417818069458,
+            "gain_SDR_dB": 9.933948040008545,
+            "SI_SDR_dB": 9.468970775604248,
+            "multi_spectral_logRMSE_dB": 6.878445863723755,
+            "correction_cos": 0.799860417842865,
+            "correction_norm_ratio": 0.7998605668544769,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "B82_always_NS": {
+            "relative_RMS": 0.23608339577913284,
+            "gain_SDR_dB": 12.538743495941162,
+            "SI_SDR_dB": 18.18758201599121,
+            "multi_spectral_logRMSE_dB": 3.479588508605957,
+            "correction_cos": 0.9830740392208099,
+            "correction_norm_ratio": 0.9899334907531738,
+            "harmed": 53,
+            "accepted_harmed": 23
+          },
+          "B82_parametric_soft": {
+            "relative_RMS": 0.2393655925989151,
+            "gain_SDR_dB": 12.418774604797363,
+            "SI_SDR_dB": 18.690183639526367,
+            "multi_spectral_logRMSE_dB": 3.414047956466675,
+            "correction_cos": 0.98687943816185,
+            "correction_norm_ratio": 1.0795465111732483,
+            "harmed": 88,
+            "accepted_harmed": 38
+          },
+          "single_NS20_learned_amount": {
+            "relative_RMS": 0.22827035933732986,
+            "gain_SDR_dB": 12.83101224899292,
+            "SI_SDR_dB": 17.200997352600098,
+            "multi_spectral_logRMSE_dB": 3.8692636489868164,
+            "correction_cos": 0.9768342673778534,
+            "correction_norm_ratio": 0.8858826756477356,
+            "harmed": 36,
+            "accepted_harmed": 16
+          },
+          "single_ST20_learned_amount": {
+            "relative_RMS": 0.2544097453355789,
+            "gain_SDR_dB": 11.889359951019287,
+            "SI_SDR_dB": 15.388146877288818,
+            "multi_spectral_logRMSE_dB": 4.338394403457642,
+            "correction_cos": 0.9580772817134857,
+            "correction_norm_ratio": 0.8710086941719055,
+            "harmed": 36,
+            "accepted_harmed": 16
+          },
+          "unconditional_proj_prior": {
+            "relative_RMS": 0.24689333885908127,
+            "gain_SDR_dB": 12.149813175201416,
+            "SI_SDR_dB": 17.586620330810547,
+            "multi_spectral_logRMSE_dB": 3.878251791000366,
+            "correction_cos": 0.9776411056518555,
+            "correction_norm_ratio": 0.9311388432979584,
+            "harmed": 51,
+            "accepted_harmed": 24
+          },
+          "equal_dictionary": {
+            "relative_RMS": 0.6255731880664825,
+            "gain_SDR_dB": 4.074451923370361,
+            "SI_SDR_dB": 14.534817695617676,
+            "multi_spectral_logRMSE_dB": 4.9933905601501465,
+            "correction_cos": 0.9655461013317108,
+            "correction_norm_ratio": 1.9645859003067017,
+            "harmed": 276,
+            "accepted_harmed": 141
+          },
+          "direct_QP": {
+            "relative_RMS": 0.2144680619239807,
+            "gain_SDR_dB": 13.372793197631836,
+            "SI_SDR_dB": 18.598793029785156,
+            "multi_spectral_logRMSE_dB": 3.415031909942627,
+            "correction_cos": 0.9837384223937988,
+            "correction_norm_ratio": 0.8908486366271973,
+            "harmed": 38,
+            "accepted_harmed": 17
+          },
+          "direct_global_trust": {
+            "relative_RMS": 0.2137105017900467,
+            "gain_SDR_dB": 13.40368366241455,
+            "SI_SDR_dB": 18.628583908081055,
+            "multi_spectral_logRMSE_dB": 3.431797981262207,
+            "correction_cos": 0.9837384223937988,
+            "correction_norm_ratio": 0.8873476684093475,
+            "harmed": 37,
+            "accepted_harmed": 17
+          },
+          "direct_tercile_trust": {
+            "relative_RMS": 0.21517972648143768,
+            "gain_SDR_dB": 13.343973159790039,
+            "SI_SDR_dB": 18.443016052246094,
+            "multi_spectral_logRMSE_dB": 3.3603100776672363,
+            "correction_cos": 0.9837383925914764,
+            "correction_norm_ratio": 0.8735844194889069,
+            "harmed": 33,
+            "accepted_harmed": 17
+          },
+          "reject_else_cautious": {
+            "relative_RMS": 0.4270091652870178,
+            "gain_SDR_dB": 7.3912577629089355,
+            "SI_SDR_dB": 14.066544532775879,
+            "multi_spectral_logRMSE_dB": 6.14223313331604,
+            "correction_cos": 0.9835039377212524,
+            "correction_norm_ratio": 0.0,
+            "harmed": 17,
+            "accepted_harmed": 17
+          },
+          "oracle_projection": {
+            "relative_RMS": 0.033624883741140366,
+            "gain_SDR_dB": 29.466788291931152,
+            "SI_SDR_dB": 29.511537551879883,
+            "multi_spectral_logRMSE_dB": 1.4697628021240234,
+            "correction_cos": 0.9975945949554443,
+            "correction_norm_ratio": 0.9969709813594818,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "oracle_single_NS20_amount": {
+            "relative_RMS": 0.11148481070995331,
+            "gain_SDR_dB": 19.055810928344727,
+            "SI_SDR_dB": 19.167415618896484,
+            "multi_spectral_logRMSE_dB": 3.353492021560669,
+            "correction_cos": 0.976834237575531,
+            "correction_norm_ratio": 0.976834237575531,
+            "harmed": 0,
+            "accepted_harmed": 0
+          }
+        }
+      },
+      "ID_actual_noise": {
+        "n": 552,
+        "scenes": 276,
+        "readers": 192,
+        "physical_nonzero_sources": 119,
+        "accepted": 233,
+        "accept_fraction": 0.4221014492753623,
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.6228349506855011,
+            "gain_SDR_dB": 4.112541198730469,
+            "SI_SDR_dB": 8.027737617492676,
+            "multi_spectral_logRMSE_dB": 13.202346801757812,
+            "correction_cos": null,
+            "correction_norm_ratio": 0.0,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.44883596897125244,
+            "gain_SDR_dB": 6.958248853683472,
+            "SI_SDR_dB": 8.027738571166992,
+            "multi_spectral_logRMSE_dB": 8.546977043151855,
+            "correction_cos": 0.7990521788597107,
+            "correction_norm_ratio": 0.7925858199596405,
+            "harmed": 72,
+            "accepted_harmed": 25
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.36885586380958557,
+            "gain_SDR_dB": 8.66287612915039,
+            "SI_SDR_dB": 8.027737617492676,
+            "multi_spectral_logRMSE_dB": 8.204682350158691,
+            "correction_cos": 0.7990521490573883,
+            "correction_norm_ratio": 0.7990522086620331,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "B82_always_NS": {
+            "relative_RMS": 0.25965172052383423,
+            "gain_SDR_dB": 11.712199211120605,
+            "SI_SDR_dB": 16.844128608703613,
+            "multi_spectral_logRMSE_dB": 3.9309993982315063,
+            "correction_cos": 0.9800164103507996,
+            "correction_norm_ratio": 0.8469846248626709,
+            "harmed": 50,
+            "accepted_harmed": 18
+          },
+          "B82_parametric_soft": {
+            "relative_RMS": 0.2574051320552826,
+            "gain_SDR_dB": 11.787660598754883,
+            "SI_SDR_dB": 17.632476806640625,
+            "multi_spectral_logRMSE_dB": 3.786677598953247,
+            "correction_cos": 0.9852430820465088,
+            "correction_norm_ratio": 0.971665233373642,
+            "harmed": 76,
+            "accepted_harmed": 28
+          },
+          "single_NS20_learned_amount": {
+            "relative_RMS": 0.26190389692783356,
+            "gain_SDR_dB": 11.637184143066406,
+            "SI_SDR_dB": 16.3988618850708,
+            "multi_spectral_logRMSE_dB": 4.0095534324646,
+            "correction_cos": 0.9772381782531738,
+            "correction_norm_ratio": 0.745650440454483,
+            "harmed": 27,
+            "accepted_harmed": 9
+          },
+          "single_ST20_learned_amount": {
+            "relative_RMS": 0.27615271508693695,
+            "gain_SDR_dB": 11.177014350891113,
+            "SI_SDR_dB": 15.559775352478027,
+            "multi_spectral_logRMSE_dB": 4.664440870285034,
+            "correction_cos": 0.9675427377223969,
+            "correction_norm_ratio": 0.7327606976032257,
+            "harmed": 27,
+            "accepted_harmed": 9
+          },
+          "unconditional_proj_prior": {
+            "relative_RMS": 0.26829272508621216,
+            "gain_SDR_dB": 11.427898406982422,
+            "SI_SDR_dB": 16.474857330322266,
+            "multi_spectral_logRMSE_dB": 4.27803897857666,
+            "correction_cos": 0.9773017764091492,
+            "correction_norm_ratio": 0.7440968751907349,
+            "harmed": 33,
+            "accepted_harmed": 13
+          },
+          "equal_dictionary": {
+            "relative_RMS": 0.516574501991272,
+            "gain_SDR_dB": 5.7373552322387695,
+            "SI_SDR_dB": 14.090383052825928,
+            "multi_spectral_logRMSE_dB": 5.1947267055511475,
+            "correction_cos": 0.9712346196174622,
+            "correction_norm_ratio": 1.5830963850021362,
+            "harmed": 216,
+            "accepted_harmed": 91
+          },
+          "direct_QP": {
+            "relative_RMS": 0.25546301901340485,
+            "gain_SDR_dB": 11.853450298309326,
+            "SI_SDR_dB": 17.446533203125,
+            "multi_spectral_logRMSE_dB": 3.8283114433288574,
+            "correction_cos": 0.9824256002902985,
+            "correction_norm_ratio": 0.755374938249588,
+            "harmed": 27,
+            "accepted_harmed": 9
+          },
+          "direct_global_trust": {
+            "relative_RMS": 0.2566114366054535,
+            "gain_SDR_dB": 11.814481258392334,
+            "SI_SDR_dB": 17.404817581176758,
+            "multi_spectral_logRMSE_dB": 3.8148319721221924,
+            "correction_cos": 0.9824256002902985,
+            "correction_norm_ratio": 0.7499462068080902,
+            "harmed": 26,
+            "accepted_harmed": 9
+          },
+          "direct_tercile_trust": {
+            "relative_RMS": 0.25856851041316986,
+            "gain_SDR_dB": 11.748486995697021,
+            "SI_SDR_dB": 17.43412494659424,
+            "multi_spectral_logRMSE_dB": 3.8287168741226196,
+            "correction_cos": 0.9824256896972656,
+            "correction_norm_ratio": 0.7298995554447174,
+            "harmed": 26,
+            "accepted_harmed": 9
+          },
+          "reject_else_cautious": {
+            "relative_RMS": 0.49226030707359314,
+            "gain_SDR_dB": 6.1561102867126465,
+            "SI_SDR_dB": 12.066377639770508,
+            "multi_spectral_logRMSE_dB": 8.287952423095703,
+            "correction_cos": 0.9819791913032532,
+            "correction_norm_ratio": 0.0,
+            "harmed": 9,
+            "accepted_harmed": 9
+          },
+          "oracle_projection": {
+            "relative_RMS": 0.035387856885790825,
+            "gain_SDR_dB": 29.022913932800293,
+            "SI_SDR_dB": 29.044669151306152,
+            "multi_spectral_logRMSE_dB": 1.1094511151313782,
+            "correction_cos": 0.997684121131897,
+            "correction_norm_ratio": 0.9970622658729553,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "oracle_single_NS20_amount": {
+            "relative_RMS": 0.12410102412104607,
+            "gain_SDR_dB": 18.124494552612305,
+            "SI_SDR_dB": 18.127448081970215,
+            "multi_spectral_logRMSE_dB": 2.8796401023864746,
+            "correction_cos": 0.977238267660141,
+            "correction_norm_ratio": 0.976710855960846,
+            "harmed": 0,
+            "accepted_harmed": 0
+          }
+        }
+      },
+      "new_geometry_all": {
+        "n": 139,
+        "scenes": 139,
+        "readers": 107,
+        "physical_nonzero_sources": 53,
+        "accepted": 66,
+        "accept_fraction": 0.4748201438848921,
+        "methods": {
+          "observed": {
+            "relative_RMS": 0.5541625618934631,
+            "gain_SDR_dB": 5.127256393432617,
+            "SI_SDR_dB": 8.579253196716309,
+            "multi_spectral_logRMSE_dB": 11.602240562438965,
+            "correction_cos": null,
+            "correction_norm_ratio": 0.0,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "learned_volume": {
+            "relative_RMS": 0.47136831283569336,
+            "gain_SDR_dB": 6.532792568206787,
+            "SI_SDR_dB": 8.579253196716309,
+            "multi_spectral_logRMSE_dB": 8.512983322143555,
+            "correction_cos": 0.7529899477958679,
+            "correction_norm_ratio": 1.0234668254852295,
+            "harmed": 38,
+            "accepted_harmed": 17
+          },
+          "oracle_scalar": {
+            "relative_RMS": 0.34900593757629395,
+            "gain_SDR_dB": 9.143343925476074,
+            "SI_SDR_dB": 8.579253196716309,
+            "multi_spectral_logRMSE_dB": 8.527995109558105,
+            "correction_cos": 0.7529900670051575,
+            "correction_norm_ratio": 0.7529901266098022,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "B82_always_NS": {
+            "relative_RMS": 0.32878953218460083,
+            "gain_SDR_dB": 9.661640167236328,
+            "SI_SDR_dB": 14.2748441696167,
+            "multi_spectral_logRMSE_dB": 4.197899341583252,
+            "correction_cos": 0.943930983543396,
+            "correction_norm_ratio": 1.105056643486023,
+            "harmed": 24,
+            "accepted_harmed": 13
+          },
+          "B82_parametric_soft": {
+            "relative_RMS": 0.3480783998966217,
+            "gain_SDR_dB": 9.166458129882812,
+            "SI_SDR_dB": 14.513787269592285,
+            "multi_spectral_logRMSE_dB": 4.002574443817139,
+            "correction_cos": 0.9536187052726746,
+            "correction_norm_ratio": 1.26554274559021,
+            "harmed": 36,
+            "accepted_harmed": 15
+          },
+          "single_NS20_learned_amount": {
+            "relative_RMS": 0.2930597960948944,
+            "gain_SDR_dB": 10.66087532043457,
+            "SI_SDR_dB": 13.482333183288574,
+            "multi_spectral_logRMSE_dB": 4.259310245513916,
+            "correction_cos": 0.9379082918167114,
+            "correction_norm_ratio": 0.9977521300315857,
+            "harmed": 18,
+            "accepted_harmed": 8
+          },
+          "single_ST20_learned_amount": {
+            "relative_RMS": 0.28539007902145386,
+            "gain_SDR_dB": 10.891222953796387,
+            "SI_SDR_dB": 13.790311813354492,
+            "multi_spectral_logRMSE_dB": 4.114879608154297,
+            "correction_cos": 0.9375057220458984,
+            "correction_norm_ratio": 1.0002144575119019,
+            "harmed": 17,
+            "accepted_harmed": 8
+          },
+          "unconditional_proj_prior": {
+            "relative_RMS": 0.2880408465862274,
+            "gain_SDR_dB": 10.810918807983398,
+            "SI_SDR_dB": 14.50096321105957,
+            "multi_spectral_logRMSE_dB": 4.715517044067383,
+            "correction_cos": 0.9455459713935852,
+            "correction_norm_ratio": 0.9644110202789307,
+            "harmed": 15,
+            "accepted_harmed": 10
+          },
+          "equal_dictionary": {
+            "relative_RMS": 0.5871022343635559,
+            "gain_SDR_dB": 4.625725269317627,
+            "SI_SDR_dB": 13.673971176147461,
+            "multi_spectral_logRMSE_dB": 6.157561779022217,
+            "correction_cos": 0.9431171417236328,
+            "correction_norm_ratio": 1.8117825984954834,
+            "harmed": 70,
+            "accepted_harmed": 31
+          },
+          "direct_QP": {
+            "relative_RMS": 0.2776024341583252,
+            "gain_SDR_dB": 11.131534576416016,
+            "SI_SDR_dB": 15.011664390563965,
+            "multi_spectral_logRMSE_dB": 4.08256721496582,
+            "correction_cos": 0.9523397088050842,
+            "correction_norm_ratio": 1.0282255411148071,
+            "harmed": 17,
+            "accepted_harmed": 8
+          },
+          "direct_global_trust": {
+            "relative_RMS": 0.2737307548522949,
+            "gain_SDR_dB": 11.253528594970703,
+            "SI_SDR_dB": 15.078208923339844,
+            "multi_spectral_logRMSE_dB": 4.165355205535889,
+            "correction_cos": 0.9523397088050842,
+            "correction_norm_ratio": 1.0282255411148071,
+            "harmed": 17,
+            "accepted_harmed": 8
+          },
+          "direct_tercile_trust": {
+            "relative_RMS": 0.27100279927253723,
+            "gain_SDR_dB": 11.340523719787598,
+            "SI_SDR_dB": 15.088587760925293,
+            "multi_spectral_logRMSE_dB": 4.179253101348877,
+            "correction_cos": 0.9523395895957947,
+            "correction_norm_ratio": 0.9778978228569031,
+            "harmed": 16,
+            "accepted_harmed": 8
+          },
+          "reject_else_cautious": {
+            "relative_RMS": 0.4493037164211273,
+            "gain_SDR_dB": 6.94920015335083,
+            "SI_SDR_dB": 11.628389358520508,
+            "multi_spectral_logRMSE_dB": 7.08667516708374,
+            "correction_cos": 0.9489143192768097,
+            "correction_norm_ratio": 0.0,
+            "harmed": 8,
+            "accepted_harmed": 8
+          },
+          "oracle_projection": {
+            "relative_RMS": 0.13956333696842194,
+            "gain_SDR_dB": 17.104572296142578,
+            "SI_SDR_dB": 17.019750595092773,
+            "multi_spectral_logRMSE_dB": 2.1014561653137207,
+            "correction_cos": 0.9666211605072021,
+            "correction_norm_ratio": 0.9668617248535156,
+            "harmed": 0,
+            "accepted_harmed": 0
+          },
+          "oracle_single_NS20_amount": {
+            "relative_RMS": 0.19767563045024872,
+            "gain_SDR_dB": 14.080936431884766,
+            "SI_SDR_dB": 13.933626174926758,
+            "multi_spectral_logRMSE_dB": 3.904303550720215,
+            "correction_cos": 0.9379082918167114,
+            "correction_norm_ratio": 0.9379082918167114,
+            "harmed": 0,
+            "accepted_harmed": 0
+          }
+        }
+      }
+    },
+    "paired": {
+      "direct_QP_minus_observed_SDR": {
+        "median": 7.825325608253479,
+        "crossed_reader_source_95": [
+          6.943079948425293,
+          8.582819777727128
+        ]
+      },
+      "direct_QP_minus_observed_SI_SDR": {
+        "median": 9.39730429649353,
+        "crossed_reader_source_95": [
+          8.937779426574707,
+          9.826600420475005
+        ]
+      },
+      "direct_QP_minus_oracle_scalar_SDR": {
+        "median": 3.480050563812256,
+        "crossed_reader_source_95": [
+          2.7414602994918824,
+          4.218905299901962
+        ]
+      },
+      "direct_QP_minus_oracle_scalar_SI_SDR": {
+        "median": 9.39730453491211,
+        "crossed_reader_source_95": [
+          8.937779426574707,
+          9.826600414514541
+        ]
+      },
+      "direct_QP_minus_B82_always_NS_SDR": {
+        "median": 0.21368122100830078,
+        "crossed_reader_source_95": [
+          -0.27450969219207766,
+          0.7609975337982178
+        ]
+      },
+      "direct_QP_minus_B82_always_NS_SI_SDR": {
+        "median": 0.45180654525756836,
+        "crossed_reader_source_95": [
+          0.1568373203277588,
+          0.7379993259906767
+        ]
+      },
+      "direct_QP_minus_B82_parametric_soft_SDR": {
+        "median": -0.7186188697814941,
+        "crossed_reader_source_95": [
+          -1.2320890426635742,
+          0.10912030339241004
+        ]
+      },
+      "direct_QP_minus_B82_parametric_soft_SI_SDR": {
+        "median": -0.31535816192626953,
+        "crossed_reader_source_95": [
+          -0.7580776214599609,
+          0.09836256504058814
+        ]
+      },
+      "direct_QP_minus_single_NS20_learned_amount_SDR": {
+        "median": 0.16685199737548828,
+        "crossed_reader_source_95": [
+          0.09951353073120117,
+          0.25298706293106066
+        ]
+      },
+      "direct_QP_minus_single_NS20_learned_amount_SI_SDR": {
+        "median": 0.9357261657714844,
+        "crossed_reader_source_95": [
+          0.653242027759552,
+          1.2520980834960938
+        ]
+      }
+    },
+    "split_intersections": [
+      {
+        "FIT_CAL": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        },
+        "FIT_OOF": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        },
+        "CAL_OOF": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        }
+      },
+      {
+        "FIT_CAL": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        },
+        "FIT_OOF": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        },
+        "CAL_OOF": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        }
+      },
+      {
+        "FIT_CAL": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        },
+        "FIT_OOF": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        },
+        "CAL_OOF": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        }
+      },
+      {
+        "FIT_CAL": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        },
+        "FIT_OOF": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        },
+        "CAL_OOF": {
+          "speaker": 0,
+          "source": 0,
+          "creator": 0,
+          "row_sha": 0
+        }
+      }
+    ],
+    "risk_definition": "A file is harmed if relative error is measurably higher than observing the original processed WAV. Accept target 5% empirical on CAL, cannot underwrite OOD risk.",
+    "GRAM_verification_absolute_MSE_disagreement_per_fold": [
+      1.411498413705914e-07,
+      1.741669569677029e-07,
+      4.325364741930571e-07,
+      1.5582242518519251e-07
+    ]
+  },
+  "B84": {
+    "scope": "native output codes match under the documented round-to-nearest 32767 convention, one real source and a constructed counterfactual candidate; experiment B85 below is stricter",
+    "n_original_real_scenes": 20,
+    "settings": {
+      "true_stationary": {
+        "p": 0.9369042655519807,
+        "k": 1.5
+      },
+      "true_NS": {
+        "p": 0.9369042655519807,
+        "tau": 1.5,
+        "slope": 8.0
+      },
+      "alt_NS": [
+        {
+          "p": 0.5533164078490369,
+          "tau": 1.1,
+          "slope": 7.0
+        },
+        {
+          "p": 0.800473768503112,
+          "tau": 1.1,
+          "slope": 7.0
+        }
+      ]
+    },
+    "cases_by_strength": {
+      "NS24_versus_nonstationary_7.0": {
+        "exact_pairs": 20,
+        "tested": 20,
+        "max_mismatch_LSB": 0,
+        "relative_input_difference_median": 0.43141555081932614,
+        "relative_after_oracle_scalar_alignment_median": 0.27091007563164293,
+        "relative_minimax_bound_median": 0.2675043791460033
+      },
+      "NS24_versus_nonstationary_14.0": {
+        "exact_pairs": 20,
+        "tested": 20,
+        "max_mismatch_LSB": 0,
+        "relative_input_difference_median": 0.2313392869782087,
+        "relative_after_oracle_scalar_alignment_median": 0.16034987790729144,
+        "relative_minimax_bound_median": 0.1277205186377951
+      },
+      "STA24_versus_nonstationary_7.0": {
+        "exact_pairs": 20,
+        "tested": 20,
+        "max_mismatch_LSB": 0,
+        "relative_input_difference_median": 0.6561606744760801,
+        "relative_after_oracle_scalar_alignment_median": 0.40787713533632874,
+        "relative_minimax_bound_median": 0.4599984040469608
+      },
+      "STA24_versus_nonstationary_14.0": {
+        "exact_pairs": 20,
+        "tested": 20,
+        "max_mismatch_LSB": 0,
+        "relative_input_difference_median": 0.5056552552054256,
+        "relative_after_oracle_scalar_alignment_median": 0.30477523637847437,
+        "relative_minimax_bound_median": 0.3256297220318447
+      }
+    }
+  },
+  "B85": {
+    "scope": "one real recorded mixture and one constructed candidate; same algorithm, only attenuation changes. Entire output RIFF bytes checked. No audio or per-case fingerprints exposed.",
+    "n_original_real_scenes": 20,
+    "other_native_settings": {
+      "tau_s": 2,
+      "threshold": 2,
+      "sigmoid_slope": 10,
+      "n_fft": 512,
+      "hop": 128,
+      "freq_smooth_Hz": 500,
+      "time_smooth_ms": 50,
+      "gain": 1
+    },
+    "true": {
+      "a_dB": 24,
+      "prop": 0.9369042655519807
+    },
+    "alternative": [
+      {
+        "a_dB": 7,
+        "prop": 0.5533164078490369
+      },
+      {
+        "a_dB": 14,
+        "prop": 0.800473768503112
+      }
+    ],
+    "software": {
+      "soundfile": "0.14.0",
+      "libsndfile": "1.2.2",
+      "noise_reduce": "3.0.3",
+      "sampling": "16000 Hz, 64000 samples, 1 PCM16 channel"
+    },
+    "results": {
+      "7.0": {
+        "n": 20,
+        "valid": 20,
+        "exact": 20,
+        "max_mismatch_codes": 0,
+        "exact_without_integer_retries": 5,
+        "relative_input_difference": {
+          "median": 0.4101111239189553,
+          "min": 0.24748626361372797,
+          "max": 0.5799275701119929
+        },
+        "relative_error_after_oracle_volume": {
+          "median": 0.2500107190031938,
+          "min": 0.1339362345837645,
+          "max": 0.4191703656238481
+        },
+        "relative_worst_error_lower_bound": {
+          "median": 0.251687215257276,
+          "min": 0.13807232731776994,
+          "max": 0.3921096062204724
+        },
+        "waveform_cosine": {
+          "median": 0.9682257811815373,
+          "min": 0.9079075969407732,
+          "max": 0.9909899520507373
+        },
+        "native_fractional_RMS_difference_before_PCM": {
+          "median": 0.00023126481964599573,
+          "min": 0.00014864537645403435,
+          "max": 0.0007148829199002607
+        }
+      },
+      "14.0": {
+        "n": 20,
+        "valid": 20,
+        "exact": 20,
+        "max_mismatch_codes": 0,
+        "exact_without_integer_retries": 6,
+        "relative_input_difference": {
+          "median": 0.2350985442558659,
+          "min": 0.12373014269529765,
+          "max": 0.4043273130083776
+        },
+        "relative_error_after_oracle_volume": {
+          "median": 0.13646928033952882,
+          "min": 0.06668264284327707,
+          "max": 0.25094403447564373
+        },
+        "relative_worst_error_lower_bound": {
+          "median": 0.13070197655208807,
+          "min": 0.06508276534691512,
+          "max": 0.2449025636263481
+        },
+        "waveform_cosine": {
+          "median": 0.9906442725797067,
+          "min": 0.9680015968794095,
+          "max": 0.9977742355580423
+        },
+        "native_fractional_RMS_difference_before_PCM": {
+          "median": 0.00022156597882630507,
+          "min": 0.00013998078714825565,
+          "max": 0.0006772899807546821
+        }
+      }
+    },
+    "container_bytes": 128044,
+    "samples": 64000,
+    "rate_Hz": 16000,
+    "seconds_per_recording": 4,
+    "proof": "For any z for two exactly identical observations, max(||x1-z||/||x1||,||x2-z||/||x2||) >= ||x1-x2||/(||x1||+||x2||). This is worst case for a specific pair, not population average."
+  }
+}
