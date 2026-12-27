@@ -1,0 +1,6 @@
+{
+  "initial_mock_failure": "test-only clean label fixture; corrected before real data or optimizer",
+  "original_log_bytes": 2096,
+  "original_log_sha256": "d6881ea0caaee9a169b7344ee52c70ae648433ad6ed7bf5efe7a8828e9b0ba67",
+  "reason": "initial synthetic clean label fixture failure corrected before actual data or optimizer; host-path-bearing original traceback omitted from PUBLIC; exact final/locked tests retained"
+}

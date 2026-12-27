@@ -1,0 +1,16 @@
+{
+  "stage": "EVAL",
+  "exit_code": 2,
+  "reason": null,
+  "elapsed_seconds": 20.360000000000582,
+  "min_sampled_RAM_bytes": 7011971072,
+  "max_sampled_gpu_memory_mib": 427,
+  "max_sampled_gpu_util_pct": 60,
+  "max_sampled_gpu_temp_c": 58,
+  "utc": "2026-12-27T09:24:27.562108+00:00",
+  "state": "STOP_NO_RETRY",
+  "OBS_EVAL/COMPLETE.json": "a8a2e277124788e17e6225b14079cfb2045dea9608bf9a9505494a6fccd2ee77",
+  "OBS_EVAL/AGGREGATE.json": "09a6e0b4ec079f26c4c6b3bfaff3f60cd2149ecc38bfae16e898e6b6e52786fe",
+  "OBS_EVAL/PRIVATE_ROWS.json": "3bb81c7e42c261853651671062b4e18569bfeff522117782dc37e8adf6d6f429",
+  "OBS_GATE.json": "031a02cec8fc0f2b2d384fdfa0eba4dfa1760c982503956dbbc2ce7a6732b1c0"
+}

@@ -1,0 +1,34 @@
+{
+  "optimizer_updates": 0,
+  "synthetic_tests_passed": 5,
+  "code_only": true,
+  "schema": "B23_native_code_manifest_v1",
+  "actual_data_read": false,
+  "files": [
+    {
+      "bytes": 26304,
+      "sha256": "1b972729849ce2497431fdb52dfc7ec9510357a0447d8fe9f3c867ff20b3ecc4",
+      "path": "b23.py"
+    },
+    {
+      "bytes": 5834,
+      "sha256": "5ea4a6186d6dc56c89815000d50f4c0f68429d9bc31fc79ef142b3f0db0889db",
+      "path": "PREREG_RU.md"
+    },
+    {
+      "bytes": 1721,
+      "sha256": "aa922c9d0e763ffe08f1c18fe3be7bcfa0867447e4ea23542cb097e4a86de6a0",
+      "path": "README_RU.md"
+    },
+    {
+      "bytes": 3219,
+      "sha256": "7990c160c1309dcdc637cc21212dc077a524c334f10c5892f770cca0174fcf15",
+      "path": "test_b23.py"
+    },
+    {
+      "bytes": 538,
+      "sha256": "9e317526a3b680f1302390bdcce5626deba35abc5356d763a361cbe1f4bcdfc0",
+      "path": "UNIT_TEST_LOCKED.log"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "architectures": {
+    "A": {
+      "MAC_caveat": "convolution/GRU/projection/head approximate forward multiply-add only; no FFT/BN/elementwise/runtime parity",
+      "add_scale": 0.05,
+      "arm": "A",
+      "base_ch": 14,
+      "dropout": 0.05,
+      "encoder_strides": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "forward_MAC_2s_analytic": 518959616,
+      "n_dp_blocks": 2,
+      "parameters": 171043,
+      "target_input_samples": 32000,
+      "target_output_samples": 16000,
+      "tf_pad_multiple": 8
+    },
+    "B": {
+      "MAC_caveat": "convolution/GRU/projection/head approximate forward multiply-add only; no FFT/BN/elementwise/runtime parity",
+      "add_scale": 0.05,
+      "arm": "B",
+      "base_ch": 14,
+      "dropout": 0.05,
+      "encoder_strides": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "forward_MAC_2s_analytic": 1540628992,
+      "n_dp_blocks": 2,
+      "parameters": 171043,
+      "target_input_samples": 32000,
+      "target_output_samples": 16000,
+      "tf_pad_multiple": 8
+    }
+  },
+  "batch": 8,
+  "catastrophic_guard": {
+    "clean_worst_sliding_dbfs_upper": -20.0,
+    "noisy_median_SDR_lower": -8.0,
+    "nonfinite_stop": true
+  },
+  "code_sha256": {
+    "data_core": "60d45c35d2c56e8fddf05471c9cca727d51a6f4af582ac01333d8ee3855e73aa",
+    "train_core": "f520811c30fb1aebc46a948eec845d13198af3de0a269e4dfd3944a43bbef4df",
+    "trainer": "fd40e66385aa5950a36d3c46944aa23e785baa576c36ecf1586e5f0530a5672e"
+  },
+  "data": {
+    "canonical_rows": 1600,
+    "canonical_train_metadata_sha256": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+    "canonical_train_sha256": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+    "no_append": true,
+    "order1200_sha256": "44c8a4dd320a81787e8209698f53908dbb2961d38aa619a9141877578c87ea10",
+    "order_seed": 45
+  },
+  "dry_sha256": "ccf98d24c844ee3390b5989d93c58b722ddf88d1f3530e01809bd395275ce2de",
+  "eta": 0.0001,
+  "grad_clip": 2.0,
+  "initial": "683ab19d4a6bcd9eddeb8bf55b7d02c10e5e3686af567c33062f0fcf5afed045",
+  "initial_rng_sha256": [
+    "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+    "53a1bb5fd2fc32fad0970b10dd56cf5653aa33a71a27d45017be16db46da83ad"
+  ],
+  "lr": 0.0015,
+  "marks": [
+    300,
+    600,
+    900,
+    1200
+  ],
+  "not_production_release": true,
+  "order_prefix_sha256": "44c8a4dd320a81787e8209698f53908dbb2961d38aa619a9141877578c87ea10",
+  "original_exact_file_sha256": "35c419714e11db45e94cb1d17ac903c3059e1e5bdd3f596b3e76d7b42b16b624",
+  "pair_wall_budget_seconds": 3600,
+  "parameters": 171043,
+  "prereg_sha256": "1c5e9775ad3f5af6fc51d2408bd32f1cab812185fb9dcc2926086dd5e718b995",
+  "private_train_safety_indices_count": 60,
+  "private_train_safety_indices_digest": "02cefa2ba169f0fc5683603707bb6c4c3c6c640e1193da37f38a7832fed7cee4",
+  "public_redacted_copy": true,
+  "runtime": {
+    "adapter_sha256": {
+      "det_stft.py": "7518e265713b98128999a52dde333e0c01d4702117ae878b8eeddca848fdf5bc",
+      "reflect_candidates.py": "0a5ebba46213ac1c7f91c1f836b2d0d2ec1dce24d340b337f58244e7ec364b9e"
+    },
+    "cublas": ":4096:8",
+    "cuda": "13.0",
+    "cudnn": 91900,
+    "deterministic": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "numpy": "2.2.6",
+    "python": "3.11.9",
+    "source_pin_sha256": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "stock_sha256": {
+      "src/losses.py": "d0f9e5d28acfbcf8d16c55358a5777d701a1abdc2c81eaffe95633aa46b41183",
+      "src/models.py": "18adf016cf4cc25b07c7c0bca13a6b6aeda2b51d2d2d6f3cdb74f9d46219099d",
+      "src/sound_only_train.py": "ced86d565ca5e806a11cd885cc0d0341ebbd1ea16ba4d187786ac74b28b6d9d1"
+    },
+    "tf32": false,
+    "torch": "2.11.0+cu130"
+  },
+  "schema": "B22_MATCHED_C1_PLAN_V1",
+  "scope": "temporal stride only, A conventional B frequency-only, matched canonical data/init/steps, no teacher",
+  "seed": 45,
+  "steps": 1200,
+  "timing_budget": {
+    "estimated_seconds_each_budget": {
+      "1200": 780.7500000079017,
+      "300": 420.1875000019754,
+      "600": 540.3750000039508,
+      "900": 660.5625000059263
+    },
+    "method": "(A_p90+B_p90)*1.25*steps+300 overhead<=3600, no score selection",
+    "p90_seconds_per_arm": {
+      "A": 0.21900000000096043,
+      "B": 0.10150000000430737
+    },
+    "recommended_budget": 1200
+  },
+  "wd": 0.0001
+}

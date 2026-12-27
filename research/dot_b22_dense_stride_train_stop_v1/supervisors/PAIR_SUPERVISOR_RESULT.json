@@ -1,0 +1,68 @@
+{
+  "state": "STOP_NO_RETRY",
+  "marks": [
+    {
+      "mark": 300,
+      "returncode": 3,
+      "elapsed_s": 67.35899999999674,
+      "cumulative_s_including_dry_lock": 84.49999999999272,
+      "min_ram_gib": 4.892848968505859,
+      "peak_gpu_c": 66,
+      "peak_sampled_vram_mib": 1547,
+      "stop_reason": "",
+      "checkpoints": {
+        "A": {
+          "checkpoint_sha256": "c8ece3b0e5292f81015d4c37e7afe8211d29ba203ed4296c92e3bab6b358b107",
+          "receipt_sha256": "dad9adc8605f86a7163d645eca2dffbb1b5ef1e7cab8ee5d4b03ff41ca5c7083",
+          "state_sha256": "d12de6eadaba69fb2ae8c28e2f3203e0d524ccd1ba000f5a6265acf4f3f69115",
+          "rng_sha256": [
+            "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+            "9a6873226a163c3ae65bd3e9492a3a8e2b4b7becf583be4424dd7f7db2613881"
+          ],
+          "optimizer_state_count": 77
+        },
+        "B": {
+          "checkpoint_sha256": "ac60f894ba29e7ed1265f122928c6ed65cadd6abe152b874708689c9ecb52fc5",
+          "receipt_sha256": "b279c4939a9f6147da56a7d6111d3fb99e688b13132b80d3867e3ec23a59d6af",
+          "state_sha256": "70a81fc4778a709d41841300902dab20354d374c039630590e0afda3a4136a64",
+          "rng_sha256": [
+            "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+            "3948c2d4aa9132f3e5c04f93b8953b0fa7ef3a4150a457af6add3e916c4ae6a0"
+          ],
+          "optimizer_state_count": 77
+        }
+      },
+      "verified_pass": false,
+      "safety": {
+        "arms": {
+          "A": {
+            "checkpoint_sha256": "c8ece3b0e5292f81015d4c37e7afe8211d29ba203ed4296c92e3bab6b358b107",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -39.62914092743718,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 0.4440799258706616,
+            "nonfinite": false,
+            "passed": true
+          },
+          "B": {
+            "checkpoint_sha256": "ac60f894ba29e7ed1265f122928c6ed65cadd6abe152b874708689c9ecb52fc5",
+            "clean_cases": 20,
+            "clean_worst_sliding_dbfs": -14.225884657720165,
+            "noisy_cases": 40,
+            "noisy_median_SDR": 0.3842086711403602,
+            "nonfinite": false,
+            "passed": false
+          }
+        },
+        "elapsed_seconds": 0.48399999999674037,
+        "passed": false,
+        "production_pass": false,
+        "scope": "fixed canonical TRAIN safety only, not model selection or validation",
+        "segment_total_wall_seconds": 65.54699999999866,
+        "step": 300
+      },
+      "safety_sha256": "0d886e652ccad02a96fab932b5104d6551ec9cc264337855ab0d02e6821fc54c"
+    }
+  ],
+  "elapsed_s_including_dry_lock": 84.51599999999598
+}

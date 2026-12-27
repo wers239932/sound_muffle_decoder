@@ -1,0 +1,21 @@
+{
+  "E_sha256": "5b8066fee9bc3870c675d754ff3b3d602bdd22b580bd3f1670428e5f1c6fcf57",
+  "clean_closure_rows": 320,
+  "elapsed_seconds": 24.984000000004016,
+  "first_last_DS_repeat": true,
+  "full_DS_and_E_closure_bitwise_rows": 1600,
+  "minus_sha256": "be4de00e941858e46a8bdf1bc8aae612e131b8db2d9efe27742810f07ff080de",
+  "optimizer_updates": 0,
+  "plan_ready_sha256": "ab7ad85377df64bff4ac91ba289efd516e0a4537465c99f7294cf49704295b21",
+  "plan_sha256": "5a2681eb0cec6946d07de623d23207636137d30d3bc0e37895e3b293b49b2cd3",
+  "r0": 0.024221891539208815,
+  "raw_N_S_stored": false,
+  "rows": 1600,
+  "rows_sha256": "73b577b971184fc48e0b20b1ceecfc76580a94011347f78918c28725c8db7747",
+  "shape": [
+    1600,
+    32000
+  ],
+  "state": "PREP_READY",
+  "train_only": true
+}

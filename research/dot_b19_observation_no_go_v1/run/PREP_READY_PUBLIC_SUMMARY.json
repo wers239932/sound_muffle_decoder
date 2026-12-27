@@ -1,0 +1,23 @@
+{
+  "E_sha256": "5b8066fee9bc3870c675d754ff3b3d602bdd22b580bd3f1670428e5f1c6fcf57",
+  "elapsed_seconds": 31.218000000000757,
+  "first_last_bitwise_repeat_count": 2,
+  "optimizer_updates": 0,
+  "original_prep_ready_sha256": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b",
+  "plan_sha256": "5be15172aec8b9ef35b0f35f12d124af1effdc7804ec708038e000816305e58a",
+  "private_rows_omitted": true,
+  "r0": 0.024221891539208815,
+  "r0_rule": "max(.001, median TRAIN nonclean E target RMS)",
+  "raw_N_S_stored": false,
+  "rows": 1600,
+  "rows_sha256": "b05d25d319eeea053f016fe545ef524a41c6155458a5a3793b2f0cc91ec0c939",
+  "shape": [
+    1600,
+    16000
+  ],
+  "state": "PREP_READY",
+  "stock_D_replay_count": 32,
+  "stock_D_replay_max_abs": 1.1920928955078125e-07,
+  "stock_D_replay_max_relative": 9.368689874475222e-08,
+  "train_only": true
+}

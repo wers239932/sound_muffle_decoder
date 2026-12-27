@@ -1,0 +1,7 @@
+test_ast_scope_constants (test_b21.T.test_ast_scope_constants) ... ok
+test_matched_slot_no_leak (test_b21.T.test_matched_slot_no_leak) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.042s
+
+OK

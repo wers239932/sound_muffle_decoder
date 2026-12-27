@@ -1,0 +1,18 @@
+{
+  "stage": "B19b_TRAIN",
+  "arm": "B",
+  "cap_seconds": 1800,
+  "ram_floor_gib": 4,
+  "gpu_start": [
+    0,
+    0,
+    61
+  ],
+  "manifest_sha256": "3dd804a89651afbdee517b6463561e526582512f73271483e0edfdad9c8b8f6d",
+  "plan_ready_sha256": "ab7ad85377df64bff4ac91ba289efd516e0a4537465c99f7294cf49704295b21",
+  "prep_ready_sha256": "255e387341e398c5b46808c8c86e624d8c8ab3152144111b6c0f86e0db7696c1",
+  "dry_ready_sha256": "3368da515e71a32c0b09e91be8aad8bcd710e3768863ae30917a37195abaee9e",
+  "recipe_sha256": "9f010453b81aaf765eb199dfb2db079031a6a5304d55d5ae386f6657e3e8a5da",
+  "started_utc": "2026-12-27T09:49:56Z",
+  "no_retry": true
+}

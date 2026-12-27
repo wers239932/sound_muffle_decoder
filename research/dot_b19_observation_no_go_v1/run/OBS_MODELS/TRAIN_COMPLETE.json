@@ -1,0 +1,11 @@
+{
+  "approved_dry_sha256": "22707ed706b28faf22c44ccdcc19b005877c2c62800428a31f03c2bb64deca8f",
+  "arm": null,
+  "elapsed_seconds": 66.43699999999808,
+  "final_checkpoint_sha256": "47488ad1ecf251c28f62bd0941af2d5a856fee4872dcd06247e6c1bd3fe67f99",
+  "final_receipt_sha256": "03e6571f334a0c0a92d88efaaf24b2882bfd3043300aeafd865a8130daf3e478",
+  "kind": "obs",
+  "recipe_sha256": "086a7bcfe98178e6d76b90dc8557dfa2246eaee0e2b48901fd351d485d7def53",
+  "state": "TRAIN_COMPLETE",
+  "steps": 1200
+}

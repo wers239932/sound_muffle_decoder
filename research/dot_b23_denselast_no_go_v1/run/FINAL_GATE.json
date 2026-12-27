@@ -1,0 +1,8 @@
+{
+  "state": "NO_GO",
+  "practical_B_gain_signal": false,
+  "calibrated_threshold_exists_B": false,
+  "impact_mechanism_supported": false,
+  "eval_complete_sha256": "fb8ffe48f0fe369ac3199ea2000f191faadf6e12ec9220d36e5461394571c863",
+  "production_pass": false
+}

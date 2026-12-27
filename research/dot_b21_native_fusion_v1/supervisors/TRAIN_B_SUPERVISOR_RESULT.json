@@ -1,0 +1,47 @@
+{
+  "returncode": 0,
+  "elapsed_s": 95.28100000000268,
+  "min_ram_gib": 5.236713409423828,
+  "peak_gpu_c": 68,
+  "stop_reason": "",
+  "arm": "B",
+  "train_complete_sha256": "f0f6419a7c6a8fc20f8ed896250530dd461a523294b3455b5fc3e3a3f233ca6b",
+  "checkpoints": [
+    {
+      "step": 250,
+      "checkpoint_sha256": "005cb2cb9c99643d2d4351cab3e2178f60ed7b0882094852e2a716aa5ea72447",
+      "receipt_sha256": "01b06a0bd41523dd5cfdad2c89846d8023cce381f6822cfcb6768f3bcbdef20a",
+      "state_sha256": "22a650f32876e159e0f8f2c607b5255d5980dabc71e33c0fea05bc7970541e84",
+      "elapsed_seconds": 11.31300000000192
+    },
+    {
+      "step": 500,
+      "checkpoint_sha256": "31d62f32204b2d94d8f43f9e878dcd8f37d99870b6188e5c44d79d2cf499c9b2",
+      "receipt_sha256": "fc23e235cca47728c1ce9823e423671104a57006f39b908d66f4a4822736aded",
+      "state_sha256": "c9b76732fb8d2ee856c35afe4dae39a9064d6c7ddd48fc8ec477e24a196687f4",
+      "elapsed_seconds": 22.109000000004016
+    },
+    {
+      "step": 1000,
+      "checkpoint_sha256": "03854b3d00aa8b44a914562707bc7ac3ed50b5b56ebbafe72395e5a5a94a03e8",
+      "receipt_sha256": "70dca71b5b2a092af9e2a3a089bae136bce54c151001a3018d2ce3c7da46834d",
+      "state_sha256": "d42dc5e85d432179fe6e7672717f1f17428d1f151718c3e1d1d286187faf1688",
+      "elapsed_seconds": 43.40600000000268
+    },
+    {
+      "step": 1500,
+      "checkpoint_sha256": "3fe9d2757ce1b5740bd38b40218c1aeca5c51b49f1a11021fd24ef02033efbf8",
+      "receipt_sha256": "c2a9c5514c6e52ee3b9696707f848d629c13e9ccdeadd854d2f8d260367caca6",
+      "state_sha256": "f6ffa8fcb0069015a0f093165435e12ef431d6fd2773ffcd785ee694e018c468",
+      "elapsed_seconds": 64.48400000000402
+    },
+    {
+      "step": 2000,
+      "checkpoint_sha256": "971edb02ec813d3e8f812b2e51f41572a5c43a22eaf276ed3790cc90f25cd949",
+      "receipt_sha256": "e43e0978bab11294fbfd27baf7fb0df734de862b9200c95aabcfe35aca075412",
+      "state_sha256": "cd3593aa492d010a09f57b9ed8054d10111bc5f1a245599172465b71dad39eb0",
+      "elapsed_seconds": 85.54699999999866
+    }
+  ],
+  "verified_pass": true
+}

@@ -1,0 +1,93 @@
+{
+  "B13_pins": {
+    "ORDER.npy": "7067b19c184012aceec1ea00e0ea18e93c7402a23579ba0682c846a484a7e9d1",
+    "PLAN_PRE.json": "de09c9f330a0431b7a2b84a6ad21356bf3698492d65b183082637759400b391a",
+    "PRE_READY.json": "04c6f0f60be6a6214fd205de4f6ec241aada6d3d297935336e76a0164bbd6b11",
+    "SPLIT_PRIVATE.json": "33cc8638d8060d43f270e0154525fccba249450baa1126311f4bf42d562d73c6"
+  },
+  "B13_tools": {
+    "PINNED_SRC.json": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "PREREG_RU.md": "117a14c48c0c3e4d1bebdd66ce5854b43aff0010d7a94bd5314eb69db81810cd",
+    "b13_features.py": "60824250a2c2685be4054cd43fcfb8d4a32ffa31b46436fce421982d45158b11",
+    "b13_preflight.py": "5e2153935d6227c95fc636676123ed902fffbe2aee041b50e8092048f652ce1d",
+    "b13_run.py": "05a8ffe94304b2614528a63e1322449ed6c1007096679c39f91a12687e4dbc71"
+  },
+  "TRAIN_rows": 1600,
+  "batch": 8,
+  "cache_hashes": {
+    "train.json": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+    "train.npy": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+    "val.json": "5f56142216fad4e36d50980441f65ec6958e5b525754af6fb3b850bfc88d1995",
+    "val.npy": "2fe0a454c0f2a010282dacc7a3c6d9a6c6d218ed0aa1d242c54aad47a6c1d549"
+  },
+  "canonical_train_groups": {
+    "clean": 320,
+    "impact": 320,
+    "nature": 160,
+    "repeat": 480,
+    "texture": 80,
+    "tonal": 240
+  },
+  "canonical_val_groups": {
+    "clean": 40,
+    "impact": 40,
+    "nature": 20,
+    "repeat": 60,
+    "texture": 10,
+    "tonal": 30
+  },
+  "clip": 2.0,
+  "denoiser_input": [
+    0,
+    64000
+  ],
+  "eta": 0.0001,
+  "files": {
+    "ANCHORS.npy": "ca040d122c27591f48d966966818756650b2c1e57d0c5bc528f0e03a7442f5f7",
+    "ORDER.npy": "45d63d97141d2a334dc473af2fc39be23902dd9c93e074f9df1e6bbe9fe0f379"
+  },
+  "frozen_model_sha256": {
+    "C1": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+    "exp11c": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56"
+  },
+  "lr": 0.0015,
+  "marks": [
+    200,
+    400,
+    600,
+    900,
+    1200
+  ],
+  "native_input": [
+    0,
+    32000
+  ],
+  "optimizer_updates": 0,
+  "pinned_repo": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+  "preprocess_limit": 600.0,
+  "raw_waveform_read": false,
+  "reflect_adapter": {
+    "det_stft.py": "7518e265713b98128999a52dde333e0c01d4702117ae878b8eeddca848fdf5bc",
+    "reflect_candidates.py": "0a5ebba46213ac1c7f91c1f836b2d0d2ec1dce24d340b337f58244e7ec364b9e"
+  },
+  "schema": "B19_observation_cascade_v1",
+  "scope": "canonical TRAIN full1600 only, B13 classifier CAL not a B19 split; no E6/new confirmation input",
+  "seed": 45,
+  "state": "PLAN_LOCKED",
+  "steps": 1200,
+  "strict_creator_rows": 143,
+  "target": [
+    16000,
+    32000
+  ],
+  "tools": {
+    "PREREG_RU.md": "0def922e6d7131c50f872d0fcc0525ffd339cde01ea3ae726da65df4fbda0fcb",
+    "b19_common.py": "bb494c4be83e40f334a67228c6dcffbf38c6675dbc8c0e5b744dfd0d610093b8",
+    "b19_eval.py": "898bcd46b7169b875571ed9ed9e410f6b870d5c55075df1023c7c562f68b812b",
+    "b19_models.py": "026c17231f7cb87fd4738f119c45208a72334a9cda10b8b6e3a65a8e2c3b904f",
+    "b19_train.py": "8f88dab835cd8f987ab8f6f0ffe3aee5a425c1db0396d0cb85bdb1f5ce5f0834"
+  },
+  "train_limit_per_arm": 1800.0,
+  "viewed_DEV_rows": 200,
+  "wd": 0.0001
+}

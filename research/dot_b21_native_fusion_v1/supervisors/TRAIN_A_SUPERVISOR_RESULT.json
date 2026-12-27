@@ -1,0 +1,47 @@
+{
+  "returncode": 0,
+  "elapsed_s": 97.68800000000192,
+  "min_ram_gib": 4.783824920654297,
+  "peak_gpu_c": 66,
+  "stop_reason": "",
+  "arm": "A",
+  "train_complete_sha256": "f256c5f91cf295186a988b24e6528ef3533f26fe0c6c541a76aeb156869441a6",
+  "checkpoints": [
+    {
+      "step": 250,
+      "checkpoint_sha256": "66a2d70f0891403bfd1a281f9623acc4c2d43b792aad0ee5910b3c76671e151b",
+      "receipt_sha256": "8b236aee59371a51f690ff395b8e2c87ca9ff51ede63950ddcf68eb5cb9e8f10",
+      "state_sha256": "8eddf8bb8b0586aa020a3500a384fe638f3e8c6e9d67e419e19e53d75b320270",
+      "elapsed_seconds": 11.796000000002095
+    },
+    {
+      "step": 500,
+      "checkpoint_sha256": "5cdc281d3013e1a73f5c126ad0d8cf173dc04e0336b9fbb8888b889dd5b27d13",
+      "receipt_sha256": "9f01304cfed4065871f4f79b1bc37af4eaf7e4155294b17bdc647af3f10c2214",
+      "state_sha256": "5ba6604a98dadef6359f1e562351b432adb680f7c680fa651295426a7cd8b865",
+      "elapsed_seconds": 22.843000000000757
+    },
+    {
+      "step": 1000,
+      "checkpoint_sha256": "7d1b244895b48066d6b42435460562070857318cd6d0d5e438acef9710eb07e8",
+      "receipt_sha256": "8c3711ea92711bb7cc8a0c94779df364916723fbc075d1e2c1ed6fec2adc1ec2",
+      "state_sha256": "a432b0c8b8324807337fb76e457eceb0874023510a6932c3c61adce1f3deb463",
+      "elapsed_seconds": 44.625
+    },
+    {
+      "step": 1500,
+      "checkpoint_sha256": "af4aad2e0a8c56e9eaf000ad4c861571459c5742d27b52e355f87bce74736656",
+      "receipt_sha256": "344e64183af71f68aaa824c883e7bf4c34c0cbb9a3048227eb1b9a3ccad6af8e",
+      "state_sha256": "bfb34badaf24cde83e98c49392d66471d5456af542c0bc22b350186af571daee",
+      "elapsed_seconds": 66.10899999999674
+    },
+    {
+      "step": 2000,
+      "checkpoint_sha256": "75713d285a5abb30f7a4f55a5645b28e921b21946946ed546f393c94534dcc1d",
+      "receipt_sha256": "1c3f9a1768e0d365c3f60c5e7ecd0cf49390817f1b44c171eadc8a4694d15ffb",
+      "state_sha256": "bef5db044dc62247233d5a57784df090739617496f9729dd482cbfbce1f33857",
+      "elapsed_seconds": 87.6710000000021
+    }
+  ],
+  "verified_pass": true
+}

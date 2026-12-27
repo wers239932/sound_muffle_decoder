@@ -1,0 +1,14 @@
+{
+  "mark": 300,
+  "plan_sha256": "35c419714e11db45e94cb1d17ac903c3059e1e5bdd3f596b3e76d7b42b16b624",
+  "prior_cumulative_s": 17.140999999995984,
+  "hard_cumulative_seconds": 3600,
+  "ram_floor_gib": 4,
+  "gpu_start": [
+    0,
+    0,
+    45
+  ],
+  "started_utc": "2026-12-27T09:58:28Z",
+  "no_retry": true
+}

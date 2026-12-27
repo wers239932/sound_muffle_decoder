@@ -1,0 +1,9 @@
+{
+  "state": "STARTED",
+  "manifest_sha256": "e626edf00e0bf89c054bfbbd1a361a68ba79807a9f63e4c822e62eab54c346f7",
+  "utc": "2026-12-27T09:18:08.875871+00:00",
+  "hard_prep_seconds": 600,
+  "min_RAM_bytes": 4294967296,
+  "optimizer_updates": 0,
+  "no_retry": true
+}

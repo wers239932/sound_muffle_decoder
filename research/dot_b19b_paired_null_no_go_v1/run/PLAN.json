@@ -1,0 +1,89 @@
+{
+  "D_input": [
+    0,
+    64000
+  ],
+  "cache_hashes": {
+    "train.json": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+    "train.npy": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+    "val.json": "5f56142216fad4e36d50980441f65ec6958e5b525754af6fb3b850bfc88d1995",
+    "val.npy": "2fe0a454c0f2a010282dacc7a3c6d9a6c6d218ed0aa1d242c54aad47a6c1d549"
+  },
+  "canonical_train_groups": {
+    "clean": 320,
+    "impact": 320,
+    "nature": 160,
+    "repeat": 480,
+    "texture": 80,
+    "tonal": 240
+  },
+  "clip": 2.0,
+  "eta": 0.0001,
+  "eval_limit": 600.0,
+  "forward_batch": 16,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "lambda_null": {
+    "A": 0.0,
+    "B": 1.0
+  },
+  "lr": 0.0015,
+  "marks": [
+    200,
+    400,
+    600,
+    900,
+    1200
+  ],
+  "matched_null_batch": 8,
+  "native_input": [
+    0,
+    32000
+  ],
+  "null_definition": "nonclean Xminus D(S), .5 SmoothL1 waveform + .5 SmoothL1 max valid 20ms RMS, same r0; no adaptive scale",
+  "old_E_sha256": "5b8066fee9bc3870c675d754ff3b3d602bdd22b580bd3f1670428e5f1c6fcf57",
+  "old_init": "683ab19d4a6bcd9eddeb8bf55b7d02c10e5e3686af567c33062f0fcf5afed045",
+  "old_pins": {
+    "OBS_DRY_READY.json": "22707ed706b28faf22c44ccdcc19b005877c2c62800428a31f03c2bb64deca8f",
+    "OBS_EVAL/AGGREGATE.json": "09a6e0b4ec079f26c4c6b3bfaff3f60cd2149ecc38bfae16e898e6b6e52786fe",
+    "OBS_EVAL/COMPLETE.json": "a8a2e277124788e17e6225b14079cfb2045dea9608bf9a9505494a6fccd2ee77",
+    "OBS_EVAL/PRIVATE_ROWS.json": "3bb81c7e42c261853651671062b4e18569bfeff522117782dc37e8adf6d6f429",
+    "OBS_GATE.json": "031a02cec8fc0f2b2d384fdfa0eba4dfa1760c982503956dbbc2ce7a6732b1c0",
+    "OBS_PRIVATE_ROWS.json": "b05d25d319eeea053f016fe545ef524a41c6155458a5a3793b2f0cc91ec0c939",
+    "OBS_RECIPE.json": "086a7bcfe98178e6d76b90dc8557dfa2246eaee0e2b48901fd351d485d7def53",
+    "ORDER.npy": "45d63d97141d2a334dc473af2fc39be23902dd9c93e074f9df1e6bbe9fe0f379",
+    "PLAN.json": "5be15172aec8b9ef35b0f35f12d124af1effdc7804ec708038e000816305e58a",
+    "PLAN_READY.json": "cf037df63a2c3690376746ec056344f0f7df85aa08f8178266ce0be45abdf301",
+    "PREP_INDEPENDENT_AUDIT.json": "9e96fe71eb42b974d2e35abafd4afc4e5226f09367e87cce57e2a73dbf50fc68",
+    "PREP_READY.json": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b"
+  },
+  "old_tools": {
+    "PREREG_RU.md": "0def922e6d7131c50f872d0fcc0525ffd339cde01ea3ae726da65df4fbda0fcb",
+    "b19_common.py": "bb494c4be83e40f334a67228c6dcffbf38c6675dbc8c0e5b744dfd0d610093b8",
+    "b19_eval.py": "898bcd46b7169b875571ed9ed9e410f6b870d5c55075df1023c7c562f68b812b",
+    "b19_models.py": "026c17231f7cb87fd4738f119c45208a72334a9cda10b8b6e3a65a8e2c3b904f",
+    "b19_train.py": "8f88dab835cd8f987ab8f6f0ffe3aee5a425c1db0396d0cb85bdb1f5ce5f0834"
+  },
+  "optimizer_updates": 0,
+  "order_sha256": "44c8a4dd320a81787e8209698f53908dbb2961d38aa619a9141877578c87ea10",
+  "positive_batch": 8,
+  "positive_definition": "original E SmoothL1 in shared concatenated train-mode forward; both arms see identical Xplus/Xminus",
+  "prep_limit": 600.0,
+  "r0": 0.024221891539208815,
+  "schema": "B19b_paired_null_v1",
+  "seed": 45,
+  "stage2": "only B may qualify, same original B19 joint gate, separate root authorization/implementation; no production pass",
+  "state": "PLAN_LOCKED",
+  "steps": 1200,
+  "target": [
+    16000,
+    32000
+  ],
+  "tools": {
+    "PREREG_RU.md": "6a23a54c818c8e9db450489053709e6c4a6e217e92f022695d7b7e09b31a3d0f",
+    "b19b.py": "2d65e1cbd83076b9331fb2021e86ecac4ca016dc9833563a71fdf7ed9844b69e"
+  },
+  "torch": "2.11.0+cu130",
+  "train_limit_per_arm": 1800.0,
+  "train_scope": "TRAIN only, no val waveform before fixed final eval",
+  "wd": 0.0001
+}

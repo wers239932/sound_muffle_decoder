@@ -1,0 +1,6 @@
+{
+  "initial_mock_log_omitted_sha256": "bacb320dcaef87c679be2e8c9b8bb2e29d930638c0957749bf2fb54332c25362",
+  "original_readme_sha256": "0a4f786ee3c78382d564be5461611ebb96ed5145672fd9081cd5c0ddba0f7592",
+  "public_readme_sha256": "b65de7180dddfaac128a41b7179a303af907943492fd9dd73268daa4a8c749ed",
+  "reason": "Host path omitted; original code and final mock log unchanged. Owner archive retains exact original README and initial log."
+}

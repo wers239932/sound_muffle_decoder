@@ -1,0 +1,7 @@
+# B21 native G5 handoff (code only until approval)
+
+Existing G5 `.venv/Scripts/python.exe`, no installs/transfer. Use python -X utf8 -B and before CUDA process set CUBLAS_WORKSPACE_CONFIG=:4096:8. All output fresh direct child run1 under this B21 folder; B17/B18/B14/B13 read-only. B19 restoration actual GPU priority. No simultaneous heavy GPU.
+1. Root authorizes feature-only actual plan: b21_train.py plan --out <B21/run1>. Verifies pinned exact prior bank/feature/score/norm/slot/row identities, existing feature arrays only, no raw waveform or rerender, no optimizer. PLAN_READY.json.
+2. Root approves exact PLAN_READY SHA and actual CUDA dry: b21_train.py dry --out <same> --approved-plan-sha <SHA>. If DECISION not DRY_READY, STOP/no retry; actual paired step0 stock/base/A/B parity, W gradient route and timing.
+3. Root approves exact DRY_READY SHA: b21_train.py train --out <same> --approved-plan-sha <same> --approved-dry-sha <actual SHA> --arm A then B. Each fresh2000, marks250/500/1000/1500/2000, hard1050s/arm, no resume/retry; preserve failures and exact results. Both same actual41980 aug/6020 originals, A score branch zero.
+4. b21_train.py evaluate --out <same> --approved-plan-sha <same> once both final commits. Old viewed development only; compare paired + historical B17/B18 and CAL threshold/non-threshold. All source/private rows local. Publish sanitized aggregate after independent audit only; no production or OOD/independent real claims. No audio or raw N/S stored/transfer.

@@ -1,0 +1,37 @@
+{
+  "clip": 2.0,
+  "eta": 0.0001,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "hard_seconds": 1800.0,
+  "initial_state_sha256": "683ab19d4a6bcd9eddeb8bf55b7d02c10e5e3686af567c33062f0fcf5afed045",
+  "lambda_null": {
+    "A": 0.0,
+    "B": 1.0
+  },
+  "lr": 0.0015,
+  "marks": [
+    200,
+    400,
+    600,
+    900,
+    1200
+  ],
+  "model_batch": 16,
+  "null_batch": 8,
+  "order_sha256": "44c8a4dd320a81787e8209698f53908dbb2961d38aa619a9141877578c87ea10",
+  "parameters": 171043,
+  "plan_sha256": "5a2681eb0cec6946d07de623d23207636137d30d3bc0e37895e3b293b49b2cd3",
+  "positive_batch": 8,
+  "prep_ready_sha256": "255e387341e398c5b46808c8c86e624d8c8ab3152144111b6c0f86e0db7696c1",
+  "r0": 0.024221891539208815,
+  "schema": "B19b_train_v1",
+  "seed": 45,
+  "steps": 1200,
+  "tools": {
+    "PREREG_RU.md": "6a23a54c818c8e9db450489053709e6c4a6e217e92f022695d7b7e09b31a3d0f",
+    "b19b.py": "2d65e1cbd83076b9331fb2021e86ecac4ca016dc9833563a71fdf7ed9844b69e"
+  },
+  "torch": "2.11.0+cu130",
+  "trainable_parameters": 171028,
+  "wd": 0.0001
+}

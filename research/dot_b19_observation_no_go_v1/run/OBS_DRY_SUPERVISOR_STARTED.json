@@ -1,0 +1,13 @@
+{
+  "state": "STARTED",
+  "prep_ready_sha256": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b",
+  "prep_audit_sha256": "9e96fe71eb42b974d2e35abafd4afc4e5226f09367e87cce57e2a73dbf50fc68",
+  "utc": "2026-12-27T09:21:04.338275+00:00",
+  "hard_external_seconds": 180,
+  "RAM_min_bytes": 4294967296,
+  "torch_CPU_threads_locked": 2,
+  "env_threads": 1,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "optimizer_updates": 0,
+  "no_retry": true
+}

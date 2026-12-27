@@ -1,0 +1,10 @@
+{
+  "stage": "plan",
+  "exit_code": 0,
+  "reason": null,
+  "elapsed_seconds": 0.6100000000005821,
+  "min_sampled_RAM_bytes": 8509882368,
+  "utc": "2026-12-27T09:18:09.493874+00:00",
+  "PLAN.json": "5be15172aec8b9ef35b0f35f12d124af1effdc7804ec708038e000816305e58a",
+  "PLAN_READY.json": "cf037df63a2c3690376746ec056344f0f7df85aa08f8178266ce0be45abdf301"
+}

@@ -1,0 +1,19 @@
+{
+  "stage": "B23_TRAIN",
+  "arm": "A",
+  "cap_seconds": 1050,
+  "ram_floor_gib": 4,
+  "vram_reserve_mib": 1024,
+  "gpu_start": [
+    0,
+    8188,
+    0,
+    44
+  ],
+  "manifest_sha256": "17ed2c0fecb72e46c9c1aa0115737dc18287a199d585988fd1cfa602296d53b6",
+  "plan_ready_sha256": "403011c6be22eb9b51247d9a8436cc855116e3548fc4ef3bab94262b359edbda",
+  "dry_ready_sha256": "1853bfaec3af3161022b0110d7e4c0a366703708771a2f07d9759971b2437baa",
+  "recipe_sha256": "517f213436963fb5704141c6b383edd6fc231e271c25d9dcfc2b4ddb01423e67",
+  "started_utc": "2026-12-27T10:07:26Z",
+  "no_retry": true
+}

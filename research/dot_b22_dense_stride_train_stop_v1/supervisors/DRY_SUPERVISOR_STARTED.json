@@ -1,0 +1,17 @@
+{
+  "stage": "B22_DRY",
+  "code_pins": {
+    "b22_core.py": "60d45c35d2c56e8fddf05471c9cca727d51a6f4af582ac01333d8ee3855e73aa",
+    "b22_train_core.py": "f520811c30fb1aebc46a948eec845d13198af3de0a269e4dfd3944a43bbef4df",
+    "b22_train.py": "fd40e66385aa5950a36d3c46944aa23e785baa576c36ecf1586e5f0530a5672e",
+    "PREREG_RU.md": "1c5e9775ad3f5af6fc51d2408bd32f1cab812185fb9dcc2926086dd5e718b995",
+    "TEST_RESULTS.json": "2e127e95337668c6df7d1f6788963c510b436ed3e3f9c97fed530caa74d02196"
+  },
+  "cap_seconds": 180,
+  "ram_floor_gib": 4,
+  "cpu_threads_env1": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T09:55:11Z",
+  "no_retry": true
+}

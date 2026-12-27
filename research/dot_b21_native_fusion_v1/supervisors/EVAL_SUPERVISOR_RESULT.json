@@ -1,0 +1,11 @@
+{
+  "returncode": 0,
+  "elapsed_s": 19.57800000000134,
+  "min_ram_gib": 6.5000152587890625,
+  "peak_gpu_c": 52,
+  "stop_reason": "",
+  "verified_pass": true,
+  "complete_sha256": "27c835f9bff927cd8ca311a944d2d4c2d9f1104d9611759a68853576ac15abb8",
+  "aggregate_sha256": "922065a0c28b1133ba135f5ee7df29d97d6385ed517c901eca952d1c5205bbed",
+  "private_rows_sha256": "f7cf797d6c8dfd7fba0c19834c30e750dda0a199b33272fbb27fc17744836d00"
+}

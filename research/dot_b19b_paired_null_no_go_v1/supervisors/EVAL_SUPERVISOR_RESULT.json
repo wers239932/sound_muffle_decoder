@@ -1,0 +1,14 @@
+{
+  "returncode": 2,
+  "elapsed_s": 21.547000000005937,
+  "min_ram_gib": 6.336406707763672,
+  "peak_gpu_c": 57,
+  "peak_sampled_vram_mib": 427,
+  "stop_reason": "",
+  "verified_pass": true,
+  "complete_sha256": "8cd9f2ec47355ee16545e1a6af1d069b8749515f3d7dcb7f498a1b33fe3bae8c",
+  "aggregate_sha256": "f6d371970290c0c6012e60b99a2d30c1fc7f83fa62bb96269d15320b0e8b9923",
+  "private_rows_sha256": "2ce9fa5297d7cc2660d9d3e505c8bf4c15f486af20f30fd2020f54761c2f4238",
+  "gate_sha256": "1f5f7880df82d375daac5af0179f1f6df0dad5350addee7967c50a54b2634afd",
+  "scientific_gate": "NO_GO_OBSERVATION"
+}

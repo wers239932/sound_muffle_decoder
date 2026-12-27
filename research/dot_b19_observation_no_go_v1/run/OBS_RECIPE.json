@@ -1,0 +1,39 @@
+{
+  "E_target_sha256": "5b8066fee9bc3870c675d754ff3b3d602bdd22b580bd3f1670428e5f1c6fcf57",
+  "batch": 8,
+  "clip": 2.0,
+  "eta": 0.0001,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "hard_seconds": 1800.0,
+  "initial_state_sha256": "683ab19d4a6bcd9eddeb8bf55b7d02c10e5e3686af567c33062f0fcf5afed045",
+  "kind": "obs",
+  "lr": 0.0015,
+  "marks": [
+    200,
+    400,
+    600,
+    900,
+    1200
+  ],
+  "objective": "common TRAIN r0 SmoothL1 direct E waveform; no output STFT",
+  "obs_frozen_state_sha256": null,
+  "obs_gate_sha256": null,
+  "order_sha256": "44c8a4dd320a81787e8209698f53908dbb2961d38aa619a9141877578c87ea10",
+  "parameters": 171043,
+  "plan_sha256": "5be15172aec8b9ef35b0f35f12d124af1effdc7804ec708038e000816305e58a",
+  "prep_ready_sha256": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b",
+  "r0": 0.024221891539208815,
+  "schema": "B19_train_v1",
+  "seed": 45,
+  "steps": 1200,
+  "tools": {
+    "PREREG_RU.md": "0def922e6d7131c50f872d0fcc0525ffd339cde01ea3ae726da65df4fbda0fcb",
+    "b19_common.py": "bb494c4be83e40f334a67228c6dcffbf38c6675dbc8c0e5b744dfd0d610093b8",
+    "b19_eval.py": "898bcd46b7169b875571ed9ed9e410f6b870d5c55075df1023c7c562f68b812b",
+    "b19_models.py": "026c17231f7cb87fd4738f119c45208a72334a9cda10b8b6e3a65a8e2c3b904f",
+    "b19_train.py": "8f88dab835cd8f987ab8f6f0ffe3aee5a425c1db0396d0cb85bdb1f5ce5f0834"
+  },
+  "torch": "2.11.0+cu130",
+  "trainable_parameters": 171028,
+  "wd": 0.0001
+}

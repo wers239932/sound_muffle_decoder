@@ -1,0 +1,14 @@
+test_ast_scope_pins (test_b19.T.test_ast_scope_pins) ... ok
+test_clean_guard (test_b19.T.test_clean_guard) ... ok
+test_fusion_stock_init_cpu_parity (test_b19.T.test_fusion_stock_init_cpu_parity) ... ok
+test_obs_stock_model_cpu_synthetic_backward (test_b19.T.test_obs_stock_model_cpu_synthetic_backward) ... ok
+test_order_and_anchors (test_b19.T.test_order_and_anchors) ... ok
+test_signed_gain_and_source_group (test_b19.T.test_signed_gain_and_source_group) ... ok
+test_stock_D_synthetic_repeat (test_b19.T.test_stock_D_synthetic_repeat) ... ok
+test_validated_reflect_cpu_synthetic (test_b19.T.test_validated_reflect_cpu_synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.813s
+
+OK
+CPU_FUSION_PARITY {'wav_n': {'maxabs': 3.725290298461914e-09, 'relative': 3.160002773896104e-08, 'AB_bitwise': True}, 'cplx_n': {'maxabs': 4.470348358154297e-08, 'relative': 7.46692284278457e-09, 'AB_bitwise': True}, 'log_mag_n': {'maxabs': 4.76837158203125e-07, 'relative': 7.927899920343522e-09, 'AB_bitwise': True}}

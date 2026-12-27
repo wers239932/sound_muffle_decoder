@@ -1,0 +1,32 @@
+{
+  "state": "INDEPENDENT_E_BANK_AUDIT_PASS",
+  "prep_ready_sha256": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b",
+  "plan_sha256": "5be15172aec8b9ef35b0f35f12d124af1effdc7804ec708038e000816305e58a",
+  "E_sha256": "5b8066fee9bc3870c675d754ff3b3d602bdd22b580bd3f1670428e5f1c6fcf57",
+  "rows_sha256": "b05d25d319eeea053f016fe545ef524a41c6155458a5a3793b2f0cc91ec0c939",
+  "E_target_digest_rows_verified": 1600,
+  "clean_rows": 320,
+  "clean_max_abs": 1.1920928955078125e-07,
+  "r0": 0.024221891539208815,
+  "groups": {
+    "repeat": 480,
+    "tonal": 240,
+    "nature": 160,
+    "impact": 320,
+    "clean": 320,
+    "texture": 80
+  },
+  "stock_D_replay_count": 32,
+  "stock_D_replay_max_relative": 9.368689874475222e-08,
+  "stock_D_replay_max_abs": 1.1920928955078125e-07,
+  "first_last_repeat_receipts": 2,
+  "order_shape": [
+    1200,
+    8
+  ],
+  "order_unique_rows": 1600,
+  "canonical_train_original_hash_unchanged": true,
+  "optimizer_updates": 0,
+  "no_val_waveform_read": true,
+  "elapsed_seconds": 1.5469999999986612
+}

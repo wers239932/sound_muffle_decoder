@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "batch": 0,
+      "bitwise_repeat": true,
+      "grad_norm": 0.5638737082481384,
+      "loss": 0.5807847380638123,
+      "order_sha256": "79cf0222a2af5eeb4c183e82a7544f4dc5a29e8528358db6c9ba7223172a49a0",
+      "prediction_sha256": "66c06b5c3242dc5b5798047056fad4a3d7cd93ac059a72f2c73be55c59b1fc72"
+    },
+    {
+      "batch": 1,
+      "bitwise_repeat": true,
+      "grad_norm": 0.5346210598945618,
+      "loss": 0.6239020228385925,
+      "order_sha256": "527667f566f72f296c0ebb32cdc3b9c956adb53de0959744119b3a5ff42683d1",
+      "prediction_sha256": "d03b8b8d2e13cf5dce6e498d5ce1ae728853a400929ffec3deefcacf75a11954"
+    }
+  ],
+  "estimated_seconds_margin25": 70.5000000034488,
+  "median_seconds": 0.0470000000022992,
+  "optimizer_updates": 0,
+  "prep_ready_sha256": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b",
+  "recipe_sha256": "086a7bcfe98178e6d76b90dc8557dfa2246eaee0e2b48901fd351d485d7def53",
+  "state": "DRY_READY"
+}

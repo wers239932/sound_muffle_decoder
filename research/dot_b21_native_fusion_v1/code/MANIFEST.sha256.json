@@ -1,0 +1,42 @@
+{
+  "schema": "B21_NATIVE_PROSPECTIVE_V1",
+  "files": {
+    "b21_model.py": {
+      "bytes": 3716,
+      "sha256": "979bfa7dc1601b013fd200e7705a47dcf116216952ee7dec265ffdbe5af60776"
+    },
+    "b21_common.py": {
+      "bytes": 9230,
+      "sha256": "8eca12943d5b361bb33f53d03fa560362f303a31b5c94123c16b612776f79f4a"
+    },
+    "b21_train.py": {
+      "bytes": 18257,
+      "sha256": "3c6e0f98f72d8528cebd407409fbb4a05766c44a45c356479c13b471c089b8e0"
+    },
+    "PREREG_RU.md": {
+      "bytes": 5088,
+      "sha256": "8d23fc7105116cdd726eef0b7d159e3f9079c3f09ccac1b6ff051701d0d534b8"
+    },
+    "README_RU.md": {
+      "bytes": 1501,
+      "sha256": "685479a70c00a5a4beeaef43823c539b642343c6793a29569884c8a9e517a28a"
+    },
+    "test_b21.py": {
+      "bytes": 2418,
+      "sha256": "daf81efae37e53c21bb8d260784ab7dd7364de759fa3d33b1b36708bfd28a8e9"
+    },
+    "PURE_MOCK_TEST.log": {
+      "bytes": 247,
+      "sha256": "75e57d847dd4d625950e8eee5f7c2265757441adcd3e5d457a595c5a4ebd7ef5"
+    },
+    "UNIT_TEST_LOCKED.log": {
+      "bytes": 362,
+      "sha256": "5917478e6ce11c1991c6199563cac417d09b3fc029cdbf9aec9ede3a1a5cfea9"
+    }
+  },
+  "final_synthetic_tests": 3,
+  "gpu_used": false,
+  "optimizer_updates": 0,
+  "raw_waveform_read": false,
+  "actual_feature_score_arrays_read": false
+}

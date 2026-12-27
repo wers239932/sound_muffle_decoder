@@ -1,0 +1,12 @@
+{
+  "stage": "B19b_PREP",
+  "manifest_sha256": "3dd804a89651afbdee517b6463561e526582512f73271483e0edfdad9c8b8f6d",
+  "plan_ready_sha256": "ab7ad85377df64bff4ac91ba289efd516e0a4537465c99f7294cf49704295b21",
+  "cap_seconds": 600,
+  "ram_floor_gib": 4,
+  "cpu_threads_env1": true,
+  "cuda_hidden": true,
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T09:44:24Z",
+  "no_retry": true
+}

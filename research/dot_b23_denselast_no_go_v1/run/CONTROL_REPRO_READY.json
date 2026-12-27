@@ -1,0 +1,8 @@
+{
+  "state": "CONTROL_REPRO_READY",
+  "historic_checkpoint_sha256": "73a602b80dcd682f1eafacf33c3cd399a417963192de051db125771d06ad7e62",
+  "final_state_sha256": "bbf6595860e2142b9a638513c6c4283f0c5c957ce8c0b19f0898e510774b697b",
+  "historical_history_sha256": "06ce5915c0ea7344c39c08eaa515680ec386ed7e214be50a441734e96e56fcd6",
+  "all_2000_history_fields_equal": true,
+  "all_tensors_bitwise": true
+}

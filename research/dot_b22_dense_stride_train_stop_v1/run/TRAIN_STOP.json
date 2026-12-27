@@ -1,0 +1,8 @@
+{
+  "arm": null,
+  "common_checkpoint_step": 300,
+  "no_automatic_resume": true,
+  "production_pass": false,
+  "reason": "CATASTROPHIC_TRAIN_SAFETY",
+  "state": "STOP"
+}

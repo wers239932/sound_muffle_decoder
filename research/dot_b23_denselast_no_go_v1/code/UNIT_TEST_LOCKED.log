@@ -1,0 +1,11 @@
+test_finite_repeat_vjp (__main__.Test.test_finite_repeat_vjp) ... ok
+test_identical_state_and_only_stride (__main__.Test.test_identical_state_and_only_stride) ... ok
+test_impact_paired_gate (__main__.Test.test_impact_paired_gate) ... ok
+test_invalid_or_already_dense_rejected (__main__.Test.test_invalid_or_already_dense_rejected) ... ok
+test_stock_exact_and_dense_geometry (__main__.Test.test_stock_exact_and_dense_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.087s
+
+OK
+EXIT=0

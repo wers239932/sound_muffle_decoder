@@ -1,0 +1,11 @@
+{
+  "stage": "B21_DRY",
+  "manifest_sha256": "3c2b4ba75cb733525a33f46152d2443f9499dc18542bcd2f04c72276196d6e80",
+  "plan_ready_sha256": "2da18f7811974355f28e943009f2fcc0cf8b84bc52f06ed165a29843e14a97f7",
+  "cap_seconds": 180,
+  "ram_floor_gib": 4,
+  "cpu_threads_env1": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T09:37:06Z"
+}

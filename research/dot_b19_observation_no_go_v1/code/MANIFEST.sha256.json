@@ -1,0 +1,51 @@
+{
+  "schema": "B19_NATIVE_PROSPECTIVE_V1",
+  "files": {
+    "b19_common.py": {
+      "bytes": 13157,
+      "sha256": "bb494c4be83e40f334a67228c6dcffbf38c6675dbc8c0e5b744dfd0d610093b8"
+    },
+    "b19_models.py": {
+      "bytes": 5856,
+      "sha256": "026c17231f7cb87fd4738f119c45208a72334a9cda10b8b6e3a65a8e2c3b904f"
+    },
+    "b19_train.py": {
+      "bytes": 15688,
+      "sha256": "8f88dab835cd8f987ab8f6f0ffe3aee5a425c1db0396d0cb85bdb1f5ce5f0834"
+    },
+    "b19_eval.py": {
+      "bytes": 16803,
+      "sha256": "898bcd46b7169b875571ed9ed9e410f6b870d5c55075df1023c7c562f68b812b"
+    },
+    "PREREG_RU.md": {
+      "bytes": 7315,
+      "sha256": "0def922e6d7131c50f872d0fcc0525ffd339cde01ea3ae726da65df4fbda0fcb"
+    },
+    "README_RU.md": {
+      "bytes": 2763,
+      "sha256": "04b524cdb5958788f34d4f34e59693671b875e2dd985641639d26980e1d9d566"
+    },
+    "test_b19.py": {
+      "bytes": 4784,
+      "sha256": "f526c9a04fb357d0252b5a0067bee893fc007c5bfd70799bbb5364f2766bdc5d"
+    },
+    "UNIT_TEST.log": {
+      "bytes": 2096,
+      "sha256": "d6881ea0caaee9a169b7344ee52c70ae648433ad6ed7bf5efe7a8828e9b0ba67"
+    },
+    "UNIT_TEST_FINAL.log": {
+      "bytes": 1069,
+      "sha256": "c0b92a36e520a778463a710491d982bd1892d644fc800aeff4664169c50c5c6b"
+    },
+    "UNIT_TEST_LOCKED.log": {
+      "bytes": 1148,
+      "sha256": "3f96ab41aafcc15995159ad3c16fdcf4817e31297fdb49a977264abe9c6bb9a2"
+    }
+  },
+  "final_synthetic_tests": 9,
+  "initial_mock_failure": "test-only clean label fixture; corrected before real data or optimizer",
+  "gpu_used": false,
+  "optimizer_updates": 0,
+  "raw_waveform_read": false,
+  "actual_D_S_computed": false
+}

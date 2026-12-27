@@ -1,0 +1,45 @@
+{
+  "clean_guard": {
+    "absolute_max_db": -9.850723570343808,
+    "delta_limit_db": 3.0,
+    "floor_db": -50.0,
+    "p95_delta_db": 11.922331841731697,
+    "passed": false,
+    "per_row_guard": "candidate <= max(reference+delta, floor)",
+    "reference_max_db": -30.07665027105171,
+    "worst_limit_excess_db": 33.555194734123056,
+    "worst_paired_delta_db": 36.555194734123056
+  },
+  "eval_complete_sha256": "a8a2e277124788e17e6225b14079cfb2045dea9608bf9a9505494a6fccd2ee77",
+  "obs_checkpoint_sha256": "47488ad1ecf251c28f62bd0941af2d5a856fee4872dcd06247e6c1bd3fe67f99",
+  "obs_state_sha256": "6c3b50fd426857c266484968802218392d9e0a3df1cd6157ed9608a5c49534b4",
+  "observable_normalized_E_wave_error_guard": {
+    "C1": 0.7671659697860286,
+    "R": 0.6847913215011269,
+    "limit": 0.6904493728074257,
+    "paired_C1_minus_R": {
+      "ci95": [
+        0.012566370828326958,
+        0.14804357024988662
+      ],
+      "groups": 61,
+      "mean": 0.08237464828490171
+    },
+    "passed": true,
+    "zero": 1.0
+  },
+  "observable_source_groups": 61,
+  "passed": false,
+  "plan_sha256": "5be15172aec8b9ef35b0f35f12d124af1effdc7804ec708038e000816305e58a",
+  "prep_ready_sha256": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b",
+  "primary": {
+    "ci95": [
+      0.020586986176585016,
+      0.12725814658325388
+    ],
+    "groups": 61,
+    "mean": 0.07187071891780111
+  },
+  "production_pass": false,
+  "state": "NO_GO_OBSERVATION"
+}

@@ -1,0 +1,8 @@
+test_actual_base_init_rng_and_parity_synthetic (test_b21.T.test_actual_base_init_rng_and_parity_synthetic) ... ok
+test_ast_scope_constants (test_b21.T.test_ast_scope_constants) ... ok
+test_matched_slot_no_leak (test_b21.T.test_matched_slot_no_leak) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.901s
+
+OK

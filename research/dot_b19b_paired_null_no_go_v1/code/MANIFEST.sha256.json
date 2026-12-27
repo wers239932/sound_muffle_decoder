@@ -1,0 +1,39 @@
+{
+  "schema": "B19b_native_code_manifest_v1",
+  "actual_data_read": false,
+  "files": [
+    {
+      "path": "b19b.py",
+      "bytes": 25981,
+      "sha256": "2d65e1cbd83076b9331fb2021e86ecac4ca016dc9833563a71fdf7ed9844b69e"
+    },
+    {
+      "path": "PREREG_RU.md",
+      "bytes": 5656,
+      "sha256": "6a23a54c818c8e9db450489053709e6c4a6e217e92f022695d7b7e09b31a3d0f"
+    },
+    {
+      "path": "README_RU.md",
+      "bytes": 2315,
+      "sha256": "0a4f786ee3c78382d564be5461611ebb96ed5145672fd9081cd5c0ddba0f7592"
+    },
+    {
+      "path": "test_b19b.py",
+      "bytes": 4522,
+      "sha256": "b57d3da4f25ed101505682af388bf5a0126d486e65bf4d0303384fd5ab3be3fa"
+    },
+    {
+      "path": "UNIT_TEST.log",
+      "bytes": 1522,
+      "sha256": "bacb320dcaef87c679be2e8c9b8bb2e29d930638c0957749bf2fb54332c25362"
+    },
+    {
+      "path": "UNIT_TEST_LOCKED.log",
+      "bytes": 649,
+      "sha256": "29433ac05e143f8e2c05e79ec2672bf21f7e38d9778b5d76083c6c54763a9db1"
+    }
+  ],
+  "synthetic_tests_passed": 7,
+  "optimizer_updates": 0,
+  "code_only": true
+}

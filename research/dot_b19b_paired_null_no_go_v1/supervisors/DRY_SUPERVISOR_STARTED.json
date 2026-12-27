@@ -1,0 +1,13 @@
+{
+  "stage": "B19b_DRY",
+  "manifest_sha256": "3dd804a89651afbdee517b6463561e526582512f73271483e0edfdad9c8b8f6d",
+  "plan_ready_sha256": "ab7ad85377df64bff4ac91ba289efd516e0a4537465c99f7294cf49704295b21",
+  "prep_ready_sha256": "255e387341e398c5b46808c8c86e624d8c8ab3152144111b6c0f86e0db7696c1",
+  "cap_seconds": 120,
+  "ram_floor_gib": 4,
+  "cpu_threads_env1": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T09:46:26Z",
+  "no_retry": true
+}

@@ -1,0 +1,76 @@
+{
+  "state": "PLAN_LOCKED",
+  "schema": "B23_denselast_native_v1",
+  "tools": {
+    "b23.py": "1b972729849ce2497431fdb52dfc7ec9510357a0447d8fe9f3c867ff20b3ecc4",
+    "PREREG_RU.md": "5ea4a6186d6dc56c89815000d50f4c0f68429d9bc31fc79ef142b3f0db0889db"
+  },
+  "B17_manifest": "35b1dad00d686cd3f149687ed42cd42be5db14c0dcbb4aec5a07b1a5d83b3c53",
+  "B17_tools": {
+    "b17_scale.py": "dda7ef3fb0e38be1fb4f44295878e45d680519199a20515df58c7e6a4f09ccc2",
+    "b17_core.py": "70b8cb3f63dac75a95c614f5fefcac6ac0f75c54477eec2e1d57eaa08b5e807a",
+    "PREREG_RU.md": "a7329852768324848f386e52850b62e32c8c467bcc8e093161bf4859356a0754"
+  },
+  "B18_bank_guard_source": "627bfbd01a77d93b9947cd7bc4a25b08eb37e295d82943992f8e281ac3b3e021",
+  "B17_recipe_sha256": "f450051e25e54b34d793b7fae217956a80af14503699d199b5c0e37910045cc4",
+  "B17_dry_sha256": "aa30a59c229a5363f3359d98351c99e523df50af971fbf5177ae02e8e5cae153",
+  "B17_bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "B17_bank_files": {
+    "AUG_FEATURES.npy": "748c0bff72fe086fe336b48fe3f0bfb6b56fc644b09a825dc4f809f8db788ee0",
+    "AUG_X_TARGETS.npy": "5ab149385dffc5b107295b28ff66580392b2a0007a6f076e2aff194db8edb08a",
+    "AUG_VALID.npy": "2fe7a9846aaefce0503737849771407a1d4a6db355efa5691c98775462edb912",
+    "AUG_PRIVATE_ROWS.json": "47e4a9bb71664bc4c67d95cd1e7d3ff6f6e0ce0f9c453701a6ff7d7495b09832"
+  },
+  "B17_B_final_checkpoint_sha256": "73a602b80dcd682f1eafacf33c3cd399a417963192de051db125771d06ad7e62",
+  "B17_B_final_state_sha256": "bbf6595860e2142b9a638513c6c4283f0c5c957ce8c0b19f0898e510774b697b",
+  "B17_B_final_receipt_sha256": "af630d1bb14092dd2d5a614cab9389b3e6da23865bcce1b1b27c4a3770ebd06a",
+  "B17_eval_pins": {
+    "complete": "f75b6a0de93a7e47f6cc1cdf634905f9f80f9596baa0d3019212eca1a7c332a1",
+    "aggregate": "28fa0a209ea7c229f6852d2d4a08847b805042d8bfd3f9e01c4c9a8a866adc06",
+    "private_rows": "0d134a6ca7d6964ec69d2133dcfd893a043ddc8a9ef9cd5ba69300daa2f7a6e1"
+  },
+  "initial_state_sha256": "7ee3063e55c371d33013aa2fd0512d5eb008fb3df6bf47bd3192a627e09ebd6b",
+  "parameters": 493214,
+  "order_sha256": "c465504f20d6ea6cc666337d4884477c5aa2f5bac630e4fced19507d251caa9f",
+  "slots_sha256": "70510094a5525200099638b5c2138e3ba2b311a58da76243d8fcb82fa9da6aa9",
+  "valid_sha256": "8e5b4e2d42afea1f76d2e5dbc11592e511f5795dbe82a31574ef64e23aeabe82",
+  "original_features_sha256": "e6e5cff48261a62a3daea736e9b666805d904a9ac665d018ea9dc05e16c8d369",
+  "steps": 2000,
+  "batch": 24,
+  "seed": 45,
+  "marks": [
+    250,
+    500,
+    1000,
+    1500,
+    2000
+  ],
+  "lr": 0.001,
+  "eta": 0.0001,
+  "wd": 0.0002,
+  "clip": 2.0,
+  "leaf_weight": 0.25,
+  "aug_exposures_per_arm": 41980,
+  "original_exposures_per_arm": 6020,
+  "arm_A_last_stride": [
+    2,
+    2
+  ],
+  "arm_B_last_stride": [
+    2,
+    1
+  ],
+  "time_tokens": {
+    "A": 26,
+    "B": 51
+  },
+  "torch": "2.11.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "train_limit_per_arm": 1050.0,
+  "eval_limit": 300.0,
+  "impact_boot": 195059,
+  "impact_reps": 2000,
+  "optimizer_updates": 0,
+  "raw_waveform_read": false,
+  "production_pass": false
+}

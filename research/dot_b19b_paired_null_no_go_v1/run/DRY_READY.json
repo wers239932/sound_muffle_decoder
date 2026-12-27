@@ -1,0 +1,69 @@
+{
+  "A_B_initial_pair_output_bitwise": true,
+  "checks": {
+    "A": [
+      {
+        "batch": 0,
+        "bitwise_repeat": true,
+        "diagnostic_ratio": 9.848156356855013,
+        "grad_norm": 0.5880382657051086,
+        "loss": 0.5806019902229309,
+        "null_grad_norm": 5.791092545518195,
+        "order_sha256": "79cf0222a2af5eeb4c183e82a7544f4dc5a29e8528358db6c9ba7223172a49a0",
+        "pair_sha256": "cbdb3442d955f01638cd7f25050d26f277b3efa0b919dfe58317312f8988502f",
+        "positive_grad_norm": 0.5880382414407125,
+        "prediction_sha256": "5a754907b5ee2428ef9f1e74b26fd85e3da1290915b53b62ed238b4a2bb4ff8c"
+      },
+      {
+        "batch": 1,
+        "bitwise_repeat": true,
+        "diagnostic_ratio": 16.683788683717243,
+        "grad_norm": 0.5510373115539551,
+        "loss": 0.6237404942512512,
+        "null_grad_norm": 9.193389370513684,
+        "order_sha256": "527667f566f72f296c0ebb32cdc3b9c956adb53de0959744119b3a5ff42683d1",
+        "pair_sha256": "eb13496ee8681c80bde9753a6fca8b0cbd09e81ee848c00e331a5a562640fa5d",
+        "positive_grad_norm": 0.551037270058814,
+        "prediction_sha256": "e9490c9bd626c138aef3629a64afb877a1f6b979388fac1359a261734324157b"
+      }
+    ],
+    "B": [
+      {
+        "batch": 0,
+        "bitwise_repeat": true,
+        "diagnostic_ratio": 9.848156356855013,
+        "grad_norm": 6.354058265686035,
+        "loss": 1.2391242980957031,
+        "null_grad_norm": 5.791092545518195,
+        "order_sha256": "79cf0222a2af5eeb4c183e82a7544f4dc5a29e8528358db6c9ba7223172a49a0",
+        "pair_sha256": "cbdb3442d955f01638cd7f25050d26f277b3efa0b919dfe58317312f8988502f",
+        "positive_grad_norm": 0.5880382414407125,
+        "prediction_sha256": "5a754907b5ee2428ef9f1e74b26fd85e3da1290915b53b62ed238b4a2bb4ff8c"
+      },
+      {
+        "batch": 1,
+        "bitwise_repeat": true,
+        "diagnostic_ratio": 16.683788683717243,
+        "grad_norm": 9.718472480773926,
+        "loss": 1.4647256135940552,
+        "null_grad_norm": 9.193389370513684,
+        "order_sha256": "527667f566f72f296c0ebb32cdc3b9c956adb53de0959744119b3a5ff42683d1",
+        "pair_sha256": "eb13496ee8681c80bde9753a6fca8b0cbd09e81ee848c00e331a5a562640fa5d",
+        "positive_grad_norm": 0.551037270058814,
+        "prediction_sha256": "e9490c9bd626c138aef3629a64afb877a1f6b979388fac1359a261734324157b"
+      }
+    ]
+  },
+  "estimated_seconds_margin25": {
+    "A": 116.9999999965512,
+    "B": 117.00000000200816
+  },
+  "median_seconds": {
+    "A": 0.0779999999977008,
+    "B": 0.07800000000133878
+  },
+  "optimizer_updates": 0,
+  "prep_ready_sha256": "255e387341e398c5b46808c8c86e624d8c8ab3152144111b6c0f86e0db7696c1",
+  "recipe_sha256": "9f010453b81aaf765eb199dfb2db079031a6a5304d55d5ae386f6657e3e8a5da",
+  "state": "DRY_READY"
+}

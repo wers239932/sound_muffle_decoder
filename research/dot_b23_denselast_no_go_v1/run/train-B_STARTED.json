@@ -1,0 +1,10 @@
+{
+  "state": "STARTED",
+  "stage": "train-B",
+  "utc_epoch": 1798366138.895285,
+  "no_resume": true,
+  "tools": {
+    "b23.py": "1b972729849ce2497431fdb52dfc7ec9510357a0447d8fe9f3c867ff20b3ecc4",
+    "PREREG_RU.md": "5ea4a6186d6dc56c89815000d50f4c0f68429d9bc31fc79ef142b3f0db0889db"
+  }
+}

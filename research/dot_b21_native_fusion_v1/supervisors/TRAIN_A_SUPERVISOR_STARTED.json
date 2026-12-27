@@ -1,0 +1,17 @@
+{
+  "stage": "B21_TRAIN",
+  "arm": "A",
+  "cap_seconds": 1050,
+  "ram_floor_gib": 4,
+  "gpu_start": [
+    0,
+    0,
+    44
+  ],
+  "manifest_sha256": "3c2b4ba75cb733525a33f46152d2443f9499dc18542bcd2f04c72276196d6e80",
+  "plan_ready_sha256": "2da18f7811974355f28e943009f2fcc0cf8b84bc52f06ed165a29843e14a97f7",
+  "dry_ready_sha256": "0c736f898252c543b4661b3b98cf5a895ec9d5ebd14366fd1223c06035a86f59",
+  "recipe_sha256": "b8863e968dd3abf045237fe764b1a9f1e87efd03bbaed90fae87af4c71b8180b",
+  "started_utc": "2026-12-27T09:38:24Z",
+  "no_retry": true
+}

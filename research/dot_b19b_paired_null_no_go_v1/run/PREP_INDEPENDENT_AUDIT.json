@@ -1,0 +1,27 @@
+{
+  "Xminus_target_E_float32_closure_checks": 1600,
+  "canonical_train_sha256_unchanged": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+  "clean_count": 320,
+  "clean_native_closure_maxabs": 1.7881393432617188e-07,
+  "elapsed_s": 2.061999999998079,
+  "full_D_S_byte_checks": "1600 in original locked prep; independent digest joins and target closure, not rerendered",
+  "groups": {
+    "clean": 320,
+    "impact": 320,
+    "nature": 160,
+    "repeat": 480,
+    "texture": 80,
+    "tonal": 240
+  },
+  "metadata_and_old_DS_E_receipt_joins": 1600,
+  "min_ram_gib": 7.170955657958984,
+  "minus_file_sha256": "be4de00e941858e46a8bdf1bc8aae612e131b8db2d9efe27742810f07ff080de",
+  "old_E_file_sha256": "5b8066fee9bc3870c675d754ff3b3d602bdd22b580bd3f1670428e5f1c6fcf57",
+  "optimizer_updates": 0,
+  "prep_ready_sha256": "255e387341e398c5b46808c8c86e624d8c8ab3152144111b6c0f86e0db7696c1",
+  "raw_val_read": false,
+  "row_digest_checks": 1600,
+  "rows_sha256": "73b577b971184fc48e0b20b1ceecfc76580a94011347f78918c28725c8db7747",
+  "schema": "B19b_independent_Xminus_bank_readback_v1",
+  "state": "PASS"
+}

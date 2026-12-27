@@ -1,0 +1,8 @@
+{
+  "returncode": 0,
+  "elapsed_s": 32.90600000000268,
+  "min_ram_gib": 5.560699462890625,
+  "stop_reason": "",
+  "optimizer_updates": 0,
+  "ready_sha256": "255e387341e398c5b46808c8c86e624d8c8ab3152144111b6c0f86e0db7696c1"
+}

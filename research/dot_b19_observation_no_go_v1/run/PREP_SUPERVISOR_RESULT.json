@@ -1,0 +1,12 @@
+{
+  "stage": "prep",
+  "exit_code": 0,
+  "reason": null,
+  "elapsed_seconds": 32.7809999999954,
+  "min_sampled_RAM_bytes": 6474813440,
+  "utc": "2026-12-27T09:18:42.296901+00:00",
+  "PREP_READY.json": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b",
+  "PREP_TIMING.json": "a57c9c800631f891072e4d50de81ed4f1e84c4bf3095a2155002a5c7aeb117fe",
+  "OBS_TARGETS.npy": "5b8066fee9bc3870c675d754ff3b3d602bdd22b580bd3f1670428e5f1c6fcf57",
+  "OBS_PRIVATE_ROWS.json": "b05d25d319eeea053f016fe545ef524a41c6155458a5a3793b2f0cc91ec0c939"
+}

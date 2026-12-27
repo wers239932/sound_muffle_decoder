@@ -1,0 +1,51 @@
+{
+  "state": "INDEPENDENT_B15C_UNDERFILL_AUDIT_PASS",
+  "aggregate_sha256": "207e663e3318d4f1857c0c8bbdf1df7fe7f0d9debf865009c9902934aa6af42d",
+  "pair_receipts_sha256": "4045d80bc9e1f0eddacdf374fbd1e27cd76eb141575fc128c9879f826e7ccf38",
+  "pair_plan_sha256": "557a9c936fe4618111d3dd0055239e4f3629684a19166a723573e963a515940a",
+  "accepted": 439,
+  "failed": 41,
+  "families": {
+    "repeat": 134,
+    "texture": 24,
+    "clean": 90,
+    "tonal": 68,
+    "impact": 80,
+    "nature": 43
+  },
+  "realism": {
+    "A": {
+      "within": 428,
+      "total": 439,
+      "fraction": 0.9749430523917996,
+      "median_shift_db": -1.179585317504018
+    },
+    "B": {
+      "within": 428,
+      "total": 439,
+      "fraction": 0.9749430523917996,
+      "median_shift_db": -1.1795853188336112
+    }
+  },
+  "negative_gate": "impact80/96<87 and nature43/48<44",
+  "shared_N_match": 439,
+  "planned_noisy": 384,
+  "retained_noisy": 349,
+  "pre_derived_target_N_l2_below_point1_count": 0,
+  "post_derived_target_N_l2_below_point1_count": 0,
+  "diagnostic_descriptive_only": {
+    "A": {
+      "D_effect_over_N_median": 0.7834807935349111,
+      "stock_activeS_fullN_minus_nominal_median_db": 0.14610132584979496,
+      "stock_activeS_activeN_minus_nominal_median_db": -0.8436582441085463
+    },
+    "B": {
+      "D_effect_over_N_median": 0.8162446932023708,
+      "stock_activeS_fullN_minus_nominal_median_db": -0.12783463707385856,
+      "stock_activeS_activeN_minus_nominal_median_db": -0.9033920138059166
+    }
+  },
+  "canonical_train_sha_unchanged": true,
+  "append_arrays_absent": true,
+  "optimizer_updates": 0
+}

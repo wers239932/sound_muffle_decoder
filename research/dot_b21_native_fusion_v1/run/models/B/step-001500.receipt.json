@@ -1,0 +1,9 @@
+{
+  "arm": "B",
+  "checkpoint_sha256": "3fe9d2757ce1b5740bd38b40218c1aeca5c51b49f1a11021fd24ef02033efbf8",
+  "elapsed_seconds": 64.48400000000402,
+  "history_sha256": "c3669a0e20cd69d7a589c214ff3b064e603f5d0816e487893f9c88f93fea1da7",
+  "recipe_sha256": "b8863e968dd3abf045237fe764b1a9f1e87efd03bbaed90fae87af4c71b8180b",
+  "state_sha256": "f6ffa8fcb0069015a0f093165435e12ef431d6fd2773ffcd785ee694e018c468",
+  "step": 1500
+}

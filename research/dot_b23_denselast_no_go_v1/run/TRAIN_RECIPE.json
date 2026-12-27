@@ -1,0 +1,36 @@
+{
+  "schema": "B23_train_v1",
+  "tools": {
+    "b23.py": "1b972729849ce2497431fdb52dfc7ec9510357a0447d8fe9f3c867ff20b3ecc4",
+    "PREREG_RU.md": "5ea4a6186d6dc56c89815000d50f4c0f68429d9bc31fc79ef142b3f0db0889db"
+  },
+  "plan_sha256": "cf3ae0b8d4a6929a0643f777846ae95eee8748faebb51a3c0c331ce6eef98ee0",
+  "bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "order_sha256": "c465504f20d6ea6cc666337d4884477c5aa2f5bac630e4fced19507d251caa9f",
+  "slots_sha256": "70510094a5525200099638b5c2138e3ba2b311a58da76243d8fcb82fa9da6aa9",
+  "initial": "7ee3063e55c371d33013aa2fd0512d5eb008fb3df6bf47bd3192a627e09ebd6b",
+  "parameters": 493214,
+  "torch": "2.11.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "seed": 45,
+  "steps": 2000,
+  "batch": 24,
+  "marks": [
+    250,
+    500,
+    1000,
+    1500,
+    2000
+  ],
+  "lr": 0.001,
+  "eta": 0.0001,
+  "wd": 0.0002,
+  "clip": 2.0,
+  "leaf_weight": 0.25,
+  "hard_seconds_per_arm": 1050.0,
+  "architecture": {
+    "A": "exact B17",
+    "B": "B17 only last residual main+skip temporal stride2->1"
+  },
+  "augmentation_both": "exact B17-B 41980 aug,6020 original"
+}

@@ -1,0 +1,49 @@
+{
+  "returncode": 0,
+  "elapsed_s": 109.56199999999808,
+  "min_ram_gib": 4.925548553466797,
+  "peak_gpu_c": 71,
+  "peak_sampled_vram_mib": 1141,
+  "stop_reason": "",
+  "arm": "B",
+  "train_complete_sha256": "65bb9deca0001642acd602874f0898e0a70a262a5072d875d7e9385f6a4595e9",
+  "checkpoints": [
+    {
+      "step": 200,
+      "checkpoint_sha256": "fd49f5546071aee60bcc8cfc7485335dc256198f2a5db5acd3b6d6c0f2ba504d",
+      "receipt_sha256": "ac9c6275af7c856bf1183b34014b26ce51e4199f4e618bf61788e2a122946bb6",
+      "state_sha256": "a29eb61b9d05fb6e91c7d17ff381a479550bde198967bc25559584d870ba15ef",
+      "initial_rng_sha256": "61578992a0ef25817973d8be6d45c6c07f9283265927fff32e8c52ae8787451a"
+    },
+    {
+      "step": 400,
+      "checkpoint_sha256": "1831bcd1beacc3113a5ccbb2a9d239da343e8069bd19a972f92961754c17801c",
+      "receipt_sha256": "c39ac9bfa77939ac85c00aae84f4a8f35ca642c57c908eb8cb743d326f8a1425",
+      "state_sha256": "5c150a511ed6e8a3b27de7741850d3795d75b71d4eb8c63bbeb6702677fe8f2e",
+      "initial_rng_sha256": "61578992a0ef25817973d8be6d45c6c07f9283265927fff32e8c52ae8787451a"
+    },
+    {
+      "step": 600,
+      "checkpoint_sha256": "b7b5081cf95fe8256420a45488b14252136689337eebcca0d8c2b8fd6c637d09",
+      "receipt_sha256": "1229e70c659c4ae0d012eed7127fe5b00574528492d68f81c6f30296da6533fb",
+      "state_sha256": "b33ae01e5b197da5ab0117803501117ffaf701296b9d12ade0e34eba10fe72c1",
+      "initial_rng_sha256": "61578992a0ef25817973d8be6d45c6c07f9283265927fff32e8c52ae8787451a"
+    },
+    {
+      "step": 900,
+      "checkpoint_sha256": "9f00613df544d8a849276b0ae154b5236fbc7b9cab57ec4eb9564739cbbc1281",
+      "receipt_sha256": "bf1e78c51db9fbe484158c919efd01b4ee63ce2b1abbe1eb16416b658d096e18",
+      "state_sha256": "5f3adf0edc98a3431be6743fd6c55c0113786fe80b998a31ffc3bcf443b63bea",
+      "initial_rng_sha256": "61578992a0ef25817973d8be6d45c6c07f9283265927fff32e8c52ae8787451a"
+    },
+    {
+      "step": 1200,
+      "checkpoint_sha256": "496044c8d2b2d53cea7e13b80ee3eda1717884afe2d357eb1290e268922de3e8",
+      "receipt_sha256": "c571d54991686e2979ef2614240943cf9820fa5b064514f5d4bac01db02ef50f",
+      "state_sha256": "3d9fe8feb0ba18d7439adc077010cb073d74f32474a29beabbbc15d097c27247",
+      "initial_rng_sha256": "61578992a0ef25817973d8be6d45c6c07f9283265927fff32e8c52ae8787451a"
+    }
+  ],
+  "model_elapsed_seconds": 97.125,
+  "verified_pass": true
+}

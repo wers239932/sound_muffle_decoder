@@ -1,0 +1,16 @@
+{
+  "state": "STARTED",
+  "stage": "TRAIN",
+  "utc": "2026-12-27T09:22:49.131794+00:00",
+  "pins": {
+    "PREP_READY.json": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b",
+    "PREP_INDEPENDENT_AUDIT.json": "9e96fe71eb42b974d2e35abafd4afc4e5226f09367e87cce57e2a73dbf50fc68",
+    "OBS_DRY_READY.json": "22707ed706b28faf22c44ccdcc19b005877c2c62800428a31f03c2bb64deca8f",
+    "OBS_RECIPE.json": "086a7bcfe98178e6d76b90dc8557dfa2246eaee0e2b48901fd351d485d7def53"
+  },
+  "hard_external_seconds": 1800,
+  "min_RAM_bytes": 4294967296,
+  "actual_torch_CPU_threads": 2,
+  "env_threads": 1,
+  "no_retry_or_resume": true
+}

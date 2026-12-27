@@ -1,0 +1,13 @@
+{
+  "stage": "B23_DRY",
+  "manifest_sha256": "17ed2c0fecb72e46c9c1aa0115737dc18287a199d585988fd1cfa602296d53b6",
+  "plan_ready_sha256": "403011c6be22eb9b51247d9a8436cc855116e3548fc4ef3bab94262b359edbda",
+  "cap_seconds": 120,
+  "ram_floor_gib": 4,
+  "vram_reserve_mib": 1024,
+  "cpu_threads_env1": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "optimizer_updates": 0,
+  "started_utc": "2026-12-27T10:04:29Z",
+  "no_retry": true
+}

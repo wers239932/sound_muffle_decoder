@@ -1,0 +1,18 @@
+{
+  "state": "COMPLETE",
+  "exit_code": 0,
+  "reason": null,
+  "elapsed_seconds": 12.203000000001339,
+  "utc": "2026-12-27T09:21:16.553325+00:00",
+  "prep_ready_sha256": "8765a285ab0ce717d5e0cd019ff5f2c684871fc5d85ccad709a0feabc0496a1b",
+  "min_sampled_RAM_bytes": 6759395328,
+  "max_sampled_gpu_memory_mib": 721,
+  "max_sampled_gpu_util_pct": 23,
+  "max_sampled_gpu_temp_c": 43,
+  "gpu_samples": 35,
+  "actual_locked_torch_CPU_threads": 2,
+  "env_threads": 1,
+  "optimizer_updates": 0,
+  "OBS_DRY_READY.json": "22707ed706b28faf22c44ccdcc19b005877c2c62800428a31f03c2bb64deca8f",
+  "OBS_RECIPE.json": "086a7bcfe98178e6d76b90dc8557dfa2246eaee0e2b48901fd351d485d7def53"
+}

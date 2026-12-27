@@ -1,0 +1,13 @@
+test_clean_closure (__main__.Tests.test_clean_closure) ... ok
+test_exact_closure (__main__.Tests.test_exact_closure) ... ok
+test_gate_fixed_conjunction (__main__.Tests.test_gate_fixed_conjunction) ... ok
+test_loss_exact_and_nonclean_mask (__main__.Tests.test_loss_exact_and_nonclean_mask) ... ok
+test_peak_detects_local_burst (__main__.Tests.test_peak_detects_local_burst) ... ok
+test_stock_pair_synthetic_backward (__main__.Tests.test_stock_pair_synthetic_backward) ... ok
+test_zero_and_allclean (__main__.Tests.test_zero_and_allclean) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.673s
+
+OK
+EXIT=0

@@ -1,0 +1,35 @@
+{
+  "stage": "TRAIN",
+  "exit_code": 0,
+  "reason": null,
+  "elapsed_seconds": 77.79699999999866,
+  "min_sampled_RAM_bytes": 6085062656,
+  "max_sampled_gpu_memory_mib": 721,
+  "max_sampled_gpu_util_pct": 60,
+  "max_sampled_gpu_temp_c": 64,
+  "utc": "2026-12-27T09:24:06.916866+00:00",
+  "checkpoint_receipts": {
+    "200": {
+      "sha256": "1eef237e6d84f68542497cc2179b0f591fb94c80567865c3f4b59c1485586d62",
+      "receipt_sha256": "672e7da0d04173e12e6b7d49bc2cc93a02af71136bf6980ba46530816dcf583d"
+    },
+    "400": {
+      "sha256": "9b8cc1f41148c527d50115667ab94682d5875dbba0f0adccda8185390fb6a74a",
+      "receipt_sha256": "40f6e562bb2a44145d88946482a6ed9eb9918c234048ac205bafc211cad094d3"
+    },
+    "600": {
+      "sha256": "b231f729b21331cb380f44ea92ac9d16fa9849f03db4f9014fb19899dcaec76a",
+      "receipt_sha256": "0b4259e7c593ea84751e029956ad7f607e8835c55a450a86f14cdebedab6f104"
+    },
+    "900": {
+      "sha256": "630d449c0b8b106e7723e81aca7b23be1dd26af51cfcb58f942a7e4136871af2",
+      "receipt_sha256": "4efee003878e3496714e0bb29c330179ba7a9750dd3693e63e413e19eeaad09f"
+    },
+    "1200": {
+      "sha256": "47488ad1ecf251c28f62bd0941af2d5a856fee4872dcd06247e6c1bd3fe67f99",
+      "receipt_sha256": "03e6571f334a0c0a92d88efaaf24b2882bfd3043300aeafd865a8130daf3e478"
+    }
+  },
+  "TRAIN_COMPLETE_sha256": "543a24a358a1572557224053ae849150acd4504cfbeadd9cc7e852e084610dec",
+  "state": "COMPLETE"
+}

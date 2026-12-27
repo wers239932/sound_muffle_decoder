@@ -1,0 +1,11 @@
+{
+  "state": "TRAIN_COMPLETE",
+  "arm": "A",
+  "steps": 2000,
+  "recipe_sha256": "517f213436963fb5704141c6b383edd6fc231e271c25d9dcfc2b4ddb01423e67",
+  "approved_dry_sha256": "1853bfaec3af3161022b0110d7e4c0a366703708771a2f07d9759971b2437baa",
+  "final_checkpoint_sha256": "369a0d9212cddde8362c3fd32b4fbaa2d4defb7cd609ee140a0f3ff2b12d5887",
+  "final_receipt_sha256": "6514670631a6bbdc917e469c9f105fcabb3a9e478f4558130c8db89d77472c44",
+  "control_repro_ready_sha256": "caa7cf73684ae5566e2ad96e639ef7e4575d522f078eec078c53f594630282cd",
+  "elapsed_seconds": 82.17199999999866
+}

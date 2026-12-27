@@ -1,0 +1,47 @@
+{
+  "architecture": {
+    "MAC_caveat": "convolution/GRU/projection/head approximate forward multiply-add only; no FFT/BN/elementwise/runtime parity",
+    "add_scale": 0.05,
+    "arm": "B",
+    "base_ch": 14,
+    "dropout": 0.05,
+    "encoder_strides": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "forward_MAC_2s_analytic": 1540628992,
+    "n_dp_blocks": 2,
+    "parameters": 171043,
+    "target_input_samples": 32000,
+    "target_output_samples": 16000,
+    "tf_pad_multiple": 8
+  },
+  "arm": "B",
+  "checkpoint_sha256": "ac60f894ba29e7ed1265f122928c6ed65cadd6abe152b874708689c9ecb52fc5",
+  "elapsed_segment_seconds": 31.64100000000326,
+  "history_sha256": "0f62f09015f55eedca06206d668413e6c7be7060954f370b1b19283870b18a1c",
+  "optimizer_sha256": "fea388e9a0654295e0cb59ed2c2686129d0c320951400946af8c77f86771224f",
+  "optimizer_state_count": 77,
+  "plan_sha256": "35c419714e11db45e94cb1d17ac903c3059e1e5bdd3f596b3e76d7b42b16b624",
+  "rng_sha256": [
+    "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+    "3948c2d4aa9132f3e5c04f93b8953b0fa7ef3a4150a457af6add3e916c4ae6a0"
+  ],
+  "scheduler_sha256": "c6ea30a7731a207c76286212c21882808f335eeada108bd5ebe504a769e3d8f1",
+  "state_sha256": "70a81fc4778a709d41841300902dab20354d374c039630590e0afda3a4136a64",
+  "step": 300
+}

@@ -1,0 +1,15 @@
+{
+  "arm": "A",
+  "step": 2000,
+  "recipe_sha256": "517f213436963fb5704141c6b383edd6fc231e271c25d9dcfc2b4ddb01423e67",
+  "checkpoint_sha256": "369a0d9212cddde8362c3fd32b4fbaa2d4defb7cd609ee140a0f3ff2b12d5887",
+  "state_sha256": "bbf6595860e2142b9a638513c6c4283f0c5c957ce8c0b19f0898e510774b697b",
+  "history_sha256": "ea22ad70950f57a73222a4cde419cc8b2d10dd4033a2363afea3b83d08370aad",
+  "initial_rng_sha256": "ef95df4e582281fff9b1c123053173041a8e8a2e752b4b3b3bece3933c06ff1b",
+  "memory": {
+    "free_bytes": 6870269952,
+    "total_bytes": 8585216000,
+    "peak_reserved_bytes": 490733568,
+    "peak_allocated_bytes": 424924160
+  }
+}
