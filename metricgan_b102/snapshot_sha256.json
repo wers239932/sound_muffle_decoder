@@ -1,0 +1,34 @@
+{
+  ".gitattributes": {
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "size": 8
+  },
+  "B102_NEW_CAL_AGGREGATES.json": {
+    "sha256": "3b8447662686e88849aec6c999e08ccde04d928fe04e85a60290d36d41f5e4b0",
+    "size": 171005
+  },
+  "B102_NEW_TEST_AGGREGATES.json": {
+    "sha256": "8f5bc9d50dff6916778a72482ca0a4b7718b45b817022e1aaa539a8e4b5eba6e",
+    "size": 177509
+  },
+  "B102_PRIOR_CAL_AGGREGATES.json": {
+    "sha256": "479b864b918085bda18fce0a38a6a461e377324528179ab649624a97bbe61501",
+    "size": 86739
+  },
+  "B102_PROSPECTIVE_PRE.md": {
+    "sha256": "efc5576b77a2568c0b6db6b969a7cc232aea364b623e7aa4c93a4152bac086f2",
+    "size": 5651
+  },
+  "B102_REPORT_RU.md": {
+    "sha256": "a58da2d2088b6adc19ddae8f2735255035b71a865c494710547cd952e4489861",
+    "size": 6736
+  },
+  "B102_STEWARD_PUBLIC_AGGREGATES.json": {
+    "sha256": "ba291a2586e5242c4d9052e7605f598f132d4f78990d7c584b90a772dad37a08",
+    "size": 1579
+  },
+  "prospective_gate_core.py": {
+    "sha256": "98424c9dc2a3f58a7712b8edb87b56f35cbb074602ae1b40e13ba1822566982b",
+    "size": 1776
+  }
+}

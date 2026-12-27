@@ -28,6 +28,10 @@ portable_whole_nr/*
 !portable_whole_nr/EXPANSION_ITERATION_AGGREGATES.json
 !portable_whole_nr/ANGULAR_SHAPE_AGGREGATES.json
 !portable_whole_nr/MODERATE_AUGMENTATION_AGGREGATES.json
+!portable_whole_nr/FINAL_SHARED_DONOR_AGGREGATES.json
+!portable_whole_nr/LOCAL_DICTIONARY_ORACLE_AGGREGATES.json
+!portable_whole_nr/NATIVE1024_ORACLE_AGGREGATES.json
+!portable_whole_nr/TF_MASK_STUDENT_AGGREGATES.json
 **/__pycache__/
 **/.venv/
 **/.env*
@@ -128,3 +132,29 @@ metricgan_b100/*
 !metricgan_b100/JAC_OOF_aggregates.json
 !metricgan_b100/jacobian_core.py
 !metricgan_b100/snapshot_sha256.json
+
+# Frozen source-only metricgan_b101 snapshot; no local models or manifests.
+!/metricgan_b101/
+metricgan_b101/*
+!metricgan_b101/.gitattributes
+!metricgan_b101/DIRECT_CAL_aggregates.json
+!metricgan_b101/DIRECT_OOF_aggregates.json
+!metricgan_b101/DIRECT_ORACLE_aggregates.json
+!metricgan_b101/DIRECT_PRE.md
+!metricgan_b101/DIRECT_REPORT_RU.md
+!metricgan_b101/direct_core.py
+!metricgan_b101/snapshot_sha256.json
+!metricgan_b101/train_metricgan_direct.py
+
+# Frozen source-only metricgan_b102 snapshot; no local models or manifests.
+!/metricgan_b102/
+metricgan_b102/*
+!metricgan_b102/.gitattributes
+!metricgan_b102/B102_NEW_CAL_AGGREGATES.json
+!metricgan_b102/B102_NEW_TEST_AGGREGATES.json
+!metricgan_b102/B102_PRIOR_CAL_AGGREGATES.json
+!metricgan_b102/B102_PROSPECTIVE_PRE.md
+!metricgan_b102/B102_REPORT_RU.md
+!metricgan_b102/B102_STEWARD_PUBLIC_AGGREGATES.json
+!metricgan_b102/prospective_gate_core.py
+!metricgan_b102/snapshot_sha256.json

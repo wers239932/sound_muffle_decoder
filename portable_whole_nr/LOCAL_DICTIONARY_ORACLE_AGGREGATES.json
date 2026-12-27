@@ -1,0 +1,554 @@
+{
+  "stage": "Old B68 TRAIN historical pilot only, no final test re-opened, capacity with true X unavailable in inference",
+  "pilot_scenes": 64,
+  "distinct_noisy": 48,
+  "clean": 16,
+  "views": 256,
+  "oracle_basis_global_directions": 12,
+  "local_temporal_directions": 48,
+  "local_frequency_directions": 36,
+  "peak_GPU_MiB": 457.87548828125,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "seconds": 56.89306410000427,
+  "checks": {
+    "max_partition_relative_error": 5.527260782400845e-07,
+    "max_global_in_local_shape_pp": 2.0340487836278953e-06,
+    "max_direct_wave_check_shape_pp": 2.6304070033233984e-11,
+    "optim_success_counts": [
+      256,
+      256,
+      256
+    ],
+    "optim_iterations_median": [
+      27.0,
+      37.0,
+      32.5
+    ]
+  },
+  "groups": {
+    "all": {
+      "n": 256,
+      "distinct_scenes": 64,
+      "methods": {
+        "identity": {
+          "equal_RMS_median_pct": 44.254370316424385,
+          "p10_p90": [
+            21.08360611248086,
+            71.49770585836426
+          ],
+          "SI_SDR_median": 6.403771917586612,
+          "oracle_or_actual_relative_RMS_median": 0.6774095338591721,
+          "oracle_or_actual_level_pct_median": 40.03591865286734,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 256
+        },
+        "GLOBAL": {
+          "equal_RMS_median_pct": 10.468382027439281,
+          "p10_p90": [
+            1.7310300170058535,
+            35.19757712514817
+          ],
+          "SI_SDR_median": 19.56686512601533,
+          "oracle_or_actual_relative_RMS_median": 0.10454029546901346,
+          "oracle_or_actual_level_pct_median": 99.4519897107208,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "TIME": {
+          "equal_RMS_median_pct": 9.69299697674441,
+          "p10_p90": [
+            1.5593965717241316,
+            34.362958178631445
+          ],
+          "SI_SDR_median": 20.240472009075347,
+          "oracle_or_actual_relative_RMS_median": 0.09681607881837725,
+          "oracle_or_actual_level_pct_median": 99.51883639782318,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "BANDS": {
+          "equal_RMS_median_pct": 9.773017039421816,
+          "p10_p90": [
+            1.5170810707762834,
+            34.387169771267764
+          ],
+          "SI_SDR_median": 20.16830210714759,
+          "oracle_or_actual_relative_RMS_median": 0.09761344289237375,
+          "oracle_or_actual_level_pct_median": 99.51530216057088,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        }
+      },
+      "paired_headroom": {
+        "TIME": {
+          "median": 0.3845880739704224,
+          "group95": [
+            0.3279896376192051,
+            0.4356186873013712
+          ],
+          "groups": 64,
+          "views": 256
+        },
+        "BANDS": {
+          "median": 0.2766103426242328,
+          "group95": [
+            0.22578619527885196,
+            0.33629761421879323
+          ],
+          "groups": 64,
+          "views": 256
+        }
+      }
+    },
+    "full": {
+      "n": 128,
+      "distinct_scenes": 64,
+      "methods": {
+        "identity": {
+          "equal_RMS_median_pct": 51.68320187922578,
+          "p10_p90": [
+            35.825295129710895,
+            74.34399105249362
+          ],
+          "SI_SDR_median": 4.787960379049794,
+          "oracle_or_actual_relative_RMS_median": 0.7269978624624562,
+          "oracle_or_actual_level_pct_median": 34.877019649783996,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 128
+        },
+        "GLOBAL": {
+          "equal_RMS_median_pct": 19.290433105861997,
+          "p10_p90": [
+            10.336955627432445,
+            43.210090436282506
+          ],
+          "SI_SDR_median": 14.170928412398895,
+          "oracle_or_actual_relative_RMS_median": 0.19200473916558847,
+          "oracle_or_actual_level_pct_median": 98.13923796755863,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "TIME": {
+          "equal_RMS_median_pct": 18.586349325262596,
+          "p10_p90": [
+            9.448056533814698,
+            42.71149525551024
+          ],
+          "SI_SDR_median": 14.504084664149698,
+          "oracle_or_actual_relative_RMS_median": 0.18505835287883748,
+          "oracle_or_actual_level_pct_median": 98.24353729311113,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "BANDS": {
+          "equal_RMS_median_pct": 18.138279734752523,
+          "p10_p90": [
+            9.817517701397234,
+            41.88700044147709
+          ],
+          "SI_SDR_median": 14.720800852674989,
+          "oracle_or_actual_relative_RMS_median": 0.18063510198117388,
+          "oracle_or_actual_level_pct_median": 98.33396278105496,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        }
+      },
+      "paired_headroom": {
+        "TIME": {
+          "median": 0.6805376479727228,
+          "group95": [
+            0.5518480207406391,
+            0.727509358015499
+          ],
+          "groups": 64,
+          "views": 128
+        },
+        "BANDS": {
+          "median": 0.5619211843719807,
+          "group95": [
+            0.4699846108143486,
+            0.735863088343061
+          ],
+          "groups": 64,
+          "views": 128
+        }
+      }
+    },
+    "full_nonstat": {
+      "n": 64,
+      "distinct_scenes": 64,
+      "methods": {
+        "identity": {
+          "equal_RMS_median_pct": 44.043947138734985,
+          "p10_p90": [
+            34.69487661953859,
+            56.41687023852664
+          ],
+          "SI_SDR_median": 6.4520591600948585,
+          "oracle_or_actual_relative_RMS_median": 0.6527192989090315,
+          "oracle_or_actual_level_pct_median": 40.8397232956208,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 64
+        },
+        "GLOBAL": {
+          "equal_RMS_median_pct": 12.27536808969222,
+          "p10_p90": [
+            9.554831589396276,
+            19.739088389489428
+          ],
+          "SI_SDR_median": 18.17003155603842,
+          "oracle_or_actual_relative_RMS_median": 0.12252224577668436,
+          "oracle_or_actual_level_pct_median": 99.24648266223318,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "TIME": {
+          "equal_RMS_median_pct": 11.393235632146315,
+          "p10_p90": [
+            9.038311304849696,
+            19.116004772682405
+          ],
+          "SI_SDR_median": 18.82465596617124,
+          "oracle_or_actual_relative_RMS_median": 0.11374735355321572,
+          "oracle_or_actual_level_pct_median": 99.34125884296768,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "BANDS": {
+          "equal_RMS_median_pct": 11.94740851090274,
+          "p10_p90": [
+            9.232443499271078,
+            18.785180005253377
+          ],
+          "SI_SDR_median": 18.407838281949616,
+          "oracle_or_actual_relative_RMS_median": 0.11926075887909121,
+          "oracle_or_actual_level_pct_median": 99.27849687950862,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        }
+      },
+      "paired_headroom": {
+        "TIME": {
+          "median": 0.606665283443653,
+          "group95": [
+            0.5460351729702726,
+            0.7238293256787536
+          ],
+          "groups": 64,
+          "views": 64
+        },
+        "BANDS": {
+          "median": 0.39551444992636053,
+          "group95": [
+            0.2978405483421671,
+            0.5430545721069251
+          ],
+          "groups": 64,
+          "views": 64
+        }
+      }
+    },
+    "full_stat": {
+      "n": 64,
+      "distinct_scenes": 64,
+      "methods": {
+        "identity": {
+          "equal_RMS_median_pct": 63.47181941131426,
+          "p10_p90": [
+            46.88537963835662,
+            77.741194476476
+          ],
+          "SI_SDR_median": 2.455637296268427,
+          "oracle_or_actual_relative_RMS_median": 0.7865260599968366,
+          "oracle_or_actual_level_pct_median": 28.854651900210907,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 64
+        },
+        "GLOBAL": {
+          "equal_RMS_median_pct": 30.394365598115364,
+          "p10_p90": [
+            18.749074229489185,
+            49.02259561050999
+          ],
+          "SI_SDR_median": 10.035023954887148,
+          "oracle_or_actual_relative_RMS_median": 0.30041281960529037,
+          "oracle_or_actual_level_pct_median": 95.38084311601347,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "TIME": {
+          "equal_RMS_median_pct": 30.113637572446905,
+          "p10_p90": [
+            17.488363473967592,
+            48.6004940650746
+          ],
+          "SI_SDR_median": 10.121515931068824,
+          "oracle_or_actual_relative_RMS_median": 0.29770291457545844,
+          "oracle_or_actual_level_pct_median": 95.43690393999768,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "BANDS": {
+          "equal_RMS_median_pct": 29.5888774825843,
+          "p10_p90": [
+            17.13062440970499,
+            48.47991623063832
+          ],
+          "SI_SDR_median": 10.284762584365325,
+          "oracle_or_actual_relative_RMS_median": 0.29263343726055524,
+          "oracle_or_actual_level_pct_median": 95.55605247139209,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        }
+      },
+      "paired_headroom": {
+        "TIME": {
+          "median": 0.7083350772416956,
+          "group95": [
+            0.49444648291175497,
+            0.7777317217304756
+          ],
+          "groups": 64,
+          "views": 64
+        },
+        "BANDS": {
+          "median": 0.8647463001720137,
+          "group95": [
+            0.5847780881293982,
+            1.0843073506033836
+          ],
+          "groups": 64,
+          "views": 64
+        }
+      }
+    },
+    "partial": {
+      "n": 128,
+      "distinct_scenes": 64,
+      "methods": {
+        "identity": {
+          "equal_RMS_median_pct": 33.89136388016245,
+          "p10_p90": [
+            15.842821767110573,
+            57.748469293376054
+          ],
+          "SI_SDR_median": 9.01108423637405,
+          "oracle_or_actual_relative_RMS_median": 0.5831472399900143,
+          "oracle_or_actual_level_pct_median": 46.37033246201125,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 128
+        },
+        "GLOBAL": {
+          "equal_RMS_median_pct": 3.3442743502234196,
+          "p10_p90": [
+            1.1368193993234412,
+            10.774523067468971
+          ],
+          "SI_SDR_median": 29.510321012571332,
+          "oracle_or_actual_relative_RMS_median": 0.03343806806534296,
+          "oracle_or_actual_level_pct_median": 99.94426423950145,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "TIME": {
+          "equal_RMS_median_pct": 3.0562031820896283,
+          "p10_p90": [
+            1.0487402753703912,
+            10.165382096013646
+          ],
+          "SI_SDR_median": 30.29335841258888,
+          "oracle_or_actual_relative_RMS_median": 0.030558475679815005,
+          "oracle_or_actual_level_pct_median": 99.95056964315356,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "BANDS": {
+          "equal_RMS_median_pct": 3.235107125959385,
+          "p10_p90": [
+            1.0402366296460892,
+            9.60990393060153
+          ],
+          "SI_SDR_median": 29.799286040567843,
+          "oracle_or_actual_relative_RMS_median": 0.032346838911501044,
+          "oracle_or_actual_level_pct_median": 99.94666615039836,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        }
+      },
+      "paired_headroom": {
+        "TIME": {
+          "median": 0.19186826117415823,
+          "group95": [
+            0.16192811436530175,
+            0.2442979915300909
+          ],
+          "groups": 64,
+          "views": 128
+        },
+        "BANDS": {
+          "median": 0.10482448259926613,
+          "group95": [
+            0.08312300454918736,
+            0.14982024414326192
+          ],
+          "groups": 64,
+          "views": 128
+        }
+      }
+    },
+    "noisy": {
+      "n": 192,
+      "distinct_scenes": 48,
+      "methods": {
+        "identity": {
+          "equal_RMS_median_pct": 45.54740791709674,
+          "p10_p90": [
+            22.021688703843246,
+            71.15394185248972
+          ],
+          "SI_SDR_median": 6.110814563336071,
+          "oracle_or_actual_relative_RMS_median": 0.6788756903571996,
+          "oracle_or_actual_level_pct_median": 40.314230827628606,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 192
+        },
+        "GLOBAL": {
+          "equal_RMS_median_pct": 10.593417794223914,
+          "p10_p90": [
+            1.8820061694819787,
+            36.020850011864646
+          ],
+          "SI_SDR_median": 19.46267562079298,
+          "oracle_or_actual_relative_RMS_median": 0.10578546644743933,
+          "oracle_or_actual_level_pct_median": 99.43879391953745,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "TIME": {
+          "equal_RMS_median_pct": 9.82437273116189,
+          "p10_p90": [
+            1.803666511100788,
+            35.23939740478981
+          ],
+          "SI_SDR_median": 20.122478618909803,
+          "oracle_or_actual_relative_RMS_median": 0.09812514800457783,
+          "oracle_or_actual_level_pct_median": 99.51127629488445,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "BANDS": {
+          "equal_RMS_median_pct": 9.773017039421816,
+          "p10_p90": [
+            1.8262500684242138,
+            35.430776118516945
+          ],
+          "SI_SDR_median": 20.16830210714759,
+          "oracle_or_actual_relative_RMS_median": 0.09761344289237375,
+          "oracle_or_actual_level_pct_median": 99.5152361756175,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        }
+      },
+      "paired_headroom": {
+        "TIME": {
+          "median": 0.3463729667465485,
+          "group95": [
+            0.3059069691725398,
+            0.4345180615174951
+          ],
+          "groups": 48,
+          "views": 192
+        },
+        "BANDS": {
+          "median": 0.2766103426242328,
+          "group95": [
+            0.21873463146799255,
+            0.43543283794630927
+          ],
+          "groups": 48,
+          "views": 192
+        }
+      }
+    },
+    "clean": {
+      "n": 64,
+      "distinct_scenes": 16,
+      "methods": {
+        "identity": {
+          "equal_RMS_median_pct": 40.030886943563175,
+          "p10_p90": [
+            18.44865053152619,
+            76.26494248602397
+          ],
+          "SI_SDR_median": 7.40425513790689,
+          "oracle_or_actual_relative_RMS_median": 0.6768132377895237,
+          "oracle_or_actual_level_pct_median": 39.58037738933676,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 64
+        },
+        "GLOBAL": {
+          "equal_RMS_median_pct": 9.970760650449453,
+          "p10_p90": [
+            1.320561365809684,
+            33.35010082896779
+          ],
+          "SI_SDR_median": 19.99404133445819,
+          "oracle_or_actual_relative_RMS_median": 0.09958352909608675,
+          "oracle_or_actual_level_pct_median": 99.5028322914574,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "TIME": {
+          "equal_RMS_median_pct": 9.305899304854336,
+          "p10_p90": [
+            1.1529519444261092,
+            32.97465187315601
+          ],
+          "SI_SDR_median": 20.59660231851249,
+          "oracle_or_actual_relative_RMS_median": 0.09295821766994991,
+          "oracle_or_actual_level_pct_median": 99.56115044298664,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        },
+        "BANDS": {
+          "equal_RMS_median_pct": 9.691785463484925,
+          "p10_p90": [
+            1.143604373053054,
+            32.95532585335341
+          ],
+          "SI_SDR_median": 20.241992814518085,
+          "oracle_or_actual_relative_RMS_median": 0.09680393971577399,
+          "oracle_or_actual_level_pct_median": 99.52773921743488,
+          "n_worse_than_identity": 0,
+          "n_worse_than_global": 0
+        }
+      },
+      "paired_headroom": {
+        "TIME": {
+          "median": 0.4351467872572421,
+          "group95": [
+            0.3374400073725363,
+            0.5379858846751977
+          ],
+          "groups": 16,
+          "views": 64
+        },
+        "BANDS": {
+          "median": 0.2750305329175482,
+          "group95": [
+            0.2156171584325162,
+            0.3181191093599205
+          ],
+          "groups": 16,
+          "views": 64
+        }
+      }
+    }
+  },
+  "advance": {
+    "TIME": false,
+    "BANDS": false
+  },
+  "scope": "Oracle best feasible cone with mild local smoothness. Level/raw oracle scores use reference scale and do not imply deployable accuracy; 64 distinct groups descriptive only.",
+  "privacy": "Aggregate only. No individual cases, source path/file IDs, audio or waveform hashes/weights."
+}

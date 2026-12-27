@@ -105,6 +105,16 @@ def main() -> None:
         if name.endswith(".py"):
             compile(file.read_bytes(), name, "exec", dont_inherit=True)
     print("OK: source-only B100 bounded derivative snapshot verified.")
+    for label in ("metricgan_b101", "metricgan_b102"):
+        snapshot = ROOT / label
+        manifest = json.loads((snapshot / "snapshot_sha256.json").read_bytes())
+        for name, entry in manifest.items():
+            require(Path(name).name == name, "Invalid MetricGAN snapshot filename")
+            file = snapshot / name
+            require(file.stat().st_size == entry["size"] and digest(file) == entry["sha256"], f"{label} snapshot differs: {name}")
+            if name.endswith(".py"):
+                compile(file.read_bytes(), name, "exec", dont_inherit=True)
+        print(f"OK: source-only {label} snapshot verified.")
     print(f"OK: {count} historical files; B80 CAL and parity match; {n} source-held-out scenes. No weights or data required.")
 
 

@@ -1,0 +1,72 @@
+{
+  "eligible_counts": {
+    "CAL": {
+      "noise": {
+        "clips": 8,
+        "groups": 8
+      },
+      "speech": {
+        "clips": 20,
+        "groups": 10
+      }
+    },
+    "TEST": {
+      "noise": {
+        "clips": 7,
+        "groups": 7
+      },
+      "speech": {
+        "clips": 19,
+        "groups": 10
+      }
+    }
+  },
+  "exact_zero_crossrole_overlap": true,
+  "exact_zero_overlap_old_and_all_B93_B99_reserved": true,
+  "held": 11,
+  "historical_plus_all_reserved_exclusion_counts": {
+    "noise_creators": 375,
+    "physical_noise_sources": 520,
+    "readers": 371
+  },
+  "source_audio_download_bytes": 21479310,
+  "source_license_links": {
+    "noise": "https://github.com/karolpiczak/ESC-50/blob/master/LICENSE",
+    "speech": "https://www.openslr.org/12/"
+  },
+  "source_mixed_real_not_physical_together": true,
+  "summary": {
+    "CAL": {
+      "clean": 20,
+      "levels": {
+        "medium": 23,
+        "normal": 22,
+        "quiet": 23
+      },
+      "physical_noise_creators": 8,
+      "physical_noise_sources": 8,
+      "readers": 10,
+      "rms_range": [
+        -45.43871641663452,
+        -14.86669159084043
+      ],
+      "scenes": 68
+    },
+    "TEST": {
+      "clean": 19,
+      "levels": {
+        "medium": 20,
+        "normal": 20,
+        "quiet": 21
+      },
+      "physical_noise_creators": 7,
+      "physical_noise_sources": 7,
+      "readers": 10,
+      "rms_range": [
+        -45.103181852737,
+        -16.979522354575828
+      ],
+      "scenes": 61
+    }
+  }
+}
