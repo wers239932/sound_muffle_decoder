@@ -1,0 +1,44 @@
+{
+  "cells": {
+    "impact:12": {
+      "eligible": 64,
+      "passed": true,
+      "total": 64,
+      "train_cell_median_rms": 0.01507131844711665
+    },
+    "impact:20": {
+      "eligible": 64,
+      "passed": true,
+      "total": 64,
+      "train_cell_median_rms": 0.005999999960558143
+    },
+    "impact:6": {
+      "eligible": 64,
+      "passed": true,
+      "total": 64,
+      "train_cell_median_rms": 0.030071233137782052
+    },
+    "repeat:12": {
+      "eligible": 64,
+      "passed": true,
+      "total": 64,
+      "train_cell_median_rms": 0.015071318444617194
+    },
+    "repeat:20": {
+      "eligible": 64,
+      "passed": true,
+      "total": 64,
+      "train_cell_median_rms": 0.005999999969532177
+    },
+    "repeat:6": {
+      "eligible": 64,
+      "passed": true,
+      "total": 64,
+      "train_cell_median_rms": 0.030071232997149897
+    }
+  },
+  "eligible": 384,
+  "min_per_cell": 48,
+  "passed": true,
+  "total": 384
+}

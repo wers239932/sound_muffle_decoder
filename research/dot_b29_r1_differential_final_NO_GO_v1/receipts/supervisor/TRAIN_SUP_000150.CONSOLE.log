@@ -1,0 +1,3 @@
+B29 TRAIN A 100 0.9313142895698547 14.8
+B29 TRAIN B 100 0.931316077709198 10.7
+B29 COMMON_COMPLETE 150 {'procedural_interventions': 221, 'append_noisy': 221, 'append_clean': 55, 'fallback': 0, 'total': 1200, 'aux_eligible_exposures': 221, 'stock_B_bank_both': True}

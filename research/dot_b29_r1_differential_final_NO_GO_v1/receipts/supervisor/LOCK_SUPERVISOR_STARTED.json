@@ -1,0 +1,12 @@
+{
+  "aux_sha256": "f993aa732fe5840072297279013e994361592036d82e80f8ef72025eca2a0239",
+  "available_pair_seconds": 1800,
+  "dry_sha256": "86c125107641506f5dd6d175a9d5c5cdaf71103a345433ef3fa60ae70e5b9312",
+  "manifest_sha256": "369cc2e23c286b20da861216d727bfe5e5f0daac059c3f9700cd1c51fdd9c7e1",
+  "no_retry": true,
+  "prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "prior_dry_program_start_epoch": 1798373522.0714195,
+  "remaining_s_at_launch": 1721.0283081531525,
+  "stage": "LOCK_ONLY",
+  "state": "STARTED"
+}

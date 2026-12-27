@@ -1,0 +1,11 @@
+{
+  "plan_sha256": "123e846f2c071ff937bf2ee03180e64ae8b0379de41df3f70c9f93a0c03d7195",
+  "receipt_sha256": {
+    "A": "aaa2d73462db38d147788c9341a125754d779f5500d2f4c3cdf7ffeec81044f8",
+    "B": "ec307b70e1e484ec2ce18f18273b88acb17c01e7beba30d4e23198c791d9d5ff"
+  },
+  "safety_sha256": "7cc0d29f5e724f8023630aa9e22e05c549e8bb3b46e1bdb448e967a1c9c42e38",
+  "start_sha256": "d9ceac140b892ff664c5a907453afee3e43d63d03aa0b23ca0b7861db0506ca1",
+  "state": "COMMON_SEGMENT_COMPLETE",
+  "step": 2400
+}

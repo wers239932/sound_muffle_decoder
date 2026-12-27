@@ -1,0 +1,16 @@
+{
+  "absolute_weak_plus_minus_noninferior": false,
+  "combined_development_pass": false,
+  "eval_complete_sha256": "a9985fc6514a4720ef74524da5f1cbdaae65cc633ee9d44faa14f7912f9704d3",
+  "parent_B25c_B_noninferior": false,
+  "previous_fixed_gates": {
+    "against_immutable_exp11c_pass": false,
+    "combined_development_pass": false,
+    "exp11c_clean_p95_and_worst_nonworse": false,
+    "exp11c_weak_minus_clean_p95_and_worst_nonworse": true,
+    "matched_A_B_pass": false,
+    "production_pass": false
+  },
+  "production_pass": false,
+  "state": "NO_GO"
+}

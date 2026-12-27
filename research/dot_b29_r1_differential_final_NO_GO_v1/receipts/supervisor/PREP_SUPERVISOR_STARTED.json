@@ -1,0 +1,15 @@
+{
+  "CUDA_hidden": true,
+  "manifest_sha256": "369cc2e23c286b20da861216d727bfe5e5f0daac059c3f9700cd1c51fdd9c7e1",
+  "no_DIAG_wave": true,
+  "no_retry": true,
+  "optimizer_updates": 0,
+  "prior_B_bank_sha256": "f0c4aba737000f2a4bde5c83d97dc91d280281aa1007b7703426c2a95963d19c",
+  "prior_R0_manifest_sha256": "f34ab9b5c618f0fae7f704cac7bc67342543be55f6e0484cf3e4c08796b95b17",
+  "prior_R0_prelaunch_only": true,
+  "prior_prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "prior_readback_sha256": "b71d1cb0628fdf93f5d9a8e25101280e08b001d5b75ceb0e491454e21645c843",
+  "stage": "R1_TRAIN_ONLY_AUX_PHYSICAL_PREQUAL",
+  "state": "STARTED",
+  "wall_cap_s": 240
+}

@@ -1,0 +1,73 @@
+{
+  "all384_native_minus_and_observed_E_hashes_verified": true,
+  "all384_source_and_raw_plus_closure_hashes_verified": true,
+  "aux_ready_sha256": "f993aa732fe5840072297279013e994361592036d82e80f8ef72025eca2a0239",
+  "coverage": {
+    "cells": {
+      "impact:12": {
+        "eligible": 64,
+        "passed": true,
+        "total": 64,
+        "train_cell_median_rms": 0.01507131844711665
+      },
+      "impact:20": {
+        "eligible": 64,
+        "passed": true,
+        "total": 64,
+        "train_cell_median_rms": 0.005999999960558143
+      },
+      "impact:6": {
+        "eligible": 64,
+        "passed": true,
+        "total": 64,
+        "train_cell_median_rms": 0.030071233137782052
+      },
+      "repeat:12": {
+        "eligible": 64,
+        "passed": true,
+        "total": 64,
+        "train_cell_median_rms": 0.015071318444617194
+      },
+      "repeat:20": {
+        "eligible": 64,
+        "passed": true,
+        "total": 64,
+        "train_cell_median_rms": 0.005999999969532177
+      },
+      "repeat:6": {
+        "eligible": 64,
+        "passed": true,
+        "total": 64,
+        "train_cell_median_rms": 0.030071232997149897
+      }
+    },
+    "eligible": 384,
+    "min_per_cell": 48,
+    "passed": true,
+    "total": 384
+  },
+  "coverage_sha256": "3db44192b0fc4344b661777dc29a744d7e6d0c5af61e5024405e4ba08a6385ad",
+  "diag_recipe_parameter_disjoint_metadata_only": true,
+  "elapsed_seconds": 1.5630000000019209,
+  "files": {
+    "AUX_PRIVATE_ROWS.json": "deee985ed98824c3cce5a606bbb33f57ed6a4813ff70a682989f9ec838958461",
+    "DIAG_RECIPES_LOCKED.json": "2e67f1e5ff0f58a3c1c6c275ff1b73e251fc3ce54f9faf1cd240fd7afa27ad5d",
+    "XMINUS_PRIVATE.npy": "efef39a726b27a95fdd56d600b965d4d4db4242117ffdcc004009c51a05b77dd"
+  },
+  "fixed_cell_scales_verified_all384": true,
+  "full_stored_Dplus_byte_exact_rows": 384,
+  "max_numeric_receipt_abs_error": 0.0,
+  "median_observed_E_to_N_wave_nmse": 0.0066548396344036625,
+  "median_observed_relative_RMS": 0.9576330713847852,
+  "min_cos_E_N": 0.7435679577041652,
+  "min_g_E": 0.34644803405568064,
+  "min_ram_gib": 7.635128021240234,
+  "new_DIAG_recipes": 24,
+  "no_DIAG_wave_rendered": true,
+  "no_D_rerender_or_source_generation_or_model": true,
+  "no_VAL_wave_read": true,
+  "optimizer_updates": 0,
+  "prior_bank_sha256": "f0c4aba737000f2a4bde5c83d97dc91d280281aa1007b7703426c2a95963d19c",
+  "schema": "B29_R1_stored_aux_full_readback_v1",
+  "state": "PASS_AUX_READY"
+}

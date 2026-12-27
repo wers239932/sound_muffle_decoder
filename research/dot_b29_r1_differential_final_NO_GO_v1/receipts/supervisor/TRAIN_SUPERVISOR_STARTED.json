@@ -1,0 +1,22 @@
+{
+  "absolute_deadline_epoch": 1798375322.0714195,
+  "aux_sha256": "f993aa732fe5840072297279013e994361592036d82e80f8ef72025eca2a0239",
+  "dry_sha256": "86c125107641506f5dd6d175a9d5c5cdaf71103a345433ef3fa60ae70e5b9312",
+  "final_reserve_s": 180,
+  "manifest_sha256": "369cc2e23c286b20da861216d727bfe5e5f0daac059c3f9700cd1c51fdd9c7e1",
+  "marks": [
+    150,
+    300,
+    600,
+    1200,
+    2400
+  ],
+  "no_retry": true,
+  "plan_sha256": "123e846f2c071ff937bf2ee03180e64ae8b0379de41df3f70c9f93a0c03d7195",
+  "prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "program_start_epoch": 1798373522.0714195,
+  "remaining_s_at_launch": 1644.4430384635925,
+  "stage": "R1_MATCHED_A0_B_LAMBDA_0p10_2400",
+  "state": "STARTED",
+  "train_deadline_epoch": 1798375142.0714195
+}

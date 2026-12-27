@@ -1,0 +1,56 @@
+{
+  "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+  "architecture": {
+    "adaptation": "B25c_B_warm_frozen_BN_signed_differential",
+    "add_scale": 0.05,
+    "arm": "A",
+    "base_ch": 14,
+    "base_sha256": "108989f2bf26c563ffc1d23c164f8781b903e725f4f57114b79b3b4f9bd672f6",
+    "base_tensor_sha256": "e5babc34ce3447afa590a99aa7c6f95a1b362afb7d15faea4898ecf89a396473",
+    "dropout": 0.05,
+    "encoder_strides": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "forward_MAC_2s_analytic": 518959616,
+    "kind": "stock_single_gru",
+    "n_dp_blocks": 2,
+    "parameters": 171043,
+    "target_input_samples": 32000,
+    "target_output_samples": 16000
+  },
+  "arm": "A",
+  "base_sha256": "108989f2bf26c563ffc1d23c164f8781b903e725f4f57114b79b3b4f9bd672f6",
+  "bn_affine_gradient_final_batch": {
+    "l2": 0.3298356079941106,
+    "nonzero_elements": 924,
+    "tensors": 24
+  },
+  "checkpoint_sha256": "9d2b6808cafaa2afcf523b571018aaa575abd27993b0d747e0c46c1373cc4abd",
+  "elapsed_segment_seconds": 21.0,
+  "history_sha256": "236f9be4a652e706d81b8c7db7c8eb86bbad5856f3b0c1dfc0124eec8c7cd52d",
+  "optimizer_sha256": "44e074aeb8ff17df30edde123605a4ff26962896d173e8b4f4a6ae4009d4a0f0",
+  "optimizer_state_count": 77,
+  "plan_sha256": "123e846f2c071ff937bf2ee03180e64ae8b0379de41df3f70c9f93a0c03d7195",
+  "rng_sha256": [
+    "aa092f277625edee17d67ffc037e9be05977684661dabaa040bb268edfdb74e3",
+    "535493087a57829e0496b6d2ac4eee74cb8dc50199223e456191624cdf54b58a"
+  ],
+  "scheduler_sha256": "f64a74c16bc259f44430a745369ca8f44ddcfeca927d29e4e900e38899a0a728",
+  "state_sha256": "35d1d1cdf0c89303e0f2925cf7b73a4f7b3c10d15db92a134cd875c427b83769",
+  "step": 150
+}

@@ -1,0 +1,13 @@
+{
+  "aux_ready_sha256": "f993aa732fe5840072297279013e994361592036d82e80f8ef72025eca2a0239",
+  "console_sha256": "e45ffcadee90b72eab5bad20e563a80254020c7e18821060394a829f3cf2e1c4",
+  "coverage_sha256": "3db44192b0fc4344b661777dc29a744d7e6d0c5af61e5024405e4ba08a6385ad",
+  "elapsed_s": 20.093999999997322,
+  "min_ram_gib": 7.145549774169922,
+  "no_retry": true,
+  "optimizer_updates": 0,
+  "returncode": 0,
+  "state": "AUX_READY",
+  "stop_reason": null,
+  "stop_sha256": null
+}

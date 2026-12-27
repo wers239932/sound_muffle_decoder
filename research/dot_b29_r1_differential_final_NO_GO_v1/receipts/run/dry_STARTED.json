@@ -1,0 +1,18 @@
+{
+  "no_retry": true,
+  "stage": "dry",
+  "state": "STARTED",
+  "tools": {
+    "PREREG_RU.md": "88003035d64a749ada90eda2c121093f9fda024735608121ba980ceea3a4b301",
+    "R1_ENGINEERING_NOTE.md": "fd8a256caeed6d34e3cef2b57bfdb9db23b02c26cfc026f46bc9c3f93008cc5f",
+    "README_RU.md": "5ff01901cf38874045409b0576f39999cb44a18d78883131445d361b8d053f88",
+    "TEST.log": "d2d791e09e8123855acf09af4c0bcd32e97653d569aaee2ecdaeeb483fab30c9",
+    "b29_core.py": "be2c693c3bb444fd0b961d1b99e7dcc80028956472443143145d4bfa103b11db",
+    "b29_diag_recipe.py": "fa1a6f84c4f28acb66fc37cf78809c9dda10e12849a05fc7479cfb959e5da927",
+    "b29_eval.py": "9ad37d8fd74204b04dae83d077bbd9490e53e3da54f19ebc7a5c8040c4151415",
+    "b29_prep.py": "c8d16ee83d09c96c02fc461d0ccb1185e6a4857eb88ecc0c6fa783d5369a9816",
+    "b29_train.py": "34e6a35ec28b4c19c2c93cc55392bae3984b3602795a3a2fb758c722ab129342",
+    "test_b29.py": "e16593cdac640d87ac80cd17a33559a23da058723bc71d0698e72d57b8db5899"
+  },
+  "utc_epoch": 1798373522.0714195
+}

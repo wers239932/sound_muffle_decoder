@@ -1,0 +1,14 @@
+{
+  "aux_sha256": "f993aa732fe5840072297279013e994361592036d82e80f8ef72025eca2a0239",
+  "dry_sha256": "86c125107641506f5dd6d175a9d5c5cdaf71103a345433ef3fa60ae70e5b9312",
+  "external_max_seconds": 300,
+  "final_A_sha256": "82283e629e952ec23d8ddbbd30d87e26acab47865a5d1f381e32e99ccfcb6b91",
+  "final_B_sha256": "92bab5936d41e9e8afc5462c2149f43f16039b9e72e2586a4bf5d80313a65491",
+  "manifest_sha256": "369cc2e23c286b20da861216d727bfe5e5f0daac059c3f9700cd1c51fdd9c7e1",
+  "no_retry": true,
+  "original_absolute_deadline_epoch": 1798375322.0714195,
+  "plan_sha256": "123e846f2c071ff937bf2ee03180e64ae8b0379de41df3f70c9f93a0c03d7195",
+  "prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "stage": "R1_FINAL_ONLY_OLD_VIEWED_PLUS_NEW_FIXED_SYNTH_DIAG",
+  "state": "STARTED"
+}

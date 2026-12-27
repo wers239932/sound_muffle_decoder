@@ -1,0 +1,13 @@
+{
+  "aux_sha256": "f993aa732fe5840072297279013e994361592036d82e80f8ef72025eca2a0239",
+  "available_pair_seconds": 1800,
+  "base_sha256": "108989f2bf26c563ffc1d23c164f8781b903e725f4f57114b79b3b4f9bd672f6",
+  "manifest_sha256": "369cc2e23c286b20da861216d727bfe5e5f0daac059c3f9700cd1c51fdd9c7e1",
+  "no_retry": true,
+  "optimizer_updates": 0,
+  "prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03",
+  "stage": "R1_WARM_BASE_TRAIN60_THEN_PAIRED_AUX_CUDA_DRY_ONLY",
+  "state": "STARTED",
+  "utc_epoch": 1798373521.646247,
+  "wall_cap_seconds": 180
+}

@@ -1,0 +1,13 @@
+test_budget_and_fixed_constants (__main__.Tests.test_budget_and_fixed_constants) ... ok
+test_cells_and_scale (__main__.Tests.test_cells_and_scale) ... ok
+test_exact_digest_syntax_and_known_bank (__main__.Tests.test_exact_digest_syntax_and_known_bank) ... ok
+test_identity_and_no_observable_event (__main__.Tests.test_identity_and_no_observable_event) ... ok
+test_mismatch_stops (__main__.Tests.test_mismatch_stops) ... ok
+test_routes_no_nonproc (__main__.Tests.test_routes_no_nonproc) ... ok
+test_signed_whole_target_and_cancel_limit (__main__.Tests.test_signed_whole_target_and_cancel_limit) ... ok
+test_stable_pseudohuber (__main__.Tests.test_stable_pseudohuber) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.048s
+
+OK

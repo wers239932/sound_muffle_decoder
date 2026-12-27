@@ -1,0 +1,51 @@
+{
+  "schema": "B29_physical_differential_v1",
+  "files": {
+    "b29_train.py": {
+      "sha256": "914cca6c19ff98797920fc0c56a08d9d5e1eba52094d97a53b5b1680141d0387",
+      "bytes": 29301
+    },
+    "b29_eval.py": {
+      "sha256": "9ad37d8fd74204b04dae83d077bbd9490e53e3da54f19ebc7a5c8040c4151415",
+      "bytes": 12038
+    },
+    "b29_core.py": {
+      "sha256": "be2c693c3bb444fd0b961d1b99e7dcc80028956472443143145d4bfa103b11db",
+      "bytes": 4790
+    },
+    "b29_prep.py": {
+      "sha256": "07ce7c32b9481ded567a1de0068eb4f3964fe9a6f5af3af40f294601b9111b83",
+      "bytes": 6669
+    },
+    "b29_diag_recipe.py": {
+      "sha256": "fa1a6f84c4f28acb66fc37cf78809c9dda10e12849a05fc7479cfb959e5da927",
+      "bytes": 12817
+    },
+    "PREREG_RU.md": {
+      "sha256": "88003035d64a749ada90eda2c121093f9fda024735608121ba980ceea3a4b301",
+      "bytes": 6596
+    },
+    "README_RU.md": {
+      "sha256": "695c72a35c3dbf66239badc4bf5e1f304094b682690353742a6ad5c8d008d4d5",
+      "bytes": 1776
+    },
+    "test_b29.py": {
+      "sha256": "929c24f1036715bfb926ab0f1c2f9426f62def42796cfd4be635a0665df8dde7",
+      "bytes": 2503
+    },
+    "TEST.log": {
+      "sha256": "d374c0efc155787c2f439b0aef16391693b884f7239fe2195bbd26213b65003e",
+      "bytes": 666
+    }
+  },
+  "code_only": true,
+  "actual_data_read": false,
+  "actual_model_read": false,
+  "optimizer_updates": 0,
+  "mock_tests_passed": 7,
+  "ast_passed": 6,
+  "lambda": 0.1,
+  "earlier_cloud_pre_result_lambda25_draft_sha256": "550f91b8083644fb84efe1f1eaab9a0c91ae66c3a04d6e23a16a44c4d8eba554",
+  "prior_b25c_manifest_sha256": "2cda63998029bd74e9c6d3188425c0a6e7a267c2888fca0ddd458ae3ad500cca",
+  "prior_b25b_prep_sha256": "b62c0a7e156bcfb4a665525fb57ed52ed6998a2e1e8f36071358df29cf2c5f03"
+}

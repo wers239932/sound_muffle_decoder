@@ -1,0 +1,11 @@
+{
+  "console_sha256": "af5c339ab54b81fa1f963a85f274450ce622e2ad0af0490bf48146c2d7505719",
+  "elapsed_s": 3.014999999999418,
+  "min_ram_gib": 7.998432159423828,
+  "no_retry": true,
+  "plan_sha256": "123e846f2c071ff937bf2ee03180e64ae8b0379de41df3f70c9f93a0c03d7195",
+  "reason": null,
+  "remaining_s": 1717.9959726333618,
+  "returncode": 0,
+  "state": "COMPLETE"
+}

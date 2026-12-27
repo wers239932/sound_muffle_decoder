@@ -1,0 +1,52 @@
+{
+  "actual_paired_dose": {
+    "append_clean": 229,
+    "append_noisy": 887,
+    "aux_eligible_exposures": 887,
+    "fallback": 0,
+    "procedural_interventions": 887,
+    "stock_B_bank_both": true,
+    "total": 4800
+  },
+  "arms": {
+    "A": {
+      "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+      "bn_affine_grad": {
+        "l2": 0.209694017254977,
+        "nonzero_elements": 924,
+        "tensors": 24
+      },
+      "bytes": 2699775,
+      "checkpoint_sha256": "631e6eca3895a56a1eb79f70d197b6086ed5814a068544f8b3d7669246c48f57",
+      "clean_worst20_dbfs": -31.50056079994302,
+      "noisy_median_SDR": 3.2295656232317396,
+      "optimizer_state_count": 77,
+      "receipt_sha256": "164f82b0827caba0c8b243b28734fd29a47f6b355968893a09d8a72da57b0204",
+      "state_sha256": "c0fdca279c5adc129f05ee5df0947065b048067fc2fdd29b6800db141888565c"
+    },
+    "B": {
+      "BN_sha256": "1daa5f47bec0f6ff6c8933c324dc3502913d4c59ca6f70a37385afa5ed91b18f",
+      "bn_affine_grad": {
+        "l2": 0.2097727930763171,
+        "nonzero_elements": 924,
+        "tensors": 24
+      },
+      "bytes": 2699775,
+      "checkpoint_sha256": "757c779aef23acb590f9040681a6796884bc7da61dd3447625f0b3e67b525b53",
+      "clean_worst20_dbfs": -31.497091996374156,
+      "noisy_median_SDR": 3.2292525302745263,
+      "optimizer_state_count": 77,
+      "receipt_sha256": "356e1a979255b0db3b9f299d429b0049461daf441a8a76c388bc152063eb60a2",
+      "state_sha256": "b0830fc99c579f13c0bdecc529c57d4ab53a91790194d6f2fdaf3de115297b38"
+    }
+  },
+  "common_complete_sha256": "7a99f1a340148297f4b992bb386dcebde9d654c6c90589a3746f641c3b7ccb6f",
+  "console_sha256": "0bf063337e517632dfd7fe796c0fcd2fed1454aa42f833f0b6bbd2c3ff14b81e",
+  "original_elapsed_s": 341.6605758666992,
+  "pair_elapsed_s": 186.09300000000076,
+  "plan_sha256": "123e846f2c071ff937bf2ee03180e64ae8b0379de41df3f70c9f93a0c03d7195",
+  "safety_sha256": "afa14a60e15a5d40c73c094a3d9a7e7d58f2a87f14dcabe014232c08c07796d4",
+  "segment_seconds": 84.01499999999942,
+  "state": "COMMON_SEGMENT_VERIFIED",
+  "step": 600
+}

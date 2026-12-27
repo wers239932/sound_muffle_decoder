@@ -1,0 +1,29 @@
+{
+  "by_snr": {
+    "12": {
+      "accepted": 22,
+      "by_family": {
+        "impact": 10,
+        "repeat": 12
+      },
+      "passed": true,
+      "planned": 24,
+      "speaker_groups": 8
+    },
+    "20": {
+      "accepted": 22,
+      "by_family": {
+        "impact": 10,
+        "repeat": 12
+      },
+      "passed": true,
+      "planned": 24,
+      "speaker_groups": 8
+    }
+  },
+  "fixed_planned_groups": 24,
+  "minimum_each_family_per_SNR": 10,
+  "minimum_per_SNR": 20,
+  "never_replace": true,
+  "passed": true
+}
