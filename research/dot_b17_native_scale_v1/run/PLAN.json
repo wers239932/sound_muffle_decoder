@@ -1,0 +1,86 @@
+{
+  "schema": "B17_scale_native_v1",
+  "state": "PLAN_LOCKED",
+  "tools": {
+    "b17_scale.py": "dda7ef3fb0e38be1fb4f44295878e45d680519199a20515df58c7e6a4f09ccc2",
+    "b17_core.py": "70b8cb3f63dac75a95c614f5fefcac6ac0f75c54477eec2e1d57eaa08b5e807a",
+    "PREREG_RU.md": "a7329852768324848f386e52850b62e32c8c467bcc8e093161bf4859356a0754"
+  },
+  "b13_code": {
+    "b13_preflight.py": "5e2153935d6227c95fc636676123ed902fffbe2aee041b50e8092048f652ce1d",
+    "b13_features.py": "60824250a2c2685be4054cd43fcfb8d4a32ffa31b46436fce421982d45158b11",
+    "b13_run.py": "05a8ffe94304b2614528a63e1322449ed6c1007096679c39f91a12687e4dbc71",
+    "PINNED_SRC.json": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "PREREG_RU.md": "117a14c48c0c3e4d1bebdd66ce5854b43aff0010d7a94bd5314eb69db81810cd"
+  },
+  "b13_plan_sha256": "de09c9f330a0431b7a2b84a6ad21356bf3698492d65b183082637759400b391a",
+  "b13_split_sha256": "33cc8638d8060d43f270e0154525fccba249450baa1126311f4bf42d562d73c6",
+  "b13_feature_index_sha256": "284d9e2465517aeffd3f11c999e75eea2203b3b34f03a2ad02ccffff5ed2adc7",
+  "x_features_sha256": "e6e5cff48261a62a3daea736e9b666805d904a9ac665d018ea9dc05e16c8d369",
+  "x_ready_sha256": "e2cd6f7ed37c6431f266d430f51769528ca616e589afd9e5aa5a3762660a9178",
+  "files": {
+    "ORDER2000.npy": "113be078b1051f1af7191548caa550a34724f4774e388ebfe79a6e2d3dce59bd",
+    "DONORS.npy": "49ccfdd54ea45f19093c63dd0ef9d4659bd57106d50e4dc8a50316f30d36fc78",
+    "SNR.npy": "c48f93a06c97d72c1f38a8006a1f9f475263d62c59a6e2bedf3e0fdecd4b0b31",
+    "SLOTS8.npy": "38033945c8e214ad0734d9b137ff8a33cc19ada07215f047fc3e19ddc7863801",
+    "SLOTS4.npy": "49226ebd223dda7907fd48efbb2940492bd63611da9679818069a0be7451f6b8"
+  },
+  "fit_count": 962,
+  "cal_count": 138,
+  "viewed_dev_count": 200,
+  "strict_creator_count": 143,
+  "fit_source_counts": {
+    "none": {
+      "rows": 268,
+      "sources": 0,
+      "creators": 0,
+      "speakers": 160
+    },
+    "repeat": {
+      "rows": 248,
+      "sources": 65,
+      "creators": 54,
+      "speakers": 143
+    },
+    "impact": {
+      "rows": 196,
+      "sources": 50,
+      "creators": 40,
+      "speakers": 125
+    },
+    "tonal": {
+      "rows": 130,
+      "sources": 62,
+      "creators": 51,
+      "speakers": 107
+    },
+    "nature": {
+      "rows": 76,
+      "sources": 33,
+      "creators": 22,
+      "speakers": 61
+    },
+    "texture": {
+      "rows": 44,
+      "sources": 25,
+      "creators": 23,
+      "speakers": 41
+    }
+  },
+  "seed": 45,
+  "donor_seed": 195017,
+  "steps": 2000,
+  "batch": 24,
+  "marks": [
+    250,
+    500,
+    1000,
+    1500,
+    2000
+  ],
+  "max_variants": 8,
+  "predeclared_timing_fallback": 4,
+  "optimizer_updates": 0,
+  "raw_audio_read": false,
+  "production_pass": false
+}

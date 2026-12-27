@@ -1,0 +1,108 @@
+{
+  "schema": "B14_N_native_v1",
+  "scope": "One seed on reused B13 viewed development; no independent pretrained-data/OOD/production claim. Native new registration only; no old B14 ZIP reuse.",
+  "seed": 45,
+  "steps": 240,
+  "batch": 24,
+  "marks": [
+    60,
+    120,
+    180,
+    240
+  ],
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.001,
+    "eta_min": 0.0001,
+    "weight_decay": 0.0002,
+    "clip": 2,
+    "leaf_weight": 0.25
+  },
+  "model": {
+    "features": 521,
+    "hidden": 128,
+    "classes": 6,
+    "leaves": 23,
+    "parameters": 70813,
+    "activation": "LayerNorm-SiLU",
+    "score_logit_eps": 0.00001,
+    "fit_std_floor": 0.25,
+    "z_clip": 6
+  },
+  "geometry": {
+    "cache_channel": 0,
+    "target": [
+      16000,
+      32000
+    ],
+    "score_window": [
+      16200,
+      31800
+    ],
+    "sample_rate": 16000,
+    "clip_input": [
+      -1,
+      1
+    ],
+    "input_shape": [
+      15600
+    ],
+    "output_shape": [
+      1,
+      521
+    ]
+  },
+  "counts": {
+    "fit": 962,
+    "cal": 138,
+    "dev_full": 200,
+    "dev_strict": 143
+  },
+  "gate": {
+    "strict_source_equal_macro_f1_delta_min": 0.03,
+    "strict_crossed_ci_lower_strictly_gt": 0,
+    "strict_clean_raw_false_type_increase_max": 0.05
+  },
+  "runtime": {
+    "litert": "2.5.0",
+    "numpy": "2.4.6",
+    "python": "3.11.9",
+    "threads": 1,
+    "model_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+    "runtime_receipt_sha256": "e707e58ff3db2cbffe7c217a99e3604776d6bbd2c3df928b2e24ce39e7a803ec",
+    "wheel_lock_sha256": "aa5160591b2051fe98f29b53f624bdc501e5ca0965a0d4c7aa246d3dc59a817b"
+  },
+  "b13_artifacts": {
+    "PRE_READY.json": "04c6f0f60be6a6214fd205de4f6ec241aada6d3d297935336e76a0164bbd6b11",
+    "PLAN_PRE.json": "de09c9f330a0431b7a2b84a6ad21356bf3698492d65b183082637759400b391a",
+    "SPLIT_PRIVATE.json": "33cc8638d8060d43f270e0154525fccba249450baa1126311f4bf42d562d73c6",
+    "ORDER.npy": "7067b19c184012aceec1ea00e0ea18e93c7402a23579ba0682c846a484a7e9d1",
+    "METADATA_SUMMARY.json": "efa1609b52767ef82f8621ec121f48297fa7ca7737a7a8b83ff7cd075e15ab22",
+    "FEATURE_INDEX_PRIVATE.json": "284d9e2465517aeffd3f11c999e75eea2203b3b34f03a2ad02ccffff5ed2adc7",
+    "X_FEATURE_READY.json": "e2cd6f7ed37c6431f266d430f51769528ca616e589afd9e5aa5a3762660a9178",
+    "X_FEATURES.npy": "e6e5cff48261a62a3daea736e9b666805d904a9ac665d018ea9dc05e16c8d369",
+    "X_DRY_R1.json": "0958c995c691377fd6aca3b662ad75ab28db9326b77de56ecbe8def1c62da219",
+    "X_TRAIN_PLAN.json": "d330fd40dab9b8b39dfae9cd27aa41c48fad6c743f3b29b14ca679628f7bb857",
+    "eval_final/COMPLETE.json": "7ee50cee3a707be616a06b5d0d5b117ccfd2eb3286941ac38b28181e4d253949",
+    "eval_final/AGGREGATE.json": "249fface28bea6a9c1481dd2221e5fa02a43f26073a0a8f412117a065d5feb1e",
+    "eval_final/PRIVATE_ROWS.json": "463173703680a6e8817fc90451aabf4d2a00de64b4cd1d3a641cd0d475ff2272",
+    "models/X/step-000240.pt": "43d833ce4308518ceb7c3e33cdd9c326d691b79777a9c21cd52866956037e219",
+    "models/X/step-000240.receipt.json": "cb78a90114abec5b28ea4f95d9217f8a6887bd817f4ca7d0a9b785b06529e910"
+  },
+  "b13_tools": {
+    "b13_preflight.py": "5e2153935d6227c95fc636676123ed902fffbe2aee041b50e8092048f652ce1d",
+    "b13_features.py": "60824250a2c2685be4054cd43fcfb8d4a32ffa31b46436fce421982d45158b11",
+    "b13_run.py": "05a8ffe94304b2614528a63e1322449ed6c1007096679c39f91a12687e4dbc71",
+    "PINNED_SRC.json": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "PREREG_RU.md": "117a14c48c0c3e4d1bebdd66ce5854b43aff0010d7a94bd5314eb69db81810cd"
+  },
+  "cache_hashes": {
+    "train.npy": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+    "train.json": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+    "val.npy": "2fe0a454c0f2a010282dacc7a3c6d9a6c6d218ed0aa1d242c54aad47a6c1d549",
+    "val.json": "5f56142216fad4e36d50980441f65ec6958e5b525754af6fb3b850bfc88d1995"
+  },
+  "max_feature_seconds": 480,
+  "max_train_seconds": 300,
+  "comparison": "Re-use exact B13 X final private logits and fixed strict subset, baseline saved receipt, B13 R1 CAL and cluster functions; no threshold adjustment, no new DEV until final fixed step. Production always false."
+}

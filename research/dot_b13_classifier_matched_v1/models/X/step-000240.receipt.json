@@ -1,0 +1,8 @@
+{
+  "arm": "X",
+  "step": 240,
+  "train_plan_sha256": "d330fd40dab9b8b39dfae9cd27aa41c48fad6c743f3b29b14ca679628f7bb857",
+  "checkpoint_sha256": "43d833ce4308518ceb7c3e33cdd9c326d691b79777a9c21cd52866956037e219",
+  "state_sha256": "459dee82e23286b49ed740e374174b0e6e3eff78c67d29e25bee08bb5f6140b7",
+  "history_sha256": "88b0ea9f4889360b91b271f14eca0261c69b2edf0f803de4c4f169b9d7844746"
+}

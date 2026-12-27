@@ -1,0 +1,23 @@
+{
+  "state": "FEATURE_READY",
+  "modality": "Y",
+  "plan_pre_sha256": "de09c9f330a0431b7a2b84a6ad21356bf3698492d65b183082637759400b391a",
+  "feature_index_sha256": "284d9e2465517aeffd3f11c999e75eea2203b3b34f03a2ad02ccffff5ed2adc7",
+  "feature_sha256": "ef8bbacf3376716ce8f5c9803b1571908595e3b78304bf8a6174065dc3d1290d",
+  "tools": {
+    "b13_preflight.py": "5e2153935d6227c95fc636676123ed902fffbe2aee041b50e8092048f652ce1d",
+    "b13_features.py": "60824250a2c2685be4054cd43fcfb8d4a32ffa31b46436fce421982d45158b11",
+    "b13_run.py": "05a8ffe94304b2614528a63e1322449ed6c1007096679c39f91a12687e4dbc71",
+    "PINNED_SRC.json": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "PREREG_RU.md": "117a14c48c0c3e4d1bebdd66ce5854b43aff0010d7a94bd5314eb69db81810cd"
+  },
+  "feature_rows": 1300,
+  "input_wave_hashes_sha256": "a2801f0a1645ab006c959c219d1ef25e0a3017434764d3e6b57ea3d5ad1d259b",
+  "output_wave_hashes_sha256": "4f74e264262dd93e28a048cc7e3ac64f0e9dc0bda92a12902734d1b2319bc93e",
+  "elapsed_seconds": 12.360000000000582,
+  "model_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "model_state_sha256": "eabcc9ca68eff518260a4849d7ca033f35ac8cf50f1919427713c0d725fcf28f",
+  "torch_runtime": "2.11.0+cu130",
+  "optimizer_updates": 0,
+  "source_labels_used_at_feature_inference": false
+}

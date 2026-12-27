@@ -1,0 +1,29 @@
+test_bound_constants (__main__.Guard.test_bound_constants) ... ok
+test_dup_pair (__main__.Guard.test_dup_pair) ... ok
+test_duplicate_case (__main__.Guard.test_duplicate_case) ... ok
+test_duplicate_clean (__main__.Guard.test_duplicate_clean) ... ok
+test_extra_method (__main__.Guard.test_extra_method) ... ok
+test_false_template (__main__.Guard.test_false_template) ... ok
+test_lost_eligibility (__main__.Guard.test_lost_eligibility) ... ok
+test_missing_clean (__main__.Guard.test_missing_clean) ... ok
+test_missing_pair (__main__.Guard.test_missing_pair) ... ok
+test_missing_receipt (__main__.Guard.test_missing_receipt) ... ok
+test_negative_output_mismatch (__main__.Guard.test_negative_output_mismatch) ... ok
+test_other_role_receipt (__main__.Guard.test_other_role_receipt) ... ok
+test_prompt_flag (__main__.Guard.test_prompt_flag) ... ok
+test_public_exact (__main__.Guard.test_public_exact) ... ok
+test_signed_response (__main__.Guard.test_signed_response) ... ok
+test_state_mismatch (__main__.Guard.test_state_mismatch) ... ok
+test_untrusted_c1_hash (__main__.Guard.test_untrusted_c1_hash) ... ok
+test_valid_identity (__main__.Guard.test_valid_identity) ... ok
+test_valid_sparse (__main__.Guard.test_valid_sparse) ... ok
+test_wrong_case_count (__main__.Guard.test_wrong_case_count) ... ok
+test_wrong_external_known_sha (__main__.Guard.test_wrong_external_known_sha) ... ok
+test_wrong_input (__main__.Guard.test_wrong_input) ... ok
+test_wrong_negative_input (__main__.Guard.test_wrong_negative_input) ... ok
+test_wrong_role (__main__.Guard.test_wrong_role) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.009s
+
+OK

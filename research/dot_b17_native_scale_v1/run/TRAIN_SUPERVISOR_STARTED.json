@@ -1,0 +1,17 @@
+{
+  "state": "STARTED",
+  "utc": "2026-12-27T08:47:53.492803+00:00",
+  "pins": {
+    "BANK_READY.json": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+    "BANK_INDEPENDENT_AUDIT.json": "f2b1fa13015cdc242e42c7374fe484ae09c5e41a5c003f4cf5f9980b0d3571e5",
+    "DRY_READY.json": "aa30a59c229a5363f3359d98351c99e523df50af971fbf5177ae02e8e5cae153",
+    "TRAIN_RECIPE.json": "f450051e25e54b34d793b7fae217956a80af14503699d199b5c0e37910045cc4"
+  },
+  "arm_budget_seconds": 1050,
+  "steps_per_arm": 2000,
+  "arms": [
+    "A",
+    "B"
+  ],
+  "no_resume_after_failure": true
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "actual matched B13 classifier result, no release confidence; public code/aggregate/numeric history/receipts only, private checkpoints and CAL/dev rows retained separately",
+  "R1_zip_sha256": "aaa21009004b3def8ae6b0a349374554f91fc2a84627be87a7e69bf5f22b7bcd",
+  "R1_manifest_sha256": "601629c80c3b11f9c4a38c28004e49f08f1444bb967c108e8e1fb000e52ce93a",
+  "original_plan_pre_sha256": "de09c9f330a0431b7a2b84a6ad21356bf3698492d65b183082637759400b391a",
+  "public_plan_pre_sha256": "853c6ccbc40b43442d187887aef388400af6f7d836e5dbffa11a36c20e2bc0c9",
+  "plan_redaction": "only absolute cache_path and repo_path omitted",
+  "WD": 0.0002,
+  "backend": "CUDA 2.11.0+cu130 RTX4060 deterministic, CUBLAS_WORKSPACE_CONFIG=:4096:8 TF32 off",
+  "synthetic_tests": 9,
+  "speaker_tests": 4,
+  "total_optimizer_updates": 720,
+  "per_arm": 240,
+  "all_12_checkpoints_verified": true,
+  "optimizer_state_count_each": 30,
+  "matched_batch_order_LR_RNG": true,
+  "feature_arrays_omitted": true,
+  "calibrator": "NO_calibrated_threshold all arms",
+  "practical_gain_signal": false,
+  "production_pass": false,
+  "prior_STOPs": [
+    {
+      "revision": "v1",
+      "archive_sha256": "864edd99c4190680f03567c50f72e76e580abfb5249758101817d60228c18081",
+      "failure": "malformed canonical val.npy literal; actual file unchanged and matches pinned data manifest"
+    },
+    {
+      "revision": "v1a",
+      "archive_sha256": "2c6202f1cf6e9a403d5536982f88e7fca1e547f67d55ef146c90e3e5a338cd48",
+      "failure": "unknown foreground speaker parser; exact known LibriSpeech schema verified, all actual identities unique/no overlap"
+    },
+    {
+      "revision": "R0",
+      "archive_sha256": "aec225818b2266eb93f838e731fa8fdc816ac377c4135854e7491c9248bf2e0b",
+      "failure": "prereg WD mismatch found pre-optimizer; R0 not executed, R1 corrected before features/model"
+    }
+  ]
+}

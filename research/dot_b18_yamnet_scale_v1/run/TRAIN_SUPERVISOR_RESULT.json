@@ -1,0 +1,12 @@
+{
+  "state": "COMPLETE",
+  "reason": null,
+  "elapsed_seconds": 43.26499999999942,
+  "utc": "2026-12-27T09:00:37.134799+00:00",
+  "arm_supervisor_sha256": {
+    "A": "003d69b028c9c46591050a87146b9ab2f50764c5a9a16649e8c50fa6677003a2",
+    "B": "f145c81db707952ad481a11938e8399405cd215ca102fd6af4061a1f425737ab"
+  },
+  "no_restart_or_resume_after_any_failure": true,
+  "final_eval_supervisor_sha256": "5c11cc24290fcf7915fde09117dc149d6664bd6293fa2873180ebf6dd8da6bca"
+}

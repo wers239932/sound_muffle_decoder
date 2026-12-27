@@ -1,0 +1,61 @@
+{
+  "B13_X_feature_sha256": "e6e5cff48261a62a3daea736e9b666805d904a9ac665d018ea9dc05e16c8d369",
+  "B13_feature_index_sha256": "284d9e2465517aeffd3f11c999e75eea2203b3b34f03a2ad02ccffff5ed2adc7",
+  "clip_count": 0,
+  "clip_rows": 0,
+  "crop_wave_hashes_sha256": "fab4daed2567f08a70cd1d451a8a47680e40f755994ea24a588bd0210e6f72ec",
+  "dtype": "float32",
+  "elapsed_seconds": 6.672000000002299,
+  "external_wave_transfers": 0,
+  "input_wave_hashes_sha256": "a2801f0a1645ab006c959c219d1ef25e0a3017434764d3e6b57ea3d5ad1d259b",
+  "model_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "native_plan_sha256": "271224c5ee4783efdb4e951f0d7ec4f087ef33e637feabc19e2255a70d92c917",
+  "optimizer_updates": 0,
+  "part_counts": {
+    "cal": 138,
+    "dev_full": 200,
+    "dev_strict": 143,
+    "fit": 962
+  },
+  "prereg_sha256": "06b439351ad8f07960943c49d37e930cf5480c9933dde2d0f6709a56bc09532a",
+  "raw_S_or_N_channel_reads": 0,
+  "repeats": [
+    {
+      "bitwise_repeat": true,
+      "case": "silence",
+      "score_sha256": "b309ceb39b058a95a4945fd0ff7eee27db52db74cbee584f97df744e54a4275e"
+    },
+    {
+      "bitwise_repeat": true,
+      "case": "random",
+      "score_sha256": "4246c8d31bd2ec45744a33aa65383c1c2ba47362c99eae8913d87b78357f788c"
+    },
+    {
+      "bitwise_repeat": true,
+      "case": "first",
+      "score_sha256": "a3fd572466812d301967a69840c33635562b1e4c4a32ef4a44c7a379cb27a91c"
+    },
+    {
+      "bitwise_repeat": true,
+      "case": "last",
+      "score_sha256": "1e4be42bd5ea2f2a45c0e23ccb7dc86e07e78d703130b97a40cd43965f0eb4e8"
+    }
+  ],
+  "row_count": 1300,
+  "runtime": {
+    "litert": "2.5.0",
+    "numpy": "2.4.6",
+    "python": "3.11.9"
+  },
+  "score_content_sha256": "9fc5895505a0e465319133dd31abbb8a826bdcc45376b407b3c8d270c15f57ff",
+  "score_max": 0.99609375,
+  "score_min": 0.0,
+  "score_sha256": "2ae3306470974ad4f6d685395d1e984d1cbfa5a62943e3f92cd48fa69219ab4e",
+  "shape": [
+    1300,
+    521
+  ],
+  "source_labels_used_at_feature_inference": false,
+  "state": "SCORE_READY",
+  "target_wave_hashes_sha256": "f5431af164619a7d98e67f9f2231caba9d26dd6fae0e3f10cb6ac07fb396721a"
+}

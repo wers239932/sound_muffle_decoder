@@ -1,0 +1,70 @@
+{
+  "PREREG_RU.md": {
+    "bytes": 3077,
+    "sha256": "b1822f15ad8199199df66e09745f51db586caa481d41ce3fda8a4ce78eddf2cf"
+  },
+  "PUBLIC_PROVENANCE.json": {
+    "bytes": 891,
+    "sha256": "93d8680fdfbb2e0bf97b68974d214ee7280b9c386814440c166bb6cbef4c9d3d"
+  },
+  "R1_MANIFEST_SCHEMA_FIX.md": {
+    "bytes": 1401,
+    "sha256": "514bfffe82d8dfdd4baadf0ea959b132ca10f1d7dc2eb1f2f4f589a650853b05"
+  },
+  "README_RU.md": {
+    "bytes": 1371,
+    "sha256": "bd47bdd18a4b36e27759f04b413cdab6219801be97d39cfdacd7fc107bf1c003"
+  },
+  "actual/AGGREGATE.json": {
+    "bytes": 2171,
+    "sha256": "933334ae3f541ea67e6f3c84492f35fac6c74cdfa01d8b667e2dda14808945f8"
+  },
+  "actual/REJECTION_REASON_AGGREGATE.json": {
+    "bytes": 2526,
+    "sha256": "ec98ed0bda8dd3158f2b2bc2be4290fb93d148a5e370c0406fb7f6d1688d4b19"
+  },
+  "actual/console.log": {
+    "bytes": 2457,
+    "sha256": "4cc8083ded6d5aea6668bed35e44fc10d153f37a140dba00ea697cb0579606e4"
+  },
+  "b15_core.py": {
+    "bytes": 6443,
+    "sha256": "23463df60b0d946cba6b12e7e1bf29434755a08dd6db765a63fdf2b1e16fe063"
+  },
+  "original/AGGREGATE_STOP.json": {
+    "bytes": 1291,
+    "sha256": "0e7398973a0ea8e4a29e935a4d2e7228b0143c6b76ebd81625ee71a62293649f"
+  },
+  "original/TEST_RESULTS_FINAL.json": {
+    "bytes": 508,
+    "sha256": "4a7c0a7d5eb718d561f44e3b5ebb5d5ab81c52826dd21dee6808613cd3fda4ef"
+  },
+  "original/b15_preflight.py": {
+    "bytes": 15993,
+    "sha256": "6aa784f8f8cda226569c4db0187d45917895b6035076a271089ff334c5f5c5f9"
+  },
+  "original/test_b15.py": {
+    "bytes": 4970,
+    "sha256": "969d92a5ec68fb897e2eac7ce5033f4fe94265a918658655db7e8987b4cf2f9f"
+  },
+  "r1/TEST_RESULTS_R1_GUARDED.json": {
+    "bytes": 509,
+    "sha256": "24ac76971e137ed2f38c4a35e73ef21442d255e65bbe8234a27a212a592c844e"
+  },
+  "r1/b15_preflight_r1.py": {
+    "bytes": 16177,
+    "sha256": "3ca8e346504f076f46379b59fbb2725eeb62016c357b36018517d36020434d1d"
+  },
+  "r1/b15_preflight_r1_guarded.py": {
+    "bytes": 17402,
+    "sha256": "dc445ebafcb1bf83841156fdf8e7f7c2ea68abf29760a6dda13f51b6ff97b95a"
+  },
+  "r1/test_b15_r1.py": {
+    "bytes": 5279,
+    "sha256": "b285c179d2bd2d7fe7f381cd925378fd62d7228c29d302c0a13d7860428a896d"
+  },
+  "r1/test_b15_r1_guarded.py": {
+    "bytes": 5670,
+    "sha256": "16779e7a627c5b8b87810628b517549b78334262f1bd350babe5bcfebd39b5aa"
+  }
+}

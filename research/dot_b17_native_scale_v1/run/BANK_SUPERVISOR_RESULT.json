@@ -1,0 +1,10 @@
+{
+  "state": "COMPLETE",
+  "exit_code": 0,
+  "elapsed_seconds": 204.4210000000021,
+  "utc": "2026-12-27T08:44:11.034682+00:00",
+  "plan_sha256": "47565534ef2b0180104cd7db0c95a399c56a19475766827b29484e9007c10015",
+  "optimizer_updates": 0,
+  "BANK_PLAN.json": "67d316db3c1a2547b3ad7a8eb20bd2a0542c7ae5792d86fb923ed501e9e77baf",
+  "BANK_READY.json": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b"
+}

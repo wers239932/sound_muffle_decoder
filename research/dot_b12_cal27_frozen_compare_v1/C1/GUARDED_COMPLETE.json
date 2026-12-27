@@ -1,0 +1,16 @@
+{
+  "state": "GUARDED_COMPLETE",
+  "label": "C1_600",
+  "checkpoint_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+  "selection_sha256": "7b2fb93887c6d7a89bd41ee4c8988743490f6698c794494d6a8085eb59b6d517",
+  "aggregate_sha256": "2dba39359d8e44ad0e0036a21feed6a63a5555a63dec19c1f8101085d7e3fa50",
+  "complete_sha256": "6a1d9bb049e0338c84f08b224c34bb2714754486eb91f4f9f0cf6f76dec48ef0",
+  "counts": {
+    "eligible_speakers": 17,
+    "eligible_cases": 68,
+    "pair_rows": 272,
+    "negative_rows": 68
+  },
+  "optimizer_steps": 0,
+  "production_pass": false
+}

@@ -1,0 +1,13 @@
+{
+  "state": "COMPLETE",
+  "exit_code": 0,
+  "reason": null,
+  "elapsed_seconds": 18.5309999999954,
+  "min_sampled_available_RAM_bytes": 7987007488,
+  "bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "utc": "2026-12-27T08:54:28.420268+00:00",
+  "optimizer_updates": 0,
+  "PLAN.json": "057fec8cca33984ef4b8cfec559856afb90d63e0b1e88c9066457fe9dbca88e3",
+  "SCORE_READY.json": "f995df1e0da6ec5d294b1a3f769d50dbe06691e3f6c5ec5051f491c2333b9256",
+  "SCORE_TIMING.json": "d5e2f3fa23781015bb97f8d6b8274260bcec2b45a18a369362dfd85abe85d3de"
+}

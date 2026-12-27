@@ -1,0 +1,66 @@
+{
+  "kind": "public copy: only internal absolute repo_path/cache_path omitted",
+  "original_plan_sha256": "de09c9f330a0431b7a2b84a6ad21356bf3698492d65b183082637759400b391a",
+  "plan": {
+    "schema": "B13_preflight_v1",
+    "revision": "v1b_verified_speaker_schema",
+    "repo_commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+    "cache_sha256": {
+      "train.npy": "058ad3f93be17548e827c28f785f32830a8c4f2bfeecd70c9d2d19d0c2918772",
+      "train.json": "12baad8b06a64f283e3d352884710c83a454674e4e846c48dbe1118d03bdbeea",
+      "val.npy": "2fe0a454c0f2a010282dacc7a3c6d9a6c6d218ed0aa1d242c54aad47a6c1d549",
+      "val.json": "5f56142216fad4e36d50980441f65ec6958e5b525754af6fb3b850bfc88d1995"
+    },
+    "esc_sha256": "ca660da60191a97de289983a05821c9382d852a38a2ba8428980816b68cf6246",
+    "creator_sha256": "b65af470b71d89cfd1f1727eb8cb4a197766a12e1b723a57dc4f4c61f57a0afe",
+    "split_sha256": "33cc8638d8060d43f270e0154525fccba249450baa1126311f4bf42d562d73c6",
+    "order_sha256": "7067b19c184012aceec1ea00e0ea18e93c7402a23579ba0682c846a484a7e9d1",
+    "metadata_summary_sha256": "efa1609b52767ef82f8621ec121f48297fa7ca7737a7a8b83ff7cd075e15ab22",
+    "preflight_code_sha256": "5e2153935d6227c95fc636676123ed902fffbe2aee041b50e8092048f652ce1d",
+    "source_pin_sha256": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "classes": [
+      "none",
+      "repeat",
+      "impact",
+      "tonal",
+      "nature",
+      "texture"
+    ],
+    "leaves": [
+      "footsteps",
+      "keyboard_typing",
+      "clock_tick",
+      "door_wood_knock",
+      "mouse_click",
+      "glass_breaking",
+      "can_opening",
+      "door_wood_creaks",
+      "fireworks",
+      "clapping",
+      "siren",
+      "car_horn",
+      "clock_alarm",
+      "church_bells",
+      "engine",
+      "chainsaw",
+      "dog",
+      "frog",
+      "chirping_birds",
+      "crow",
+      "rain",
+      "sea_waves",
+      "wind"
+    ],
+    "steps": 240,
+    "batch": 24,
+    "seed": 45,
+    "marks": [
+      60,
+      120,
+      180,
+      240
+    ],
+    "optimizer_updates": 0,
+    "scope": "viewed development only, no E6/independent real confirmation"
+  }
+}

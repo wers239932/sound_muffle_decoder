@@ -1,0 +1,45 @@
+{
+  "schema": "B17_train_matched_v1",
+  "tools": {
+    "b17_scale.py": "dda7ef3fb0e38be1fb4f44295878e45d680519199a20515df58c7e6a4f09ccc2",
+    "b17_core.py": "70b8cb3f63dac75a95c614f5fefcac6ac0f75c54477eec2e1d57eaa08b5e807a",
+    "PREREG_RU.md": "a7329852768324848f386e52850b62e32c8c467bcc8e093161bf4859356a0754"
+  },
+  "b13_code": {
+    "b13_preflight.py": "5e2153935d6227c95fc636676123ed902fffbe2aee041b50e8092048f652ce1d",
+    "b13_features.py": "60824250a2c2685be4054cd43fcfb8d4a32ffa31b46436fce421982d45158b11",
+    "b13_run.py": "05a8ffe94304b2614528a63e1322449ed6c1007096679c39f91a12687e4dbc71",
+    "PINNED_SRC.json": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "PREREG_RU.md": "117a14c48c0c3e4d1bebdd66ce5854b43aff0010d7a94bd5314eb69db81810cd"
+  },
+  "plan_sha256": "47565534ef2b0180104cd7db0c95a399c56a19475766827b29484e9007c10015",
+  "bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "order_sha256": "c465504f20d6ea6cc666337d4884477c5aa2f5bac630e4fced19507d251caa9f",
+  "slot_sha256": "70510094a5525200099638b5c2138e3ba2b311a58da76243d8fcb82fa9da6aa9",
+  "x_feature_sha256": "e6e5cff48261a62a3daea736e9b666805d904a9ac665d018ea9dc05e16c8d369",
+  "b13_plan_sha256": "de09c9f330a0431b7a2b84a6ad21356bf3698492d65b183082637759400b391a",
+  "seed": 45,
+  "initial": "7ee3063e55c371d33013aa2fd0512d5eb008fb3df6bf47bd3192a627e09ebd6b",
+  "parameters": 493214,
+  "steps": 2000,
+  "batch": 24,
+  "marks": [
+    250,
+    500,
+    1000,
+    1500,
+    2000
+  ],
+  "lr": 0.001,
+  "eta": 0.0001,
+  "wd": 0.0002,
+  "clip": 2.0,
+  "leaf_weight": 0.25,
+  "architecture": "residual_CNN_3_32_48_64_96_freq_time_strides_BiGRU64_attention_mean_std_max",
+  "torch": "2.11.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda_deterministic": true,
+  "cublas_config": ":4096:8",
+  "variants": 8,
+  "hard_train_walltime_per_arm": 1050.0
+}

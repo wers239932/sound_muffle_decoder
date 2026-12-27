@@ -1,0 +1,42 @@
+{
+  "scope": "actual B12 aggregate publication; source-receipt maps omitted; original owner-private rows and receipts preserved",
+  "harness_zip_sha256": "102d4170964663070c1aecce924c88e0205cb40ac8170b5176ad10768f1f93b8",
+  "harness_manifest_sha256": "ad66f538038a0e0f0601f2ebe43edb6955b777f43a20201ce0d6ae1aeccdd92a",
+  "private_transfer_zip_sha256": "b4b045214fc1be30301e31ea71b56544e547a4e2fd01003f9fa51e0f5a0deb76",
+  "selection_sha256": "7b2fb93887c6d7a89bd41ee4c8988743490f6698c794494d6a8085eb59b6d517",
+  "private_transfer_manifest_sha256": "3581136c9aac7253333bf1f29710d83caa1f3b6a1959fb3d496fe3f16c5b39d2",
+  "tests_local_passed": 24,
+  "verified_CAL_selected_wavs": 27,
+  "stage_and_verify_raw_Git_PCM": true,
+  "other_role_waveforms_read": false,
+  "utc": {
+    "C1_start": "2026-12-27T07:46:08.6337693Z",
+    "C1_end": "2026-12-27T07:46:37.5792292Z",
+    "exp11c_start": "2026-12-27T07:46:55.4160584Z",
+    "exp11c_end": "2026-12-27T07:47:16.5809161Z"
+  },
+  "model_runs": {
+    "C1": {
+      "original_aggregate_sha256": "2dba39359d8e44ad0e0036a21feed6a63a5555a63dec19c1f8101085d7e3fa50",
+      "public_aggregate_sha256": "7fa4c0667bbfe3cbe27dbae87f18af75fbc25901c8fd811aaf98e17f4fda2dce",
+      "original_plan_sha256": "abd542967aefef9d6644503845bf42d88051f944e861dbc6abe7c692e94074aa",
+      "complete_sha256": "6a1d9bb049e0338c84f08b224c34bb2714754486eb91f4f9f0cf6f76dec48ef0",
+      "guarded_complete_sha256": "b2bc96aba6fd310e89c25c5655f4ccd09e484c1bb59e8c79424da0c1a4fc6647",
+      "private_rows_sha256": "a9749a6e53bcf2507fa6036bd0e126f1ec90db04b480e73f467aea53eac634f8",
+      "private_console_sha256": "5ef766415731b2ed6d69808b3a8705131a4a7de66c02490b568fef483c95234e",
+      "source_receipts_omitted": 27,
+      "passed_exact_guard": true
+    },
+    "exp11c": {
+      "original_aggregate_sha256": "0a98b1d02ed58a9487a49da8aebf0cc8ae9d4e9473ee59ee9b4926e50146caab",
+      "public_aggregate_sha256": "57e6bc060de63d0b6fe16412c36ffab933c5f0b3f161d4900ecbe97bbf734420",
+      "original_plan_sha256": "e1b5f9b21919535835d18957b9333ae74b8426356b3d1c1759d342e5f4fceed4",
+      "complete_sha256": "ca3dea49fce2056d667cb4cf5f9c7076f36b8f5c447ff864a796f04ccb84d33f",
+      "guarded_complete_sha256": "2558ca21024e54f7ba0f0546fa6c144be9611c310c7292ef5a1806231025ae60",
+      "private_rows_sha256": "5c756a42b52a0bb5438c243d1cffa0cf904e722b010f66fd5c0348d2deb76483",
+      "private_console_sha256": "28c8696f9fc9b99674ef69da5d145c3d91b467766fd0559fb7ecd820590c11b3",
+      "source_receipts_omitted": 27,
+      "passed_exact_guard": true
+    }
+  }
+}

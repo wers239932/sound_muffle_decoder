@@ -1,0 +1,15 @@
+{
+  "actual_donor_audio_reads": 0,
+  "actual_real_cache_reads": 0,
+  "core_sha256": "439ac804c9e9eae94d6d78598ac9e6f95b87c5c6c9fc5c988dbe96863dc5f451",
+  "elapsed_seconds": 0.22610120000172174,
+  "errors": 0,
+  "failures": 0,
+  "optimizer_updates": 0,
+  "runner_sha256": "fb46df14e27a87feb5b0c8fc6ec7a939d8fa0a720c899b7a843cd5609c9a69e8",
+  "schema": "B15B_SYNTHETIC_TESTS",
+  "stock_D_SNR_synthetic_only": true,
+  "successful": true,
+  "test_sha256": "a8987c24e025b50057e6a0a0a7c0009fcd5d1d77bec5b2d33abc61ee1fa7796c",
+  "tests": 12
+}

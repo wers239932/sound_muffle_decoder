@@ -1,0 +1,27 @@
+{
+  "schema": "B13 train arm v1",
+  "arm": "Y",
+  "plan_pre_sha256": "de09c9f330a0431b7a2b84a6ad21356bf3698492d65b183082637759400b391a",
+  "dry_sha256": "5e36e19bae405ed46a3fe52bdac3e43b7d18b044689ce9571602acfd996c9567",
+  "tools": {
+    "b13_preflight.py": "5e2153935d6227c95fc636676123ed902fffbe2aee041b50e8092048f652ce1d",
+    "b13_features.py": "60824250a2c2685be4054cd43fcfb8d4a32ffa31b46436fce421982d45158b11",
+    "b13_run.py": "05a8ffe94304b2614528a63e1322449ed6c1007096679c39f91a12687e4dbc71",
+    "PINNED_SRC.json": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "PREREG_RU.md": "117a14c48c0c3e4d1bebdd66ce5854b43aff0010d7a94bd5314eb69db81810cd"
+  },
+  "initial": "f6d6e95f2a94159d7affb5baf255cf75a50f8a2ccb67c1473b02b74cd44c7562",
+  "parameters": 85045,
+  "X_feature_sha256": "e6e5cff48261a62a3daea736e9b666805d904a9ac665d018ea9dc05e16c8d369",
+  "Y_feature_sha256": "ef8bbacf3376716ce8f5c9803b1571908595e3b78304bf8a6174065dc3d1290d",
+  "seed": 45,
+  "steps": 240,
+  "batch": 24,
+  "lr": 0.001,
+  "eta": 0.0001,
+  "wd": 0.0002,
+  "clip": 2.0,
+  "leaf_weight": 0.25,
+  "torch": "2.11.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

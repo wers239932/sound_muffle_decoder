@@ -1,0 +1,19 @@
+FROZEN 480 metadata-only plan 4b50f580b8f9f8daf81e5a42d456c84e19ebf8d9cb8a44e40ebefbf87e0c7f45
+A parity 60 /480
+A parity 120 /480
+A parity 180 /480
+A parity 240 /480
+A parity 300 /480
+A parity 360 /480
+A parity 420 /480
+A parity 480 /480
+exact TRAIN donor WAV raw/PCM/Git 76
+B technical rows 60 /480 accepted 5
+B technical rows 120 /480 accepted 12
+B technical rows 180 /480 accepted 13
+B technical rows 240 /480 accepted 17
+B technical rows 300 /480 accepted 22
+B technical rows 360 /480 accepted 24
+B technical rows 420 /480 accepted 29
+B technical rows 480 /480 accepted 32
+{"schema": "B15_FOREGROUND_AB_ACTUAL_PREFLIGHT", "status": "TECHNICAL_UNDERFILL_NO_GO", "plan_sha256": "4b50f580b8f9f8daf81e5a42d456c84e19ebf8d9cb8a44e40ebefbf87e0c7f45", "planned": 480, "processed_rows": 480, "processed_by_family": {"texture": 24, "clean": 96, "repeat": 144, "tonal": 72, "impact": 96, "nature": 48}, "accepted": {"total": 32, "fraction": 0.02, "minimum": 400, "per_family": {"repeat": 12, "impact": 5, "tonal": 5, "nature": 2, "texture": 0, "clean": 8}, "minimum_per_family": {"repeat": 108, "impact": 72, "tonal": 54, "nature": 36, "texture": 18, "clean": 72}, "unique_donor_groups": 21, "minimum_donor_groups": 34, "max_accepted_per_group": 3, "passed": false, "no_replacement": true}, "rejected_processed": 448, "reasons": {"no_technical_crop": 448}, "crop_attempts": 1417, "donor_files_verified": 76, "A_replayed": 480, "A_bitexact": 0, "A_maxrel": 2.1334396070716268e-07, "A_maxabs": 1.7881393432617188e-07, "A_rmsrel_max": 9.739576574131023e-08, "elapsed_seconds": 14.0, "optimizer_steps": 0, "val_wave_read": false, "confirmation_read": false, "foreground_only_scope": "train technical donor accent/channel/reverb jointly differ; not semantic/independent real confirmation", "not_training_authorization": true, "no_replacement": true, "target_rms_delta_db_max": 2.6215143856409876e-08, "target_snr_delta_db_max": 2.6215144277585978e-08, "stock_active_rms_delta_db_max": 0.9837881477357878, "stock_SNR_max_delta_db_max": 0.9837881477253942, "full_rms_delta_db_max": 1.4396072640546984, "prior_rms_delta_db_max": 1.497051326970103, "mixed_peak_max": 0.9846315383911133, "prior_activity_B_min": 0.4444444444444444, "prior_activity_delta_max": 0.19047619047619047, "target_activity_B_min": 0.746031746031746, "target_activity_delta_max": 0.15873015873015872, "B_x_identical_A_count": 0, "minimum_free_ram_gib_observed": 6.308727264404297}

@@ -1,0 +1,7 @@
+# B15b: matched foreground append - actual technical NO_GO
+
+This is not B15 relaxed replacement. Both arms would append new matched foreground mixtures to original restoration TRAIN1600; A cached official train-clean100 source and B recorded SpeechOcean official TRAIN donor pool (52 groups, 76 utterances). Same N reference and fixed SNR/geometry; no claim of pure accent or independent speaker identity across corpora.
+
+Frozen 480 slots, all assigned and processed. Legacy stock D replay passed 480 (max relative 2.557603e-7). Technical pass 400/480 (required432). All80 rejected for common gain below .25. Per family repeat113/144, impact85/96, tonal57/72, nature40/48, texture15/24, clean90/96. Only clean meets per-family minimum. A/B 244/52 retained donor groups, all400 shared N hash pairs independently checked. Exact canonical TRAIN unchanged, no append arrays, no optimizer, no val/CAL/confirmation/E6 wave read. Exit3; no rematch, retry, partial training or quality claim. 12 synthetic tests passed before launch.
+
+This public ZIP contains actual aggregate, independent audit, supervisor receipt, exact prospective code/test/prereg except one documented portable host guard replacement. Original hashes listed in PUBLICATION_NOTE. Runtime approval and private source dependencies are intentionally not supplied; no personal source IDs, raw traces, donor material, audio, weights or unexecuted trainer. Prior B15 exact loader stock source pins documented in runner. No release or READY.

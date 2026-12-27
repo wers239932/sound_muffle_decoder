@@ -1,0 +1,12 @@
+{
+  "stage": "FINAL_EVAL",
+  "exit_code": 0,
+  "reason": null,
+  "elapsed_seconds": 13.860000000000582,
+  "min_sampled_available_RAM_bytes": 7829381120,
+  "utc": "2026-12-27T09:00:37.108988+00:00",
+  "state": "EVAL_COMPLETE",
+  "COMPLETE.json": "7490823576a79e3ba05e9479bbb89f39e3c082046e84a1c5a64e6702c6e90756",
+  "AGGREGATE.json": "34926dafd115ea41b52b06f78786658bed15883ca61fe719cf0040173e02ea97",
+  "PRIVATE_ROWS.json": "2bf885c661bb5f3c3236035c4bc8e495283a8ed72582dd1f2650df97835db521"
+}

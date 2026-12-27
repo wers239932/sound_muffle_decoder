@@ -1,0 +1,9 @@
+{
+  "estimated_remaining_seconds": 114.25499999556632,
+  "optimizer_updates": 0,
+  "p90_seconds": 0.014999999999417923,
+  "remaining_seconds": 868.5619999999981,
+  "state": "TIMING",
+  "timing_cases": 32,
+  "valid_slots": 7649
+}

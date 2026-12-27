@@ -1,0 +1,51 @@
+{
+  "A_bitexact": 0,
+  "A_maxabs": null,
+  "A_maxrel": null,
+  "A_replayed": 0,
+  "A_rmsrel_max": null,
+  "accepted": {
+    "fraction": 0.0,
+    "max_accepted_per_group": 0,
+    "minimum": 400,
+    "minimum_donor_groups": 34,
+    "minimum_per_family": {
+      "clean": 72,
+      "impact": 72,
+      "nature": 36,
+      "repeat": 108,
+      "texture": 18,
+      "tonal": 54
+    },
+    "no_replacement": true,
+    "passed": false,
+    "per_family": {
+      "clean": 0,
+      "impact": 0,
+      "nature": 0,
+      "repeat": 0,
+      "texture": 0,
+      "tonal": 0
+    },
+    "total": 0,
+    "unique_donor_groups": 0
+  },
+  "confirmation_read": false,
+  "crop_attempts": 0,
+  "donor_files_verified": 0,
+  "elapsed_seconds": 0.062000000001717126,
+  "foreground_only_scope": "train technical donor accent/channel/reverb jointly differ; not semantic/independent real confirmation",
+  "no_replacement": true,
+  "not_training_authorization": true,
+  "optimizer_steps": 0,
+  "plan_sha256": null,
+  "planned": 480,
+  "processed_by_family": {},
+  "processed_rows": 0,
+  "reason": "KeyError",
+  "reasons": {},
+  "rejected_processed": 0,
+  "schema": "B15_FOREGROUND_AB_ACTUAL_PREFLIGHT",
+  "status": "BLOCKED_EXCEPTION_NO_GO",
+  "val_wave_read": false
+}

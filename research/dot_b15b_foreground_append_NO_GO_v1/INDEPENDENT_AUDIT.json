@@ -1,0 +1,21 @@
+{
+  "state": "INDEPENDENT_UNDERFILL_AUDIT_PASS",
+  "aggregate_sha256": "620b38e199c4fa637154d642f85c78fe27249f0e1537c1231873624c6cacb92d",
+  "pair_receipts_sha256": "aee040a6fa46716f6f192d63ca26e5aa0aa9c9afd7b7488c227be73da386ce50",
+  "pair_plan_sha256": "19b6805291e134e6597397294b805bf5e29b0a903ec628d97ecc681b87985c77",
+  "planned_assigned_pairs": 480,
+  "accepted_pairs": 400,
+  "rejected_pairs": 80,
+  "accepted_per_family": {
+    "repeat": 113,
+    "tonal": 57,
+    "clean": 90,
+    "impact": 85,
+    "nature": 40,
+    "texture": 15
+  },
+  "accepted_shared_N_ref_hash_verified": 400,
+  "append_arrays_absent": true,
+  "canonical_train_sha256_unchanged": true,
+  "optimizer_updates": 0
+}

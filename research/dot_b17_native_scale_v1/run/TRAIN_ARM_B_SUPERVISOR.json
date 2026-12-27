@@ -1,0 +1,35 @@
+{
+  "stage": "B",
+  "exit_code": 0,
+  "reason": null,
+  "elapsed_seconds": 75.68799999999464,
+  "utc": "2026-12-27T08:50:27.102357+00:00",
+  "gpu_samples": 72,
+  "max_sampled_gpu_memory_mib": 637,
+  "max_sampled_gpu_util_pct": 67,
+  "max_sampled_gpu_temp_c": 71,
+  "min_sampled_available_RAM_bytes": 6294671360,
+  "checkpoint_receipts": {
+    "250": {
+      "checkpoint_sha256": "601e88595e2e01b378e97dd63bd3c7f9b7ef8426a51f857248f14005d0c2b482",
+      "receipt_sha256": "1597f04af2e73125a6fb05ccea7eba5ae9a5fdd2bcc075b8e0013b33002c4766"
+    },
+    "500": {
+      "checkpoint_sha256": "7011f1c862efe3f33ec2fee3b7f8fc8d1320002f7669f1179f128e9eba1c785c",
+      "receipt_sha256": "27c940ad3d78fe4e6f3ac38c43e885f8e0722aea993e98f70ce6fe7e6fe4e680"
+    },
+    "1000": {
+      "checkpoint_sha256": "2de4dd25b3210b0c7b08d1e7a1064fe4e12c9898fe87b8fa70f76c79593b44e1",
+      "receipt_sha256": "3c6aa27e5d0eb5bb537fed2c298c8ddf999fed33e42f5e476133f6efd1bb82ff"
+    },
+    "1500": {
+      "checkpoint_sha256": "f4ea5d0b9c1b22072a80212935ced0200afc6fb38b5d27573c1c2af56546d453",
+      "receipt_sha256": "1811a91d5a72697bfc1b649c11dffb83f6e209fef46f8808517dd36eab458c3e"
+    },
+    "2000": {
+      "checkpoint_sha256": "73a602b80dcd682f1eafacf33c3cd399a417963192de051db125771d06ad7e62",
+      "receipt_sha256": "af630d1bb14092dd2d5a614cab9389b3e6da23865bcce1b1b27c4a3770ebd06a"
+    }
+  },
+  "state": "ARM_COMPLETE"
+}

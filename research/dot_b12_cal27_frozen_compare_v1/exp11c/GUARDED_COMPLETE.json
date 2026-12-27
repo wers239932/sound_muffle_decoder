@@ -1,0 +1,16 @@
+{
+  "state": "GUARDED_COMPLETE",
+  "label": "public_exp11c",
+  "checkpoint_sha256": "621d801e2c322372a8872cfd7bd0ab1d13dd631cab38621620d23c999b610a56",
+  "selection_sha256": "7b2fb93887c6d7a89bd41ee4c8988743490f6698c794494d6a8085eb59b6d517",
+  "aggregate_sha256": "0a98b1d02ed58a9487a49da8aebf0cc8ae9d4e9473ee59ee9b4926e50146caab",
+  "complete_sha256": "ca3dea49fce2056d667cb4cf5f9c7076f36b8f5c447ff864a796f04ccb84d33f",
+  "counts": {
+    "eligible_speakers": 17,
+    "eligible_cases": 68,
+    "pair_rows": 272,
+    "negative_rows": 68
+  },
+  "optimizer_steps": 0,
+  "production_pass": false
+}

@@ -1,0 +1,33 @@
+{
+  "state": "INDEPENDENT_SCORE_AUDIT_PASS",
+  "score_ready_sha256": "f995df1e0da6ec5d294b1a3f769d50dbe06691e3f6c5ec5051f491c2333b9256",
+  "score_file_sha256": "285c1359d5d3190e31acd9d9712afe56e91e6c51b65238d3bfc83e5f912fff7c",
+  "private_rows_sha256": "947c0b73d30438bc6d2de0f7fb453e5cae133a168277f35ddd44bb211d8ad03d",
+  "valid_slot_target_score_joins_verified": 7649,
+  "invalid_zero_slots_verified": 47,
+  "score_shape": [
+    962,
+    8,
+    521
+  ],
+  "score_min": 0.0,
+  "score_max": 0.99609375,
+  "clips": 0,
+  "clip_rows": 0,
+  "repeat_count": 4,
+  "valid_first_last_repeat_exact": true,
+  "parent_bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "frozen_yamnet_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "timing": {
+    "estimated_remaining_seconds": 114.25499999556632,
+    "optimizer_updates": 0,
+    "p90_seconds": 0.014999999999417923,
+    "remaining_seconds": 868.5619999999981,
+    "state": "TIMING",
+    "timing_cases": 32,
+    "valid_slots": 7649
+  },
+  "optimizer_updates": 0,
+  "scope": "derived X-score arrays only; no raw data read or external transfer",
+  "elapsed_seconds": 0.20300000000133878
+}

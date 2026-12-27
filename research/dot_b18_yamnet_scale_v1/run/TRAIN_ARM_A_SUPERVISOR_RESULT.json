@@ -1,0 +1,31 @@
+{
+  "stage": "A",
+  "exit_code": 0,
+  "reason": null,
+  "elapsed_seconds": 15.031000000002678,
+  "min_sampled_available_RAM_bytes": 7902715904,
+  "utc": "2026-12-27T09:00:08.897362+00:00",
+  "checkpoint_receipts": {
+    "250": {
+      "checkpoint_sha256": "025aef89722756d01aced572bbfdba445177a92883233314cdfe7f32c785bbfe",
+      "receipt_sha256": "e8ba648e2dff0faaff6ff33848922df4e0d3a2bde84e49a2f1cc10e81998e8c3"
+    },
+    "500": {
+      "checkpoint_sha256": "1dba66d456c4c4e95ad0d681543cca18e71a2ffe29faa14c07fb1d789110b8d5",
+      "receipt_sha256": "4d1159053334550eb711cd6ed85e96f8a3a9bb3803e902937570f26147e9da12"
+    },
+    "1000": {
+      "checkpoint_sha256": "2ff9092f1cad4a1a29ccdd0e0310e8a3e09b2b29b81c1d7444ad78d22669b94a",
+      "receipt_sha256": "caa014863b16a45349233b4359e4e426191b89a1dcb1f16937942136f5b31606"
+    },
+    "1500": {
+      "checkpoint_sha256": "ea4562087d65b3e96faa932ed96095e7359177c6dbdb3e781ca608cd410b8aca",
+      "receipt_sha256": "2e2da9dfdac5c9d59d942ac8d7bfb96a86fcd50c04b98484c102036e57cda63f"
+    },
+    "2000": {
+      "checkpoint_sha256": "cb772613ec62902135b6c20e6c9fb0768b370efe36715299f90703794130e94c",
+      "receipt_sha256": "8b42cac21f942006515a5ce8db5914e4831ed8330b1119329598421d9d0f93ea"
+    }
+  },
+  "state": "ARM_COMPLETE"
+}

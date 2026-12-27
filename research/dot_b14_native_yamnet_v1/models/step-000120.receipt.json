@@ -1,0 +1,8 @@
+{
+  "checkpoint_sha256": "29e764836826042ce0f5a8d73ee96d1b730ba41f7b3fef2c54d4703e6b021d3d",
+  "elapsed_seconds": 0.4219999999986612,
+  "history_sha256": "f9281e78791abc8d3987aef58d4dcac057b72c1ceb751a0df3b51db197185540",
+  "model_state_sha256": "03e159b557a9d2c01727ab182687c56dc9f36a454e0a30f943eddbbaf52de5c3",
+  "step": 120,
+  "train_plan_sha256": "c06f57233fe09f47314005f27deddfa2f474d590d71592098732af913cbaa4d9"
+}

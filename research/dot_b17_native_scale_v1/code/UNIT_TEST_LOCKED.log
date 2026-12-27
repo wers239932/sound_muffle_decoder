@@ -1,0 +1,14 @@
+test_ast_and_sha_literals (test_b17.T.test_ast_and_sha_literals) ... ok
+test_donor_split_and_determinism (test_b17.T.test_donor_split_and_determinism) ... ok
+test_model_cpu_forward_backward_repeat (test_b17.T.test_model_cpu_forward_backward_repeat) ... ok
+test_order_exact_B13 (test_b17.T.test_order_exact_B13) ... ok
+test_slot_cycle_no_replacement (test_b17.T.test_slot_cycle_no_replacement) ... ok
+test_stock_mix_and_D_synthetic_only (test_b17.T.test_stock_mix_and_D_synthetic_only) ... ok
+test_target_feature_exact_synthetic (test_b17.T.test_target_feature_exact_synthetic) ... ok
+test_timing_count (test_b17.T.test_timing_count) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.843s
+
+OK
+CPU_SYNTHETIC_PARAMETERS 493214

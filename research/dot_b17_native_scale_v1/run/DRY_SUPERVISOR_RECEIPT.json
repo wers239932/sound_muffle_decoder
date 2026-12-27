@@ -1,0 +1,15 @@
+{
+  "state": "COMPLETE",
+  "exit_code": 0,
+  "elapsed_seconds": 11.18800000000192,
+  "utc": "2026-12-27T08:46:28.891522+00:00",
+  "bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "optimizer_updates": 0,
+  "gpu_samples": 32,
+  "max_sampled_gpu_memory_mib": 635,
+  "max_sampled_gpu_util_pct": 49,
+  "max_sampled_gpu_temp_c": 48,
+  "cublas_workspace_config": ":4096:8",
+  "TRAIN_RECIPE.json": "f450051e25e54b34d793b7fae217956a80af14503699d199b5c0e37910045cc4",
+  "DRY_READY.json": "aa30a59c229a5363f3359d98351c99e523df50af971fbf5177ae02e8e5cae153"
+}

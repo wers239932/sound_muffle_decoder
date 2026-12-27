@@ -1,0 +1,10 @@
+# B18 native run handoff
+
+Code-only until root approves B17 eligible bank and actual B18 feature stage. Same G5, no transfer, no new download, no original files edited. From this directory, in PowerShell set CUDA_VISIBLE_DEVICES=-1 and OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=NUMEXPR_NUM_THREADS=1 for the separate process. Exact existing B14 LiteRT python dot_inputs_b14_native/.venv_b14/Scripts/python.exe for score; dot_research/.venv/Scripts/python.exe for CPU Torch head. Every call Python -X utf8 -B. All outputs in fresh B18 direct child run1, B17/B14 paths are exact read-only.
+
+1. Root approves exact B17 BANK_READY SHA. LiteRT Python b18_score.py --out <B18/run1> --approved-bank-sha <actual B17 BANK_READY SHA>. Input is B17 valid X1s targets only; no invalid scoring/re-render or raw N/S. Score stage<=900s, immutable SCORE_READY or NO_GO. 32 timing cases and first/last repeat. 
+2. CPU Torch Python b18_train.py dry --out <same> --approved-score-sha <actual SCORE_READY SHA>. Uses exact B14 originals/norm/source and actual valid B17 slots. No optimizer yet. Root review DRY_READY.
+3. CPU Torch Python b18_train.py train --out <same> --approved-score-sha <same> --approved-dry-sha <actual DRY_READY SHA> --arm A --stop 2000 then B (or committed marks250,500,1000,1500,2000). Separate root authorization and no heavy competing jobs. Hard 600s per arm, independent optimizer, no extra budget or failed-gate retry.
+4. CPU Torch Python b18_train.py evaluate --out <same> --approved-score-sha <same>, once both final checkpoints complete. Exact original FIT/CAL/DEV evaluation; reports private rows kept local and aggregate after audit. No independently validated classifier or waveform guarantee. Preserve original tests, receipts and all registered checkpoints. If B17 run1 not eligible exact known plan, stop B18; no bypass/reselection.
+
+Expected score array max shape 962x8x521, float32 =16,038,464 bytes (+header). No raw waveform transfer or raw S/N reads. B18 reads existing exact private B17 X target-only bank, not original cache waveforms. 

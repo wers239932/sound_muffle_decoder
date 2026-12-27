@@ -1,0 +1,2638 @@
+{
+  "kind": "publication derivative: source_receipts map omitted; all numerical aggregate fields unchanged",
+  "original_aggregate_sha256": "0a98b1d02ed58a9487a49da8aebf0cc8ae9d4e9473ee59ee9b4926e50146caab",
+  "omitted_source_receipt_count": 27,
+  "aggregate": {
+    "state": "COMPLETE",
+    "plan_sha256": "e1b5f9b21919535835d18957b9333ae74b8426356b3d1c1759d342e5f4fceed4",
+    "selection_sha256": "7b2fb93887c6d7a89bd41ee4c8988743490f6698c794494d6a8085eb59b6d517",
+    "selected_speakers": 27,
+    "eligible_speakers": 17,
+    "excluded_speakers": 10,
+    "eligible_cases": 68,
+    "methods": [
+      "D_input",
+      "public_exp11c"
+    ],
+    "scope": "CAL developmental template response, not operational FP/min/real negative confirmation",
+    "other_role_waveforms_read": false,
+    "optimizer_steps": 0,
+    "production_pass": false,
+    "elapsed_seconds": 15.625,
+    "rows_sha256": "5c756a42b52a0bb5438c243d1cffa0cf904e722b010f66fd5c0348d2deb76483",
+    "aggregate": {
+      "D_input": {
+        "strata": {
+          "-12:all": {
+            "pairs": 34,
+            "speakers": 17,
+            "events": 8,
+            "stats": {
+              "gplus": {
+                "speech_mean": 0.8774203452749921,
+                "procedural_mean": 0.9366981063577388,
+                "speaker_cluster": {
+                  "mean": -0.05927776108274654,
+                  "ci95": [
+                    -0.08494547330431124,
+                    -0.037171370518615555
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.059208444007551736,
+                  "ci95": [
+                    -0.07252880413939918,
+                    -0.04345497918686609
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.05927776108274654,
+                  "ci95": [
+                    -0.0946205788469819,
+                    -0.03173194937173619
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "gminus": {
+                "speech_mean": -0.00019012134253395115,
+                "procedural_mean": 0.0001520868528127678,
+                "speaker_cluster": {
+                  "mean": -0.0003422081953467189,
+                  "ci95": [
+                    -0.002897051336592546,
+                    0.0021426877427861337
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.0003718925481099686,
+                  "ci95": [
+                    -0.0020009770152436346,
+                    0.001642008188136083
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.0003422081953467189,
+                  "ci95": [
+                    -0.004544473575061411,
+                    0.004423291795316424
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "abs_gminus": {
+                "speech_mean": 0.0043698421744369715,
+                "procedural_mean": 0.0031947758670658618,
+                "speaker_cluster": {
+                  "mean": 0.0011750663073711101,
+                  "ci95": [
+                    -0.0006116319750692687,
+                    0.0028919076231529186
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.0011732600798207606,
+                  "ci95": [
+                    0.00014400927970570446,
+                    0.0023820806444001634
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0011750663073711101,
+                  "ci95": [
+                    -0.0016986107896879543,
+                    0.0038095412355070436
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "gdiff": {
+                "speech_mean": 0.8776104666175261,
+                "procedural_mean": 0.9365460195049258,
+                "speaker_cluster": {
+                  "mean": -0.05893555288739977,
+                  "ci95": [
+                    -0.08565861007503318,
+                    -0.03685174595391444
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.05883655145944172,
+                  "ci95": [
+                    -0.07242925055924146,
+                    -0.04315974875601636
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.05893555288739977,
+                  "ci95": [
+                    -0.09461160245752986,
+                    -0.03148666345707181
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "sdr_add": {
+                "speech_mean": 17.38592444821293,
+                "procedural_mean": 22.904602367784975,
+                "speaker_cluster": {
+                  "mean": -5.518677919572046,
+                  "ci95": [
+                    -7.099172079047232,
+                    -4.011281150510231
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -5.5278081842187285,
+                  "ci95": [
+                    -6.971626202819114,
+                    -3.9905812397160925
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -5.518677919572046,
+                  "ci95": [
+                    -7.941324833168201,
+                    -3.3457488322254534
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "false_template": {
+                "speech_mean": 0.0,
+                "procedural_mean": 0.0,
+                "speaker_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "outside_relative": {
+                "speech_mean": 0.0036915232899630817,
+                "procedural_mean": 0.0028472559254588527,
+                "speaker_cluster": {
+                  "mean": 0.0008442673645042289,
+                  "ci95": [
+                    -0.0002520572076827157,
+                    0.0026014900970758644
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.0009247690479131863,
+                  "ci95": [
+                    -5.159344423123104e-05,
+                    0.002134175725368287
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.000844267364504229,
+                  "ci95": [
+                    -0.0003922076295542133,
+                    0.0036502078123549614
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_minus_coef_abs": {
+                "speech_mean": 0.9465510662062679,
+                "procedural_mean": 0.889712393585983,
+                "speaker_cluster": {
+                  "mean": 0.05683867262028496,
+                  "ci95": [
+                    0.03657348023718319,
+                    0.0788845047393695
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.05655040191745042,
+                  "ci95": [
+                    0.05055989709636573,
+                    0.06227241889442384
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.05683867262028497,
+                  "ci95": [
+                    0.0324874932551197,
+                    0.08370217549148583
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_minus_rms": {
+                "speech_mean": 0.06424019900777278,
+                "procedural_mean": 0.06047436843340314,
+                "speaker_cluster": {
+                  "mean": 0.0037658305743696386,
+                  "ci95": [
+                    0.0024917519730833183,
+                    0.0050845419826300465
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.0037475739651797505,
+                  "ci95": [
+                    0.0033409055378522514,
+                    0.004190127589201228
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0037658305743696386,
+                  "ci95": [
+                    0.0022249246096757162,
+                    0.005419449689260965
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_plus_rms": {
+                "speech_mean": 0.06423451519433013,
+                "procedural_mean": 0.06046935601138254,
+                "speaker_cluster": {
+                  "mean": 0.003765159182947574,
+                  "ci95": [
+                    0.0024948885267702184,
+                    0.005082619015749362
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.003747123524217432,
+                  "ci95": [
+                    0.0033390322006608946,
+                    0.004187000893277423
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.003765159182947574,
+                  "ci95": [
+                    0.002225823367079768,
+                    0.00542250600900623
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "speech_null": {
+                "template_trials": 34,
+                "false_template_trials": 0,
+                "speaker_groups": 17,
+                "speaker_max_abs_p95": 0.016340033957259546,
+                "worst_abs": 0.020635718216973346
+              },
+              "procedural_null": {
+                "template_trials": 34,
+                "false_template_trials": 0,
+                "speaker_groups": 17,
+                "speaker_max_abs_p95": 0.016587752188565223,
+                "worst_abs": 0.02331778079452484
+              }
+            }
+          },
+          "-12:prompt_nonshared": {
+            "pairs": 32,
+            "speakers": 16,
+            "events": 8,
+            "stats": {
+              "gplus": {
+                "speech_mean": 0.8827156533001714,
+                "procedural_mean": 0.9433759790786924,
+                "speaker_cluster": {
+                  "mean": -0.06066032577852089,
+                  "ci95": [
+                    -0.08805580520797239,
+                    -0.03658203541794906
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.06057675201473794,
+                  "ci95": [
+                    -0.0739184938010357,
+                    -0.04461248998667765
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.06066032577852089,
+                  "ci95": [
+                    -0.09782330911082977,
+                    -0.03166383909247408
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "gminus": {
+                "speech_mean": -0.0002981138607778818,
+                "procedural_mean": -0.00017899162664944228,
+                "speaker_cluster": {
+                  "mean": -0.00011912223412843966,
+                  "ci95": [
+                    -0.0027745347328095938,
+                    0.0025189490411362614
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.00041527801135999513,
+                  "ci95": [
+                    -0.0018822923178568544,
+                    0.0015711006700755623
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.00011912223412843936,
+                  "ci95": [
+                    -0.004464299024630732,
+                    0.004851823727508613
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "abs_gminus": {
+                "speech_mean": 0.004420503712464574,
+                "procedural_mean": 0.0028473652600392117,
+                "speaker_cluster": {
+                  "mean": 0.0015731384524253623,
+                  "ci95": [
+                    -0.00011469036593700482,
+                    0.0031680823596279667
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.0014543241561784013,
+                  "ci95": [
+                    0.0004206710697370008,
+                    0.0025584760060951154
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0015731384524253623,
+                  "ci95": [
+                    -0.001246984675228972,
+                    0.004055109066065516
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "gdiff": {
+                "speech_mean": 0.8830137671609494,
+                "procedural_mean": 0.9435549707053418,
+                "speaker_cluster": {
+                  "mean": -0.06054120354439238,
+                  "ci95": [
+                    -0.08832605312326389,
+                    -0.03676773345777536
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.06016147400337789,
+                  "ci95": [
+                    -0.0737256442128258,
+                    -0.04435135870879733
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.06054120354439238,
+                  "ci95": [
+                    -0.09807890767706291,
+                    -0.031681790519077595
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "sdr_add": {
+                "speech_mean": 17.758316518608915,
+                "procedural_mean": 23.626640178718397,
+                "speaker_cluster": {
+                  "mean": -5.868323660109479,
+                  "ci95": [
+                    -7.431032013192671,
+                    -4.415089908336976
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -5.77675216213906,
+                  "ci95": [
+                    -7.109467787321063,
+                    -4.324665672749827
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -5.868323660109478,
+                  "ci95": [
+                    -8.122381658093309,
+                    -3.7227896896948014
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "false_template": {
+                "speech_mean": 0.0,
+                "procedural_mean": 0.0,
+                "speaker_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "outside_relative": {
+                "speech_mean": 0.0038780181637067847,
+                "procedural_mean": 0.002951899795819217,
+                "speaker_cluster": {
+                  "mean": 0.0009261183678875675,
+                  "ci95": [
+                    -0.00022559743377621058,
+                    0.0027824292813289804
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.000925573291743487,
+                  "ci95": [
+                    -5.402194842494148e-05,
+                    0.00212416799215389
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0009261183678875675,
+                  "ci95": [
+                    -0.0004221204697954269,
+                    0.003754963287185535
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_minus_coef_abs": {
+                "speech_mean": 0.9492920502915881,
+                "procedural_mean": 0.8944170117297345,
+                "speaker_cluster": {
+                  "mean": 0.054875038561853565,
+                  "ci95": [
+                    0.03380905877353862,
+                    0.07811094474849321
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.05466746545471108,
+                  "ci95": [
+                    0.04890924422823097,
+                    0.0609682668097073
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.054875038561853565,
+                  "ci95": [
+                    0.030916250160372343,
+                    0.08405611194437584
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_minus_rms": {
+                "speech_mean": 0.06464177955110373,
+                "procedural_mean": 0.06099534098697233,
+                "speaker_cluster": {
+                  "mean": 0.0036464385641313967,
+                  "ci95": [
+                    0.002330826657607044,
+                    0.005063770765464971
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.003631465056339194,
+                  "ci95": [
+                    0.003239408185879066,
+                    0.0040996278732157035
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0036464385641313967,
+                  "ci95": [
+                    0.002099166828748937,
+                    0.005415586021534364
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_plus_rms": {
+                "speech_mean": 0.06463421109618396,
+                "procedural_mean": 0.06098856483951268,
+                "speaker_cluster": {
+                  "mean": 0.0036456462566712734,
+                  "ci95": [
+                    0.002330926918985867,
+                    0.005061565887852083
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.00363001117516267,
+                  "ci95": [
+                    0.0032364474080163936,
+                    0.004098797227126261
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0036456462566712734,
+                  "ci95": [
+                    0.002097756098639513,
+                    0.005410097583538236
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "speech_null": {
+                "template_trials": 32,
+                "false_template_trials": 0,
+                "speaker_groups": 16,
+                "speaker_max_abs_p95": 0.016608514223491664,
+                "worst_abs": 0.020635718216973346
+              },
+              "procedural_null": {
+                "template_trials": 32,
+                "false_template_trials": 0,
+                "speaker_groups": 16,
+                "speaker_max_abs_p95": 0.017008378976437706,
+                "worst_abs": 0.02331778079452484
+              }
+            }
+          },
+          "-20:all": {
+            "pairs": 34,
+            "speakers": 17,
+            "events": 8,
+            "stats": {
+              "gplus": {
+                "speech_mean": 0.7898529356449514,
+                "procedural_mean": 0.9094625215643891,
+                "speaker_cluster": {
+                  "mean": -0.1196095859194377,
+                  "ci95": [
+                    -0.1610021540412842,
+                    -0.08239999986850742
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.11879563781081295,
+                  "ci95": [
+                    -0.1386256212328697,
+                    -0.09618197353902416
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.1196095859194377,
+                  "ci95": [
+                    -0.1776258022008832,
+                    -0.07315274602220799
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "gminus": {
+                "speech_mean": -0.0004775629511005872,
+                "procedural_mean": 0.00038202498054549583,
+                "speaker_cluster": {
+                  "mean": -0.0008595879316460825,
+                  "ci95": [
+                    -0.0072770639648737446,
+                    0.005382188602443204
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.000934151555815338,
+                  "ci95": [
+                    -0.005026226816914377,
+                    0.004124538605963601
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.0008595879316460825,
+                  "ci95": [
+                    -0.01141520182263946,
+                    0.01111080702829138
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "abs_gminus": {
+                "speech_mean": 0.010976547350881945,
+                "procedural_mean": 0.008024914284974706,
+                "speaker_cluster": {
+                  "mean": 0.0029516330659072358,
+                  "ci95": [
+                    -0.0015363504468148732,
+                    0.007264143972747256
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.0029470959867624056,
+                  "ci95": [
+                    0.00036173485649340447,
+                    0.0059835164909125774
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0029516330659072358,
+                  "ci95": [
+                    -0.004266718052035758,
+                    0.00956913513481133
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "gdiff": {
+                "speech_mean": 0.790330498596052,
+                "procedural_mean": 0.9090804965838437,
+                "speaker_cluster": {
+                  "mean": -0.11874999798779165,
+                  "ci95": [
+                    -0.16065190591552136,
+                    -0.08165814552141287
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.11786148625499765,
+                  "ci95": [
+                    -0.1355106298154324,
+                    -0.09688440155596952
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.11874999798779165,
+                  "ci95": [
+                    -0.17384734744246272,
+                    -0.07471496355786772
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "sdr_add": {
+                "speech_mean": 13.080845759928224,
+                "procedural_mean": 20.840052589793903,
+                "speaker_cluster": {
+                  "mean": -7.759206829865678,
+                  "ci95": [
+                    -9.581696094372095,
+                    -6.022175229687526
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -7.727664208287598,
+                  "ci95": [
+                    -9.227783795950318,
+                    -6.079100749378439
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -7.759206829865678,
+                  "ci95": [
+                    -10.502163075313948,
+                    -5.359202968631847
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "false_template": {
+                "speech_mean": 0.0,
+                "procedural_mean": 0.0,
+                "speaker_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "outside_relative": {
+                "speech_mean": 0.003764017465351004,
+                "procedural_mean": 0.004296748868766708,
+                "speaker_cluster": {
+                  "mean": -0.0005327314034157043,
+                  "ci95": [
+                    -0.002777141526729903,
+                    0.0008002462157655862
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.0004046167053282758,
+                  "ci95": [
+                    -0.0018015376585284327,
+                    0.0007598563964271885
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.0005327314034157044,
+                  "ci95": [
+                    -0.003926469174832256,
+                    0.0010543268791858855
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_minus_coef_abs": {
+                "speech_mean": 0.9465510662062679,
+                "procedural_mean": 0.889712393585983,
+                "speaker_cluster": {
+                  "mean": 0.05683867262028496,
+                  "ci95": [
+                    0.03657348023718319,
+                    0.0788845047393695
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.05655040191745042,
+                  "ci95": [
+                    0.05055989709636573,
+                    0.06227241889442384
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.05683867262028497,
+                  "ci95": [
+                    0.0324874932551197,
+                    0.08370217549148583
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_minus_rms": {
+                "speech_mean": 0.06424019900777278,
+                "procedural_mean": 0.06047436843340314,
+                "speaker_cluster": {
+                  "mean": 0.0037658305743696386,
+                  "ci95": [
+                    0.0024917519730833183,
+                    0.0050845419826300465
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.0037475739651797505,
+                  "ci95": [
+                    0.0033409055378522514,
+                    0.004190127589201228
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0037658305743696386,
+                  "ci95": [
+                    0.0022249246096757162,
+                    0.005419449689260965
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_plus_rms": {
+                "speech_mean": 0.06424101729303247,
+                "procedural_mean": 0.060471908689717115,
+                "speaker_cluster": {
+                  "mean": 0.003769108603315368,
+                  "ci95": [
+                    0.0024939557320199962,
+                    0.005089535505364255
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.003750380038732101,
+                  "ci95": [
+                    0.003343624337879877,
+                    0.004192606477381226
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.003769108603315368,
+                  "ci95": [
+                    0.0022277634073743645,
+                    0.005426490187484131
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "speech_null": {
+                "template_trials": 34,
+                "false_template_trials": 0,
+                "speaker_groups": 17,
+                "speaker_max_abs_p95": 0.04104431131947432,
+                "worst_abs": 0.051834585402983496
+              },
+              "procedural_null": {
+                "template_trials": 34,
+                "false_template_trials": 0,
+                "speaker_groups": 17,
+                "speaker_max_abs_p95": 0.041666549368562025,
+                "worst_abs": 0.05857161607645999
+              }
+            }
+          },
+          "-20:prompt_nonshared": {
+            "pairs": 32,
+            "speakers": 16,
+            "events": 8,
+            "stats": {
+              "gplus": {
+                "speech_mean": 0.7981809677044993,
+                "procedural_mean": 0.9183011264631281,
+                "speaker_cluster": {
+                  "mean": -0.12012015875862875,
+                  "ci95": [
+                    -0.16418074297977758,
+                    -0.0801885512980082
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.1209956848280179,
+                  "ci95": [
+                    -0.14251098268961956,
+                    -0.09732797649440439
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.12012015875862875,
+                  "ci95": [
+                    -0.1846408343732474,
+                    -0.07136627883309368
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "gminus": {
+                "speech_mean": -0.0007488278895515938,
+                "procedural_mean": -0.0004496066373186518,
+                "speaker_cluster": {
+                  "mean": -0.00029922125223294234,
+                  "ci95": [
+                    -0.006969316087541409,
+                    0.006327314508683812
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.0010431309025427564,
+                  "ci95": [
+                    -0.004728104200533604,
+                    0.003946426911355518
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.00029922125223294245,
+                  "ci95": [
+                    -0.01121381237100282,
+                    0.012187230263930588
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "abs_gminus": {
+                "speech_mean": 0.011103803270282023,
+                "procedural_mean": 0.00715225816326962,
+                "speaker_cluster": {
+                  "mean": 0.003951545107012403,
+                  "ci95": [
+                    -0.0002880895093388707,
+                    0.007957863673607507
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.003653097024363862,
+                  "ci95": [
+                    0.00105667760838029,
+                    0.006426601057788648
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.003951545107012403,
+                  "ci95": [
+                    -0.003132284015663059,
+                    0.010185973279658799
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "gdiff": {
+                "speech_mean": 0.7989297955940509,
+                "procedural_mean": 0.9187507331004467,
+                "speaker_cluster": {
+                  "mean": -0.11982093750639584,
+                  "ci95": [
+                    -0.16373233585050612,
+                    -0.0804593757277
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.11995255392547519,
+                  "ci95": [
+                    -0.13889267601216893,
+                    -0.09718334362516713
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.11982093750639584,
+                  "ci95": [
+                    -0.18015754400216397,
+                    -0.07257259200564427
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "sdr_add": {
+                "speech_mean": 13.421100823726498,
+                "procedural_mean": 21.562110231806187,
+                "speaker_cluster": {
+                  "mean": -8.141009408079691,
+                  "ci95": [
+                    -9.965309448539873,
+                    -6.4615732655078855
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -8.034403609334142,
+                  "ci95": [
+                    -9.43060234253451,
+                    -6.421050649528242
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -8.14100940807969,
+                  "ci95": [
+                    -10.729850095432722,
+                    -5.6814026217988465
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "false_template": {
+                "speech_mean": 0.0,
+                "procedural_mean": 0.0,
+                "speaker_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "outside_relative": {
+                "speech_mean": 0.003953859642637353,
+                "procedural_mean": 0.004483993494365307,
+                "speaker_cluster": {
+                  "mean": -0.0005301338517279535,
+                  "ci95": [
+                    -0.0028890646516233336,
+                    0.0008582927350132335
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.0006116918604478058,
+                  "ci95": [
+                    -0.002319412322744745,
+                    0.0007598563964271885
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.0005301338517279537,
+                  "ci95": [
+                    -0.0045443877926780035,
+                    0.0011078326518173117
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_minus_coef_abs": {
+                "speech_mean": 0.9492920502915881,
+                "procedural_mean": 0.8944170117297345,
+                "speaker_cluster": {
+                  "mean": 0.054875038561853565,
+                  "ci95": [
+                    0.03380905877353862,
+                    0.07811094474849321
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.05466746545471108,
+                  "ci95": [
+                    0.04890924422823097,
+                    0.0609682668097073
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.054875038561853565,
+                  "ci95": [
+                    0.030916250160372343,
+                    0.08405611194437584
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_minus_rms": {
+                "speech_mean": 0.06464177955110373,
+                "procedural_mean": 0.06099534098697233,
+                "speaker_cluster": {
+                  "mean": 0.0036464385641313967,
+                  "ci95": [
+                    0.002330826657607044,
+                    0.005063770765464971
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.003631465056339194,
+                  "ci95": [
+                    0.003239408185879066,
+                    0.0040996278732157035
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0036464385641313967,
+                  "ci95": [
+                    0.002099166828748937,
+                    0.005415586021534364
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_plus_rms": {
+                "speech_mean": 0.06464216757179372,
+                "procedural_mean": 0.06099240482049989,
+                "speaker_cluster": {
+                  "mean": 0.0036497627512938296,
+                  "ci95": [
+                    0.00233367965116132,
+                    0.005068736493336411
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.0036345854647705372,
+                  "ci95": [
+                    0.0032435158339692207,
+                    0.004103725408991098
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0036497627512938296,
+                  "ci95": [
+                    0.0021026732973327853,
+                    0.005430012869141081
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "speech_null": {
+                "template_trials": 32,
+                "false_template_trials": 0,
+                "speaker_groups": 16,
+                "speaker_max_abs_p95": 0.04171870344969365,
+                "worst_abs": 0.051834585402983496
+              },
+              "procedural_null": {
+                "template_trials": 32,
+                "false_template_trials": 0,
+                "speaker_groups": 16,
+                "speaker_max_abs_p95": 0.04272311603780567,
+                "worst_abs": 0.05857161607645999
+              }
+            }
+          }
+        },
+        "clean": {
+          "speech": {
+            "unique_valid_scored_seconds": 17,
+            "speaker_groups": 17,
+            "mean_rms_dbfs": -23.96814130852158,
+            "mean_p95_20ms_dbfs": -19.05740220495537,
+            "worst_sliding_20ms_dbfs": -13.840262012121734,
+            "worst_foreground_projection_rms": 0.08688516841977165
+          },
+          "procedural": {
+            "unique_valid_scored_seconds": 17,
+            "speaker_groups": 17,
+            "mean_rms_dbfs": -24.53340164132334,
+            "mean_p95_20ms_dbfs": -19.485477709670892,
+            "worst_sliding_20ms_dbfs": -13.879976430387009,
+            "worst_foreground_projection_rms": 0.08434275015359911
+          }
+        }
+      },
+      "public_exp11c": {
+        "strata": {
+          "-12:all": {
+            "pairs": 34,
+            "speakers": 17,
+            "events": 8,
+            "stats": {
+              "gplus": {
+                "speech_mean": 0.02300010787922066,
+                "procedural_mean": 0.1634619014490716,
+                "speaker_cluster": {
+                  "mean": -0.14046179356985092,
+                  "ci95": [
+                    -0.2341422479002862,
+                    -0.05983907819110415
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.13471954747409615,
+                  "ci95": [
+                    -0.20304436322658126,
+                    -0.0777633750705711
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.1404617935698509,
+                  "ci95": [
+                    -0.28069588057417266,
+                    -0.042922526624508586
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "gminus": {
+                "speech_mean": -5.487044330986829e-05,
+                "procedural_mean": -0.0015214097124500066,
+                "speaker_cluster": {
+                  "mean": 0.0014665392691401386,
+                  "ci95": [
+                    -0.004077198565405863,
+                    0.008457674759036143
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.002794306666414269,
+                  "ci95": [
+                    -0.005494418141832801,
+                    0.013217198992970794
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0014665392691401386,
+                  "ci95": [
+                    -0.007353095837805362,
+                    0.016899858689068813
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "abs_gminus": {
+                "speech_mean": 0.0008625520989063733,
+                "procedural_mean": 0.009864775488765347,
+                "speaker_cluster": {
+                  "mean": -0.009002223389858972,
+                  "ci95": [
+                    -0.017371478349255443,
+                    -0.003009010729213468
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.010119858029003712,
+                  "ci95": [
+                    -0.017895818962173602,
+                    -0.004348247298449723
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.009002223389858972,
+                  "ci95": [
+                    -0.023101164810851876,
+                    -0.0019212417180499216
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "gdiff": {
+                "speech_mean": 0.023054978322530527,
+                "procedural_mean": 0.16498331116152157,
+                "speaker_cluster": {
+                  "mean": -0.14192833283899106,
+                  "ci95": [
+                    -0.23680270472520767,
+                    -0.060188666475727466
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.13751385414051043,
+                  "ci95": [
+                    -0.20716979842146468,
+                    -0.08180279103376657
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.14192833283899103,
+                  "ci95": [
+                    -0.2878322701786313,
+                    -0.04356345147638661
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "sdr_add": {
+                "speech_mean": 0.184062161380527,
+                "procedural_mean": 0.00998578751380869,
+                "speaker_cluster": {
+                  "mean": 0.17407637386671831,
+                  "ci95": [
+                    -0.24879042885823963,
+                    0.6669612406912735
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.16652673267341772,
+                  "ci95": [
+                    -0.14791366944032652,
+                    0.48784299324587227
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.17407637386671834,
+                  "ci95": [
+                    -0.38185382960256864,
+                    0.9246041042818651
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "false_template": {
+                "speech_mean": 0.0,
+                "procedural_mean": 0.029411764705882353,
+                "speaker_cluster": {
+                  "mean": -0.029411764705882353,
+                  "ci95": [
+                    -0.08823529411764706,
+                    0.0
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.041666666666666664,
+                  "ci95": [
+                    -0.125,
+                    0.0
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.029411764705882353,
+                  "ci95": [
+                    -0.17142857142857143,
+                    0.0
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "outside_relative": {
+                "speech_mean": 0.014967043415804841,
+                "procedural_mean": 0.20862036842370732,
+                "speaker_cluster": {
+                  "mean": -0.19365332500790244,
+                  "ci95": [
+                    -0.3053382847882039,
+                    -0.09545493766038497
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.18966413269787014,
+                  "ci95": [
+                    -0.2574942452372667,
+                    -0.12655816629623404
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.19365332500790244,
+                  "ci95": [
+                    -0.3508141746077159,
+                    -0.08063251895879418
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_minus_coef_abs": {
+                "speech_mean": 0.0024668267926263015,
+                "procedural_mean": 0.1868135710050239,
+                "speaker_cluster": {
+                  "mean": -0.18434674421239763,
+                  "ci95": [
+                    -0.2998184610572264,
+                    -0.08126900606032089
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.19159627011352628,
+                  "ci95": [
+                    -0.24649553370454427,
+                    -0.137105857142865
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.18434674421239766,
+                  "ci95": [
+                    -0.34431231789005345,
+                    -0.0675347456388149
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_minus_rms": {
+                "speech_mean": 0.00015676994867989984,
+                "procedural_mean": 0.012583693850503449,
+                "speaker_cluster": {
+                  "mean": -0.012426923901823553,
+                  "ci95": [
+                    -0.020589830340774443,
+                    -0.005331579009115581
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.012881147090979874,
+                  "ci95": [
+                    -0.016541445389475534,
+                    -0.00923595017334935
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.012426923901823553,
+                  "ci95": [
+                    -0.023749035983205356,
+                    -0.004441137446163635
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_plus_rms": {
+                "speech_mean": 0.00018452109365759014,
+                "procedural_mean": 0.011653239576496506,
+                "speaker_cluster": {
+                  "mean": -0.011468718482838914,
+                  "ci95": [
+                    -0.01891425601896595,
+                    -0.004932670428003786
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.011925644665730997,
+                  "ci95": [
+                    -0.015207932486826472,
+                    -0.008619085362691006
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.011468718482838916,
+                  "ci95": [
+                    -0.021855204613460223,
+                    -0.004043149564459959
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "speech_null": {
+                "template_trials": 34,
+                "false_template_trials": 0,
+                "speaker_groups": 17,
+                "speaker_max_abs_p95": 0.0032728351777230377,
+                "worst_abs": 0.0033258086774500704
+              },
+              "procedural_null": {
+                "template_trials": 34,
+                "false_template_trials": 1,
+                "speaker_groups": 17,
+                "speaker_max_abs_p95": 0.05703043495244859,
+                "worst_abs": 0.10310765848735051
+              }
+            }
+          },
+          "-12:prompt_nonshared": {
+            "pairs": 32,
+            "speakers": 16,
+            "events": 8,
+            "stats": {
+              "gplus": {
+                "speech_mean": 0.0212650084704619,
+                "procedural_mean": 0.16284279760630235,
+                "speaker_cluster": {
+                  "mean": -0.14157778913584046,
+                  "ci95": [
+                    -0.24569287212538465,
+                    -0.05481284937968776
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.1390872686002236,
+                  "ci95": [
+                    -0.20819159676327295,
+                    -0.07928885445245587
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.14157778913584046,
+                  "ci95": [
+                    -0.2920395627850692,
+                    -0.03812647174070695
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "gminus": {
+                "speech_mean": -3.51128518026377e-05,
+                "procedural_mean": -0.0014764208524248334,
+                "speaker_cluster": {
+                  "mean": 0.0014413080006221949,
+                  "ci95": [
+                    -0.004527197038343517,
+                    0.008793021769409812
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.0027574123009765517,
+                  "ci95": [
+                    -0.005574810917112064,
+                    0.013205411309287575
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0014413080006221953,
+                  "ci95": [
+                    -0.008001551379524484,
+                    0.016901216987196314
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "abs_gminus": {
+                "speech_mean": 0.0008932746108739241,
+                "procedural_mean": 0.01034124698975988,
+                "speaker_cluster": {
+                  "mean": -0.009447972378885956,
+                  "ci95": [
+                    -0.018162402832959945,
+                    -0.0029614019995646626
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.010157633791745826,
+                  "ci95": [
+                    -0.017934469091827058,
+                    -0.0043007344235392025
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.009447972378885956,
+                  "ci95": [
+                    -0.02431784623786543,
+                    -0.0020142646891755924
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "gdiff": {
+                "speech_mean": 0.021300121322264536,
+                "procedural_mean": 0.1643192184587272,
+                "speaker_cluster": {
+                  "mean": -0.14301909713646266,
+                  "ci95": [
+                    -0.2488011370453359,
+                    -0.05464940078243929
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.14184468090120017,
+                  "ci95": [
+                    -0.2117633240471358,
+                    -0.08323248623957255
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.14301909713646266,
+                  "ci95": [
+                    -0.29779351362953754,
+                    -0.03992147154104421
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "sdr_add": {
+                "speech_mean": 0.17061278484232367,
+                "procedural_mean": -0.020171659652928067,
+                "speaker_cluster": {
+                  "mean": 0.19078444449525173,
+                  "ci95": [
+                    -0.23931618497753687,
+                    0.7158446470744907
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.1807939630214483,
+                  "ci95": [
+                    -0.13973026473731648,
+                    0.4964307617431552
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.19078444449525173,
+                  "ci95": [
+                    -0.38279565733822096,
+                    1.0204034202522918
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "false_template": {
+                "speech_mean": 0.0,
+                "procedural_mean": 0.03125,
+                "speaker_cluster": {
+                  "mean": -0.03125,
+                  "ci95": [
+                    -0.09375,
+                    0.0
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.041666666666666664,
+                  "ci95": [
+                    -0.125,
+                    0.0
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.03125,
+                  "ci95": [
+                    -0.17647058823529413,
+                    0.0
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "outside_relative": {
+                "speech_mean": 0.014550484123840517,
+                "procedural_mean": 0.21017703909212324,
+                "speaker_cluster": {
+                  "mean": -0.19562655496828274,
+                  "ci95": [
+                    -0.3223124506347763,
+                    -0.09305730875403535
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.18793752075409487,
+                  "ci95": [
+                    -0.25648061928842103,
+                    -0.12427110790315736
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.19562655496828274,
+                  "ci95": [
+                    -0.3714106538892167,
+                    -0.07529840380284701
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_minus_coef_abs": {
+                "speech_mean": 0.0024188483431573063,
+                "procedural_mean": 0.19291965600943192,
+                "speaker_cluster": {
+                  "mean": -0.19050080766627464,
+                  "ci95": [
+                    -0.31610201660530535,
+                    -0.08042084457383539
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.19244022657662724,
+                  "ci95": [
+                    -0.2467045558225516,
+                    -0.13883858172585936
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.1905008076662746,
+                  "ci95": [
+                    -0.35423170395331816,
+                    -0.06375495992490511
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_minus_rms": {
+                "speech_mean": 0.00015362064502960743,
+                "procedural_mean": 0.013013609045831851,
+                "speaker_cluster": {
+                  "mean": -0.012859988400802245,
+                  "ci95": [
+                    -0.02156303630590011,
+                    -0.005339499443189434
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.012952320370733475,
+                  "ci95": [
+                    -0.016597685317760385,
+                    -0.009326280316239983
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.012859988400802245,
+                  "ci95": [
+                    -0.024031988643279517,
+                    -0.004284283100883058
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_plus_rms": {
+                "speech_mean": 0.00017688540025830325,
+                "procedural_mean": 0.011990718762954034,
+                "speaker_cluster": {
+                  "mean": -0.011813833362695732,
+                  "ci95": [
+                    -0.019883038506966037,
+                    -0.0048113026624992195
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.011980409313141037,
+                  "ci95": [
+                    -0.015244816452656029,
+                    -0.008690170332827872
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.011813833362695732,
+                  "ci95": [
+                    -0.022076794172413636,
+                    -0.0038203387113040486
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "speech_null": {
+                "template_trials": 32,
+                "false_template_trials": 0,
+                "speaker_groups": 16,
+                "speaker_max_abs_p95": 0.0032761460214559774,
+                "worst_abs": 0.0033258086774500704
+              },
+              "procedural_null": {
+                "template_trials": 32,
+                "false_template_trials": 1,
+                "speaker_groups": 16,
+                "speaker_max_abs_p95": 0.059910261423380004,
+                "worst_abs": 0.10310765848735051
+              }
+            }
+          },
+          "-20:all": {
+            "pairs": 34,
+            "speakers": 17,
+            "events": 8,
+            "stats": {
+              "gplus": {
+                "speech_mean": 0.04223354475922806,
+                "procedural_mean": 0.21051824755242432,
+                "speaker_cluster": {
+                  "mean": -0.16828470279319627,
+                  "ci95": [
+                    -0.2674551965258973,
+                    -0.07850127026740732
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.16066722054969004,
+                  "ci95": [
+                    -0.2364012148999862,
+                    -0.09415185681298116
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.16828470279319627,
+                  "ci95": [
+                    -0.3204961162498352,
+                    -0.05643275334473895
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "gminus": {
+                "speech_mean": -0.0001378283079367993,
+                "procedural_mean": -0.003821608140868419,
+                "speaker_cluster": {
+                  "mean": 0.003683779832931621,
+                  "ci95": [
+                    -0.010241460274326401,
+                    0.021244718256280586
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 0.007018980708227056,
+                  "ci95": [
+                    -0.013801354703750398,
+                    0.03320010222127753
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.003683779832931622,
+                  "ci95": [
+                    -0.018470143016669053,
+                    0.0424505248375026
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "abs_gminus": {
+                "speech_mean": 0.0021666329534100895,
+                "procedural_mean": 0.024779195761731848,
+                "speaker_cluster": {
+                  "mean": -0.022612562808321756,
+                  "ci95": [
+                    -0.043635180438806105,
+                    -0.007558293375770262
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.025419934081107015,
+                  "ci95": [
+                    -0.04495226447656363,
+                    -0.01092230363952356
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.02261256280832176,
+                  "ci95": [
+                    -0.05802750165245341,
+                    -0.0048259407357264025
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "gdiff": {
+                "speech_mean": 0.042371373067164854,
+                "procedural_mean": 0.21433985569329275,
+                "speaker_cluster": {
+                  "mean": -0.1719684826261279,
+                  "ci95": [
+                    -0.2753469774671939,
+                    -0.07965449977275343
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.16768620125791714,
+                  "ci95": [
+                    -0.24631124561297976,
+                    -0.10864982870427643
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.17196848262612793,
+                  "ci95": [
+                    -0.3328190585999368,
+                    -0.062318838655372896
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "sdr_add": {
+                "speech_mean": 0.35380538694477015,
+                "procedural_mean": -1.1947482240800356,
+                "speaker_cluster": {
+                  "mean": 1.548553611024806,
+                  "ci95": [
+                    0.3296018927888406,
+                    3.0102758768970204
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": 1.5247610526113613,
+                  "ci95": [
+                    1.002264336888881,
+                    2.0346559632051378
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 1.548553611024806,
+                  "ci95": [
+                    0.18671939887335276,
+                    3.4977528524155495
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "false_template": {
+                "speech_mean": 0.0,
+                "procedural_mean": 0.058823529411764705,
+                "speaker_cluster": {
+                  "mean": -0.058823529411764705,
+                  "ci95": [
+                    -0.14705882352941177,
+                    0.0
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.07291666666666666,
+                  "ci95": [
+                    -0.16666666666666666,
+                    0.0
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.058823529411764705,
+                  "ci95": [
+                    -0.24,
+                    0.0
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "outside_relative": {
+                "speech_mean": 0.01718325422858126,
+                "procedural_mean": 0.34362304390847814,
+                "speaker_cluster": {
+                  "mean": -0.32643978967989684,
+                  "ci95": [
+                    -0.502134755935127,
+                    -0.16859734809093857
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.3203011475204365,
+                  "ci95": [
+                    -0.40927650505246144,
+                    -0.24255343237858257
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.32643978967989684,
+                  "ci95": [
+                    -0.5758180343407162,
+                    -0.14204761862305681
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_minus_coef_abs": {
+                "speech_mean": 0.0024668267926263015,
+                "procedural_mean": 0.1868135710050239,
+                "speaker_cluster": {
+                  "mean": -0.18434674421239763,
+                  "ci95": [
+                    -0.2998184610572264,
+                    -0.08126900606032089
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.19159627011352628,
+                  "ci95": [
+                    -0.24649553370454427,
+                    -0.137105857142865
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.18434674421239766,
+                  "ci95": [
+                    -0.34431231789005345,
+                    -0.0675347456388149
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_minus_rms": {
+                "speech_mean": 0.00015676994867989984,
+                "procedural_mean": 0.012583693850503449,
+                "speaker_cluster": {
+                  "mean": -0.012426923901823553,
+                  "ci95": [
+                    -0.020589830340774443,
+                    -0.005331579009115581
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.012881147090979874,
+                  "ci95": [
+                    -0.016541445389475534,
+                    -0.00923595017334935
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.012426923901823553,
+                  "ci95": [
+                    -0.023749035983205356,
+                    -0.004441137446163635
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "foreground_plus_rms": {
+                "speech_mean": 0.000168833677034376,
+                "procedural_mean": 0.012302111238254585,
+                "speaker_cluster": {
+                  "mean": -0.01213327756122021,
+                  "ci95": [
+                    -0.019988601171579124,
+                    -0.005210987702693205
+                  ],
+                  "clusters": 17
+                },
+                "event_cluster": {
+                  "mean": -0.012600085708697098,
+                  "ci95": [
+                    -0.016148409545448973,
+                    -0.00905122237747384
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.01213327756122021,
+                  "ci95": [
+                    -0.023005442451286738,
+                    -0.004269637199107382
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 17,
+                  "events": 8
+                }
+              },
+              "speech_null": {
+                "template_trials": 34,
+                "false_template_trials": 0,
+                "speaker_groups": 17,
+                "speaker_max_abs_p95": 0.008220990966364826,
+                "worst_abs": 0.008354054153107787
+              },
+              "procedural_null": {
+                "template_trials": 34,
+                "false_template_trials": 2,
+                "speaker_groups": 17,
+                "speaker_max_abs_p95": 0.14325397485713046,
+                "worst_abs": 0.2589947244781363
+              }
+            }
+          },
+          "-20:prompt_nonshared": {
+            "pairs": 32,
+            "speakers": 16,
+            "events": 8,
+            "stats": {
+              "gplus": {
+                "speech_mean": 0.04150042142330952,
+                "procedural_mean": 0.21438680228496293,
+                "speaker_cluster": {
+                  "mean": -0.17288638086165342,
+                  "ci95": [
+                    -0.2842580886047983,
+                    -0.07893060720720299
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.16668346091767505,
+                  "ci95": [
+                    -0.24279608996207247,
+                    -0.09721203236838721
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.17288638086165342,
+                  "ci95": [
+                    -0.3311664548195398,
+                    -0.05388508774740417
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "gminus": {
+                "speech_mean": -8.819947204765093e-05,
+                "procedural_mean": -0.00370860116545507,
+                "speaker_cluster": {
+                  "mean": 0.00362040169340742,
+                  "ci95": [
+                    -0.011371805518889297,
+                    0.02208707187118888
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 0.006926306222211917,
+                  "ci95": [
+                    -0.014003292269204546,
+                    0.03317049289036453
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 0.0036204016934074197,
+                  "ci95": [
+                    -0.020098988928942314,
+                    0.04245393628788042
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "abs_gminus": {
+                "speech_mean": 0.002243804407863022,
+                "procedural_mean": 0.025976038012622462,
+                "speaker_cluster": {
+                  "mean": -0.02373223360475944,
+                  "ci95": [
+                    -0.04562189318563391,
+                    -0.007438705605880593
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.025514822465758084,
+                  "ci95": [
+                    -0.04504934918437794,
+                    -0.01080295635146818
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.023732233604759435,
+                  "ci95": [
+                    -0.06108366848203311,
+                    -0.005059604086461487
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "gdiff": {
+                "speech_mean": 0.04158862089535716,
+                "procedural_mean": 0.21809540345041803,
+                "speaker_cluster": {
+                  "mean": -0.17650678255506086,
+                  "ci95": [
+                    -0.29278879020205417,
+                    -0.08039545643952233
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.173609767139887,
+                  "ci95": [
+                    -0.2538156047744339,
+                    -0.11051358557551812
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.17650678255506086,
+                  "ci95": [
+                    -0.34142705449811855,
+                    -0.06084256235282178
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "sdr_add": {
+                "speech_mean": 0.34634020953514044,
+                "procedural_mean": -1.3092233498972998,
+                "speaker_cluster": {
+                  "mean": 1.6555635594324403,
+                  "ci95": [
+                    0.3897929066187765,
+                    3.212063967670236
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": 1.6203025984626191,
+                  "ci95": [
+                    1.0821743888250304,
+                    2.107885519502793
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": 1.6555635594324403,
+                  "ci95": [
+                    0.22145405375923094,
+                    3.7076817675639986
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "false_template": {
+                "speech_mean": 0.0,
+                "procedural_mean": 0.0625,
+                "speaker_cluster": {
+                  "mean": -0.0625,
+                  "ci95": [
+                    -0.15625,
+                    0.0
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.07291666666666666,
+                  "ci95": [
+                    -0.16666666666666666,
+                    0.0
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.0625,
+                  "ci95": [
+                    -0.23338235294117646,
+                    0.0
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "outside_relative": {
+                "speech_mean": 0.01725398370472938,
+                "procedural_mean": 0.34958395602700815,
+                "speaker_cluster": {
+                  "mean": -0.3323299723222788,
+                  "ci95": [
+                    -0.524139200096157,
+                    -0.1660570150417634
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.32188282355456743,
+                  "ci95": [
+                    -0.4092976083288403,
+                    -0.24669644911609123
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.3323299723222788,
+                  "ci95": [
+                    -0.6058838198293799,
+                    -0.13699526344504048
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_minus_coef_abs": {
+                "speech_mean": 0.0024188483431573063,
+                "procedural_mean": 0.19291965600943192,
+                "speaker_cluster": {
+                  "mean": -0.19050080766627464,
+                  "ci95": [
+                    -0.31610201660530535,
+                    -0.08042084457383539
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.19244022657662724,
+                  "ci95": [
+                    -0.2467045558225516,
+                    -0.13883858172585936
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.1905008076662746,
+                  "ci95": [
+                    -0.35423170395331816,
+                    -0.06375495992490511
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_minus_rms": {
+                "speech_mean": 0.00015362064502960743,
+                "procedural_mean": 0.013013609045831851,
+                "speaker_cluster": {
+                  "mean": -0.012859988400802245,
+                  "ci95": [
+                    -0.02156303630590011,
+                    -0.005339499443189434
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.012952320370733475,
+                  "ci95": [
+                    -0.016597685317760385,
+                    -0.009326280316239983
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.012859988400802245,
+                  "ci95": [
+                    -0.024031988643279517,
+                    -0.004284283100883058
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "foreground_plus_rms": {
+                "speech_mean": 0.00016499220256850454,
+                "procedural_mean": 0.012716621649199681,
+                "speaker_cluster": {
+                  "mean": -0.012551629446631178,
+                  "ci95": [
+                    -0.02108712151111444,
+                    -0.005248775301523524
+                  ],
+                  "clusters": 16
+                },
+                "event_cluster": {
+                  "mean": -0.012674643350158518,
+                  "ci95": [
+                    -0.016194082439799154,
+                    -0.009140753795699244
+                  ],
+                  "clusters": 8
+                },
+                "crossed_cluster": {
+                  "mean": -0.012551629446631176,
+                  "ci95": [
+                    -0.023436884163740592,
+                    -0.004204619204846291
+                  ],
+                  "valid_reps": 4000,
+                  "speakers": 16,
+                  "events": 8
+                }
+              },
+              "speech_null": {
+                "template_trials": 32,
+                "false_template_trials": 0,
+                "speaker_groups": 16,
+                "speaker_max_abs_p95": 0.00822930741553626,
+                "worst_abs": 0.008354054153107787
+              },
+              "procedural_null": {
+                "template_trials": 32,
+                "false_template_trials": 2,
+                "speaker_groups": 16,
+                "speaker_max_abs_p95": 0.1504877717084434,
+                "worst_abs": 0.2589947244781363
+              }
+            }
+          }
+        },
+        "clean": {
+          "speech": {
+            "unique_valid_scored_seconds": 17,
+            "speaker_groups": 17,
+            "mean_rms_dbfs": -61.31903837734186,
+            "mean_p95_20ms_dbfs": -56.81504843182022,
+            "worst_sliding_20ms_dbfs": -36.08607356926288,
+            "worst_foreground_projection_rms": 0.0009965318400341047
+          },
+          "procedural": {
+            "unique_valid_scored_seconds": 17,
+            "speaker_groups": 17,
+            "mean_rms_dbfs": -43.219722551226525,
+            "mean_p95_20ms_dbfs": -38.81975861014786,
+            "worst_sliding_20ms_dbfs": -17.19707325815452,
+            "worst_foreground_projection_rms": 0.05411989057686016
+          }
+        }
+      }
+    }
+  }
+}

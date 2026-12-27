@@ -1,0 +1,15 @@
+{
+  "baseline_complete_sha256": "7ee50cee3a707be616a06b5d0d5b117ccfd2eb3286941ac38b28181e4d253949",
+  "baseline_x_checkpoint_sha256": "43d833ce4308518ceb7c3e33cdd9c326d691b79777a9c21cd52866956037e219",
+  "code_hashes": {
+    "PREREG_NATIVE.json": "06b439351ad8f07960943c49d37e930cf5480c9933dde2d0f6709a56bc09532a",
+    "head_native.py": "9f91d3ecca44c80298aa6a5ab66c0bbe091565636b2a48511fad8f5efdd1eaa0",
+    "native_common.py": "b069612efcffeaf2ece8bc54f892a5216aaff91e9f39ba25bbf19040b5d84de9",
+    "score_native.py": "f2478c40832c7debeeed3b259edf001038a1218b91405a81c3409eb31e5f641b"
+  },
+  "model_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "optimizer_updates": 0,
+  "prereg_sha256": "06b439351ad8f07960943c49d37e930cf5480c9933dde2d0f6709a56bc09532a",
+  "runtime_sha256": "e707e58ff3db2cbffe7c217a99e3604776d6bbd2c3df928b2e24ce39e7a803ec",
+  "schema": "B14_N_LOCKED_PLAN"
+}

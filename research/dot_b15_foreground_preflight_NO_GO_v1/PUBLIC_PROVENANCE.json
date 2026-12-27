@@ -1,0 +1,15 @@
+{
+  "actual_aggregate_sha256": "933334ae3f541ea67e6f3c84492f35fac6c74cdfa01d8b667e2dda14808945f8",
+  "console_byte_exact": true,
+  "console_public_encoding": "UTF8",
+  "donor_manifest_sha256": "a82c059caf206b379a771cc258614222f138bd1f3d02dceb0421ac333094f344",
+  "exact_donor_archive_sha256": "1c76972dfa6630929b869d1caa186f386d207d18d23b14b8f48cffe611f4a757",
+  "frozen_prereg_sha256": "b1822f15ad8199199df66e09745f51db586caa481d41ce3fda8a4ce78eddf2cf",
+  "optimizer_updates": 0,
+  "original_console_sha256": "4cc8083ded6d5aea6668bed35e44fc10d153f37a140dba00ea697cb0579606e4",
+  "original_private_plan_sha256": "4b50f580b8f9f8daf81e5a42d456c84e19ebf8d9cb8a44e40ebefbf87e0c7f45",
+  "original_private_receipt_sha256": "374f9b1b0c05d5354c3f95b8bb3f9a4816f3632b2e8831a0ffc00ba17ca35075",
+  "production_pass": false,
+  "raw_private_omitted": true,
+  "schema": "B15_PUBLIC_NO_GO_PROVENANCE_V1"
+}

@@ -1,0 +1,648 @@
+{
+  "state": "METADATA_PREFLIGHT",
+  "repo_commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+  "canonical_train": {
+    "none": {
+      "rows": 320,
+      "sources": 0,
+      "creators": 0,
+      "speakers": 193
+    },
+    "repeat": {
+      "rows": 480,
+      "sources": 99,
+      "creators": 77,
+      "speakers": 237
+    },
+    "impact": {
+      "rows": 320,
+      "sources": 68,
+      "creators": 54,
+      "speakers": 183
+    },
+    "tonal": {
+      "rows": 240,
+      "sources": 94,
+      "creators": 70,
+      "speakers": 164
+    },
+    "nature": {
+      "rows": 160,
+      "sources": 52,
+      "creators": 34,
+      "speakers": 126
+    },
+    "texture": {
+      "rows": 80,
+      "sources": 41,
+      "creators": 35,
+      "speakers": 74
+    }
+  },
+  "canonical_viewed_val": {
+    "none": {
+      "rows": 40,
+      "sources": 0,
+      "creators": 0,
+      "speakers": 8
+    },
+    "repeat": {
+      "rows": 60,
+      "sources": 30,
+      "creators": 27,
+      "speakers": 8
+    },
+    "impact": {
+      "rows": 40,
+      "sources": 19,
+      "creators": 11,
+      "speakers": 8
+    },
+    "tonal": {
+      "rows": 30,
+      "sources": 20,
+      "creators": 16,
+      "speakers": 8
+    },
+    "nature": {
+      "rows": 20,
+      "sources": 15,
+      "creators": 12,
+      "speakers": 7
+    },
+    "texture": {
+      "rows": 10,
+      "sources": 7,
+      "creators": 5,
+      "speakers": 6
+    }
+  },
+  "strict_creator_val": {
+    "none": {
+      "rows": 40,
+      "sources": 0,
+      "creators": 0,
+      "speakers": 8
+    },
+    "repeat": {
+      "rows": 36,
+      "sources": 19,
+      "creators": 19,
+      "speakers": 8
+    },
+    "impact": {
+      "rows": 20,
+      "sources": 11,
+      "creators": 7,
+      "speakers": 8
+    },
+    "tonal": {
+      "rows": 23,
+      "sources": 14,
+      "creators": 12,
+      "speakers": 7
+    },
+    "nature": {
+      "rows": 14,
+      "sources": 10,
+      "creators": 9,
+      "speakers": 6
+    },
+    "texture": {
+      "rows": 10,
+      "sources": 7,
+      "creators": 5,
+      "speakers": 6
+    }
+  },
+  "strict_val_qualified": true,
+  "strict_val_rows": 143,
+  "creator_overlap_full_val": 15,
+  "actual_physical_train": 353,
+  "actual_physical_val": 91,
+  "source_split": {
+    "candidate": 100,
+    "fit": {
+      "none": {
+        "rows": 268,
+        "sources": 0,
+        "creators": 0,
+        "speakers": 160
+      },
+      "repeat": {
+        "rows": 248,
+        "sources": 65,
+        "creators": 54,
+        "speakers": 143
+      },
+      "impact": {
+        "rows": 196,
+        "sources": 50,
+        "creators": 40,
+        "speakers": 125
+      },
+      "tonal": {
+        "rows": 130,
+        "sources": 62,
+        "creators": 51,
+        "speakers": 107
+      },
+      "nature": {
+        "rows": 76,
+        "sources": 33,
+        "creators": 22,
+        "speakers": 61
+      },
+      "texture": {
+        "rows": 44,
+        "sources": 25,
+        "creators": 23,
+        "speakers": 41
+      }
+    },
+    "cal": {
+      "none": {
+        "rows": 52,
+        "sources": 0,
+        "creators": 0,
+        "speakers": 33
+      },
+      "repeat": {
+        "rows": 32,
+        "sources": 19,
+        "creators": 13,
+        "speakers": 23
+      },
+      "impact": {
+        "rows": 15,
+        "sources": 11,
+        "creators": 10,
+        "speakers": 11
+      },
+      "tonal": {
+        "rows": 18,
+        "sources": 15,
+        "creators": 10,
+        "speakers": 16
+      },
+      "nature": {
+        "rows": 11,
+        "sources": 8,
+        "creators": 6,
+        "speakers": 11
+      },
+      "texture": {
+        "rows": 10,
+        "sources": 9,
+        "creators": 7,
+        "speakers": 10
+      }
+    },
+    "dropped": 500,
+    "score": 1.8333333333333333
+  },
+  "optimizer_updates": 0,
+  "production_pass": false,
+  "decision": "READY_DEVELOPMENT_ONLY",
+  "fine_fit": {
+    "footsteps": {
+      "rows": 30,
+      "sources": 6,
+      "creators": 2,
+      "speakers": 28
+    },
+    "keyboard_typing": {
+      "rows": 77,
+      "sources": 18,
+      "creators": 17,
+      "speakers": 65
+    },
+    "clock_tick": {
+      "rows": 53,
+      "sources": 16,
+      "creators": 15,
+      "speakers": 45
+    },
+    "door_wood_knock": {
+      "rows": 24,
+      "sources": 11,
+      "creators": 10,
+      "speakers": 24
+    },
+    "mouse_click": {
+      "rows": 64,
+      "sources": 14,
+      "creators": 13,
+      "speakers": 56
+    },
+    "glass_breaking": {
+      "rows": 14,
+      "sources": 7,
+      "creators": 5,
+      "speakers": 13
+    },
+    "can_opening": {
+      "rows": 28,
+      "sources": 10,
+      "creators": 10,
+      "speakers": 25
+    },
+    "door_wood_creaks": {
+      "rows": 36,
+      "sources": 8,
+      "creators": 7,
+      "speakers": 32
+    },
+    "fireworks": {
+      "rows": 63,
+      "sources": 12,
+      "creators": 7,
+      "speakers": 55
+    },
+    "clapping": {
+      "rows": 55,
+      "sources": 13,
+      "creators": 11,
+      "speakers": 47
+    },
+    "siren": {
+      "rows": 27,
+      "sources": 8,
+      "creators": 8,
+      "speakers": 27
+    },
+    "car_horn": {
+      "rows": 21,
+      "sources": 12,
+      "creators": 9,
+      "speakers": 21
+    },
+    "clock_alarm": {
+      "rows": 27,
+      "sources": 14,
+      "creators": 14,
+      "speakers": 26
+    },
+    "church_bells": {
+      "rows": 21,
+      "sources": 13,
+      "creators": 9,
+      "speakers": 21
+    },
+    "engine": {
+      "rows": 17,
+      "sources": 9,
+      "creators": 7,
+      "speakers": 17
+    },
+    "chainsaw": {
+      "rows": 17,
+      "sources": 6,
+      "creators": 6,
+      "speakers": 17
+    },
+    "dog": {
+      "rows": 12,
+      "sources": 8,
+      "creators": 8,
+      "speakers": 11
+    },
+    "frog": {
+      "rows": 23,
+      "sources": 6,
+      "creators": 4,
+      "speakers": 23
+    },
+    "chirping_birds": {
+      "rows": 30,
+      "sources": 13,
+      "creators": 7,
+      "speakers": 28
+    },
+    "crow": {
+      "rows": 11,
+      "sources": 6,
+      "creators": 5,
+      "speakers": 11
+    },
+    "rain": {
+      "rows": 19,
+      "sources": 12,
+      "creators": 12,
+      "speakers": 18
+    },
+    "sea_waves": {
+      "rows": 12,
+      "sources": 8,
+      "creators": 7,
+      "speakers": 12
+    },
+    "wind": {
+      "rows": 13,
+      "sources": 5,
+      "creators": 4,
+      "speakers": 13
+    }
+  },
+  "fine_cal": {
+    "footsteps": {
+      "rows": 13,
+      "sources": 7,
+      "creators": 2,
+      "speakers": 12
+    },
+    "keyboard_typing": {
+      "rows": 3,
+      "sources": 3,
+      "creators": 2,
+      "speakers": 3
+    },
+    "clock_tick": {
+      "rows": 7,
+      "sources": 4,
+      "creators": 4,
+      "speakers": 7
+    },
+    "door_wood_knock": {
+      "rows": 1,
+      "sources": 1,
+      "creators": 1,
+      "speakers": 1
+    },
+    "mouse_click": {
+      "rows": 8,
+      "sources": 4,
+      "creators": 4,
+      "speakers": 6
+    },
+    "glass_breaking": {
+      "rows": 4,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 3
+    },
+    "can_opening": {
+      "rows": 7,
+      "sources": 5,
+      "creators": 4,
+      "speakers": 6
+    },
+    "door_wood_creaks": {
+      "rows": 2,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 2
+    },
+    "fireworks": {
+      "rows": 0,
+      "sources": 0,
+      "creators": 0,
+      "speakers": 0
+    },
+    "clapping": {
+      "rows": 2,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 2
+    },
+    "siren": {
+      "rows": 4,
+      "sources": 3,
+      "creators": 2,
+      "speakers": 4
+    },
+    "car_horn": {
+      "rows": 1,
+      "sources": 1,
+      "creators": 1,
+      "speakers": 1
+    },
+    "clock_alarm": {
+      "rows": 0,
+      "sources": 0,
+      "creators": 0,
+      "speakers": 0
+    },
+    "church_bells": {
+      "rows": 1,
+      "sources": 1,
+      "creators": 1,
+      "speakers": 1
+    },
+    "engine": {
+      "rows": 9,
+      "sources": 8,
+      "creators": 5,
+      "speakers": 9
+    },
+    "chainsaw": {
+      "rows": 3,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 3
+    },
+    "dog": {
+      "rows": 2,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 2
+    },
+    "frog": {
+      "rows": 4,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 4
+    },
+    "chirping_birds": {
+      "rows": 0,
+      "sources": 0,
+      "creators": 0,
+      "speakers": 0
+    },
+    "crow": {
+      "rows": 5,
+      "sources": 4,
+      "creators": 2,
+      "speakers": 5
+    },
+    "rain": {
+      "rows": 3,
+      "sources": 3,
+      "creators": 3,
+      "speakers": 3
+    },
+    "sea_waves": {
+      "rows": 2,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 2
+    },
+    "wind": {
+      "rows": 5,
+      "sources": 4,
+      "creators": 2,
+      "speakers": 5
+    }
+  },
+  "fine_strict_dev": {
+    "footsteps": {
+      "rows": 1,
+      "sources": 1,
+      "creators": 1,
+      "speakers": 1
+    },
+    "keyboard_typing": {
+      "rows": 7,
+      "sources": 4,
+      "creators": 4,
+      "speakers": 5
+    },
+    "clock_tick": {
+      "rows": 15,
+      "sources": 7,
+      "creators": 7,
+      "speakers": 6
+    },
+    "door_wood_knock": {
+      "rows": 2,
+      "sources": 1,
+      "creators": 1,
+      "speakers": 2
+    },
+    "mouse_click": {
+      "rows": 11,
+      "sources": 6,
+      "creators": 6,
+      "speakers": 6
+    },
+    "glass_breaking": {
+      "rows": 9,
+      "sources": 5,
+      "creators": 2,
+      "speakers": 4
+    },
+    "can_opening": {
+      "rows": 5,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 5
+    },
+    "door_wood_creaks": {
+      "rows": 5,
+      "sources": 3,
+      "creators": 2,
+      "speakers": 5
+    },
+    "fireworks": {
+      "rows": 0,
+      "sources": 0,
+      "creators": 0,
+      "speakers": 0
+    },
+    "clapping": {
+      "rows": 1,
+      "sources": 1,
+      "creators": 1,
+      "speakers": 1
+    },
+    "siren": {
+      "rows": 5,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 4
+    },
+    "car_horn": {
+      "rows": 0,
+      "sources": 0,
+      "creators": 0,
+      "speakers": 0
+    },
+    "clock_alarm": {
+      "rows": 3,
+      "sources": 3,
+      "creators": 3,
+      "speakers": 3
+    },
+    "church_bells": {
+      "rows": 7,
+      "sources": 4,
+      "creators": 3,
+      "speakers": 6
+    },
+    "engine": {
+      "rows": 7,
+      "sources": 4,
+      "creators": 3,
+      "speakers": 4
+    },
+    "chainsaw": {
+      "rows": 1,
+      "sources": 1,
+      "creators": 1,
+      "speakers": 1
+    },
+    "dog": {
+      "rows": 6,
+      "sources": 5,
+      "creators": 4,
+      "speakers": 4
+    },
+    "frog": {
+      "rows": 5,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 3
+    },
+    "chirping_birds": {
+      "rows": 1,
+      "sources": 1,
+      "creators": 1,
+      "speakers": 1
+    },
+    "crow": {
+      "rows": 2,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 2
+    },
+    "rain": {
+      "rows": 1,
+      "sources": 1,
+      "creators": 1,
+      "speakers": 1
+    },
+    "sea_waves": {
+      "rows": 2,
+      "sources": 2,
+      "creators": 2,
+      "speakers": 2
+    },
+    "wind": {
+      "rows": 7,
+      "sources": 4,
+      "creators": 2,
+      "speakers": 5
+    }
+  },
+  "fine_enabled": [
+    "keyboard_typing",
+    "clock_tick",
+    "mouse_click",
+    "glass_breaking",
+    "can_opening",
+    "siren",
+    "engine",
+    "chainsaw",
+    "frog",
+    "rain",
+    "wind"
+  ],
+  "fine_strict_evaluable": [
+    "keyboard_typing",
+    "clock_tick",
+    "mouse_click",
+    "glass_breaking",
+    "engine",
+    "wind"
+  ]
+}

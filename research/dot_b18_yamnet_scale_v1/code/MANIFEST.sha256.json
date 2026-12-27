@@ -1,0 +1,38 @@
+{
+  "schema": "B18_NATIVE_PROSPECTIVE_V1",
+  "files": {
+    "b18_common.py": {
+      "bytes": 9329,
+      "sha256": "627bfbd01a77d93b9947cd7bc4a25b08eb37e295d82943992f8e281ac3b3e021"
+    },
+    "b18_score.py": {
+      "bytes": 6618,
+      "sha256": "f64909ade99c5d042542b1a935273395f77c06089c2614cca2d2577ff34238de"
+    },
+    "b18_train.py": {
+      "bytes": 18770,
+      "sha256": "5bc5e71b02d815c415b6e2f76ea4d527f0aef977934b1cd7b64c0f1ac61a6b81"
+    },
+    "PREREG_RU.md": {
+      "bytes": 5516,
+      "sha256": "9cd26d794e8dafbb4beb5c46f38687242c927133c10efe6d270d6411e1634054"
+    },
+    "README_RU.md": {
+      "bytes": 2071,
+      "sha256": "217e37119996fffade0ee6ca324d67d23dcd34a354d45f72a833978b07d0860c"
+    },
+    "test_b18.py": {
+      "bytes": 3099,
+      "sha256": "5973271ee728042884459ab31b5128309102ffc390f573ded6982676520736bd"
+    },
+    "UNIT_TEST_LOCKED.log": {
+      "bytes": 549,
+      "sha256": "785786d29339bfad813b08ebc3f58391f38fab12768ffbd073b5e0cc4c37122b"
+    }
+  },
+  "synthetic_tests": 6,
+  "gpu_used": false,
+  "optimizer_updates": 0,
+  "real_cache_audio_read": false,
+  "actual_aug_scores_computed": false
+}

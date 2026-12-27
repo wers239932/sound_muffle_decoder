@@ -1,0 +1,9 @@
+{
+  "state": "STARTED",
+  "score_ready_sha256": "f995df1e0da6ec5d294b1a3f769d50dbe06691e3f6c5ec5051f491c2333b9256",
+  "utc": "2026-12-27T08:58:18.102764+00:00",
+  "hard_timeout_seconds": 120,
+  "min_available_RAM_bytes": 4294967296,
+  "optimizer_updates": 0,
+  "no_retry": true
+}

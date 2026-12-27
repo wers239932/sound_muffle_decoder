@@ -1,0 +1,16 @@
+{
+  "state": "STARTED",
+  "utc": "2026-12-27T08:54:09.886149+00:00",
+  "bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "code_manifest_sha256": "c2bf30ba0260ea2d375f2935cb1088b86d4f91c4e1065cea887c137bf95a574c",
+  "min_available_RAM_bytes": 4294967296,
+  "hard_external_timeout_seconds": 915,
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "no_retry": true,
+  "optimizer_updates": 0
+}

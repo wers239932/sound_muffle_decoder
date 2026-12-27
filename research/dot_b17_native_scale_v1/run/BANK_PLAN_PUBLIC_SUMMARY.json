@@ -1,0 +1,25 @@
+{
+  "estimated_seconds_4": 123.13599999708822,
+  "estimated_seconds_8": 246.27199999417644,
+  "fit_count": 962,
+  "hard_walltime_seconds": 1200.0,
+  "minimum_accept_fraction": 0.75,
+  "optimizer_updates": 0,
+  "original_bank_plan_sha256": "67d316db3c1a2547b3ad7a8eb20bd2a0542c7ae5792d86fb923ed501e9e77baf",
+  "plan_sha256": "47565534ef2b0180104cd7db0c95a399c56a19475766827b29484e9007c10015",
+  "source_private_rows_omitted": true,
+  "state": "BANK_PLAN",
+  "stock_replay_count": 32,
+  "stock_replay_feature_max_absolute": 7.748603820800781e-07,
+  "stock_replay_max_absolute": 1.1920928955078125e-07,
+  "stock_replay_max_relative": 9.368689874475222e-08,
+  "timing_acceptance": 32,
+  "timing_count": 32,
+  "timing_p90": 0.0319999999992433,
+  "tools": {
+    "PREREG_RU.md": "a7329852768324848f386e52850b62e32c8c467bcc8e093161bf4859356a0754",
+    "b17_core.py": "70b8cb3f63dac75a95c614f5fefcac6ac0f75c54477eec2e1d57eaa08b5e807a",
+    "b17_scale.py": "dda7ef3fb0e38be1fb4f44295878e45d680519199a20515df58c7e6a4f09ccc2"
+  },
+  "variants": 8
+}

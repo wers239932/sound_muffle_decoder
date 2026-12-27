@@ -1,0 +1,76 @@
+{
+  "state": "INDEPENDENT_BANK_AUDIT_PASS",
+  "bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "bank_plan_sha256": "67d316db3c1a2547b3ad7a8eb20bd2a0542c7ae5792d86fb923ed501e9e77baf",
+  "files": {
+    "AUG_FEATURES.npy": "748c0bff72fe086fe336b48fe3f0bfb6b56fc644b09a825dc4f809f8db788ee0",
+    "AUG_X_TARGETS.npy": "5ab149385dffc5b107295b28ff66580392b2a0007a6f076e2aff194db8edb08a",
+    "AUG_VALID.npy": "2fe7a9846aaefce0503737849771407a1d4a6db355efa5691c98775462edb912",
+    "AUG_PRIVATE_ROWS.json": "47e4a9bb71664bc4c67d95cd1e7d3ff6f6e0ce0f9c453701a6ff7d7495b09832"
+  },
+  "planned": 7696,
+  "accepted": 7649,
+  "invalid_zero_verified": 47,
+  "target_and_feature_digest_pairs_verified": 7649,
+  "by_class": {
+    "none": {
+      "accepted": 2137,
+      "planned": 2144
+    },
+    "repeat": {
+      "accepted": 1969,
+      "planned": 1984
+    },
+    "impact": {
+      "accepted": 1552,
+      "planned": 1568
+    },
+    "tonal": {
+      "accepted": 1035,
+      "planned": 1040
+    },
+    "nature": {
+      "accepted": 604,
+      "planned": 608
+    },
+    "texture": {
+      "accepted": 352,
+      "planned": 352
+    }
+  },
+  "reasons": {
+    "accepted": 7649,
+    "speech_activity": 30,
+    "target_noise_floor": 17
+  },
+  "B_exposures": {
+    "none": {
+      "aug": 6972,
+      "original": 1028
+    },
+    "repeat": {
+      "aug": 6908,
+      "original": 1092
+    },
+    "impact": {
+      "aug": 6986,
+      "original": 1014
+    },
+    "tonal": {
+      "aug": 7003,
+      "original": 997
+    },
+    "nature": {
+      "aug": 7021,
+      "original": 979
+    },
+    "texture": {
+      "aug": 7090,
+      "original": 910
+    }
+  },
+  "actual_donor_speaker_groups": 240,
+  "scope": "FIT cache only; no raw cache or CAL/DEV audio read during independent audit; not independent new sources",
+  "optimizer_updates": 0,
+  "elapsed_seconds": 3.0469999999986612
+}

@@ -1,0 +1,11 @@
+test_actual_head_init_cpu_synthetic (test_b18.T.test_actual_head_init_cpu_synthetic) ... ok
+test_exact_center_mock (test_b18.T.test_exact_center_mock) ... ok
+test_invalid_fallback_no_use (test_b18.T.test_invalid_fallback_no_use) ... ok
+test_literals_and_ast (test_b18.T.test_literals_and_ast) ... ok
+test_scope (test_b18.T.test_scope) ... ok
+test_shared_norm_actual_code_synthetic (test_b18.T.test_shared_norm_actual_code_synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.662s
+
+OK

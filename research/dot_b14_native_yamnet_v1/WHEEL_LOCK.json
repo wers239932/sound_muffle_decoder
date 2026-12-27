@@ -1,0 +1,77 @@
+{
+  "ai-edge-litert": {
+    "bytes": 19433113,
+    "filename": "ai_edge_litert-2.5.0-cp311-cp311-win_amd64.whl",
+    "requires_dist": [
+      "backports.strenum",
+      "flatbuffers",
+      "numpy>=1.23.2",
+      "tqdm",
+      "typing-extensions",
+      "protobuf",
+      "ml_dtypes"
+    ],
+    "sha256": "9b1eb8ad3ed6d44f0753c5c66ab0fea70354303711c9640f861e5119e1d69b13",
+    "version": "2.5.0"
+  },
+  "backports-strenum": {
+    "bytes": 7862,
+    "filename": "backports_strenum-1.2.8-py3-none-any.whl",
+    "requires_dist": [],
+    "sha256": "fc297cb26971f7d5e15a478a06a78575197f81daea47975771b1aae996dcccf4",
+    "version": "1.2.8"
+  },
+  "colorama": {
+    "bytes": 25335,
+    "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+    "requires_dist": [],
+    "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "version": "0.4.6"
+  },
+  "flatbuffers": {
+    "bytes": 30962,
+    "filename": "flatbuffers-26.12.11-py3-none-any.whl",
+    "requires_dist": [],
+    "sha256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+    "version": "26.12.11"
+  },
+  "ml-dtypes": {
+    "bytes": 462925,
+    "filename": "ml_dtypes-0.7.0-cp311-cp311-win_amd64.whl",
+    "requires_dist": [
+      "numpy>=2.0.0"
+    ],
+    "sha256": "15fa56d3b2b31fce16c13935ff8693f95c42620fe0f81e93d1f2cdee19425540",
+    "version": "0.7.0"
+  },
+  "numpy": {
+    "bytes": 12608406,
+    "filename": "numpy-2.4.6-cp311-cp311-win_amd64.whl",
+    "requires_dist": [],
+    "sha256": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147",
+    "version": "2.4.6"
+  },
+  "protobuf": {
+    "bytes": 473735,
+    "filename": "protobuf-7.37.1-cp310-abi3-win_amd64.whl",
+    "requires_dist": [],
+    "sha256": "95e9203bdda228df098d4edee78602d00d31939189cddebd488e2c3990834cc8",
+    "version": "7.37.1"
+  },
+  "tqdm": {
+    "bytes": 80326,
+    "filename": "tqdm-4.70.2-py3-none-any.whl",
+    "requires_dist": [
+      "colorama; platform_system == \"Windows\""
+    ],
+    "sha256": "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e",
+    "version": "4.70.2"
+  },
+  "typing-extensions": {
+    "bytes": 45571,
+    "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+    "requires_dist": [],
+    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "version": "4.16.0"
+  }
+}

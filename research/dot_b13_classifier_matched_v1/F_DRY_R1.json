@@ -1,0 +1,42 @@
+{
+  "state": "DRY_READY",
+  "plan_pre_sha256": "de09c9f330a0431b7a2b84a6ad21356bf3698492d65b183082637759400b391a",
+  "tools": {
+    "b13_preflight.py": "5e2153935d6227c95fc636676123ed902fffbe2aee041b50e8092048f652ce1d",
+    "b13_features.py": "60824250a2c2685be4054cd43fcfb8d4a32ffa31b46436fce421982d45158b11",
+    "b13_run.py": "05a8ffe94304b2614528a63e1322449ed6c1007096679c39f91a12687e4dbc71",
+    "PINNED_SRC.json": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "PREREG_RU.md": "117a14c48c0c3e4d1bebdd66ce5854b43aff0010d7a94bd5314eb69db81810cd"
+  },
+  "arm": "F",
+  "model_init_sha256": "f6d6e95f2a94159d7affb5baf255cf75a50f8a2ccb67c1473b02b74cd44c7562",
+  "parameters": 85045,
+  "X_feature_sha256": "e6e5cff48261a62a3daea736e9b666805d904a9ac665d018ea9dc05e16c8d369",
+  "Y_feature_sha256": "ef8bbacf3376716ce8f5c9803b1571908595e3b78304bf8a6174065dc3d1290d",
+  "torch": "2.11.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "timing": [
+    0.6090000000003783,
+    0.014999999999417923,
+    0.0,
+    0.01599999999962165
+  ],
+  "median_seconds": 0.015499999999519787,
+  "estimated_240_seconds": 3.719999999884749,
+  "checks": [
+    {
+      "batch": 0,
+      "loss": 2.4125988483428955,
+      "global_grad_norm": 2.5647153854370117,
+      "bitwise_repeat": true
+    },
+    {
+      "batch": 1,
+      "loss": 2.4129414558410645,
+      "global_grad_norm": 2.9400815963745117,
+      "bitwise_repeat": true
+    }
+  ],
+  "optimizer_updates": 0,
+  "passed": true
+}

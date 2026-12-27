@@ -1,0 +1,42 @@
+{
+  "README_RU.md": {
+    "sha256": "2ba9055d863e1e483569f83abc02a2dc2ab712440ddb032e78daa5fefc026d70",
+    "bytes": 6511
+  },
+  "b12_screen.py": {
+    "sha256": "1b70b445ed14871b3706d3340a8390d02dda98ec802315551a86c35184460a7a",
+    "bytes": 19806
+  },
+  "freeze_selection.py": {
+    "sha256": "2412859f0dff91571358b6cd9c69e8058101d317fb04ba44b00229140c0d79c6",
+    "bytes": 6516
+  },
+  "PINNED_SRC.json": {
+    "sha256": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "bytes": 10633
+  },
+  "PREREG_RU.md": {
+    "sha256": "2038962a2ab8a9e52b3ca9f6b3fdf6238374b7e0a2f6a1057fb3cca38cb620f7",
+    "bytes": 6058
+  },
+  "stage_cal27.py": {
+    "sha256": "a0418d9ef8c6ffccc6d8d2c72569d467776f85134e31cc0bb329136386cffe30",
+    "bytes": 5136
+  },
+  "compare_models_guarded.py": {
+    "sha256": "14e4788d1c54f397651b81e90bdd7c4f04d0a11f98345efc5d5efa13bd9a89ae",
+    "bytes": 11894
+  },
+  "g5_run_guarded.py": {
+    "sha256": "213df8e428b4e1360cc3df7fddc09a30ba8cfb88608e9a33548b9080b044cc18",
+    "bytes": 2338
+  },
+  "test_guards.py": {
+    "sha256": "81398400b2c32f5f233d73cc6bf7ccf51ee48e0e60f263e58c06af5b60429baa",
+    "bytes": 5737
+  },
+  "UNIT_TEST.log": {
+    "sha256": "681f30fcb700210abf31e0b1c8adae9c58fbfd53d8365d1919e449741cd8e5a7",
+    "bytes": 1667
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "status": "SYNTHETIC_READY",
+  "runtime": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "litert": "2.5.0"
+  },
+  "threads": 1,
+  "model_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "input_shape": [
+    15600
+  ],
+  "input_tensor": "waveform_binary",
+  "score_shape": [
+    1,
+    521
+  ],
+  "score_tensor": "tower0/network/layer32/final_output",
+  "output_geometry": [
+    {
+      "name": "tower0/network/layer32/final_output",
+      "shape": [
+        1,
+        521
+      ],
+      "dtype": "<class 'numpy.float32'>"
+    }
+  ],
+  "results": [
+    {
+      "case": "silence",
+      "bitwise_repeat": true,
+      "min": 0.0,
+      "max": 0.80078125,
+      "score_sha256": "b309ceb39b058a95a4945fd0ff7eee27db52db74cbee584f97df744e54a4275e"
+    },
+    {
+      "case": "random",
+      "bitwise_repeat": true,
+      "min": 0.0,
+      "max": 0.73828125,
+      "score_sha256": "4246c8d31bd2ec45744a33aa65383c1c2ba47362c99eae8913d87b78357f788c"
+    }
+  ],
+  "elapsed_s": 0.3600000000005821,
+  "real_cache_reads": 0,
+  "optimizer_updates": 0
+}

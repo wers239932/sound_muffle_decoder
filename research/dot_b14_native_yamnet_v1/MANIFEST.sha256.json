@@ -1,0 +1,86 @@
+{
+  "DOWNLOAD_RECEIPT.json": {
+    "bytes": 2215,
+    "sha256": "48ce6c77e7f93e298366ff2b02dc094b0a44fc21e0598296e348719d82c4ed13"
+  },
+  "DRY_READY.json": {
+    "bytes": 1547,
+    "sha256": "325f9ba3c37bbbcedf0c3d4af6b626dd385ab1a76f9df383ef5478100fed5a7f"
+  },
+  "NATIVE_PLAN.json": {
+    "bytes": 913,
+    "sha256": "271224c5ee4783efdb4e951f0d7ec4f087ef33e637feabc19e2255a70d92c917"
+  },
+  "NORMALIZATION_PUBLIC_SUMMARY.json": {
+    "bytes": 520,
+    "sha256": "bcf07065021c823c7c52567e17916b5a834cf4e2e2f3b6f2bd65f922c2cb0b7c"
+  },
+  "PREREG_NATIVE.json": {
+    "bytes": 4204,
+    "sha256": "06b439351ad8f07960943c49d37e930cf5480c9933dde2d0f6709a56bc09532a"
+  },
+  "README_RU.md": {
+    "bytes": 5255,
+    "sha256": "141088be452d4c95df9a96480ff17d84a7bf7f89f5504a397da3c4f8d17203f1"
+  },
+  "RUNTIME_SYNTHETIC_READY.json": {
+    "bytes": 1078,
+    "sha256": "e707e58ff3db2cbffe7c217a99e3604776d6bbd2c3df928b2e24ce39e7a803ec"
+  },
+  "SCORE_READY.json": {
+    "bytes": 2134,
+    "sha256": "625f4058c25d3ad5e0083301fff4c1c7f3ab829189543157c0ff43d358795ba9"
+  },
+  "TRAIN_COMPLETE.json": {
+    "bytes": 383,
+    "sha256": "8cb2dc62eb25e7e75beeed94dd6cd859666765c1f356c0691f2e0420516802f0"
+  },
+  "TRAIN_PLAN.json": {
+    "bytes": 976,
+    "sha256": "c06f57233fe09f47314005f27deddfa2f474d590d71592098732af913cbaa4d9"
+  },
+  "WHEEL_LOCK.json": {
+    "bytes": 2334,
+    "sha256": "aa5160591b2051fe98f29b53f624bdc501e5ca0965a0d4c7aa246d3dc59a817b"
+  },
+  "eval_final/AGGREGATE.json": {
+    "bytes": 69634,
+    "sha256": "f4367f3b494a8b57c12bcbb59522e118bde6bee639eac4ae99672544100d2cb6"
+  },
+  "eval_final/COMPLETE.json": {
+    "bytes": 237,
+    "sha256": "3d9273e3ac50e9a12625720de2006ce91da1ef2c33cbf7806c45c37e8dd0e1c8"
+  },
+  "head_native.py": {
+    "bytes": 16291,
+    "sha256": "9f91d3ecca44c80298aa6a5ab66c0bbe091565636b2a48511fad8f5efdd1eaa0"
+  },
+  "models/step-000060.receipt.json": {
+    "bytes": 421,
+    "sha256": "37d3394cd13407fc3bcf5cb3ea206ecac9db66219abff9e36c057f27f5a5df7f"
+  },
+  "models/step-000120.receipt.json": {
+    "bytes": 421,
+    "sha256": "599e99f68971ae503b7e957742f13868c8941ce6ae17a8943f9dbc2aa1a2e6d1"
+  },
+  "models/step-000180.receipt.json": {
+    "bytes": 421,
+    "sha256": "243258bbfb97a18a37c5ead4d9b952c98c173881ad9c8143f92f7d4bfd6c9966"
+  },
+  "models/step-000240.receipt.json": {
+    "bytes": 421,
+    "sha256": "5fba6e43cb8e9c826105d3675d5b12a4aad3a6b146f672858358c18f5dfc9cfb"
+  },
+  "native_common.py": {
+    "bytes": 5402,
+    "sha256": "b069612efcffeaf2ece8bc54f892a5216aaff91e9f39ba25bbf19040b5d84de9"
+  },
+  "requirements.lock": {
+    "bytes": 882,
+    "sha256": "bf680cef13f83e4bebde1ddb32fa066105768f8ef8778f81e0d9fda7e4f1aa95"
+  },
+  "score_native.py": {
+    "bytes": 4644,
+    "sha256": "f2478c40832c7debeeed3b259edf001038a1218b91405a81c3409eb31e5f641b"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "array_sha256": "73e648185d00717a1fc1b28520f0c8cafa4323bdc8b8d634bc0955ee078622ff",
+  "fit_rows": 962,
+  "mean_sha256": "74601397e86929d6c9a57d134e1fe4d2357a596afc3e7d3ee0bb539f6b0f1488",
+  "private_normalization_original_sha256": "913174c88f2c5e419c8502df8c499da4b2ea53022093cba2584ebfaebc36042c",
+  "raw_std_sha256": "72a264a0fbad802b120141070f041df5f36416dea7cc1183875daf23dde02fde",
+  "std_floor_count": 120,
+  "std_sha256": "e0706eb1d2fef79cf80ab7786b65008e70d5d38c2dd67842ebd77dd3fd5027f0",
+  "z_clip_count": 3190
+}

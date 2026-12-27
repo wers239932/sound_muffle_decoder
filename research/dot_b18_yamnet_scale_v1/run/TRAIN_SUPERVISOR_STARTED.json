@@ -1,0 +1,19 @@
+{
+  "state": "STARTED",
+  "utc": "2026-12-27T08:59:53.854643+00:00",
+  "pins": {
+    "SCORE_READY.json": "f995df1e0da6ec5d294b1a3f769d50dbe06691e3f6c5ec5051f491c2333b9256",
+    "SCORE_INDEPENDENT_AUDIT.json": "9cfd7eaec27052c210970ed8e411ac3d29a0e1e32d1963fd2c4f88dc6fe54cc9",
+    "DRY_READY.json": "d1b9be90b3aaecb97f171d2af8308b46a382fc134b5a82a9676ef9b00e80432c",
+    "TRAIN_RECIPE.json": "9ddceaaff50ea0a1c20b6d76a10f7c1069e4e50469779018bb0f8217a55e43e6"
+  },
+  "external_per_arm_seconds": 600,
+  "RAM_min_bytes": 4294967296,
+  "steps_per_arm": 2000,
+  "arms": [
+    "A",
+    "B"
+  ],
+  "no_restart_or_resume_after_any_failure": true,
+  "CPU_threads": 1
+}

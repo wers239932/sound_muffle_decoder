@@ -1,0 +1,72 @@
+{
+  "A_bitexact": 0,
+  "A_maxabs": 1.7881393432617188e-07,
+  "A_maxrel": 2.1334396070716268e-07,
+  "A_replayed": 480,
+  "A_rmsrel_max": 9.739576574131023e-08,
+  "B_x_identical_A_count": 0,
+  "accepted": {
+    "fraction": 0.02,
+    "max_accepted_per_group": 3,
+    "minimum": 400,
+    "minimum_donor_groups": 34,
+    "minimum_per_family": {
+      "clean": 72,
+      "impact": 72,
+      "nature": 36,
+      "repeat": 108,
+      "texture": 18,
+      "tonal": 54
+    },
+    "no_replacement": true,
+    "passed": false,
+    "per_family": {
+      "clean": 8,
+      "impact": 5,
+      "nature": 2,
+      "repeat": 12,
+      "texture": 0,
+      "tonal": 5
+    },
+    "total": 32,
+    "unique_donor_groups": 21
+  },
+  "confirmation_read": false,
+  "crop_attempts": 1417,
+  "donor_files_verified": 76,
+  "elapsed_seconds": 14.0,
+  "foreground_only_scope": "train technical donor accent/channel/reverb jointly differ; not semantic/independent real confirmation",
+  "full_rms_delta_db_max": 1.4396072640546984,
+  "minimum_free_ram_gib_observed": 6.308727264404297,
+  "mixed_peak_max": 0.9846315383911133,
+  "no_replacement": true,
+  "not_training_authorization": true,
+  "optimizer_steps": 0,
+  "plan_sha256": "4b50f580b8f9f8daf81e5a42d456c84e19ebf8d9cb8a44e40ebefbf87e0c7f45",
+  "planned": 480,
+  "prior_activity_B_min": 0.4444444444444444,
+  "prior_activity_delta_max": 0.19047619047619047,
+  "prior_rms_delta_db_max": 1.497051326970103,
+  "processed_by_family": {
+    "clean": 96,
+    "impact": 96,
+    "nature": 48,
+    "repeat": 144,
+    "texture": 24,
+    "tonal": 72
+  },
+  "processed_rows": 480,
+  "reasons": {
+    "no_technical_crop": 448
+  },
+  "rejected_processed": 448,
+  "schema": "B15_FOREGROUND_AB_ACTUAL_PREFLIGHT",
+  "status": "TECHNICAL_UNDERFILL_NO_GO",
+  "stock_SNR_max_delta_db_max": 0.9837881477253942,
+  "stock_active_rms_delta_db_max": 0.9837881477357878,
+  "target_activity_B_min": 0.746031746031746,
+  "target_activity_delta_max": 0.15873015873015872,
+  "target_rms_delta_db_max": 2.6215143856409876e-08,
+  "target_snr_delta_db_max": 2.6215144277585978e-08,
+  "val_wave_read": false
+}

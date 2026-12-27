@@ -1,0 +1,55 @@
+{
+  "repo_commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+  "selection_sha256": "7b2fb93887c6d7a89bd41ee4c8988743490f6698c794494d6a8085eb59b6d517",
+  "subset": "full27",
+  "ordinals": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "model": {
+    "label": "C1_600",
+    "checkpoint_sha256": "703cc99cf57f0384942a3b9ed7113a9872d64226137e199d2adf57ff39cf2082",
+    "state_sha256": "eabcc9ca68eff518260a4849d7ca033f35ac8cf50f1919427713c0d725fcf28f",
+    "parameters": 171043,
+    "torch": "2.11.0+cu130",
+    "device": "cuda"
+  },
+  "methods": [
+    "D_input",
+    "C1_600"
+  ],
+  "tool_sha256": {
+    "freeze_selection.py": "2412859f0dff91571358b6cd9c69e8058101d317fb04ba44b00229140c0d79c6",
+    "b12_screen.py": "1b70b445ed14871b3706d3340a8390d02dda98ec802315551a86c35184460a7a",
+    "PINNED_SRC.json": "f4723705847543d3d25320179df2f02e298438028ccde7299cd48463c21bdb42",
+    "PREREG_RU.md": "2038962a2ab8a9e52b3ca9f6b3fdf6238374b7e0a2f6a1057fb3cca38cb620f7"
+  },
+  "max_seconds": 600,
+  "optimizer_steps": 0,
+  "scope": "CAL-only physical intervention, no operational false events/real confirmation"
+}

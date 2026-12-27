@@ -1,0 +1,19 @@
+{
+  "state": "STOP_NO_RETRY",
+  "exit_code": 3,
+  "reason": null,
+  "elapsed_seconds": 45.56300000000192,
+  "min_sampled_available_RAM_bytes": 7423266816,
+  "utc": "2026-12-27T09:04:59.437790+00:00",
+  "optimizer_updates": 0,
+  "code_pins": {
+    "b15b_core.py": "439ac804c9e9eae94d6d78598ac9e6f95b87c5c6c9fc5c988dbe96863dc5f451",
+    "b15b_preflight.py": "fb46df14e27a87feb5b0c8fc6ec7a939d8fa0a720c899b7a843cd5609c9a69e8",
+    "PREREG_RU.md": "c76da5e617f150282689dd075146f31a3649445fc40260896e528ef4c0054a69"
+  },
+  "console_log_sha256": "4919137dcf62c71450e265113080aafc97aa1996e776804799688dfa9b5f8025",
+  "AGGREGATE.json": "620b38e199c4fa637154d642f85c78fe27249f0e1537c1231873624c6cacb92d",
+  "PRIVATE_PAIR_RECEIPTS.json": "aee040a6fa46716f6f192d63ca26e5aa0aa9c9afd7b7488c227be73da386ce50",
+  "PRIVATE_PAIR_PLAN.json": "19b6805291e134e6597397294b805bf5e29b0a903ec628d97ecc681b87985c77",
+  "PRIVATE_ELIGIBILITY.json": "ab9a9cdeec63d791f07771f83fe8f7314cc11d47788c62ba31e3a89215e6e1b2"
+}

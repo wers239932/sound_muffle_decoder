@@ -1,0 +1,15 @@
+{
+  "code_sha256": "dc445ebafcb1bf83841156fdf8e7f7c2ea68abf29760a6dda13f51b6ff97b95a",
+  "core_sha256": "23463df60b0d946cba6b12e7e1bf29434755a08dd6db765a63fdf2b1e16fe063",
+  "donor_kit_reads": 0,
+  "elapsed_seconds": 0.11905899999692338,
+  "errors": 0,
+  "failures": 0,
+  "optimizer_updates": 0,
+  "real_cache_reads": 0,
+  "stock_D_and_SNR": true,
+  "success": true,
+  "synthetic_only": true,
+  "test_sha256": "16779e7a627c5b8b87810628b517549b78334262f1bd350babe5bcfebd39b5aa",
+  "tests": 12
+}

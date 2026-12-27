@@ -1,0 +1,58 @@
+{
+  "B14_pins": {
+    "DRY_READY.json": "325f9ba3c37bbbcedf0c3d4af6b626dd385ab1a76f9df383ef5478100fed5a7f",
+    "NATIVE_PLAN.json": "271224c5ee4783efdb4e951f0d7ec4f087ef33e637feabc19e2255a70d92c917",
+    "NORMALIZATION_PRIVATE.json": "913174c88f2c5e419c8502df8c499da4b2ea53022093cba2584ebfaebc36042c",
+    "RUNTIME_SYNTHETIC_READY.json": "e707e58ff3db2cbffe7c217a99e3604776d6bbd2c3df928b2e24ce39e7a803ec",
+    "SCORES.npy": "2ae3306470974ad4f6d685395d1e984d1cbfa5a62943e3f92cd48fa69219ab4e",
+    "SCORE_READY.json": "625f4058c25d3ad5e0083301fff4c1c7f3ab829189543157c0ff43d358795ba9",
+    "TRAIN_COMPLETE.json": "8cb2dc62eb25e7e75beeed94dd6cd859666765c1f356c0691f2e0420516802f0",
+    "TRAIN_PLAN.json": "c06f57233fe09f47314005f27deddfa2f474d590d71592098732af913cbaa4d9",
+    "WHEEL_LOCK.json": "aa5160591b2051fe98f29b53f624bdc501e5ca0965a0d4c7aa246d3dc59a817b",
+    "eval_final/AGGREGATE.json": "f4367f3b494a8b57c12bcbb59522e118bde6bee639eac4ae99672544100d2cb6",
+    "eval_final/COMPLETE.json": "3d9273e3ac50e9a12625720de2006ce91da1ef2c33cbf7806c45c37e8dd0e1c8",
+    "eval_final/PRIVATE_ROWS.json": "9bbd5945c229a85ae452919c4eea4ed2f244b0dd224f1840a182ef63c1d7eea6",
+    "models/step-000240.pt": "772793f10cf73122230d1f397c8cc7509982ca627d83a8e9b7323fbd1ebbd7b2",
+    "models/step-000240.receipt.json": "5fba6e43cb8e9c826105d3675d5b12a4aad3a6b146f672858358c18f5dfc9cfb"
+  },
+  "B14_tools": {
+    "PREREG_NATIVE.json": "06b439351ad8f07960943c49d37e930cf5480c9933dde2d0f6709a56bc09532a",
+    "head_native.py": "9f91d3ecca44c80298aa6a5ab66c0bbe091565636b2a48511fad8f5efdd1eaa0",
+    "native_common.py": "b069612efcffeaf2ece8bc54f892a5216aaff91e9f39ba25bbf19040b5d84de9",
+    "score_native.py": "f2478c40832c7debeeed3b259edf001038a1218b91405a81c3409eb31e5f641b"
+  },
+  "B17_bank_files": {
+    "AUG_FEATURES.npy": "748c0bff72fe086fe336b48fe3f0bfb6b56fc644b09a825dc4f809f8db788ee0",
+    "AUG_PRIVATE_ROWS.json": "47e4a9bb71664bc4c67d95cd1e7d3ff6f6e0ce0f9c453701a6ff7d7495b09832",
+    "AUG_VALID.npy": "2fe7a9846aaefce0503737849771407a1d4a6db355efa5691c98775462edb912",
+    "AUG_X_TARGETS.npy": "5ab149385dffc5b107295b28ff66580392b2a0007a6f076e2aff194db8edb08a"
+  },
+  "B17_bank_ready_sha256": "dfd07b17bb26af965d027c46720bc0e52cec415b714d374857429cc39466cc9b",
+  "B17_order_sha256": "c465504f20d6ea6cc666337d4884477c5aa2f5bac630e4fced19507d251caa9f",
+  "B17_plan_sha256": "47565534ef2b0180104cd7db0c95a399c56a19475766827b29484e9007c10015",
+  "B17_slots_sha256": "70510094a5525200099638b5c2138e3ba2b311a58da76243d8fcb82fa9da6aa9",
+  "B17_valid_sha256": "8e5b4e2d42afea1f76d2e5dbc11592e511f5795dbe82a31574ef64e23aeabe82",
+  "external_wave_transfers": 0,
+  "fit_rows": 962,
+  "model_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "optimizer_updates": 0,
+  "production_pass": false,
+  "raw_N_S_reads": 0,
+  "schema": "B18_yamnet_scale_v1",
+  "score_limit_seconds": 900.0,
+  "shared_original_FIT_normalization_sha256": "913174c88f2c5e419c8502df8c499da4b2ea53022093cba2584ebfaebc36042c",
+  "slots_planned": 7696,
+  "state": "B18_PLAN_LOCKED",
+  "target_center": [
+    200,
+    15800
+  ],
+  "tools": {
+    "PREREG_RU.md": "9cd26d794e8dafbb4beb5c46f38687242c927133c10efe6d270d6411e1634054",
+    "b18_common.py": "627bfbd01a77d93b9947cd7bc4a25b08eb37e295d82943992f8e281ac3b3e021",
+    "b18_score.py": "f64909ade99c5d042542b1a935273395f77c06089c2614cca2d2577ff34238de",
+    "b18_train.py": "5bc5e71b02d815c415b6e2f76ea4d527f0aef977934b1cd7b64c0f1ac61a6b81"
+  },
+  "valid_slots": 7649,
+  "variants": 8
+}

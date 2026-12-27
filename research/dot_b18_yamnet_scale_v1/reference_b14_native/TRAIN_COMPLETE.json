@@ -1,0 +1,8 @@
+{
+  "elapsed_seconds": 0.8119999999980791,
+  "final_checkpoint_sha256": "772793f10cf73122230d1f397c8cc7509982ca627d83a8e9b7323fbd1ebbd7b2",
+  "final_receipt_sha256": "5fba6e43cb8e9c826105d3675d5b12a4aad3a6b146f672858358c18f5dfc9cfb",
+  "optimizer_updates": 240,
+  "state": "TRAIN_COMPLETE",
+  "train_plan_sha256": "c06f57233fe09f47314005f27deddfa2f474d590d71592098732af913cbaa4d9"
+}

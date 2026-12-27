@@ -1,0 +1,91 @@
+{
+  "accepted": 32,
+  "aggregate_sha256": "933334ae3f541ea67e6f3c84492f35fac6c74cdfa01d8b667e2dda14808945f8",
+  "all_32_N_exact": true,
+  "all_480_frozen_indices_valid": true,
+  "chosen_crop_position_counts": {
+    "0": 5,
+    "1": 13,
+    "2": 14
+  },
+  "distinct_rejected_rows_with_reason": {
+    "full_RMS": 410,
+    "mixed_peak": 2,
+    "prior_RMS": 196,
+    "prior_activity_delta": 15,
+    "prior_activity_min": 1,
+    "stock_active_RMS": 69,
+    "target_activity_delta": 18
+  },
+  "failed_attempts": 1385,
+  "first_crop_failure_counts": {
+    "full_RMS": 327,
+    "mixed_peak": 1,
+    "prior_RMS": 104,
+    "prior_activity_delta": 8,
+    "stock_active_RMS": 26,
+    "target_activity_delta": 9
+  },
+  "no_optimizer": true,
+  "no_overlay": true,
+  "per_family_failed_attempts": {
+    "clean": {
+      "full_RMS": 193,
+      "prior_RMS": 55,
+      "prior_activity_delta": 6,
+      "stock_active_RMS": 21,
+      "target_activity_delta": 1
+    },
+    "impact": {
+      "full_RMS": 176,
+      "mixed_peak": 2,
+      "prior_RMS": 74,
+      "prior_activity_delta": 2,
+      "stock_active_RMS": 20,
+      "target_activity_delta": 6
+    },
+    "nature": {
+      "full_RMS": 96,
+      "prior_RMS": 35,
+      "stock_active_RMS": 7,
+      "target_activity_delta": 3
+    },
+    "repeat": {
+      "full_RMS": 281,
+      "prior_RMS": 88,
+      "prior_activity_delta": 7,
+      "prior_activity_min": 1,
+      "stock_active_RMS": 25,
+      "target_activity_delta": 5
+    },
+    "texture": {
+      "full_RMS": 47,
+      "prior_RMS": 14,
+      "prior_activity_delta": 2,
+      "stock_active_RMS": 7,
+      "target_activity_delta": 2
+    },
+    "tonal": {
+      "full_RMS": 150,
+      "prior_RMS": 45,
+      "prior_activity_delta": 3,
+      "stock_active_RMS": 8,
+      "target_activity_delta": 3
+    }
+  },
+  "plan_sha256": "4b50f580b8f9f8daf81e5a42d456c84e19ebf8d9cb8a44e40ebefbf87e0c7f45",
+  "planned": 480,
+  "private_receipt_sha256": "374f9b1b0c05d5354c3f95b8bb3f9a4816f3632b2e8831a0ffc00ba17ca35075",
+  "rejected": 448,
+  "rejection_reason_attempt_counts": {
+    "full_RMS": 943,
+    "mixed_peak": 2,
+    "prior_RMS": 311,
+    "prior_activity_delta": 20,
+    "prior_activity_min": 1,
+    "stock_active_RMS": 88,
+    "target_activity_delta": 20
+  },
+  "schema": "B15_ACCEPTANCE_FAILURE_AGGREGATE",
+  "scope": " first failed technical guard per crop; ordered first-failure counts, not independent marginal failure rates; no thresholds retuned"
+}

@@ -1,0 +1,10 @@
+{
+  "state": "STARTED",
+  "stage": "FINAL_EVAL",
+  "utc": "2026-12-27T09:00:23.244184+00:00",
+  "limit_seconds": 180,
+  "min_available_RAM_bytes": 4294967296,
+  "recipe_sha256": "9ddceaaff50ea0a1c20b6d76a10f7c1069e4e50469779018bb0f8217a55e43e6",
+  "dry_ready_sha256": "d1b9be90b3aaecb97f171d2af8308b46a382fc134b5a82a9676ef9b00e80432c",
+  "no_retry": true
+}

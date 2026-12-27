@@ -1,0 +1,7 @@
+{
+  "state": "COMPLETE",
+  "plan_sha256": "abd542967aefef9d6644503845bf42d88051f944e861dbc6abe7c692e94074aa",
+  "aggregate_sha256": "2dba39359d8e44ad0e0036a21feed6a63a5555a63dec19c1f8101085d7e3fa50",
+  "rows_sha256": "a9749a6e53bcf2507fa6036bd0e126f1ec90db04b480e73f467aea53eac634f8",
+  "optimizer_steps": 0
+}

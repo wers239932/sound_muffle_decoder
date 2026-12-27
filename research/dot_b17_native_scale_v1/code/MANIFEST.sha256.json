@@ -1,0 +1,33 @@
+{
+  "schema": "B17_NATIVE_PROSPECTIVE_V1",
+  "files": {
+    "b17_core.py": {
+      "bytes": 7572,
+      "sha256": "70b8cb3f63dac75a95c614f5fefcac6ac0f75c54477eec2e1d57eaa08b5e807a"
+    },
+    "b17_scale.py": {
+      "bytes": 33633,
+      "sha256": "dda7ef3fb0e38be1fb4f44295878e45d680519199a20515df58c7e6a4f09ccc2"
+    },
+    "PREREG_RU.md": {
+      "bytes": 6764,
+      "sha256": "a7329852768324848f386e52850b62e32c8c467bcc8e093161bf4859356a0754"
+    },
+    "README_RU.md": {
+      "bytes": 2644,
+      "sha256": "eb3733231778c2ccdd2d31a5dd17f5472f037222a48568aade54d42c4d86b0f7"
+    },
+    "test_b17.py": {
+      "bytes": 5478,
+      "sha256": "550c487020f9beb546ce49829906e28bc21f00f398d9492378f99ac0dc7b99e1"
+    },
+    "UNIT_TEST_LOCKED.log": {
+      "bytes": 784,
+      "sha256": "f1ee5e2f40c6b1256379c16ed165c8de7b01c724552b20a70709263863a522c7"
+    }
+  },
+  "synthetic_tests": 8,
+  "gpu_used": false,
+  "optimizer_updates": 0,
+  "real_cache_audio_read": false
+}

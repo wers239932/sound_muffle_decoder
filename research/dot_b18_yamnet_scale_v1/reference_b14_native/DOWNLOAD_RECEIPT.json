@@ -1,0 +1,34 @@
+{
+  "wheel": {
+    "filename": "ai_edge_litert-2.5.0-cp311-cp311-win_amd64.whl",
+    "size": 19433113,
+    "sha256": "9b1eb8ad3ed6d44f0753c5c66ab0fea70354303711c9640f861e5119e1d69b13",
+    "source_url": "https://files.pythonhosted.org/packages/5d/02/85c6dafb13a3f0c2a280edcc7545463b6f8f7fe42a9389fa33167e9ddf7e/ai_edge_litert-2.5.0-cp311-cp311-win_amd64.whl",
+    "requires_dist": [
+      "backports.strenum",
+      "flatbuffers",
+      "numpy>=1.23.2",
+      "tqdm",
+      "typing-extensions",
+      "protobuf",
+      "ml_dtypes",
+      "ai-edge-litert-sdk-intel==2.5.0; extra == \"npu-intel\"",
+      "ai-edge-litert-sdk-qualcomm==2.5.0; extra == \"npu-qualcomm\"",
+      "ai-edge-litert-sdk-mediatek==2.5.0; extra == \"npu-mediatek\"",
+      "ai-edge-litert-sdk-google-tensor==2.5.0; extra == \"npu-google-tensor\"",
+      "ai-edge-litert-sdk-apple-coreai==2.5.0; (((sys_platform == \"darwin\" and platform_machine == \"arm64\") or (sys_platform == \"linux\" and platform_machine == \"x86_64\")) and python_version >= \"3.11\") and extra == \"npu-apple-coreai\"",
+      "ai-edge-litert-sdk-intel==2.5.0; ((sys_platform == \"linux\" or sys_platform == \"win32\") and (platform_machine == \"x86_64\" or platform_machine == \"AMD64\")) and extra == \"npu-sdk\"",
+      "ai-edge-litert-sdk-qualcomm==2.5.0; ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\" or platform_machine == \"arm64\")) or (sys_platform == \"win32\" and platform_machine == \"ARM64\")) and extra == \"npu-sdk\"",
+      "ai-edge-litert-sdk-mediatek==2.5.0; (sys_platform == \"linux\" and platform_machine == \"x86_64\") and extra == \"npu-sdk\"",
+      "ai-edge-litert-sdk-google-tensor==2.5.0; (sys_platform == \"linux\" and platform_machine == \"x86_64\") and extra == \"npu-sdk\"",
+      "lark; extra == \"model-utils\"",
+      "xdsl<0.37.0,>=0.28.0; extra == \"model-utils\""
+    ],
+    "requires_python": ">=3.11"
+  },
+  "model": {
+    "size": 4126810,
+    "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+    "source_url": "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "baseline_X_checkpoint_sha256": "43d833ce4308518ceb7c3e33cdd9c326d691b79777a9c21cd52866956037e219",
+  "baseline_complete_sha256": "7ee50cee3a707be616a06b5d0d5b117ccfd2eb3286941ac38b28181e4d253949",
+  "checks": [
+    {
+      "batch": 0,
+      "batch_sha256": "919936220bb5849ee41c334ac9e9d60db95b0eb42c039a8e8f76378cc45da7bb",
+      "bitwise_repeat": true,
+      "coarse_loss": 1.8557292222976685,
+      "fine_loss": 2.283158779144287,
+      "grad_norm": 3.744131565093994,
+      "loss": 2.4265189170837402
+    },
+    {
+      "batch": 1,
+      "batch_sha256": "500ce92c63cbae8ad5a4a3400f5cd6292e13f57844d9e5ccdefb38ef3cf5d8a0",
+      "bitwise_repeat": true,
+      "coarse_loss": 1.8417048454284668,
+      "fine_loss": 2.256273031234741,
+      "grad_norm": 3.5553386211395264,
+      "loss": 2.405773162841797
+    }
+  ],
+  "device": "cpu",
+  "estimated_240_seconds": 1.7999999999301508,
+  "init_state_sha256": "27a126b1d34e52d0067382f7d221d8fe5686758a40143956067214de3690dd50",
+  "native_plan_sha256": "271224c5ee4783efdb4e951f0d7ec4f087ef33e637feabc19e2255a70d92c917",
+  "normalization_sha256": "913174c88f2c5e419c8502df8c499da4b2ea53022093cba2584ebfaebc36042c",
+  "optimizer_updates": 0,
+  "parameters": 70813,
+  "score_ready_sha256": "625f4058c25d3ad5e0083301fff4c1c7f3ab829189543157c0ff43d358795ba9",
+  "score_sha256": "2ae3306470974ad4f6d685395d1e984d1cbfa5a62943e3f92cd48fa69219ab4e",
+  "state": "DRY_READY",
+  "threads": 1,
+  "timing": [
+    0.01599999999962165,
+    0.0,
+    0.014999999999417923,
+    0.0
+  ],
+  "torch": "2.11.0+cu130"
+}

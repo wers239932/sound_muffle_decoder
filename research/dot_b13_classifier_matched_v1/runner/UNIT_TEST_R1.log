@@ -1,0 +1,14 @@
+test_calibrated_perfect (__main__.B13.test_calibrated_perfect) ... ok
+test_feature_shape (__main__.B13.test_feature_shape) ... ok
+test_leaf_no_support (__main__.B13.test_leaf_no_support) ... ok
+test_metadata_split_schedule (__main__.B13.test_metadata_split_schedule) ... ok
+test_odd_shape_reject (__main__.B13.test_odd_shape_reject) ... ok
+test_paired_null (__main__.B13.test_paired_null) ... ok
+test_prereg_wd (__main__.B13.test_prereg_wd) ... ok
+test_reject_uninformative (__main__.B13.test_reject_uninformative) ... ok
+test_speaker_schema (__main__.B13.test_speaker_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.848s
+
+OK
