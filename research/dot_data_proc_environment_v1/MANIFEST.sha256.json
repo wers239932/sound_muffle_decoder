@@ -1,0 +1,26 @@
+{
+  "generator.py": {
+    "bytes": 18211,
+    "sha256": "337bc103fa26eb940957051f168e9f257348399e3c5aaee5cbbfd0ad7f8faeee"
+  },
+  "RULE_FROZEN.json": {
+    "bytes": 2493,
+    "sha256": "aa39439dabb637ef3a1b31fd0f83b5b04e3608f0307a1f8091d37e082e61fb01"
+  },
+  "SOURCE_MANIFEST.json": {
+    "bytes": 934573,
+    "sha256": "e31320330cad2ed7f01cab067c3e1f97040564b57692fb5a2ebf951e23881ff8"
+  },
+  "aggregate.json": {
+    "bytes": 21017,
+    "sha256": "ebdc671298b45f320589374e8639af022ceeed2fcdde1e7b41cf69db356d52f2"
+  },
+  "RUNTIME_BENCH.json": {
+    "bytes": 1211,
+    "sha256": "25665fe3232c6a50c3e48c2bced45be151e91dc09c72d224b3fe6732eec3e313"
+  },
+  "README_RU.md": {
+    "bytes": 14844,
+    "sha256": "e15c0d555c063b324debe3ff6361a45491dc4988ea8a9b39f215acee59023278"
+  }
+}

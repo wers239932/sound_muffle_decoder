@@ -1,0 +1,29 @@
+{
+  "schema": "proc_expansion_source_only_dry_v1",
+  "generator_sha256": "337bc103fa26eb940957051f168e9f257348399e3c5aaee5cbbfd0ad7f8faeee",
+  "v1_manifest_sha256": "e31320330cad2ed7f01cab067c3e1f97040564b57692fb5a2ebf951e23881ff8",
+  "expansion_seed_prefix": 28061228,
+  "address_space_integer_test": 12288,
+  "actual_groups": 6,
+  "actual_clips": 24,
+  "deterministic_exact_repeats": 24,
+  "wave_sha_unique_new": 24,
+  "pcm16_sha_unique_new": 24,
+  "exact_hash_overlap_with_v1": 0,
+  "diagnostic_namespace_untouched": true,
+  "trait_bands": {
+    "0": 3,
+    "1": 3
+  },
+  "min_rms": 0.0017339087674878159,
+  "max_peak": 0.17390868067741394,
+  "source_deletion_error_max": 5.587935447692871e-09,
+  "events": 72,
+  "single_render_sec_median": 0.10622836000004554,
+  "all_render_and_rerender_seconds": 5.046722771000077,
+  "actual_audio_files_written": 0,
+  "model_updates": 0,
+  "real_validation": 0,
+  "near_duplicate_checks_new": false,
+  "notes": "24 deterministic source dry renders only, not full 2048-group bank or G5 runtime. Exact waveform/PCM comparison only; future extension needs near-duplicate and mixture preflight."
+}

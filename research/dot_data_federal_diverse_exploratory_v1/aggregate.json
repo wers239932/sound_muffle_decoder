@@ -1,0 +1,86 @@
+{
+  "study": "DATA federal diverse exploratory v1",
+  "status": "TECHNICAL_PASS_NOT_READY",
+  "checked_utc": "2026-12-27T05:59:03.313339+00:00",
+  "frozen_roster_sha256": "3c27daf84e23ca14db3276ed21c1abf30010b8a732dcf0da31487d00c4cef276",
+  "head_receipt_sha256": "313b645ef80cb2d4cffcceff75b432cfa37759ddf9a731ebe34fa981302a38cf",
+  "frozen_count": 8,
+  "head_pass_count": 8,
+  "successful_get_count": 8,
+  "technical_pass_count": 8,
+  "quarantine_count": 0,
+  "unattempted_count": 0,
+  "retries": 0,
+  "redirects": 0,
+  "unique_raw_sha256": 8,
+  "unique_decoded_pcm_sha256": 8,
+  "all_sources": {
+    "n": 8,
+    "raw_bytes": 5026436,
+    "decoded_seconds": 263.3645714285714
+  },
+  "nps_sources": {
+    "n": 5,
+    "raw_bytes": 1040907,
+    "decoded_seconds": 63.26857142857143
+  },
+  "usgs_sources": {
+    "n": 3,
+    "raw_bytes": 3985529,
+    "decoded_seconds": 200.096
+  },
+  "terrestrial_or_above_water": {
+    "n": 6,
+    "raw_bytes": 1331171,
+    "decoded_seconds": 143.36457142857142
+  },
+  "underwater_ood": {
+    "n": 2,
+    "raw_bytes": 3695265,
+    "decoded_seconds": 120.0
+  },
+  "source_sample_rate_below_16k": {
+    "n": 2,
+    "raw_bytes": 311960,
+    "decoded_seconds": 86.46987755102042
+  },
+  "source_sample_rate_counts": {
+    "8000": 1,
+    "44100": 5,
+    "11025": 1,
+    "22050": 1
+  },
+  "source_channel_counts": {
+    "1": 4,
+    "2": 4
+  },
+  "max_abs_duration_difference_vs_advertised_s": 0.963265306122449,
+  "max_abs_duration_difference_vs_ffprobe_s": 0.1839999999999975,
+  "source_duration_range_seconds": [
+    4.963265306122449,
+    80.096
+  ],
+  "recorded_location_count_from_metadata": 7,
+  "conservative_provenance_cluster_count": 3,
+  "verified_crossdataset_creator_disjoint": false,
+  "source_id_overlap_in_old_ESC_FSD_Common_verified": false,
+  "role": "exploratory_only",
+  "long_sources_at_least_600s": 0,
+  "newly_verified_independent_groups_for_holdout": 0,
+  "verified_event_free_sources": 0,
+  "verified_semantic_prior_target_pairs": 0,
+  "model_training_or_inference": false,
+  "human_audio_review": false,
+  "e6_untouched": true,
+  "official_nps_gallery_public_domain_url": "https://www.nps.gov/subjects/sound/gallery.htm",
+  "official_nps_gallery_html_sha256": "1c4cb1765a21f5ff7a00c564f2c0357bdd382590624b4658cad3146d88dd8bd9",
+  "official_usgs_rights_overview": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "individual_usgs_pages_explicit_public_domain": true,
+  "notes": [
+    "Each selected NPS clip linked from explicitly PD NPS Sound Gallery; names and exact source-level URLs are private. Generic media-card disclaimer is not an affirmative separate rights grant; specific gallery statement controls the named listed collection.",
+    "Three USGS individual metadata pages explicitly identify public domain. Two are same research site/program hydrophone, underwater OOD; one animal/water field logger above water.",
+    "Separate unknown NPS archive single conservative group, not five independent creators. Two USGS programs separate provisional provenance groups; no cross-dataset creator independence proof.",
+    "All eight are individual officially published MP3s, not necessarily raw unedited source waveform. No synthesis, looping, music/speech downloads, source-level music ambiguity in selected metadata, or semantic classifier.",
+    "No training or confirm/cal designation; event-free and exact onset labels are not established. No long >=600s acquisition in this batch. No replacement of excluded Yellowstone or earlier STOP sources."
+  ]
+}

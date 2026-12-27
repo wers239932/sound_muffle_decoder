@@ -1,0 +1,90 @@
+{
+  "schema": "proc_environment_sources_v1",
+  "scope": "original nonmusic physics-inspired procedural source waves; train-only and parameter-disjoint synthetic diagnostic; never real confirmation",
+  "sample_rate": 16000,
+  "internal_rate": 48000,
+  "seconds": 4,
+  "variants_per_group": 2,
+  "groups": {
+    "train": {
+      "contact": 22,
+      "steps": 22,
+      "rolling": 21,
+      "friction": 21,
+      "air": 21,
+      "water": 21
+    },
+    "synthetic_diag": {
+      "contact": 4,
+      "steps": 4,
+      "rolling": 4,
+      "friction": 4,
+      "air": 4,
+      "water": 4
+    }
+  },
+  "seed_prefix": {
+    "train": 28061227,
+    "synthetic_diag": 28161227
+  },
+  "material_trait": {
+    "train": [
+      [
+        0.08,
+        0.32
+      ],
+      [
+        0.68,
+        0.92
+      ]
+    ],
+    "synthetic_diag": [
+      [
+        0.42,
+        0.58
+      ]
+    ]
+  },
+  "room_RT60_s": {
+    "train": [
+      [
+        0.12,
+        0.3
+      ],
+      [
+        0.6,
+        0.9
+      ]
+    ],
+    "synthetic_diag": [
+      [
+        0.36,
+        0.52
+      ]
+    ]
+  },
+  "primary_params": {
+    "contact": "contact force duration 1.5+11*u ms",
+    "steps": "mean inter-step interval .31+.5*u s",
+    "rolling": "typical collision spacing .018+.10*u s",
+    "friction": "typical slip spacing .006+.060*u s",
+    "air": "gust-envelope correlation .08+.45*u s",
+    "water": "drop/flow correlation .02+.27*u s"
+  },
+  "materials": "inharmonic damped modal responses, irregular masses/compliance; not equal-tempered/tuned notes; no borrowed waveform, rhythmic motif, song or speech",
+  "room": "toy sparse early-reflection + diffuse exponentially damped noise impulse response; not physical measured RIR",
+  "event_labels": "known exciter onset in 48k samples, actual rendered component support in 16k samples, component SHA and energy; support includes room tails and resampler ringing, not human perceptual annotations",
+  "gain": "primitive unit peak then group gain random -30 to -13 dBFS; relative event strengths .4–1.35; common source attenuation only if peak would exceed .90; no per-event loudness normalization after mixing",
+  "qc": {
+    "min_rms": 0.0001,
+    "peak_max": 0.900001,
+    "paired_delete_residual_max_abs": 2e-07,
+    "near_duplicate_ncc_threshold": 0.95,
+    "near_duplicate_rate": 2000,
+    "near_duplicate_min_overlap_s": 2,
+    "diagnostic_no_overlap_primary_and_RT60": true
+  },
+  "no_model": true,
+  "no_training": true,
+  "no_real_holdout": true
+}

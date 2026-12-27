@@ -1,0 +1,44 @@
+{
+  "scope": "36 existing train clip renders, CPU single-thread, exact waveform hashes verified; no training or denoiser",
+  "family": {
+    "contact": {
+      "n": 6,
+      "median_s": 0.03241047250003248,
+      "mean_s": 0.03738231183338788,
+      "max_s": 0.06553258999997524
+    },
+    "steps": {
+      "n": 6,
+      "median_s": 0.14694579349998094,
+      "mean_s": 0.13096871666668145,
+      "max_s": 0.17772158600018884
+    },
+    "rolling": {
+      "n": 6,
+      "median_s": 0.1496370019999631,
+      "mean_s": 0.16962162366667144,
+      "max_s": 0.2893677080000998
+    },
+    "friction": {
+      "n": 6,
+      "median_s": 0.06794632399999045,
+      "mean_s": 0.08113360966660821,
+      "max_s": 0.13833596999984366
+    },
+    "air": {
+      "n": 6,
+      "median_s": 0.029364324499852046,
+      "mean_s": 0.030526324666576937,
+      "max_s": 0.04024736099995607
+    },
+    "water": {
+      "n": 6,
+      "median_s": 0.039950807500076735,
+      "mean_s": 0.04648010816667162,
+      "max_s": 0.0723200249999536
+    }
+  },
+  "mean_s_per_render": 0.08268544911109958,
+  "estimated_single_thread_8192_sources_seconds": 677.3591991181278,
+  "estimate_excludes_mixing_denoiser_io_and_near_duplication": true
+}

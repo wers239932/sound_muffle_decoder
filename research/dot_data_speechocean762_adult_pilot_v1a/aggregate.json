@@ -1,0 +1,144 @@
+{
+  "study": "DATA SpeechOcean762 adult scripted-speech pilot v1",
+  "status": "TECHNICAL_PASS_NOT_READY",
+  "checked_utc": "2026-12-27T06:07:58.179072+00:00",
+  "dataset_primary": "https://www.openslr.org/101",
+  "author_repo": "https://github.com/jimbozhang/speechocean762",
+  "source_commit": "613968e3b0b789fc33936fb5eba1973176ba7d11",
+  "license": "CC BY 4.0",
+  "metadata_file_hashes": {
+    "README.md": "4f29e91dda24a591bbb7c99b52a9b874779fda6ad4c3346a7430f51e957da3c2",
+    "train/spk2age": "783be59032da6a140c143fde9c850da1148d48a3aadd27745f2e1b412f981a02",
+    "train/utt2spk": "e83546f91fa7444547b8c690ef004ad514eee1f7066d38ec87f7a6c847c84737",
+    "train/wav.scp": "44b89d090fcb0be781c1bb275f4cf48aeb3694cdf9f02be52dd06b417ea67b8c",
+    "train/spk2gender": "a49aa195c66b0bf5082c0621907c2597abb66231f77a187df2930196cf292232",
+    "train/text": "32073dd72e20edb4ad051b7b49979d5cab4c2158c2d6396a08e3dfad6ad9ffe1",
+    "test/spk2age": "bcc719f23f2352b76f3cec80f12a02f97d775ecfa7b77646be136159caf036d3",
+    "test/utt2spk": "061291f397f8c281ff1bf6bf388e875ab9c4cc0de66f37d8559e690af08964be",
+    "test/wav.scp": "ec911e9319759c73e71ab62dc9cf6a2a00a1d02b7b91a288b39e6d56451e66f3",
+    "test/spk2gender": "4c59b3694169b84a2e69b44632c03d2cfb3ef309f29633a40a729b54d5b77485",
+    "test/text": "a0cf51d5f21b9e404b405672e85363e341dc2b8d510de41132d326f5f543382c",
+    "tree.json": "445b99f7539d96ed613bcfa8cceb7d90710811f2caddcb9db4197f38dbfb1b81"
+  },
+  "full_dataset_metadata_subject_count": 250,
+  "full_dataset_metadata_utterance_count": 5000,
+  "adult_filter": "age>=18 only; no audio acquired for younger speakers",
+  "adult_pool_stats": {
+    "train": {
+      "adult_speakers": 67,
+      "adult_utterances": 1340,
+      "adult_bytes": 201536208,
+      "estimated_total_seconds": 6296.164,
+      "estimated_ge_4_256s_speakers": 63,
+      "estimated_ge_4_256s_utterances": 532,
+      "one_max_per_speaker_seconds": 472.799,
+      "estimated_ge_10s_speakers": 13
+    },
+    "test": {
+      "adult_speakers": 61,
+      "adult_utterances": 1220,
+      "adult_bytes": 162068720,
+      "estimated_total_seconds": 5062.97,
+      "estimated_ge_4_256s_speakers": 55,
+      "estimated_ge_4_256s_utterances": 408,
+      "one_max_per_speaker_seconds": 378.877,
+      "estimated_ge_10s_speakers": 5
+    }
+  },
+  "adult_pool_total_speaker_count": 128,
+  "adult_pool_total_utterance_count": 2560,
+  "adult_total_size_proxy_bytes": 363604928,
+  "adult_total_duration_proxy_seconds": 11359.134,
+  "adult_ge_4_256s_size_proxy_group_count": 118,
+  "adult_ge_4_256s_size_proxy_clip_count": 940,
+  "prospective_roles": {
+    "future_train_candidate": {
+      "groups": 67,
+      "safeprompt_groups": 67,
+      "ge_4_256s_proxy_groups": 63
+    },
+    "future_cal_candidate": {
+      "groups": 30,
+      "safeprompt_groups": 30,
+      "ge_4_256s_proxy_groups": 27
+    },
+    "future_confirm_candidate": {
+      "groups": 31,
+      "safeprompt_groups": 31,
+      "ge_4_256s_proxy_groups": 28
+    }
+  },
+  "official_train_test_speaker_ids_disjoint": true,
+  "frozen_pilot_sha256": "95240d6c5ffe203771ddc4eaccc7a636cf93781a137b220af3daa758b5cca6dc",
+  "head_receipt_sha256": "470c98b75bb85bd5cf1d041abdead358c5376c2d2c590ec9d27a237ac19a7df8",
+  "private_metadata_inventory_sha256": "71f4133f604ce78fee605b7fc20ddaa0714ce1fe58000f6e1b012c95ff49404f",
+  "frozen_pilot_count": 12,
+  "head_pass": 12,
+  "get_pass": 12,
+  "technical_pass": 12,
+  "git_blob_sha1_match": 12,
+  "unique_raw_sha256": 12,
+  "unique_pcm_sha256": 12,
+  "redirects": 0,
+  "retries": 0,
+  "quarantine": 0,
+  "audio_is_individual_source_wav_not_stitched": true,
+  "format": "PCM16 little-endian mono 16000 Hz; Python wave and FFmpeg exact PCM parity",
+  "pilot_all": {
+    "speakers": 12,
+    "clips": 12,
+    "raw_bytes": 2399664,
+    "actual_seconds": 74.973
+  },
+  "pilot_by_prospective_role": {
+    "future_train_candidate": {
+      "speakers": 6,
+      "clips": 6,
+      "raw_bytes": 1011592,
+      "actual_seconds": 31.604
+    },
+    "future_cal_candidate": {
+      "speakers": 3,
+      "clips": 3,
+      "raw_bytes": 836740,
+      "actual_seconds": 26.144
+    },
+    "future_confirm_candidate": {
+      "speakers": 3,
+      "clips": 3,
+      "raw_bytes": 551332,
+      "actual_seconds": 17.225
+    }
+  },
+  "pilot_duration_range_seconds": [
+    4.58,
+    12.229
+  ],
+  "pilot_actual_ge_4_256s": 12,
+  "pilot_max_byte_proxy_duration_error_s": 0.0,
+  "pilot_all_rms_finite_nonzero": true,
+  "pilot_clip_flag_any": 0,
+  "cross_dataset_person_identity_disjoint_proven": false,
+  "semantic_clean_speech_or_negative_review": false,
+  "continuous_fp_per_min_valid": false,
+  "any_model_inference_or_training": false,
+  "e6_untouched": true,
+  "confirmed_ready_groups": 0,
+  "role_at_acquisition": "exploratory_only",
+  "api_recursive_tree_response_sha_field": "613968e3b0b789fc33936fb5eba1973176ba7d11",
+  "source_git_root_tree_sha1": "a9df904dee32c82b519b5518d4af34414d890d89",
+  "git_tree_provenance_proof_sha256": "e18f1b76134c186dd98db03397eb970ce52ddba9aaa71878aad17a93ae2a7c43",
+  "recursive_tree_entry_count": 5517,
+  "verified_nested_directory_tree_count": 254,
+  "official_commit_api_url": "https://api.github.com/repos/jimbozhang/speechocean762/git/commits/613968e3b0b789fc33936fb5eba1973176ba7d11",
+  "official_commit_json_sha256": "c62744558884738fdeb568bb17bdff3c7afa5bff4233a6fa39318b0cff191a1b",
+  "official_commit_tree_pointer_sha1": "a9df904dee32c82b519b5518d4af34414d890d89",
+  "git_tree_reconstruction_method": "Reconstruct each Git tree object bottom-up from canonical mode, UTF8 name, NUL, raw object SHA1, Git directory slash sort; verify all nested directory hashes; Git root tree object SHA1 equals actual official commit tree pointer. API recursive response sha field is not assumed root tree SHA.",
+  "provenance_correction": {
+    "corrects_public_archive_sha256": "b9f4adb3c8a3db0d1bc2c6ee71f3dccdd2ed4f77d3b0feba46ba15712153e7c3",
+    "old_field": "source_tree_sha1",
+    "reason": "recursive API sha field equalled requested commit, not actual Git root tree; corrected using canonical tree reconstruction and official commit object pointer",
+    "pilot_results_or_source_receipts_changed": false,
+    "corrected_utc": "2026-12-27T06:10:38.305082+00:00"
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "proc_data_effect_matched_pre_registration_proposal_v1",
+ "status": "PROPOSAL_NEEDS_REAL_PREFLIGHT_AND_ARCHITECTURE_APPROVAL_NO_OPTIMIZER",
+ "repo_reference": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615",
+ "code_sha256": {
+  "src/sound_only_data.py": "76a611a4b6b23171a6bf0e89331e6626f7cae9e1304c08698f60b698d3df4082",
+  "src/sound_only_train.py": "ced86d565ca5e806a11cd885cc0d0341ebbd1ea16ba4d187786ac74b28b6d9d1",
+  "src/audio_utils.py": "e7b7476bd18a0c4cdd2c69c6e7a76813dab04f2c754c137af739f9eb8f02384b",
+  "src/denoisers.py": "b14de53b0a51a10fd146174a471d10e166aed4aea81264354d21075e0e33317b",
+  "src/losses.py": "d0f9e5d28acfbcf8d16c55358a5777d701a1abdc2c81eaffe95633aa46b41183",
+  "src/models.py": "18adf016cf4cc25b07c7c0bca13a6b6aeda2b51d2d2d6f3cdb74f9d46219099d"
+ },
+ "generator_sha256":"337bc103fa26eb940957051f168e9f257348399e3c5aaee5cbbfd0ad7f8faeee",
+ "original_rule_sha256":"aa39439dabb637ef3a1b31fd0f83b5b04e3608f0307a1f8091d37e082e61fb01",
+ "original_source_manifest_sha256":"e31320330cad2ed7f01cab067c3e1f97040564b57692fb5a2ebf951e23881ff8",
+ "expansion_prefix":28061228,
+ "fixed_matching_seed":62261228,
+ "base_rows":1600,"val_rows_unchanged":200,"updates_if_approved":600,"batch":8,"exposures":4800,
+ "family_base_rows":{"repeat":480,"impact":320,"tonal":240,"nature":160,"texture":80,"clean":320},
+ "replacement_cap":{"repeat":262,"impact":174,"texture":44,"tonal":0,"nature":0,"clean":0},
+ "replacement_family_cap":{"steps":131,"rolling":131,"contact":174,"air_wind":22,"water_rain":22},
+ "max_unique_proc_base_slots":480,"max_proc_exposures_3_replays":1440,"all_base_row_fraction_cap":0.30,"noisy_base_row_fraction_cap":0.375,
+ "original_v1_clip_caps":{"steps":44,"rolling":42,"contact":44,"air":22,"water":22},
+ "new_groups_by_family":{"steps":22,"rolling":23,"contact":33},
+ "new_variants_per_group":4,"new_group_capacity":78,"new_clip_capacity":312,"future_total_active_group_limit":2048,
+ "lower_actual_quota_if_underfilled":true,"redistribute_underfilled":false,"min_total_replacements_for_proposed_pilot":400,"min_family_quota_fraction":0.75,
+ "same_speech_bytes":true,"same_full_span_noise_rms":true,"max_active_snr_delta_db":0.02,"max_mixed_peak":0.99,"min_target_s_and_n_l2":0.1,"max_target_noise_rms_delta_db":3.0,"max_target_active_fraction_delta":0.25,
+ "denoiser":{"name":"specsub_soft","alpha":1.8,"beta":0.05,"smooth_gain":true,"input_samples":64000},
+ "model_input_slice":[0,32000],"target_slice":[16000,32000],
+ "no_clean_replacement":true,"no_real_holdout_selection":true,"no_synthetic_confirmation":true,"no_optimizer_now":true,"no_D_bank_now":true,"no_E6":true,
+ "scope":"training-only prospective matched data effect; synthetic diagnostic separate; no semantic labels or transfer claim"
+}

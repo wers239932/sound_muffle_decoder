@@ -1,0 +1,18 @@
+{
+  "DRY_RESULT.json": {
+    "bytes": 1134,
+    "sha256": "e2648f185f2aa44feec9384a219698adc333488cd35a93426d059799c16efe8d"
+  },
+  "PROSPECTIVE_RULE.json": {
+    "bytes": 2742,
+    "sha256": "ad35dfbe9cf506e9dce4851df74c46455a470d62360edc85cab8b81a1c1241b6"
+  },
+  "README_RU.md": {
+    "bytes": 14800,
+    "sha256": "dc85c78afb9963d24a4b24f834ce53cf280c32b4420727fcdf042702265a0d28"
+  },
+  "on_demand_dry.py": {
+    "bytes": 5113,
+    "sha256": "733f0fa571de71f4095f0e3e818958cf5191e09b06baaf38b61468a88377f943"
+  }
+}
