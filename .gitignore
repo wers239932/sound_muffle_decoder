@@ -117,3 +117,14 @@ metricgan_b99/*
 !metricgan_b99/LOUD_TRAIN_PRE.md
 !metricgan_b99/snapshot_sha256.json
 !metricgan_b99/train_metricgan_moderate.py
+
+# Source-only bounded derivative study; local estimator and official weights excluded.
+!/metricgan_b100/
+metricgan_b100/*
+!metricgan_b100/.gitattributes
+!metricgan_b100/JACOBIAN_PRE.md
+!metricgan_b100/JACOBIAN_REPORT_RU.md
+!metricgan_b100/JAC_CAL_aggregates.json
+!metricgan_b100/JAC_OOF_aggregates.json
+!metricgan_b100/jacobian_core.py
+!metricgan_b100/snapshot_sha256.json

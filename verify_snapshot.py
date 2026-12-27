@@ -96,6 +96,15 @@ def main() -> None:
         if name.endswith(".py"):
             compile(file.read_bytes(), name, "exec", dont_inherit=True)
     print("OK: source-only MetricGAN B99 moderate-background snapshot verified.")
+    jacobian = ROOT / "metricgan_b100"
+    b100_manifest = json.loads((jacobian / "snapshot_sha256.json").read_bytes())
+    for name, entry in b100_manifest.items():
+        require(Path(name).name == name, "Invalid MetricGAN B100 snapshot filename")
+        file = jacobian / name
+        require(file.stat().st_size == entry["size"] and digest(file) == entry["sha256"], f"MetricGAN B100 snapshot differs: {name}")
+        if name.endswith(".py"):
+            compile(file.read_bytes(), name, "exec", dont_inherit=True)
+    print("OK: source-only B100 bounded derivative snapshot verified.")
     print(f"OK: {count} historical files; B80 CAL and parity match; {n} source-held-out scenes. No weights or data required.")
 
 

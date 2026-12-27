@@ -24,3 +24,6 @@ metricgan_b94/* -text -whitespace
 
 # Preserve exact B99 source and report hashes.
 metricgan_b99/* -text -whitespace
+
+# Preserve B100 preregistration, source and aggregate checksums.
+metricgan_b100/* -text -whitespace
