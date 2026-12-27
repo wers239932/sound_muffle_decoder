@@ -1,0 +1,12 @@
+{
+  "kind": "public numeric excerpt; raw traceback with internal path omitted",
+  "original_raw_error_sha256": "a8f4a6809af4f6ab4178e58ff066bb80eae096ff67ac0fd7c2f4f7b403ced6d3",
+  "error": "ValueError: gradient decomposition parity",
+  "relative_l2": 4.04328195152523e-05,
+  "max_abs": 0.0045223236083984375,
+  "locked_relative_max": 5e-06,
+  "exit_code": 1,
+  "completed_rows": 0,
+  "optimizer_steps": 0,
+  "complete": false
+}

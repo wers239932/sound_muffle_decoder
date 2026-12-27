@@ -1,0 +1,86 @@
+{
+  "B10/ERROR_PUBLIC.json": {
+    "sha256": "1ee9ea4da038bcd6553c82eaab25189c37779c2977308a7f9a7ffe6d2d5d401a",
+    "bytes": 429
+  },
+  "B10/PINNED_SRC.json": {
+    "sha256": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+    "bytes": 10632
+  },
+  "B10/PREREG_RU.md": {
+    "sha256": "9ff78367177bb94e64621c9f18a1f610e6579e72a1c88e12cf4221274fe12b04",
+    "bytes": 2537
+  },
+  "B10/RESULT_RU.md": {
+    "sha256": "d3a683f086951a98853a7a380f4bd3230a074285354260a9bad82caddfe7dbcb",
+    "bytes": 965
+  },
+  "B10/b10_core.py": {
+    "sha256": "ae2356c58afee686fd02059d4f0d433bf9e17f39114e359eb698d1d50a2308e7",
+    "bytes": 6909
+  },
+  "B10/b10_run.py": {
+    "sha256": "86a75adc372b9a90f182e51c68f9965807c960d7d5cc799f215582dd5a2726cd",
+    "bytes": 11477
+  },
+  "B10/b1_core.py": {
+    "sha256": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13",
+    "bytes": 15005
+  },
+  "B10/context_core.py": {
+    "sha256": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "bytes": 11257
+  },
+  "B10/run1/PLAN.json": {
+    "sha256": "86758dbbe836a15db39c7d9e4f68325fe1aa56928383da14df250410cf1778b2",
+    "bytes": 15890
+  },
+  "B10b/ERROR_PUBLIC.json": {
+    "sha256": "4190dd1e6cd5a58b749858a0b9cd10c2c2b1e1f6fcdfa3150f0a0d81c9c276f2",
+    "bytes": 431
+  },
+  "B10b/PINNED_SRC.json": {
+    "sha256": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+    "bytes": 10632
+  },
+  "B10b/PREREG_RU.md": {
+    "sha256": "a42d816743397f88cf6e9bb28ee85160da676c69c90aa4d666eac42ed3290774",
+    "bytes": 2330
+  },
+  "B10b/RESULT_RU.md": {
+    "sha256": "39ca6e8663b070a5cf4b0026dc7d2e5db4e6870a2ca0ac30cbec79f9ecf5ff00",
+    "bytes": 2234
+  },
+  "B10b/b10b_core.py": {
+    "sha256": "41a320181b5f9bcedae5e8c65b25dcd94b5aa63a377ccc0f5112ee12a44ea5d5",
+    "bytes": 6910
+  },
+  "B10b/b10b_run.py": {
+    "sha256": "9393eeb8ffc848d6141e2d13d57ed8d0ac9a117143d75c7b74273ed3eeb835ef",
+    "bytes": 11394
+  },
+  "B10b/b1_core.py": {
+    "sha256": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13",
+    "bytes": 15005
+  },
+  "B10b/context_core.py": {
+    "sha256": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+    "bytes": 11257
+  },
+  "B10b/run1/PLAN.json": {
+    "sha256": "afd091cd824a6b2bc40e258efa09b5d9e65771bd23599f632b40f30dcba6fd25",
+    "bytes": 16112
+  },
+  "B10b/run1/train-00.json": {
+    "sha256": "9f021597118cdafe8461264123c5dc6740e5fe4e93c14882e5ab82d3a7da1c55",
+    "bytes": 3915
+  },
+  "B10b/run1/train-01.json": {
+    "sha256": "f59ef3da48c755b687770d1475a2e01ff862a50ae8274bdff3e6570695a26ed6",
+    "bytes": 3904
+  },
+  "README_RU.md": {
+    "sha256": "ebf952ffecf9f096150ecd2f049568a3447de31ca208e40500c57ded381cbc49",
+    "bytes": 774
+  }
+}

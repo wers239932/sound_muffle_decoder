@@ -1,0 +1,45 @@
+{
+  "kind": "public derivative, only original absolute runtime repo_path omitted",
+  "original_plan_sha256": "02ff31e95fccb091bcaaa3fd6a64dcf29017dff73b0bd9ea3f2cbe29bef2f4e3",
+  "plan": {
+    "schema": "B9-direct-clean-gradient-budget-v1",
+    "tools": {
+      "b9_run.py": "343722e0db460ace06e712305e60ef9855b8f661220187ede3abf73b272e4e56",
+      "b9_core.py": "94b7cba985b1c10bfbf2c3b5e91aa09a4978cb36f042e8c6267ced5febdeccee",
+      "b9_model.py": "e66b99694bf5d65fab665f28f17e8687a4ba4d538e4923d2d2a3d15d1c1dc84c",
+      "b1_core.py": "1f79452f3083d3628d7c1f1c4c624140ddde471c956fa3db9768e4764435af13",
+      "context_core.py": "139960cc33076c6cfc62360d4604e35cf4445a75a7d6a1f15a4be58ae1b3f9c1",
+      "PINNED_SRC.json": "a976d77a92a9f87e61640b739a794a80b2ef092e9a1c847ce7627bac813012b9",
+      "PREREG_RU.md": "bdf06f4132562912a7ced787b031862b46585dfe0d40379fbcaa5914f483c3c6"
+    },
+    "environment": {
+      "torch": "2.6.0+cpu",
+      "numpy": "2.3.5",
+      "device": "cpu",
+      "threads": 1,
+      "deterministic": true,
+      "pinned_commit": "fe16c5b1f9b0c1a5b098466f8ed67589d83eb615"
+    },
+    "fit_manifest_sha256": "21d749fa2913fe73bf442e803ebb8b0e0c4d356bf4f90ea6613e386f7be72513",
+    "anchor_sha256": "e3f069c5ff243cc33b6d53794e27b6b4a6bcf72cedcbc4805be8dae2695b811e",
+    "anchor_report_sha256": "34a2071495f814ba525a0406c94e60a710fa739296209af85637044597777620",
+    "r0": 0.013996427765036006,
+    "initial": "157ad0f0fb1d28a53305a2e51f99d214ad68940eb0c0ff86de775acfa5268cdc",
+    "parameters": 1426,
+    "horizon": 96,
+    "stops": [
+      48,
+      96
+    ],
+    "seed": 45,
+    "lr": 0.001,
+    "eta": 0.0001,
+    "wd": 0.0001,
+    "clip": 2.0,
+    "clean_budget": 0.5,
+    "only_contrast": "identical fixed-r0 classes/restoration objective; A gR+gC, B gR+detached min(1,.5*||gR||/||gC||)*gC; both actual VJPs and common AdamW/clip",
+    "scope": "fit/cal first, dev only if one arm capacity pass; synthetic-only",
+    "prior_b8_dry_no_go_plan_sha256": "3ca727678ca4c56efa58cddee4cc625a8090296beabaea4e5bc28626c8517a23",
+    "prior_b8_dry_no_go_sha256": "94c316c39f5c053ed1c779122dc1bfac246e643b811f206e6fc6d4dee8d146ed"
+  }
+}

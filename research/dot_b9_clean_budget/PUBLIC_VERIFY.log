@@ -1,0 +1,5 @@
+A fit exact recompute 24 fails/36
+A cal exact recompute 24 fails/36
+B fit exact recompute 26 fails/36
+B cal exact recompute 24 fails/36
+PASS source-disjoint fit/audit, all 144 capacity checks, matched 192 actual update histories and no DEV; no production claim

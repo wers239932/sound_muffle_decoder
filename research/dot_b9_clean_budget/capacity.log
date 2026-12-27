@@ -1,0 +1,7 @@
+PREDICT anchor 96
+PREDICT A 96
+PREDICT B 96
+PREDICT anchor 64
+PREDICT A 64
+PREDICT B 64
+CAPACITY no_go {'A': False, 'B': False} {'A': {'fit': 24, 'cal': 24}, 'B': {'fit': 26, 'cal': 24}}

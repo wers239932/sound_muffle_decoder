@@ -1,0 +1,11 @@
+{
+  "state": "COMPLETE",
+  "gate_sha256": "31471183cfc5377849ca52ab550c2d25757e06a69b2dec0bde440c23ebbde6e3",
+  "rows_sha256": "2fdad556055a6d060edd06e88e8bb8e0142471d993fab6443607121b714a012d",
+  "plan_sha256": "02ff31e95fccb091bcaaa3fd6a64dcf29017dff73b0bd9ea3f2cbe29bef2f4e3",
+  "model_sha256": {
+    "A": "12b6f8211404ba0e7952c93592c68cd576535df15828af51683c99a6192c9efe",
+    "B": "d7381fbd0ca8dcda5efa932c0640f752b1e7057aa4b278b95c40c458e3a0d0ac"
+  },
+  "decision": "no_go"
+}
