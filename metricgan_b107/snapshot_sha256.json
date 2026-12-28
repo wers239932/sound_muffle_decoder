@@ -1,0 +1,38 @@
+{
+  "B107_AGGREGATES.json": {
+    "sha256": "5b83391f35628853178f7effcc86d7d811b11ab04940749cd8bd9ff537d258ad",
+    "size": 16459
+  },
+  "B107_PRE.md": {
+    "sha256": "ab8fb6b8d776907da2347a5051fa46f1a605fad0106f21039a341264055caf42",
+    "size": 8574
+  },
+  "B107_REPORT_RU.md": {
+    "sha256": "d6f23ee86c6372585f475fd0cf2a141722927aea7a89f360c1361faa642fb3e9",
+    "size": 16464
+  },
+  "B107_REPRODUCE.md": {
+    "sha256": "6d9a76106d8a33c3e808ad283f71a9b2409302434f0e1579d41a397d301d5cab",
+    "size": 6277
+  },
+  "B107_TECHNICAL_AGGREGATES.json": {
+    "sha256": "be31f5a983919ea9599d617bf76372301bf10f5d3a05ce678c7551bde0ae10da",
+    "size": 5792
+  },
+  "dependency_overlay.py": {
+    "sha256": "1a62627a8a79071151948f9a15b33094124355d4d514656a5506f2884aa4f3fe",
+    "size": 3632
+  },
+  "metrics.py": {
+    "sha256": "8fb2450f9a69e7b2ec838fc658379f4338f3f7735d17d1e1be2b60455274bf7b",
+    "size": 4254
+  },
+  "run_b107.py": {
+    "sha256": "7075cf62a9a783b3b126c192e2f0a3735ac01562dc0ec0c1d85562a966c042cd",
+    "size": 15939
+  },
+  "supervise_b107.py": {
+    "sha256": "19b4b89d8c8b45ba3bcad4476dcd502a0c0a383a486581a9863da33bbf809179",
+    "size": 6988
+  }
+}

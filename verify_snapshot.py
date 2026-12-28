@@ -105,7 +105,7 @@ def main() -> None:
         if name.endswith(".py"):
             compile(file.read_bytes(), name, "exec", dont_inherit=True)
     print("OK: source-only B100 bounded derivative snapshot verified.")
-    for label in ("metricgan_b101", "metricgan_b102", "metricgan_b104", "metricgan_b105", "metricgan_b106"):
+    for label in ("metricgan_b101", "metricgan_b102", "metricgan_b104", "metricgan_b105", "metricgan_b106", "metricgan_b107"):
         snapshot = ROOT / label
         manifest = json.loads((snapshot / "snapshot_sha256.json").read_bytes())
         for name, entry in manifest.items():

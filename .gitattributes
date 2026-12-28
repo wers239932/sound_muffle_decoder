@@ -38,3 +38,6 @@ metricgan_b105/* -text -whitespace
 
 # Preserve exact B106 source, preregistration and aggregate hashes.
 metricgan_b106/* -text -whitespace
+
+# Preserve exact B107 archival source and numeric aggregate bytes.
+metricgan_b107/* -text -whitespace

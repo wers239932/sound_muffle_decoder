@@ -192,3 +192,19 @@ metricgan_b106/*
 !metricgan_b106/FULL_TRAIN_CAL_AGGREGATES.json
 !metricgan_b106/full_refusal_core.py
 !metricgan_b106/snapshot_sha256.json
+
+# B107 retrospective: source, pre-registration and aggregate behind an explicit allowlist.
+!/metricgan_b107/
+metricgan_b107/*
+!metricgan_b107/B107_PRE.md
+!metricgan_b107/metrics.py
+!metricgan_b107/run_b107.py
+
+!metricgan_b107/supervise_b107.py
+
+!metricgan_b107/dependency_overlay.py
+!metricgan_b107/B107_REPORT_RU.md
+!metricgan_b107/B107_REPRODUCE.md
+!metricgan_b107/B107_AGGREGATES.json
+!metricgan_b107/B107_TECHNICAL_AGGREGATES.json
+!metricgan_b107/snapshot_sha256.json

@@ -1,0 +1,148 @@
+{
+  "scope": "Public aggregate of local operational checks; no raw receipts, group identifiers, local paths or model/audio/lock payloads.",
+  "baseline_commit": "f65f29376b1da7884ca30fa4a8ff18d724487c3c",
+  "first_supervised_stop": {
+    "status": "child_error_or_incomplete",
+    "child_exit": 1,
+    "wall_seconds": 1.0779999999940628,
+    "minimum_available_RAM_MiB": 5634.09765625,
+    "peak_child_working_set_MiB": 33.46484375,
+    "aggregate_exists": false,
+    "exact_local_receipt_sha256": "d415b08c5694aacce17afff2d62fa865485531a0d9994fa65bc9385319b2cad6",
+    "diagnostic_limitation": "Original child failure token was not captured; the import-only reproduction establishes the separate isolated dependency defect, not the hidden exception content."
+  },
+  "synthetic_launcher_fixture": {
+    "status": "fixture_pass",
+    "wall_seconds": 0.3279999999940628,
+    "success_exit": 0,
+    "intentional_guard_failure_exit": 3,
+    "captured_guard_error": true,
+    "exact_local_receipt_sha256": "0020393e90862bde3daef267b8a6dc41e7931fc1038e382e7820acff337e6bc3",
+    "no_model_audio_data": true
+  },
+  "isolated_dependency_reproduction": {
+    "status": "child_fail",
+    "child_exit": 1,
+    "wall_seconds": 0.5470000000059372,
+    "minimum_available_RAM_MiB": 5680.2734375,
+    "peak_child_working_set_MiB": 32.421875,
+    "last_stage": "core_begin",
+    "error_class": "ModuleNotFoundError",
+    "missing_token_not_captured": true,
+    "exact_local_receipt_sha256": "b51ad4f17d01e0eb24afb26f85133a4f44bd9c566f9f5fa6ab1a9bad21c0f243",
+    "no_model_audio_inference": true
+  },
+  "dependency_overlay": {
+    "versions": {
+      "colorama": "0.4.6",
+      "packaging": "25.0",
+      "typing-extensions": "4.13.2"
+    },
+    "file_count": 35,
+    "total_bytes": 475460,
+    "manifest_sha256": "362c04ad19611927e885a984e13052b0b3322d69ed8dfedc2b7615b6851953eb",
+    "regular_files_checked_against_installed_wheel_RECORD": true,
+    "whole_user_site_added": false,
+    "third_party_code_distributed": false,
+    "static_dependency_evidence": {
+      "typing-extensions": "Torch unconditional import and required metadata; isolated path missing",
+      "packaging": "SpeechBrain/Hugging Face Hub declared requirement; isolated path missing",
+      "colorama": "tqdm declared Windows requirement; isolated path missing"
+    }
+  },
+  "corrected_import_only": {
+    "status": "complete",
+    "child_exit": 0,
+    "wall_seconds": 9.734000000011292,
+    "minimum_available_RAM_MiB": 5441.5859375,
+    "peak_child_working_set_MiB": 244.5546875,
+    "all_enumerated_stages": [
+      "STAGE bootstrap",
+      "STAGE guard_ok",
+      "STAGE overlay_begin",
+      "STAGE overlay_ok",
+      "STAGE metadata_ok",
+      "STAGE numpy_begin",
+      "STAGE numpy_ok",
+      "STAGE core_begin",
+      "STAGE core_ok",
+      "STAGE shape_begin",
+      "STAGE shape_ok",
+      "STAGE iterate_begin",
+      "STAGE iterate_ok",
+      "STAGE metric_begin",
+      "STAGE metric_ok",
+      "STAGE thread_guard_begin",
+      "STAGE thread_guard_ok",
+      "STAGE soundfile_begin",
+      "STAGE soundfile_ok",
+      "STAGE dependency_import_only_done"
+    ],
+    "sanitized_stderr_count": 0,
+    "exact_local_receipt_sha256": "b6258b0bd2147183e48c54830a5251e3c63550a6cef3840022853cf96b3ded2c",
+    "no_model_audio_inference": true
+  },
+  "actual": {
+    "status": "complete",
+    "child_exit": 0,
+    "aggregate_exists": true,
+    "wall_seconds": 96.79700000000594,
+    "scorer_elapsed_seconds": 95.59811229999468,
+    "minimum_available_RAM_MiB": 5175.53515625,
+    "peak_child_working_set_MiB": 392.0625,
+    "counts": {
+      "windows": 38,
+      "prior_unavailable": 2,
+      "teams": 5,
+      "prior_verified_people": 20,
+      "fixed_sites": 3,
+      "site_window_counts_sorted": [
+        8,
+        8,
+        22
+      ],
+      "native_full_forward_calls": 38
+    },
+    "all_enumerated_stages": [
+      "B107_STAGE bootstrap",
+      "B107_STAGE lock_verified",
+      "B107_STAGE metadata_verified",
+      "B107_STAGE overlay_verified",
+      "B107_STAGE import_numpy",
+      "B107_STAGE import_metricgan_core",
+      "B107_STAGE import_shape",
+      "B107_STAGE import_iterate",
+      "B107_STAGE import_metrics",
+      "B107_STAGE cpu_guard",
+      "B107_STAGE native_model_init",
+      "B107_STAGE estimator_state_init",
+      "B107_STAGE scoring",
+      "B107 processed fixed observations: 8",
+      "B107 processed fixed observations: 16",
+      "B107 processed fixed observations: 24",
+      "B107 processed fixed observations: 32",
+      "B107 processed fixed observations: 38",
+      "B107_STAGE aggregation",
+      "B107_STAGE output_committed",
+      "B107 complete: aggregate only, n=38."
+    ],
+    "sanitized_stderr_count": 0,
+    "suppressed_unclassified_stderr_lines": 2,
+    "suppressed_line_content": "unknown",
+    "other_processes_terminated": 0,
+    "aggregate_sha256": "5b83391f35628853178f7effcc86d7d811b11ab04940749cd8bd9ff537d258ad",
+    "aggregate_size_bytes": 16459,
+    "exact_local_supervisor_receipt_sha256": "95add05bcd70938530a1eb2d5c251ecf09c56a76e8b64d34df98700e952dd74b",
+    "local_receipt_size_bytes": 1828,
+    "source_sha256": {
+      "B107_PRE.md": "ab8fb6b8d776907da2347a5051fa46f1a605fad0106f21039a341264055caf42",
+      "run_b107.py": "7075cf62a9a783b3b126c192e2f0a3735ac01562dc0ec0c1d85562a966c042cd",
+      "metrics.py": "8fb2450f9a69e7b2ec838fc658379f4338f3f7735d17d1e1be2b60455274bf7b",
+      "supervise_b107.py": "19b4b89d8c8b45ba3bcad4476dcd502a0c0a383a486581a9863da33bbf809179",
+      "dependency_overlay.py": "1a62627a8a79071151948f9a15b33094124355d4d514656a5506f2884aa4f3fe"
+    },
+    "no_audio_output": true,
+    "no_training": true,
+    "independent_aggregate_review": "357 schema/invariant checks; no original rowwise waveform metrics recomputed"
+  }
+}
