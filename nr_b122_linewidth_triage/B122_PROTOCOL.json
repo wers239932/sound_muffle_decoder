@@ -1,0 +1,56 @@
+{
+  "scope": "all six prior fixed correlated views; Y-only support; all trackframes; X/Y/B83/B raw and RMS-aligned local width and energy; no causal claim, no automatic R3",
+  "thresholds": {
+    "sr": 16000,
+    "N": 256000,
+    "fft": 1024,
+    "hop": 256,
+    "complete_frames": 997,
+    "band_hz": [
+      100,
+      4000
+    ],
+    "window": "local-origin periodic Hann normalized by sum Hann, f64 power",
+    "strict_peak": true,
+    "side_offsets": [
+      -8,
+      -7,
+      -6,
+      -5,
+      5,
+      6,
+      7,
+      8
+    ],
+    "floor": "max(median sides, 1e-16, 1e-12 P_band)",
+    "prominence_db": 6,
+    "isolated_reject_distance_bins": 6,
+    "link": "adjacent unique mutual nearest <=1 bin, ties or branch terminate, >=4 frames",
+    "strip_radius": 3,
+    "width_measure": "energy weighted variance around centroid Hz^2",
+    "width_delta_threshold_hz2": 244.140625,
+    "energy_attenuation_db": -3,
+    "adequate_tracks": 4,
+    "adequate_trackframes": 20,
+    "adequate_Y_inband_fraction": 0.05,
+    "relevance_min_distinct_broadening_tracks_per_mode": 4,
+    "relevance_min_fixed_windows_per_mode": 2
+  },
+  "limits": {
+    "CPU_only": true,
+    "actual_seconds": 240
+  },
+  "geometry": {
+    "sr": 16000,
+    "length": 256000,
+    "frames": 997,
+    "fft": 1024,
+    "hop": 256
+  },
+  "methods": [
+    "X",
+    "Y",
+    "B83",
+    "B"
+  ]
+}
