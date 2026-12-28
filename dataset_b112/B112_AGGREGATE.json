@@ -1,0 +1,102 @@
+{
+  "schema": "B112_PUBLIC_AGGREGATE_V1",
+  "scope": "diagnostic_content_screen_only",
+  "technical_status": "COMPLETE_DIAGNOSTIC_ONLY",
+  "candidates": {
+    "total": 11,
+    "active": 10,
+    "duration_seconds_approx": 124.2,
+    "dns_device": {
+      "selected": 7,
+      "active": 7,
+      "windows": 79
+    },
+    "isolated_museum": {
+      "selected": 4,
+      "active": 3,
+      "windows": 207,
+      "format_hold_not_opened": 1,
+      "format_hold_advertised_bits": 32,
+      "format_hold_actual_pcm_bits": 24
+    }
+  },
+  "screen": {
+    "active": 10,
+    "completed": 10,
+    "windows": 286,
+    "old_any_flag": 6,
+    "strict_any_flag": 10,
+    "old_strong_priority": 0,
+    "hold_flagged_ambiguous": 10,
+    "target_positive_any": 5,
+    "full_expected_plausible": 4,
+    "dns_speech_positive": 7,
+    "dns_joint_positive": 3,
+    "museum_speech_positive": 0,
+    "by_source": {
+      "dns": {
+        "old": 3,
+        "strict": 7,
+        "target_any": 4,
+        "full_expected": 3
+      },
+      "museum": {
+        "old": 3,
+        "strict": 3,
+        "target_any": 1,
+        "full_expected": 1
+      }
+    },
+    "group_counts_overlap": true,
+    "group_file_counts": {
+      "old": {
+        "music_singing": 2,
+        "instrument": 0,
+        "broadcast": 1,
+        "museum_spoken_voice": 2,
+        "museum_non_speech_vocals": 2,
+        "added_ambiguous": null
+      },
+      "strict": {
+        "music_singing": 6,
+        "instrument": 2,
+        "broadcast": 1,
+        "museum_spoken_voice": 3,
+        "museum_non_speech_vocals": 3,
+        "added_ambiguous": 9
+      }
+    }
+  },
+  "integrity": {
+    "original_sha_before_after_recorded_verified": 10,
+    "format_hold_raw_opened_by_b112": false,
+    "resampling_overshoot_files": 1,
+    "resampling_overshoot_samples": 4
+  },
+  "technical": {
+    "v2_actual": "STOP_DEPENDENCY_BEFORE_MEDIA",
+    "v3_importcheck": "STOP_TYPING_EXTENSIONS_AND_SUPERVISOR_GUARD",
+    "v3_guard_exact_cause_proven": false,
+    "v4_importcheck_decoder_stages_passed": 21,
+    "v4_importcheck_lite_stages_passed": 13,
+    "v4_importcheck_elapsed_s": 4.75,
+    "v4_actual_elapsed_s": 9.75,
+    "cpu_only": true,
+    "owned_job_cleanup_verified": true,
+    "final_resource_guard_pass": true,
+    "minimum_available_ram_gib_approx": 7.863,
+    "verified_own_exit_transitions": 1
+  },
+  "eligibility": {
+    "semantic_ready": 0,
+    "training_ready": 0,
+    "evaluation_ready": 0,
+    "live_proven": 0,
+    "content_verified": 0,
+    "music_presence_certified": false,
+    "music_absence_certified": false
+  },
+  "no_audio_export": true,
+  "no_training_or_denoising": true,
+  "rethresholded_after_results": false
+}

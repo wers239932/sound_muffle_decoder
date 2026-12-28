@@ -208,3 +208,11 @@ metricgan_b107/*
 !metricgan_b107/B107_AGGREGATES.json
 !metricgan_b107/B107_TECHNICAL_AGGREGATES.json
 !metricgan_b107/snapshot_sha256.json
+
+# B112 audited public aggregate and policy-only source; no media or private runtime.
+!/dataset_b112/
+dataset_b112/*
+!dataset_b112/B112_REPORT_RU.md
+!dataset_b112/B112_AGGREGATE.json
+!dataset_b112/b112_policy.py
+!dataset_b112/test_b112_policy.py
