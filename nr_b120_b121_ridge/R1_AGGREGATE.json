@@ -1,0 +1,288 @@
+{
+  "runtime": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "noisereduce": "3.0.3"
+  },
+  "summary": {
+    "proxy": {
+      "n": 13,
+      "packets": 8,
+      "packet_active": 8,
+      "packet_gaps": 13,
+      "all_gaps": 13,
+      "active_views": 8,
+      "raw": 40,
+      "track_frames": 3061,
+      "matching": {
+        "flat": 8,
+        "off_m2": 0,
+        "off_p2": 0,
+        "off_m3": 0,
+        "off_p3": 0
+      },
+      "mean": {
+        "Y": {
+          "e": 2.110561501647324,
+          "rrms": 2.1106260790129885,
+          "level": -0.006751224515713339,
+          "abs_level": 0.006751224515713339
+        },
+        "R1": {
+          "e": 1.4699285800612567,
+          "rrms": 1.471112721223727,
+          "level": -0.00675122451572188,
+          "abs_level": 0.00675122451572188
+        },
+        "oracle_amp": {
+          "e": 1.4702613558442805,
+          "rrms": 1.471444453203866,
+          "level": -0.00675122451572188,
+          "abs_level": 0.00675122451572188
+        }
+      },
+      "gain_mean": 0.6406329215860672,
+      "gain_median": 0.640947648367554,
+      "si_delta_mean": 1.8977697363423203,
+      "si_delta_median": 2.3925842191675954,
+      "severe": 0,
+      "control_severe": 0,
+      "stop_max": 0.0,
+      "local": {
+        "Y": {
+          "n": 13,
+          "mean": 0.2271623054567467,
+          "median": 0.24581413021525567
+        },
+        "time": {
+          "n": 13,
+          "mean": -0.00044328292734282214,
+          "median": 0.0
+        },
+        "flat": {
+          "n": 13,
+          "mean": -0.002246108868653049,
+          "median": 0.0
+        },
+        "off_m2": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "off_p2": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "off_m3": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "off_p3": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "oracle_amp": {
+          "n": 13,
+          "mean": 0.0007647305362899162,
+          "median": 0.0
+        }
+      },
+      "proxy_hits": 11
+    },
+    "default": {
+      "n": 13,
+      "packets": 8,
+      "packet_active": 6,
+      "packet_gaps": 32,
+      "all_gaps": 45,
+      "active_views": 8,
+      "raw": 256,
+      "track_frames": 3113,
+      "matching": {
+        "flat": 8,
+        "off_m2": 0,
+        "off_p2": 0,
+        "off_m3": 0,
+        "off_p3": 0
+      },
+      "mean": {
+        "Y": {
+          "e": 41.200782028394606,
+          "rrms": 79.37630726267562,
+          "level": -13.78861153687316,
+          "abs_level": 13.78861153687316
+        },
+        "R1": {
+          "e": 41.049425152339765,
+          "rrms": 79.36117099922944,
+          "level": -13.788611536873178,
+          "abs_level": 13.788611536873178
+        },
+        "oracle_amp": {
+          "e": 41.00742641938159,
+          "rrms": 79.35704781638047,
+          "level": -13.788611536873173,
+          "abs_level": 13.788611536873173
+        }
+      },
+      "gain_mean": 0.15135687605484285,
+      "gain_median": 0.09418480391969197,
+      "si_delta_mean": 0.03285697669233851,
+      "si_delta_median": 0.02077588365781713,
+      "severe": 0,
+      "control_severe": 0,
+      "stop_max": 0.00030412795874369393,
+      "local": {
+        "Y": {
+          "n": 45,
+          "mean": 0.07485563046786708,
+          "median": 0.06475395644844995
+        },
+        "time": {
+          "n": 45,
+          "mean": -0.00930735624380829,
+          "median": -0.002289221560836774
+        },
+        "flat": {
+          "n": 45,
+          "mean": 0.0029867951618276125,
+          "median": 0.002701799622883083
+        },
+        "off_m2": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "off_p2": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "off_m3": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "off_p3": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "oracle_amp": {
+          "n": 45,
+          "mean": -0.02645341766503972,
+          "median": -0.007751920853546368
+        }
+      },
+      "proxy_hits": 0
+    },
+    "stationary": {
+      "n": 13,
+      "packets": 8,
+      "packet_active": 8,
+      "packet_gaps": 56,
+      "all_gaps": 82,
+      "active_views": 11,
+      "raw": 652,
+      "track_frames": 2977,
+      "matching": {
+        "flat": 11,
+        "off_m2": 0,
+        "off_p2": 0,
+        "off_m3": 0,
+        "off_p3": 0
+      },
+      "mean": {
+        "Y": {
+          "e": 60.80028445663225,
+          "rrms": 86.4417955516284,
+          "level": -17.98757466334449,
+          "abs_level": 17.98757466334449
+        },
+        "R1": {
+          "e": 60.749859166674455,
+          "rrms": 86.43784726067315,
+          "level": -17.987574663344507,
+          "abs_level": 17.987574663344507
+        },
+        "oracle_amp": {
+          "e": 60.68907959529008,
+          "rrms": 86.43238970023519,
+          "level": -17.987574663344507,
+          "abs_level": 17.987574663344507
+        }
+      },
+      "gain_mean": 0.05042528995778584,
+      "gain_median": 0.05088482876352174,
+      "si_delta_mean": 0.010098044422219017,
+      "si_delta_median": 0.011529353263494357,
+      "severe": 0,
+      "control_severe": 0,
+      "stop_max": 0.3209274795596589,
+      "local": {
+        "Y": {
+          "n": 82,
+          "mean": -0.0453630027194413,
+          "median": 0.009603375579956164
+        },
+        "time": {
+          "n": 82,
+          "mean": -0.06731932564211539,
+          "median": -2.378809941983029e-05
+        },
+        "flat": {
+          "n": 82,
+          "mean": 0.0020765324923170472,
+          "median": 0.0009775823285927965
+        },
+        "off_m2": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "off_p2": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "off_m3": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "off_p3": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "oracle_amp": {
+          "n": 82,
+          "mean": -0.09034148245498165,
+          "median": -0.0001850233172632776
+        }
+      },
+      "proxy_hits": 0
+    }
+  },
+  "stock_combined_gain_mean": 0.10089108300631434,
+  "stock_combined_gain_median": 0.06134097910137726,
+  "both_mode_packet_count": 6,
+  "checks": {
+    "stock_support": true,
+    "practical_gain": false,
+    "no_control_severe": true,
+    "no_stock_severe": true,
+    "no_stop_3db": true,
+    "si_nonworse": true,
+    "matched": false,
+    "local_superiority": false
+  },
+  "practical_pass": false,
+  "technical_status": "PASS",
+  "scope": "13 analytic nonmusical fixtures, 39 views incl 26 stock NR and 13 proxy; no real data or models; C=Y",
+  "supervised_seconds": 43.985,
+  "scientific_status": "NO-GO"
+}

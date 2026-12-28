@@ -1,0 +1,231 @@
+{
+  "purpose": "Fixed nonmusical analytic numeric test tones and noise; no recorded materials or model. Source+fixture lock before forward/apply; no adaptive changes.",
+  "sr": 16000,
+  "N": 64000,
+  "fft": 1024,
+  "hop": 256,
+  "window": "periodic Hann, centered zero pad, exact WOLA denominator all frames",
+  "threshold": {
+    "harmonic_order": 6,
+    "f0_Hz": [
+      70,
+      350
+    ],
+    "peak_prom_dB": 6,
+    "target_prom_dB": 3,
+    "peak_sidefloor_offsets": [
+      -6,
+      -5,
+      -4,
+      -3,
+      3,
+      4,
+      5,
+      6
+    ],
+    "match_bins": 1,
+    "max_highest_harmonic_slope_bins_per_hop": 1,
+    "DP_score": "count - .25 sum squared residual bins; transition -.25 highest-harmonic delta²; any exact tie (1e-12) rejects complete segment",
+    "minimum_harmonics": 3,
+    "minimum_common_siblings": 2,
+    "gap_frames": [
+      1,
+      4
+    ],
+    "flanks_each": 4,
+    "flank_ratio_agreement_dB": 3,
+    "target_deficit_dB": 3,
+    "phase_cos_C_V": 0.5,
+    "cap_measured_Y": 1,
+    "match_energy_tolerance": 0.01,
+    "practical_mean_gain_pp": 2,
+    "per_mode_min_gaps": 8,
+    "per_mode_min_packet_scenes": 4,
+    "both_mode_packet_scenes": 4,
+    "severe_squared_factor": 1.1,
+    "stop_max_added_dB": 3
+  },
+  "controls": "nearest-flank time-only, flat and measured V bands shifted -2,+2,-3,+3 bins; match actual time-domain D norm by scaling only if all gains <=1; no-op/unmatched not a match; preserve RMS(C). Amplitude oracle uses X magnitude only scoring, same support/gain cap.",
+  "roster": [
+    {
+      "id": "P1",
+      "kind": "packet",
+      "seed": 202612281201,
+      "f0_mid": 150,
+      "slope": -30,
+      "target": 3,
+      "gaps": [
+        {
+          "start_hop": 62,
+          "length": 1
+        },
+        {
+          "start_hop": 171,
+          "length": 4
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "kind": "packet",
+      "seed": 202612281202,
+      "f0_mid": 150,
+      "slope": -10,
+      "target": 4,
+      "gaps": [
+        {
+          "start_hop": 62,
+          "length": 2
+        },
+        {
+          "start_hop": 171,
+          "length": 3
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "kind": "packet",
+      "seed": 202612281203,
+      "f0_mid": 150,
+      "slope": 10,
+      "target": 3,
+      "gaps": [
+        {
+          "start_hop": 62,
+          "length": 3
+        },
+        {
+          "start_hop": 171,
+          "length": 2
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "kind": "packet",
+      "seed": 202612281204,
+      "f0_mid": 150,
+      "slope": 30,
+      "target": 4,
+      "gaps": [
+        {
+          "start_hop": 62,
+          "length": 4
+        },
+        {
+          "start_hop": 171,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "kind": "packet",
+      "seed": 202612281205,
+      "f0_mid": 220,
+      "slope": -30,
+      "target": 3,
+      "gaps": [
+        {
+          "start_hop": 62,
+          "length": 1
+        },
+        {
+          "start_hop": 171,
+          "length": 4
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "kind": "packet",
+      "seed": 202612281206,
+      "f0_mid": 220,
+      "slope": -10,
+      "target": 4,
+      "gaps": [
+        {
+          "start_hop": 62,
+          "length": 2
+        },
+        {
+          "start_hop": 171,
+          "length": 3
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "kind": "packet",
+      "seed": 202612281207,
+      "f0_mid": 220,
+      "slope": 10,
+      "target": 3,
+      "gaps": [
+        {
+          "start_hop": 62,
+          "length": 3
+        },
+        {
+          "start_hop": 171,
+          "length": 2
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "kind": "packet",
+      "seed": 202612281208,
+      "f0_mid": 220,
+      "slope": 30,
+      "target": 4,
+      "gaps": [
+        {
+          "start_hop": 62,
+          "length": 4
+        },
+        {
+          "start_hop": 171,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "id": "STOP",
+      "kind": "stop",
+      "seed": 202612281209,
+      "f0_mid": 150,
+      "slope": 10,
+      "target": 3,
+      "stop_s": 1.8
+    },
+    {
+      "id": "FADE",
+      "kind": "fade",
+      "seed": 202612281210,
+      "f0_mid": 220,
+      "slope": -10,
+      "target": 4,
+      "stop_s": 2.4
+    },
+    {
+      "id": "NOISE",
+      "kind": "nonperiodic_noise",
+      "seed": 202612281211
+    },
+    {
+      "id": "TRANSIENT",
+      "kind": "nonperiodic_transient",
+      "seed": 202612281212
+    },
+    {
+      "id": "CLEAN",
+      "kind": "clean",
+      "seed": 202612281213,
+      "f0_mid": 150,
+      "slope": 30,
+      "target": 3
+    }
+  ]
+}
