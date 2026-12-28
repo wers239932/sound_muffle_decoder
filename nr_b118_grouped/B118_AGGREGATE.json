@@ -1,0 +1,274 @@
+{
+  "schema": "B118_AB_public_aggregate_v1",
+  "scope": {
+    "digital_mixture": true,
+    "scenes": 384,
+    "views": 768,
+    "clean_scenes": 96,
+    "clean_views": 192,
+    "speaker_composite_keys": 9,
+    "field_sessions": 8,
+    "lab_groups": 42,
+    "labs": 1,
+    "folds": 4,
+    "per_fold": {
+      "field": 24,
+      "lab": 48,
+      "speech_only": 24
+    },
+    "fit_cal_oof_folds": [
+      2,
+      1,
+      1
+    ],
+    "external_dev_test_used": false,
+    "b119_used": false,
+    "same_X_Y_for_A_B": true
+  },
+  "prelock": {
+    "v1_v2": "HOLD",
+    "v3": "whole_donor_DC",
+    "dc_donors": ["S", "F", "L"],
+    "dc_definition": "subtract one full-recording float64 mean from each digital donor before resampling and cropping; not physical X/Y/output correction",
+    "field_qc_pass_before": [
+      46,
+      120
+    ],
+    "field_qc_pass_after": [
+      119,
+      120
+    ]
+  },
+  "units": {
+    "e": "percent",
+    "raw_rrms": "percent",
+    "shape_gain": "percentage_points",
+    "si": "dB_centered",
+    "level_mae": "dB",
+    "signed_level": "dB"
+  },
+  "mean_e_pct": {
+    "Y": 53.748709,
+    "B80": 36.59086,
+    "B83": 31.986232,
+    "A_direct": 29.895068,
+    "A_cautious": 29.923568,
+    "B_direct": 27.45987,
+    "B_cautious": 27.476368
+  },
+  "B_direct_means": {
+    "centered_si_db": 13.199735,
+    "raw_rrms_pct": 32.131122,
+    "level_mae_db": 2.27341,
+    "signed_level_db": -1.728465
+  },
+  "paired_comparison": {
+    "A_vs_B83": {
+      "mean_gain_pp": 2.091164,
+      "median_gain_pp": 1.91598,
+      "median_si_gain_db": 0.761689,
+      "mean_si_db_before_after": [
+        10.748328,
+        11.414204
+      ],
+      "rrms_pct_before_after": [
+        41.945828,
+        34.942271
+      ],
+      "level_mae_db_before_after": [
+        3.594339,
+        2.381145
+      ],
+      "field_lab_clean_mean_gain_pp": [
+        3.4052,
+        1.5939,
+        1.7717
+      ],
+      "overall_strict": [
+        178,
+        768,
+        72,
+        384
+      ],
+      "overall_severe": [
+        82,
+        768,
+        40,
+        384
+      ],
+      "clean_strict": [
+        41,
+        192,
+        17,
+        96
+      ],
+      "clean_severe": [
+        28,
+        192,
+        15,
+        96
+      ]
+    },
+    "B_vs_A": {
+      "mean_gain_pp": 2.435198,
+      "median_gain_pp": 2.305221,
+      "median_si_gain_db": 1.747866,
+      "delta_rrms_pp": -2.811149,
+      "delta_level_mae_db": -0.107734,
+      "default_stationary_mean_gain_pp": [
+        4.541,
+        0.329
+      ],
+      "field_lab_clean_mean_gain_pp": [
+        1.195,
+        2.947,
+        2.652
+      ],
+      "fold_mean_gain_pp": [
+        2.558,
+        2.266,
+        2.739,
+        2.179
+      ],
+      "clean_strict": [
+        67,
+        192,
+        6,
+        96
+      ],
+      "clean_severe": [
+        19,
+        192,
+        0,
+        96
+      ],
+      "criteria": {
+        "mean_gain_at_least_2pp": true,
+        "median_gain_positive": true,
+        "centered_SI_scene_median_positive": true,
+        "mean_raw_RRMS_not_worse": true,
+        "mean_abs_level_error_not_worse_over_0p5dB": true,
+        "no_severe_clean_views": false,
+        "no_severe_clean_scenes": true,
+        "internal_gate_pass": false
+      }
+    },
+    "B_vs_B83": {
+      "mean_gain_pp": 4.526362,
+      "median_gain_pp": 4.511955,
+      "median_si_gain_db": 2.382495,
+      "delta_rrms_pp": -9.814706,
+      "delta_level_mae_db": -1.320929,
+      "default_stationary_mean_gain_pp": [
+        6.423,
+        2.63
+      ],
+      "field_lab_clean_mean_gain_pp": [
+        4.6,
+        4.541,
+        4.423
+      ],
+      "fold_mean_gain_pp": [
+        4.43,
+        4.273,
+        5.174,
+        4.228
+      ],
+      "clean_strict": [
+        25,
+        192,
+        3,
+        96
+      ],
+      "clean_severe": [
+        7,
+        192,
+        2,
+        96
+      ],
+      "criteria": {
+        "mean_gain_at_least_2pp": true,
+        "median_gain_positive": true,
+        "centered_SI_scene_median_positive": true,
+        "mean_raw_RRMS_not_worse": true,
+        "mean_abs_level_error_not_worse_over_0p5dB": true,
+        "no_severe_clean_views": false,
+        "no_severe_clean_scenes": false,
+        "internal_gate_pass": false
+      }
+    },
+    "A_vs_Y": {
+      "overall_strict_views": [
+        5,
+        768
+      ],
+      "overall_severe_views": [
+        4,
+        768
+      ],
+      "overall_paired_reported": [
+        1,
+        384
+      ],
+      "clean_strict_views": [
+        1,
+        192
+      ],
+      "clean_severe_views": [
+        0,
+        192
+      ]
+    },
+    "B_vs_Y": {
+      "overall_strict": [
+        4,
+        768,
+        1,
+        384
+      ],
+      "overall_severe": [
+        3,
+        768,
+        1,
+        384
+      ],
+      "clean_strict": [
+        1,
+        192,
+        0,
+        96
+      ],
+      "clean_severe": [
+        0,
+        192,
+        0,
+        96
+      ]
+    }
+  },
+  "harm_count_order": [
+    "view_count",
+    "view_denominator",
+    "paired_scene_count",
+    "paired_scene_denominator"
+  ],
+  "severe_definition": "candidate_e_squared>1.1*baseline_e_squared",
+  "B_forward_parity": {
+    "synthetic_nonzero_signals": 12,
+    "stock_modes": 2,
+    "synthetic_nonzero_comparisons": 24,
+    "all_applicable_thresholds_pass": true,
+    "max_relative_waveform_error_X_denominator": 3.7387446e-16,
+    "max_relative_waveform_error_native_Y_denominator": 6.1496949e-15,
+    "zero_nonstationary_native_undefined_not_counted": true,
+    "candidate_fixture_finite_and_bypass": true
+  },
+  "decision": {
+    "A": "NO-GO",
+    "B": "NO-GO",
+    "B_non_harm_criteria_pass": true,
+    "clean_harm_criterion_pass": false,
+    "external_physical_validation": false,
+    "production_promotion": false
+  }
+}
