@@ -1,0 +1,102 @@
+{
+  "schema": "B119_G2_aggregate_public_v1",
+  "scope": "Local physical weak/intermittent sound diagnostic, no training or independent population inference",
+  "input": {
+    "fixed_windows_before_review": 32, "reviewed": 31, "admitted": 22,
+    "primary": 16, "primary_background_overlap": 14, "primary_foreground_overlap": 2,
+    "controls": 6, "control_speech_only": 5, "control_sequential": 1,
+    "hold": 10, "hold_uncertain": 3, "hold_unreviewed": 1, "hold_other_in_incomplete_room": 6,
+    "duration_each_s": 4, "admitted_duration_s": 88, "sample_rate_hz": 16000, "input_pcm_bits": 16,
+    "source_rooms": 4, "admitted_rooms": 3, "provider_count": 1, "speaker_connected_components": 2,
+    "primary_room_n": [7,4,5], "primary_component_n": [7,9],
+    "controls_room_n": [3,3], "controls_component_n": [6],
+    "content": "qualitatively mostly quiet, occasional impacts or squeaks; no confirmed loud continuous noise; no per-window noise-type labels",
+    "original_full_semantic_gate": "HOLD", "independent_population_claim": false
+  },
+  "metrics": {
+    "shape": "100*norm(unit_norm_Z-unit_norm_X), equal RMS evaluation only",
+    "gain_pp": "e(Y)-e(Z)", "harm_meaningful": "e(Z)>e(Y)+0.1 percentage points",
+    "si": "centered SI-SDR, historical floor", "raw_rrms": "100*norm(Z-X)/norm(X), no alignment",
+    "level": "20*log10(norm(Z)/norm(X))",
+    "rounding": "NR summary to 4 decimals, MG to 5, NR groups to 3, MG groups to 4; aggregate only"
+  },
+  "summary_fields": ["n","mean_e","median_e","mean_gain_pp","median_gain_pp","mean_delta_si_db","median_delta_si_db","strict_harm_count","harm_gt_0p1pp_count","mean_signed_rms_db","mean_abs_rms_db","mean_raw_rrms_pct"],
+  "NR": {
+    "views": 44, "native_calls": 44, "inverse_calls": 44,
+    "default": {
+      "primary": {
+        "Y": [16,46.8036,44.6400,0,0,0,0,0,0,-6.8738,6.8738,62.6210],
+        "B80_full": [16,25.8962,24.7945,20.9074,21.1273,5.8932,5.9395,0,0,0.4293,1.9883,38.0183],
+        "B83_direct": [16,23.0740,21.8849,23.7296,23.3931,7.1778,7.6239,0,0,-0.9755,2.0193,33.5743],
+        "B83_cautious": [16,23.1999,22.0141,23.6037,23.3566,7.1169,7.5773,0,0,-1.0686,2.0955,33.8577],
+        "fixed_x2": [16,46.8036,44.6400,0,0,0,0,0,0,-0.8532,1.7608,51.1682]
+      },
+      "control": {
+        "Y": [6,45.3833,44.2790,0,0,0,0,0,0,-7.3778,7.3778,64.3892],
+        "B80_full": [6,22.6777,22.6845,22.7057,23.6432,7.1456,7.0266,0,0,-1.2766,1.2766,26.0406],
+        "B83_direct": [6,21.0217,21.2881,24.3616,25.8216,7.9784,7.9132,0,0,-1.9982,1.9982,28.2205],
+        "B83_cautious": [6,21.1163,21.3536,24.2670,25.6265,7.9189,7.8832,0,0,-2.0581,2.0581,28.5667],
+        "fixed_x2": [6,45.3833,44.2790,0,0,0,0,0,0,-1.3572,1.4416,45.6680]
+      },
+      "B83_gt_B80_0p1pp_harm_counts": {"direct_primary":2,"direct_control":1,"cautious_primary":3,"cautious_control":1}
+    },
+    "stationary": {
+      "primary": {
+        "Y": [16,56.6123,59.0751,0,0,0,0,0,0,-9.0086,9.0086,71.6547],
+        "B80_full": [16,34.0082,32.7888,22.6040,23.0040,5.6949,5.3814,0,0,-1.3963,2.1190,40.0511],
+        "B83_direct": [16,35.2728,32.4088,21.3395,20.2288,5.5071,5.6985,0,0,-2.4968,3.3308,46.1916],
+        "B83_cautious": [16,35.3413,32.3259,21.2709,20.0187,5.4704,5.6134,0,0,-2.6426,3.4552,46.5777],
+        "fixed_x2": [16,56.6123,59.0751,0,0,0,0,0,0,-2.9880,3.7038,61.0213]
+      },
+      "control": {
+        "Y": [6,56.9363,58.0506,0,0,0,0,0,0,-9.6355,9.6355,74.5699],
+        "B80_full": [6,31.2719,32.6942,25.6644,26.8951,6.8930,7.3783,0,0,-2.0188,2.0188,35.6739],
+        "B83_direct": [6,33.9335,34.8832,23.0029,25.0490,6.1686,6.3573,0,0,-3.7929,3.7929,44.7832],
+        "B83_cautious": [6,34.0754,35.0457,22.8609,24.8230,6.1084,6.3374,0,0,-3.8913,3.8913,45.2939],
+        "fixed_x2": [6,56.9363,58.0506,0,0,0,0,0,0,-3.6149,3.6149,57.7937]
+      },
+      "B83_gt_B80_0p1pp_harm_counts": {"direct_primary":12,"direct_control":5,"cautious_primary":13,"cautious_control":5}
+    },
+    "group_fields": ["anonymous_group","n","mean_e_Y","mean_e_B80","mean_e_B83_direct","mean_e_B83_cautious","mean_gain_B80_pp","mean_gain_B83_direct_pp","mean_delta_si_B80_db","mean_delta_si_B83_direct_db"],
+    "groups": {
+      "default_primary_rooms": [["R1",7,51.629,28.798,27.114,27.313,22.831,24.515,5.810,6.524],["R2",4,45.434,23.917,18.098,18.190,21.516,27.336,6.614,9.332],["R3",5,41.144,23.417,21.399,21.449,17.728,19.745,5.433,6.369]],
+      "default_primary_components": [["G1",7,51.629,28.798,27.114,27.313,22.831,24.515,5.810,6.524],["G2",9,43.051,23.639,19.932,20.000,19.412,23.119,5.958,7.686]],
+      "default_control_rooms": [["R2",3,47.249,20.991,19.329,19.481,26.258,27.920,8.275,9.136],["R3",3,43.518,24.365,22.714,22.751,19.153,20.804,6.016,6.821]],
+      "default_control_components": [["G2",6,45.383,22.678,21.022,21.116,22.706,24.362,7.146,7.978]],
+      "stationary_primary_rooms": [["R1",7,60.555,37.498,39.351,39.394,23.057,21.204,5.512,5.167],["R2",4,56.434,32.277,30.047,30.137,24.156,26.387,6.373,7.201],["R3",5,51.235,30.508,33.744,33.832,20.728,17.492,5.409,4.628]],
+      "stationary_primary_components": [["G1",7,60.555,37.498,39.351,39.394,23.057,21.204,5.512,5.167],["G2",9,53.546,31.294,32.100,32.190,22.251,21.445,5.837,5.772]],
+      "stationary_control_rooms": [["R2",3,60.044,31.462,33.435,33.568,28.583,26.609,7.382,6.968],["R3",3,53.828,31.082,34.432,34.583,22.746,19.397,6.404,5.370]],
+      "stationary_control_components": [["G2",6,56.936,31.272,33.933,34.075,25.664,23.003,6.893,6.169]]
+    }
+  },
+  "MG": {
+    "views":22,"native_calls":22,"inverse_calls":22,
+    "primary": {
+      "Y": [16,76.00637,77.02646,0,0,0,0,0,0,30.45057,30.45057,3968.74986],
+      "B94": [16,69.04200,69.20122,6.96438,7.87117,1.42145,1.47420,4,3,30.45057,30.45057,3963.95866],
+      "fixed_x2": [16,76.00637,77.02646,0,0,0,0,0,0,36.47117,36.47117,8006.08353]
+    },
+    "control": {
+      "Y": [6,76.52787,76.63222,0,0,0,0,0,0,33.71580,33.71580,5485.77741],
+      "B94": [6,72.59993,69.28923,3.92794,2.98670,0.73834,0.57020,1,1,33.71580,33.71580,5482.79115],
+      "fixed_x2": [6,76.52787,76.63222,0,0,0,0,0,0,39.73640,39.73640,11041.13176]
+    },
+    "mean_centered_si_sdr_db": {"primary_Y":0.08514,"primary_B94":1.50659,"control_Y":-0.00557,"control_B94":0.73277},
+    "B94_severe_relative_10pct_count": {"primary":0,"control":0,
+      "harm_tolerance_1e8pp_primary":4,"harm_tolerance_1e8pp_control":1},
+    "group_fields": ["anonymous_group","n","mean_e_Y","mean_e_B94","mean_gain_pp","mean_delta_si_db","harm_gt_0p1pp_count"],
+    "groups": {
+      "primary_rooms": [["R1",7,69.8457,58.6359,11.2098,2.3864,0],["R2",4,76.1997,72.5888,3.6109,0.6738,1],["R3",5,84.4767,80.7731,3.7036,0.6686,2]],
+      "primary_components": [["G1",7,69.8457,58.6359,11.2098,2.3864,0],["G2",9,80.7980,77.1356,3.6624,0.6709,3]],
+      "control_rooms": [["R2",3,74.5834,71.1785,3.4049,0.6364,1],["R3",3,78.4723,74.0213,4.4510,0.8403,0]],
+      "control_components": [["G2",6,76.5279,72.5999,3.9279,0.7383,1]]
+    }
+  },
+  "technical": {
+    "r1_synthetic": "HOLD due to role constant mismatch, no data/model accessed; frozen cohort unchanged",
+    "r2_pure_synthetic_checks": 27,
+    "NR": {"status":"PASS","worker_s":71.328,"supervisor_s":75.875,"cap_s":1800,"min_available_ram_gib":5.240,"guard_ram_samples":213,"own_worker_samples":208,"missing_worker_samples":0,"peak_torch_allocated_mib":59.696,"gpu":"RTX 4060 Laptop GPU","numerical_QA_checked_aggregates":2420,"numerical_QA_mismatches":0,"numerical_QA_max_abs_error":1.43e-14},
+    "MG": {"status":"PASS","worker_s":16.516,"supervisor_s":20.469,"cap_s":180,"min_available_ram_gib":6.574,"guard_ram_samples":47,"own_worker_samples":42,"missing_worker_samples":0,"gpu":false,"sanitized_omitted_stderr_lines":2,"numerical_QA_checked_aggregates":726,"numerical_QA_mismatches":0},
+    "source_only_template_executed": false, "training": false, "media_export": false, "production_pass": false
+  }
+}
