@@ -1,0 +1,839 @@
+{
+  "schema": "objective_ceiling_single_session_v1",
+  "scope": "Anonymous aggregate; one physical session and one distinct known-stem digital mixture. No audio, independent-population estimate, training, or semantic listening outcome.",
+  "physical": {
+    "source_groups": 1,
+    "duration": "approximately one minute",
+    "canonical_sample_rate": 16000,
+    "source": "decoded lossy AAC physical mixture; fixed channel and downsampling evaluated as X, not a lossless acoustic ground truth",
+    "window_protocol": "4 disjoint scored intervals from sequential 16s inference windows; last shorter scored tail uses real preceding context without duplicate samples. Whole aggregate is concatenated scored intervals, not whole-record denoiser inference.",
+    "waveform_metric_order": [
+      "E_equal_RMS_percent",
+      "centered_SI_SDR_dB",
+      "delta_RMS_dB"
+    ],
+    "whole": {
+      "default": {
+        "Y": [
+          85.964,
+          -1.81,
+          -19.45
+        ],
+        "B80_full": [
+          69.747,
+          1.27,
+          -9.39
+        ],
+        "B83_direct": [
+          71.393,
+          0.96,
+          -13.59
+        ],
+        "B83_cautious": [
+          71.519,
+          0.94,
+          -13.69
+        ],
+        "fixed_x2": [
+          85.964,
+          -1.81,
+          -13.43
+        ]
+      },
+      "stationary": {
+        "Y": [
+          85.454,
+          -1.71,
+          -18.55
+        ],
+        "B80_full": [
+          69.024,
+          1.41,
+          -7.96
+        ],
+        "B83_direct": [
+          70.731,
+          1.09,
+          -12.63
+        ],
+        "B83_cautious": [
+          70.815,
+          1.07,
+          -12.7
+        ],
+        "fixed_x2": [
+          85.454,
+          -1.71,
+          -12.53
+        ]
+      },
+      "stock_metricgan_plus": {
+        "Y": [
+          105.569,
+          -6.13,
+          -0.1
+        ],
+        "B94": [
+          94.849,
+          -3.62,
+          -0.15
+        ],
+        "fixed_x2": [
+          105.569,
+          -6.13,
+          5.92
+        ]
+      }
+    },
+    "restoration_harm_vs_Y_each_method": {
+      "windows": 4,
+      "strict_E_worse": 0,
+      "gt0p1pp": 0
+    },
+    "scalar_control": "fixed gain ×2 leaves E/SI-SDR unchanged, raises level by 6.0206 dB",
+    "oracle": {
+      "row_count": 15,
+      "grid_spec": "global, 1s disjoint, 0.25s disjoint; final partial block included",
+      "bands_hz": [
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000
+      ],
+      "formula": "E_min=100 sqrt(2-2r), r=||P X||/||X|| for nonzero projection; direct check; stable equivalent residual formula",
+      "floor_spec": "bin amplitude relative to maximum Y in same block, -80/-60/-40 dB, numerical sensitivity only",
+      "class_order": [
+        "scalar_signed",
+        "scalar_nonnegative",
+        "bands_signed",
+        "bands_nonnegative",
+        "bins_signed",
+        "bins_nonnegative",
+        "bins_nonnegative_floor_minus80",
+        "bins_nonnegative_floor_minus60",
+        "bins_nonnegative_floor_minus40"
+      ],
+      "whole": {
+        "default": {
+          "global": [
+            85.964,
+            85.964,
+            78.025,
+            78.025,
+            48.0075,
+            50.6324,
+            50.6324,
+            50.6333,
+            50.8359
+          ],
+          "second_1": [
+            82.3269,
+            82.3269,
+            66.965,
+            66.965,
+            44.198,
+            46.0128,
+            46.0129,
+            46.0242,
+            46.3791
+          ],
+          "second_0p25": [
+            75.4847,
+            75.4847,
+            57.815,
+            57.8151,
+            37.9531,
+            39.5595,
+            39.5607,
+            39.6236,
+            40.5674
+          ],
+          "span_E": 62.15539,
+          "span_rank": [
+            4,
+            4
+          ],
+          "quarter_positive_abs_gain": {
+            "p99": 1249.413,
+            "p99p9": 7758.761,
+            "max": 840466.678,
+            "fraction_gt100": 0.0981683,
+            "p50": 7.47
+          },
+          "quarter_exact_zero_unique_bin_percent": 0.0004
+        },
+        "stationary": {
+          "global": [
+            85.4541,
+            85.4541,
+            76.2551,
+            76.2551,
+            46.2615,
+            48.5833,
+            48.5833,
+            48.5846,
+            48.8847
+          ],
+          "second_1": [
+            80.8919,
+            80.8919,
+            66.5701,
+            66.5701,
+            42.6127,
+            44.4908,
+            44.4929,
+            44.5106,
+            45.201
+          ],
+          "second_0p25": [
+            75.4731,
+            75.4734,
+            59.1616,
+            59.1643,
+            40.3356,
+            42.7597,
+            42.8104,
+            42.8836,
+            44.3071
+          ],
+          "span_E": 62.55176,
+          "span_rank": [
+            4,
+            4
+          ],
+          "quarter_positive_abs_gain": {
+            "p99": 776.071,
+            "p99p9": 5631.318,
+            "max": 1169467.981,
+            "fraction_gt100": 0.0845551,
+            "p50": 6.85
+          },
+          "quarter_exact_zero_unique_bin_percent": 3.315
+        },
+        "stock_metricgan_plus": {
+          "global": [
+            105.5688,
+            105.5688,
+            89.1915,
+            89.1915,
+            53.3783,
+            57.9395,
+            57.9396,
+            57.9624,
+            61.2905
+          ],
+          "second_1": [
+            102.5585,
+            102.5585,
+            83.7776,
+            83.7776,
+            51.0937,
+            55.2281,
+            55.2448,
+            55.7973,
+            63.6219
+          ],
+          "second_0p25": [
+            96.3867,
+            96.3867,
+            78.4898,
+            78.4938,
+            48.2962,
+            54.3759,
+            54.3812,
+            54.9009,
+            62.8129
+          ],
+          "span_E": 93.53631,
+          "span_rank": [
+            2,
+            2
+          ],
+          "quarter_positive_abs_gain": {
+            "p99": 38.108,
+            "p99p9": 124.003,
+            "max": 7342.9,
+            "fraction_gt100": 0.00147239,
+            "p50": 1.1
+          },
+          "quarter_exact_zero_unique_bin_percent": 0
+        }
+      },
+      "maximum_analytic_direct_pp_error": 1.24E-12,
+      "maximum_scaled_parseval_error": 4.13E-14,
+      "synthetic_fixtures": 3,
+      "stage_note": "First synthetic-only attempt failed near-perfect formula cancellation before accessing source arrays. Fresh second attempt used equivalent stable residual expression, no changed classes or tolerances, completed all rows."
+    },
+    "proxy": {
+      "rows": 30,
+      "filterbank": "32 overlapping ERB-rate triangular power bands, center frequencies 80–7600 Hz; no calibrated auditory model",
+      "window_hop_fft": [
+        [
+          400,
+          160,
+          1024
+        ],
+        [
+          1600,
+          320,
+          4096
+        ]
+      ],
+      "power_floor_ref_relative_db": -70,
+      "active_reference_threshold_relative_db": -40,
+      "metric_order": [
+        "matched_active_mean_abs_db",
+        "matched_active_median_abs_db",
+        "matched_all_mean_abs_db",
+        "matched_envelope_correlation_mean",
+        "matched_active_delta_log_envelope_mean_abs_db",
+        "matched_reference_inactive_excess_positive_mean_db",
+        "native_active_mean_abs_db",
+        "native_all_mean_abs_db"
+      ],
+      "matched_reference_active_fraction": {
+        "short": 0.67,
+        "long": 0.701
+      },
+      "whole_25ms": {
+        "default": {
+          "Y": [
+            18.361,
+            13.226,
+            18.508,
+            0.8714,
+            2.42,
+            0.271,
+            28.751,
+            26.684
+          ],
+          "B80_full": [
+            14.879,
+            8.019,
+            15.068,
+            0.9049,
+            2.14,
+            0.064,
+            20.913,
+            20.819
+          ],
+          "B83_direct": [
+            14.084,
+            7.365,
+            13.831,
+            0.9094,
+            2.195,
+            0.288,
+            22.693,
+            22.147
+          ],
+          "B83_cautious": [
+            14.113,
+            7.408,
+            13.861,
+            0.909,
+            2.197,
+            0.288,
+            22.774,
+            22.212
+          ],
+          "fixed_x2": [
+            18.361,
+            13.226,
+            18.508,
+            0.8714,
+            2.42,
+            0.271,
+            25.022,
+            23.914
+          ]
+        },
+        "stationary": {
+          "Y": [
+            18.738,
+            13.789,
+            18.869,
+            0.8834,
+            2.424,
+            0.301,
+            28.37,
+            26.389
+          ],
+          "B80_full": [
+            15.493,
+            8.194,
+            15.6,
+            0.9062,
+            2.151,
+            0.103,
+            20.136,
+            20.121
+          ],
+          "B83_direct": [
+            15.082,
+            7.935,
+            14.84,
+            0.9177,
+            2.184,
+            0.331,
+            22.283,
+            21.795
+          ],
+          "B83_cautious": [
+            15.098,
+            7.961,
+            14.859,
+            0.9175,
+            2.185,
+            0.332,
+            22.342,
+            21.843
+          ],
+          "fixed_x2": [
+            18.738,
+            13.789,
+            18.869,
+            0.8834,
+            2.424,
+            0.301,
+            24.652,
+            23.629
+          ]
+        },
+        "stock_metricgan_plus": {
+          "Y": [
+            9.784,
+            7.423,
+            10.848,
+            0.8585,
+            2.156,
+            0.145,
+            9.826,
+            10.898
+          ],
+          "B94": [
+            6.723,
+            5.747,
+            6.695,
+            0.8682,
+            1.825,
+            1.609,
+            6.657,
+            6.661
+          ],
+          "fixed_x2": [
+            9.784,
+            7.423,
+            10.848,
+            0.8585,
+            2.156,
+            0.145,
+            8.779,
+            9.08
+          ]
+        }
+      },
+      "whole_100ms": {
+        "default": {
+          "Y": [
+            17.53,
+            12.163,
+            17.864,
+            0.8829,
+            2.885,
+            0.329,
+            28.138,
+            26.427
+          ],
+          "B80_full": [
+            14.164,
+            7.525,
+            14.502,
+            0.911,
+            2.382,
+            0.069,
+            20.373,
+            20.463
+          ],
+          "B83_direct": [
+            13.38,
+            7.093,
+            13.264,
+            0.917,
+            2.397,
+            0.284,
+            22.19,
+            21.855
+          ],
+          "B83_cautious": [
+            13.409,
+            7.126,
+            13.295,
+            0.9166,
+            2.402,
+            0.285,
+            22.271,
+            21.921
+          ],
+          "fixed_x2": [
+            17.53,
+            12.163,
+            17.864,
+            0.8829,
+            2.885,
+            0.329,
+            24.267,
+            23.457
+          ]
+        },
+        "stationary": {
+          "Y": [
+            17.962,
+            12.764,
+            18.288,
+            0.8953,
+            2.834,
+            0.352,
+            27.772,
+            26.138
+          ],
+          "B80_full": [
+            14.81,
+            7.734,
+            15.08,
+            0.9136,
+            2.368,
+            0.098,
+            19.591,
+            19.765
+          ],
+          "B83_direct": [
+            14.433,
+            7.663,
+            14.338,
+            0.9265,
+            2.393,
+            0.325,
+            21.79,
+            21.514
+          ],
+          "B83_cautious": [
+            14.449,
+            7.687,
+            14.357,
+            0.9263,
+            2.396,
+            0.325,
+            21.849,
+            21.562
+          ],
+          "fixed_x2": [
+            17.962,
+            12.764,
+            18.288,
+            0.8953,
+            2.834,
+            0.352,
+            23.925,
+            23.194
+          ]
+        },
+        "stock_metricgan_plus": {
+          "Y": [
+            9.311,
+            6.999,
+            10.229,
+            0.8653,
+            1.915,
+            0.161,
+            9.35,
+            10.276
+          ],
+          "B94": [
+            6.637,
+            5.6,
+            6.497,
+            0.872,
+            1.35,
+            1.51,
+            6.568,
+            6.458
+          ],
+          "fixed_x2": [
+            9.311,
+            6.999,
+            10.229,
+            0.8653,
+            1.915,
+            0.161,
+            8.496,
+            8.688
+          ]
+        }
+      },
+      "active_mean_improvement_each_frozen_method_vs_Y": {
+        "window_count": 4,
+        "improved_gt0p1_db": 4,
+        "harmed_gt0p1_db": 0,
+        "applies_to": "both window scales, native and whole-track RMS-matched levels; not every reported proxy"
+      },
+      "fixtures": {
+        "order": [
+          "waveform_E_percent",
+          "active_mean_abs_db_25ms",
+          "active_mean_abs_db_100ms"
+        ],
+        "near_1Hz": [
+          141.421,
+          0.2062,
+          0.0861
+        ],
+        "far_500Hz": [
+          141.421,
+          58.2208,
+          61.3086
+        ],
+        "phase_90deg": [
+          141.421,
+          0.1091,
+          0.3773
+        ],
+        "delayed_burst_200ms": [
+          131.676,
+          8.8294,
+          6.9389
+        ],
+        "identity": [
+          0,
+          0,
+          0
+        ],
+        "matched_x2": [
+          0,
+          0,
+          0
+        ]
+      },
+      "maximum_windowed_parseval_error": 8.33E-17,
+      "known_harm_exceptions": {
+        "B94_active_median": {
+          "windows": 4,
+          "harm_gt0p1_db": 1,
+          "applies_to": "each of both scales and levels"
+        },
+        "B80_stationary_100ms_native_delta_log_envelope": {
+          "harm_gt0p1_db": 1,
+          "windows": 4
+        },
+        "MetricGAN_plus_fixed_x2_native_active_mean": {
+          "matched": "unchanged",
+          "windows": 4,
+          "harm_gt0p1_db": 1,
+          "applies_to": "each scale"
+        }
+      }
+    }
+  },
+  "known_stem_digital": {
+    "source_groups": 1,
+    "role": "separate known-stem digital mixture, fixed DEV speech source plus TRAIN-only isolated nonmusic impact; no inference about physical source separation",
+    "sample_rate": 16000,
+    "input_samples": 81920,
+    "event_samples": 6400,
+    "fade_samples": 80,
+    "common_headroom_dBFS": -3,
+    "nominal_snr_dB": [
+      -5,
+      5,
+      15
+    ],
+    "snr_reference": "active speech; local low-energy SNR undefined",
+    "slot_order": [
+      "active",
+      "low_energy"
+    ],
+    "raw_input_type": "float32",
+    "delivered_type": {
+      "default": "PCM16",
+      "stationary": "PCM16",
+      "stock_metricgan_plus": "FLOAT32"
+    },
+    "calls_total": 36,
+    "call_scope_limit": 42,
+    "calls_noise_reduce": 24,
+    "calls_metricgan_plus": 12,
+    "baseline_exact_repeats": [
+      3,
+      3
+    ],
+    "distinct_pairs_raw": [
+      18,
+      18
+    ],
+    "distinct_pairs_delivered": [
+      18,
+      18
+    ],
+    "exact_collisions_in_grid": 0,
+    "metric_order": [
+      "R_response_energy_ratio",
+      "p_aligned_response",
+      "O_outside_event_plus_minus_100ms_energy_fraction"
+    ],
+    "row_order": [
+      "active -5",
+      "active +5",
+      "active +15",
+      "low_energy -5",
+      "low_energy +5",
+      "low_energy +15"
+    ],
+    "delivered": {
+      "default": [
+        [
+          0.609066,
+          0.762635,
+          0.003756
+        ],
+        [
+          0.676494,
+          0.737454,
+          0.009332
+        ],
+        [
+          0.579876,
+          0.590672,
+          0.017524
+        ],
+        [
+          0.395198,
+          0.623841,
+          0.011774
+        ],
+        [
+          0.331371,
+          0.561259,
+          0.040629
+        ],
+        [
+          0.139747,
+          0.330592,
+          0.168596
+        ]
+      ],
+      "stationary": [
+        [
+          0.409924,
+          0.614079,
+          0.00102
+        ],
+        [
+          0.22148,
+          0.405419,
+          0.006906
+        ],
+        [
+          0.194951,
+          0.335502,
+          0.032558
+        ],
+        [
+          0.247574,
+          0.495716,
+          0.002036
+        ],
+        [
+          0.075866,
+          0.255497,
+          0.025617
+        ],
+        [
+          0.027348,
+          0.116488,
+          0.328029
+        ]
+      ],
+      "stock_metricgan_plus": [
+        [
+          9.589007,
+          1.551959,
+          0.276835
+        ],
+        [
+          9.583335,
+          2.616966,
+          0.014022
+        ],
+        [
+          10.276611,
+          2.589883,
+          0.158971
+        ],
+        [
+          13.331807,
+          1.897628,
+          0.723898
+        ],
+        [
+          16.6607,
+          4.02443,
+          0.017058
+        ],
+        [
+          16.36282,
+          3.993589,
+          0.01513
+        ]
+      ]
+    },
+    "stationary_weakest_raw_R": 0.0272187,
+    "stationary_weakest_delivered_R": 0.0273485,
+    "metricgan_raw_equals_delivered": true,
+    "centered_derivative": {
+      "h": "0.1 times event amplitude at nominal +15 dB before common gain",
+      "stability_threshold": 0.1,
+      "relative_diff_order": [
+        "raw",
+        "delivered"
+      ],
+      "default": [
+        0.159782,
+        0.175311
+      ],
+      "stationary": [
+        0.490967,
+        0.497312
+      ],
+      "stock_metricgan_plus": [
+        0.0502045,
+        0.0502045
+      ],
+      "interpretation": "only one fixed active anchor; not proof of general differentiability or linearity"
+    },
+    "history": "V1 two-block gate HOLD at active-RMS floor −35 dBFS: −37.84/−34.48 dBFS. Separately prelocked one-block diagnostic; no score reranking. R2–R4 engineering HOLD before actual. R5 completed 36 of 42 scoped actual calls with in-memory WAV parity; no raw disk output, training or model change.",
+    "public_helper_equality": "numeric_output_equal after float64 cast is not canonical bit equality; compare rate/shape/dtype/raw sample bytes or same WAV codec geometry and sample payload, excluding ancillary headers. Demo WAV helper casts to float32; original NR raw dtype not established; R5 original exact comparisons unchanged."
+  },
+  "public_helpers_validation": {
+    "static_ast_schema": "PASS",
+    "first_attempt": "HOLD import soundfile unavailable; no unit test launched",
+    "second_attempt": "HOLD import typing_extensions unavailable; no unit test launched",
+    "third_attempt": "PASS with previously verified installed dependencies; no private inputs/models",
+    "soundfile_version": "0.14.0",
+    "typing_extensions_version": "4.13.2",
+    "initial_suite": {
+      "total": 8,
+      "passed": 8
+    },
+    "final_revised_suite": {
+      "exact_source_hash_verified_before_and_after": true,
+      "errors": 0,
+      "skipped": 0,
+      "failures": 0,
+      "total": 9,
+      "status": "PASS",
+      "passed": 9
+    }
+  }
+}
